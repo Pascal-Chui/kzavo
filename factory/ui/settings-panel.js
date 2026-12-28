@@ -84,14 +84,15 @@ function renderTeams(field, values, { el, tr, onChange }) {
     per.onchange = () => { values[field.key] = { ...v, perTeam: Number(per.value) }; draw(); onChange(); };
     const teams = v.names.map((name, i) => {
       const nameInput = el("input", { value: name, maxLength: 24, placeholder: field.defaultTeam(i), autocomplete: "off", ariaLabel: tr.t("play.teamName", { n: tr.number(i + 1) }) });
-      nameInput.onchange = () => { v.names[i] = nameInput.value.trim().slice(0, 24); onChange(); };
+      const title = el("span", { textContent: v.names[i] || field.defaultTeam(i) });
+      nameInput.onchange = () => { v.names[i] = nameInput.value.trim().slice(0, 24); title.textContent = v.names[i] || field.defaultTeam(i); onChange(); };
       const players = v.players[i].map((p, j) => {
         const input = el("input", { value: p, maxLength: 24, placeholder: field.defaultPlayer(i, j), autocomplete: "off", ariaLabel: tr.t("play.playerName", { team: v.names[i] || field.defaultTeam(i), n: tr.number(j + 1) }) });
         input.onchange = () => { v.players[i][j] = input.value.trim().slice(0, 24); onChange(); };
         return input;
       });
       return el("details", { className: `kz-team team-${i}` },
-        el("summary", {}, el("span", { className: "kz-team-dot", ariaHidden: "true" }), el("span", { textContent: v.names[i] || field.defaultTeam(i) })),
+        el("summary", {}, el("span", { className: "kz-team-dot", ariaHidden: "true" }), title),
         el("label", {}, el("span", { textContent: tr.t("play.teamNameLabel") }), nameInput),
         el("div", { className: "kz-team-players" }, el("span", { textContent: tr.t("play.playersOptional") }), players));
     });

@@ -16,6 +16,7 @@ import inventory from "./inventory.js";
 import board from "./board.js";
 import puzzle from "./puzzle.js";
 import realtime from "./realtime.js";
+import pause from "./pause.js";
 import shedding from "../rules/shedding.js";
 import pushYourLuck from "../rules/push-your-luck.js";
 import pairs from "../rules/pairs.js";
@@ -55,6 +56,6 @@ import speed from "../rules/speed.js";
 import spot from "../rules/spot.js";
 import wordSeries from "../rules/word-series.js";
 
-export const builtinComponents = [turns, grid, cards, dice, score, teams, timer, questions, victory, words, entry, track, inventory, board, puzzle, realtime];
+export const builtinComponents = [turns, grid, cards, dice, score, teams, timer, questions, victory, words, entry, track, inventory, board, puzzle, realtime, pause];
 export const builtinRules = [shedding, pushYourLuck, pairs, hangman, mysteryWord, anagram, wordSearch, clueRounds, secretRole, higherLower, codeBreaker, minesweeper, sliding, flank, surround, heaps, sowing, fleet, dots, tilt, match, blocks, tilePairs, flow, combine, groups, ladder, timeline, reflex, snake, sequence, typing, war, slap, totem, speed, spot, wordSeries];
 export const builtinModules = Object.fromEntries([...builtinComponents, ...builtinRules].map((m) => [m.type, m]));

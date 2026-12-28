@@ -25,7 +25,6 @@ export const shapeText = (card, tr) => (card.special ? tr.t("totem.everyone") : 
 export const shapeArt = (card) => (card.special ? "✋" : SHAPES[card.shape]);
 export const symbolName = (id, tr) => tr.t(`symbol.${id}`);
 export const padName = (pad, tr) => tr.t(`pad.${pad}`);
-export const teamName = (color, tr) => tr.t(`series.team.${color}`);
 
 // ── Lignes d'état ──
 export function reflexLine(data, tr) {
@@ -95,8 +94,13 @@ export function spotLast(view, data, tr) {
   return l.ok ? tr.t("spot.found", { player, symbol: symbolName(l.symbol, tr) }) : tr.t("spot.missed", { player });
 }
 
-export const seriesHeader = (data, tr) => tr.t("series.header", { team: teamName(data.color, tr), series: tr.number(data.series), index: tr.number(data.index + 1), count: tr.number(data.count), level: tr.t(`series.level.${data.word.level}`) });
+export const seriesHeader = (data, tr, view) => tr.t("series.header", { team: view ? playerName(view, data.team, tr) : "", series: tr.number(data.series), index: tr.number(data.index + 1), count: tr.number(data.count), level: tr.t(`series.level.${data.word.level}`) });
 export const seriesResult = (w, tr) => tr.t(`series.result.${w.result}`, { word: w.word, count: w.points });
+// Classement des équipes : rangs partagés en cas d'égalité (1, 1, 3…).
+export function seriesRanking(view, scores) {
+  const list = view.players.map((p) => ({ id: p.id, score: scores[p.id] ?? 0 })).sort((a, b) => b.score - a.score);
+  return list.map((r) => ({ ...r, rank: list.findIndex((x) => x.score === r.score) + 1 }));
+}
 
 // ── Rendu texte (tests, lecteur d'écran, banc d'essai) ──
 export const realtimeTextRenderers = {
@@ -144,10 +148,15 @@ export const realtimeTextRenderers = {
     return [tr.t("spot.left", { count: data.left }), data.center ? tr.t("spot.center", { symbols: card(data.center) }) : null, mine ? tr.t("spot.mine", { symbols: card(mine) }) : null, spotLast(view, data, tr)].filter(Boolean).join("\n");
   },
   "rule.word-series"(data, view, viewer, tr) {
-    if (data.phase === "ready") return tr.t("series.ready", { team: teamName(data.color, tr), series: tr.number(data.series) });
-    if (data.phase === "word") return `${seriesHeader(data, tr)}\n${data.word.word}`;
-    if (data.phase === "end") return [tr.t("series.end"), ...data.summary.map((w) => seriesResult(w, tr))].join("\n");
-    return tr.t("series.over");
+    const team = (id) => playerName(view, id, tr);
+    const scores = view.modules.score?.data.scores ?? {};
+    const ranking = () => seriesRanking(view, scores).map((r) => tr.t("series.rank", { rank: tr.number(r.rank), team: team(r.id), count: r.score }));
+    if (data.phase === "ready") return [tr.t("series.number", { series: tr.number(data.series), total: tr.number(data.totalSeries) }), tr.t("series.teamReady", { team: team(data.team) }), tr.t("series.giver", { player: data.giver.name || tr.t("series.defaultPlayer", { mark: data.giver.mark }) })].join("\n");
+    if (data.phase === "word" && data.paused) return `${team(data.team)}\n${tr.t("series.paused")}`;
+    if (data.phase === "word") return `${seriesHeader(data, tr, view)}\n${data.word.word}`;
+    if (data.phase === "end") return [tr.t("series.end"), ...data.summary.map((w) => seriesResult(w, tr)), tr.t("series.gained", { count: data.gained })].join("\n");
+    if (data.phase === "scores") return [tr.t("series.scores", { series: tr.number(data.round) }), ...ranking()].join("\n");
+    return [tr.t("series.final"), ...ranking()].join("\n");
   },
 };
 

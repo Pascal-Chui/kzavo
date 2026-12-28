@@ -486,6 +486,56 @@ export const manifests = [
  },
  {
   "format": "kzavo-component/1",
+  "id": "kzavo.presenter",
+  "type": "@presenter",
+  "kind": "capability",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.presenter",
+  "docs": "docs/18-ecran-et-mot-de-passe.md",
+  "source": "ui/presenter.js",
+  "features": [
+   "teams",
+   "timer"
+  ],
+  "inputs": {
+   "events": [],
+   "modules": []
+  },
+  "outputs": {
+   "actions": [],
+   "events": [],
+   "api": [
+    "keyName",
+    "listenPresenter",
+    "pickAction"
+   ]
+  },
+  "params": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {}
+  },
+  "dependencies": [],
+  "tests": [
+   "tests/library.test.js",
+   "tests/mot-de-passe.test.js"
+  ],
+  "compatibility": {
+   "engine": "kzavo-engine/1",
+   "format": "kzavo-game/1",
+   "runtimes": [
+    "browser"
+   ]
+  },
+  "license": {
+   "spdx": "LicenseRef-KZAVO",
+   "origin": "original"
+  },
+  "since": "2026-12-28"
+ },
+ {
+  "format": "kzavo-component/1",
   "id": "kzavo.save",
   "type": "@save",
   "kind": "capability",
@@ -1121,6 +1171,65 @@ export const manifests = [
    "origin": "original"
   },
   "since": "2026-12-27"
+ },
+ {
+  "format": "kzavo-component/1",
+  "id": "kzavo.pause",
+  "type": "pause",
+  "kind": "component",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.pause",
+  "docs": "docs/18-ecran-et-mot-de-passe.md",
+  "source": "components/pause.js",
+  "features": [
+   "timer",
+   "realtime"
+  ],
+  "inputs": {
+   "events": [],
+   "modules": []
+  },
+  "outputs": {
+   "actions": [
+    "pause",
+    "resume"
+   ],
+   "events": [
+    "pause.end",
+    "pause.start"
+   ],
+   "api": [
+    "frozenAt",
+    "paused",
+    "total"
+   ],
+   "policies": []
+  },
+  "params": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {}
+  },
+  "dependencies": [],
+  "tests": [
+   "tests/library.test.js",
+   "tests/mot-de-passe.test.js"
+  ],
+  "compatibility": {
+   "engine": "kzavo-engine/1",
+   "format": "kzavo-game/1",
+   "runtimes": [
+    "browser",
+    "node",
+    "deno"
+   ]
+  },
+  "license": {
+   "spdx": "LicenseRef-KZAVO",
+   "origin": "original"
+  },
+  "since": "2026-12-28"
  },
  {
   "format": "kzavo-component/1",
@@ -5080,10 +5189,10 @@ export const manifests = [
   "id": "kzavo.rule.word-series",
   "type": "rule.word-series",
   "kind": "rule",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "status": "stable",
   "summary": "lib.series",
-  "docs": "docs/05-format-configuration.md",
+  "docs": "docs/18-ecran-et-mot-de-passe.md",
   "source": "rules/word-series.js",
   "features": [
    "turns",
@@ -5096,6 +5205,7 @@ export const manifests = [
   "inputs": {
    "events": [
     "clock",
+    "pause.end",
     "turn.start"
    ],
    "modules": []
@@ -5113,7 +5223,9 @@ export const manifests = [
    "api": [
     "finished"
    ],
-   "policies": []
+   "policies": [
+    "pause.allowed"
+   ]
   },
   "params": {
    "type": "object",
@@ -5161,6 +5273,28 @@ export const manifests = [
     },
     "turns": {
      "type": "string"
+    },
+    "rare": {
+     "type": "boolean"
+    },
+    "roster": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "maxLength": 24
+      }
+     },
+     "maxItems": 4
+    },
+    "perTeam": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 8
+    },
+    "pause": {
+     "type": "string"
     }
    }
   },
@@ -5173,11 +5307,17 @@ export const manifests = [
     "type": "score",
     "range": "^1.0.0",
     "optional": true
+   },
+   {
+    "type": "pause",
+    "range": "^1.0.0",
+    "optional": true
    }
   ],
   "tests": [
    "tests/library.test.js",
-   "tests/vague5.test.js"
+   "tests/vague5.test.js",
+   "tests/mot-de-passe.test.js"
   ],
   "compatibility": {
    "engine": "kzavo-engine/1",
@@ -5343,7 +5483,7 @@ export const manifests = [
   "id": "kzavo.timer",
   "type": "timer",
   "kind": "component",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "stable",
   "summary": "lib.timer",
   "docs": "docs/05-format-configuration.md",
@@ -5353,7 +5493,8 @@ export const manifests = [
   ],
   "inputs": {
    "events": [
-    "clock"
+    "clock",
+    "pause.end"
    ],
    "modules": []
   },

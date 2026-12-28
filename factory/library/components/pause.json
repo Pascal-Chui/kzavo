@@ -1,0 +1,59 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.pause",
+  "type": "pause",
+  "kind": "component",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.pause",
+  "docs": "docs/18-ecran-et-mot-de-passe.md",
+  "source": "components/pause.js",
+  "features": [
+    "timer",
+    "realtime"
+  ],
+  "inputs": {
+    "events": [],
+    "modules": []
+  },
+  "outputs": {
+    "actions": [
+      "pause",
+      "resume"
+    ],
+    "events": [
+      "pause.end",
+      "pause.start"
+    ],
+    "api": [
+      "frozenAt",
+      "paused",
+      "total"
+    ],
+    "policies": []
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  },
+  "dependencies": [],
+  "tests": [
+    "tests/library.test.js",
+    "tests/mot-de-passe.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ]
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-28"
+}

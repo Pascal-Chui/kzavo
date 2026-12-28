@@ -184,6 +184,8 @@ export function describeAction(game, action, tr = translatorFor("fr")) {
     }
     case "draw": return tr.t("action.draw");
     case "pass": return tr.t("action.pass");
+    case "pause": return tr.t("action.pause");
+    case "resume": return tr.t("action.resume");
     case "roll": return tr.t("action.roll");
     case "hold": return tr.t("action.hold");
     case "flag": return tr.t("action.flag", { row: p.row + 1, col: p.col + 1 });
