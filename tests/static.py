@@ -1,4 +1,5 @@
 from pathlib import Path
+from urllib.parse import urlsplit
 from lxml import html
 root=Path(__file__).resolve().parents[1]
 doc=html.fromstring((root/"index.html").read_text())
@@ -19,7 +20,7 @@ for el in doc.xpath("//input|//select|//textarea"):
     assert doc.xpath(f'//label[@for="{identifier}"]') or el.xpath("ancestor::label"),identifier
 for el in doc.xpath("//link[@href]|//script[@src]"):
     path=el.get("href") or el.get("src")
-    assert (root/path).is_file(),path
+    assert (root/urlsplit(path).path).is_file(),path
 for item in ("assets/icons.webp","assets/visuals.webp"):
     assert (root/item).stat().st_size>0
 css=(root/"styles.css").read_text()
