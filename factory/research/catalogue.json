@@ -1,0 +1,4683 @@
+[
+  {
+    "id": "sudoku",
+    "nom": "Sudoku",
+    "cat": "reflexion",
+    "joueurs": [
+      1,
+      1
+    ],
+    "regle": "Remplir une grille 9×9 : chaque ligne, colonne et bloc 3×3 contient 1 à 9 une seule fois.",
+    "comps": [
+      "G",
+      "PL",
+      "GEN",
+      "DF",
+      "TM"
+    ],
+    "cx": 3,
+    "dev": [
+      3,
+      5
+    ],
+    "mobile": 3,
+    "modes": "SE",
+    "pi": {
+      "code": "libre",
+      "note": "« Sudoku » est une marque de Nikoli au Japon ; terme générique ailleurs."
+    },
+    "pop": {
+      "niveau": "A",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "G",
+      "PL",
+      "GEN",
+      "DF",
+      "TM",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.24
+  },
+  {
+    "id": "demineur",
+    "nom": "Démineur",
+    "cat": "reflexion",
+    "joueurs": [
+      1,
+      1
+    ],
+    "regle": "Révéler les cases sans mine ; chaque chiffre indique le nombre de mines voisines.",
+    "comps": [
+      "G",
+      "GEN",
+      "DF",
+      "TM"
+    ],
+    "cx": 2,
+    "dev": [
+      1,
+      2
+    ],
+    "mobile": 2,
+    "modes": "S",
+    "pi": {
+      "code": "nom",
+      "note": "Minesweeper est associé à Microsoft ; mécanique générique."
+    },
+    "pop": {
+      "niveau": "A",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "G",
+      "GEN",
+      "DF",
+      "TM",
+      "V",
+      "SV",
+      "RNG"
+    ],
+    "reutilisation": 0.26
+  },
+  {
+    "id": "fusion-tuiles",
+    "nom": "Fusion de tuiles (type 2048)",
+    "cat": "reflexion",
+    "joueurs": [
+      1,
+      1
+    ],
+    "regle": "Glisser les tuiles d'une grille 4×4 ; deux tuiles égales fusionnent ; viser la tuile 2048.",
+    "comps": [
+      "G",
+      "MV",
+      "SC"
+    ],
+    "cx": 2,
+    "dev": [
+      1,
+      2
+    ],
+    "mobile": 3,
+    "modes": "S",
+    "pi": {
+      "code": "libre",
+      "note": "2048 est open source (MIT) et dérivé de Threes! ; préférer un nom et un habillage propres."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": [
+        {
+          "fait": "Plus de 4 millions de visiteurs en moins d'une semaine après sa sortie web (mars 2014).",
+          "source": "jeu2048"
+        }
+      ]
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "G",
+      "MV",
+      "SC",
+      "V",
+      "SV"
+    ],
+    "reutilisation": 0.35
+  },
+  {
+    "id": "taquin",
+    "nom": "Taquin",
+    "cat": "reflexion",
+    "joueurs": [
+      1,
+      1
+    ],
+    "regle": "Remettre des tuiles numérotées dans l'ordre en les glissant vers la case vide.",
+    "comps": [
+      "G",
+      "MV",
+      "GEN",
+      "DF"
+    ],
+    "cx": 1,
+    "dev": [
+      0.5,
+      1
+    ],
+    "mobile": 3,
+    "modes": "S",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "C",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "G",
+      "MV",
+      "GEN",
+      "DF",
+      "V",
+      "SV",
+      "RNG"
+    ],
+    "reutilisation": 0.22
+  },
+  {
+    "id": "nonogramme",
+    "nom": "Nonogramme",
+    "cat": "reflexion",
+    "joueurs": [
+      1,
+      1
+    ],
+    "regle": "Colorier les cases selon les indices des lignes et colonnes pour révéler une image.",
+    "comps": [
+      "G",
+      "PL",
+      "GEN",
+      "DF"
+    ],
+    "cx": 3,
+    "dev": [
+      2,
+      4
+    ],
+    "mobile": 2,
+    "modes": "S",
+    "pi": {
+      "code": "nom",
+      "note": "Picross est une marque de Nintendo ; « nonogramme » est générique."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "G",
+      "PL",
+      "GEN",
+      "DF",
+      "V",
+      "SV",
+      "RNG"
+    ],
+    "reutilisation": 0.23
+  },
+  {
+    "id": "code-secret",
+    "nom": "Code secret (type Mastermind)",
+    "cat": "reflexion",
+    "joueurs": [
+      1,
+      2
+    ],
+    "regle": "Deviner une combinaison cachée grâce aux indices « bien placé » et « mal placé ».",
+    "comps": [
+      "PL",
+      "GEN",
+      "SC",
+      "DF",
+      "AI",
+      "T"
+    ],
+    "cx": 2,
+    "dev": [
+      1,
+      2
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "nom",
+      "note": "Mastermind est une marque ; mécanique issue du jeu traditionnel Bulls and Cows."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "PL",
+      "GEN",
+      "SC",
+      "DF",
+      "AI",
+      "T",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.35
+  },
+  {
+    "id": "pousse-caisses",
+    "nom": "Pousse-caisses (type Sokoban)",
+    "cat": "reflexion",
+    "joueurs": [
+      1,
+      1
+    ],
+    "regle": "Pousser toutes les caisses sur les cibles, sans jamais pouvoir tirer.",
+    "comps": [
+      "G",
+      "MV",
+      "PC"
+    ],
+    "cx": 2,
+    "dev": [
+      2,
+      4
+    ],
+    "mobile": 2,
+    "modes": "S",
+    "pi": {
+      "code": "nom",
+      "note": "Sokoban est une marque ; les niveaux publiés sont protégés : créer les siens."
+    },
+    "pop": {
+      "niveau": "C",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "G",
+      "MV",
+      "PC",
+      "V",
+      "SV"
+    ],
+    "reutilisation": 0.2
+  },
+  {
+    "id": "relier-couleurs",
+    "nom": "Relier les couleurs",
+    "cat": "reflexion",
+    "joueurs": [
+      1,
+      1
+    ],
+    "regle": "Relier les paires de points de même couleur sans croiser les chemins et en remplissant la grille.",
+    "comps": [
+      "G",
+      "PL",
+      "GEN",
+      "DF"
+    ],
+    "cx": 3,
+    "dev": [
+      2,
+      4
+    ],
+    "mobile": 3,
+    "modes": "S",
+    "pi": {
+      "code": "nom",
+      "note": "Flow Free est une marque ; Numberlink est générique."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "G",
+      "PL",
+      "GEN",
+      "DF",
+      "V",
+      "SV",
+      "RNG"
+    ],
+    "reutilisation": 0.23
+  },
+  {
+    "id": "gemmes",
+    "nom": "Alignement de gemmes (match-3)",
+    "cat": "reflexion",
+    "joueurs": [
+      1,
+      1
+    ],
+    "regle": "Échanger deux éléments voisins pour en aligner trois identiques, qui disparaissent.",
+    "comps": [
+      "G",
+      "MV",
+      "PAT",
+      "SC",
+      "TM"
+    ],
+    "cx": 3,
+    "dev": [
+      3,
+      5
+    ],
+    "mobile": 3,
+    "modes": "S",
+    "pi": {
+      "code": "habillage",
+      "note": "Mécanique libre ; noms et habillages de Candy Crush ou Bejeweled protégés."
+    },
+    "pop": {
+      "niveau": "A",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "G",
+      "MV",
+      "PAT",
+      "SC",
+      "TM",
+      "V",
+      "SV"
+    ],
+    "reutilisation": 0.29
+  },
+  {
+    "id": "blocs",
+    "nom": "Puzzle de blocs (placement)",
+    "cat": "reflexion",
+    "joueurs": [
+      1,
+      1
+    ],
+    "regle": "Placer des formes sur une grille 10×10 ; une ligne ou colonne pleine disparaît.",
+    "comps": [
+      "G",
+      "PL",
+      "PAT",
+      "SC"
+    ],
+    "cx": 2,
+    "dev": [
+      2,
+      3
+    ],
+    "mobile": 3,
+    "modes": "S",
+    "pi": {
+      "code": "habillage",
+      "note": "Ne pas reproduire Tetris (pièces qui tombent et habillage défendus en justice par The Tetris Company)."
+    },
+    "pop": {
+      "niveau": "A",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "G",
+      "PL",
+      "PAT",
+      "SC",
+      "V",
+      "SV"
+    ],
+    "reutilisation": 0.29
+  },
+  {
+    "id": "mahjong-solitaire",
+    "nom": "Mahjong solitaire",
+    "cat": "reflexion",
+    "joueurs": [
+      1,
+      1
+    ],
+    "regle": "Retirer par paires identiques les tuiles libres jusqu'à vider la pyramide.",
+    "comps": [
+      "G",
+      "PC",
+      "PAT",
+      "GEN"
+    ],
+    "cx": 3,
+    "dev": [
+      3,
+      4
+    ],
+    "mobile": 2,
+    "modes": "S",
+    "pi": {
+      "code": "libre",
+      "note": "Shanghai est une marque ; les tuiles de mahjong traditionnelles sont libres."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "G",
+      "PC",
+      "PAT",
+      "GEN",
+      "V",
+      "SV",
+      "RNG"
+    ],
+    "reutilisation": 0.18
+  },
+  {
+    "id": "enigmes-logiques",
+    "nom": "Énigmes de déduction",
+    "cat": "reflexion",
+    "joueurs": [
+      1,
+      1
+    ],
+    "regle": "Résoudre un problème de logique à partir d'indices, sur une grille de déduction.",
+    "comps": [
+      "G",
+      "Q",
+      "IN"
+    ],
+    "cx": 2,
+    "dev": [
+      2,
+      4
+    ],
+    "mobile": 3,
+    "modes": "S",
+    "pi": {
+      "code": "contenu",
+      "note": "Rédiger ses propres énigmes."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "G",
+      "Q",
+      "IN",
+      "V",
+      "SV",
+      "RNG"
+    ],
+    "reutilisation": 0.26
+  },
+  {
+    "id": "paires",
+    "nom": "Paires (memory)",
+    "cat": "memoire",
+    "joueurs": [
+      1,
+      6
+    ],
+    "regle": "Retourner deux cartes ; si elles sont identiques, on les garde et on rejoue.",
+    "comps": [
+      "G",
+      "CD",
+      "HID",
+      "T",
+      "SC",
+      "AI"
+    ],
+    "cx": 1,
+    "dev": [
+      1,
+      2
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "nom",
+      "note": "Memory est une marque de Ravensburger ; le jeu de paires est traditionnel."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "G",
+      "CD",
+      "HID",
+      "T",
+      "SC",
+      "AI",
+      "V",
+      "SV",
+      "RNG",
+      "NET",
+      "SH"
+    ],
+    "reutilisation": 0.4
+  },
+  {
+    "id": "sequence",
+    "nom": "Répète la séquence (type Simon)",
+    "cat": "memoire",
+    "joueurs": [
+      1,
+      4
+    ],
+    "regle": "Reproduire une suite de couleurs et de sons qui s'allonge à chaque tour.",
+    "comps": [
+      "GEN",
+      "IN",
+      "TM",
+      "SC",
+      "MED"
+    ],
+    "cx": 1,
+    "dev": [
+      1,
+      1
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "nom",
+      "note": "Simon est une marque de Hasbro."
+    },
+    "pop": {
+      "niveau": "C",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "GEN",
+      "IN",
+      "TM",
+      "SC",
+      "MED",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.3
+  },
+  {
+    "id": "echecs",
+    "nom": "Échecs",
+    "cat": "strategie",
+    "joueurs": [
+      2,
+      2
+    ],
+    "regle": "Mettre le roi adverse échec et mat ; chaque pièce a son propre déplacement.",
+    "comps": [
+      "G",
+      "PC",
+      "MV",
+      "T",
+      "AI",
+      "TM",
+      "DF"
+    ],
+    "cx": 5,
+    "dev": [
+      10,
+      20
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "A",
+      "preuves": [
+        {
+          "fait": "Chess.com annonce 250 millions de membres (2026).",
+          "source": "chesscom"
+        },
+        {
+          "fait": "Lichess annonce plus de 7 milliards de parties jouées au total (fin 2025).",
+          "source": "lichess"
+        }
+      ]
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "G",
+      "PC",
+      "MV",
+      "T",
+      "AI",
+      "TM",
+      "DF",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.29
+  },
+  {
+    "id": "dames",
+    "nom": "Dames",
+    "cat": "strategie",
+    "joueurs": [
+      2,
+      2
+    ],
+    "regle": "Avancer en diagonale, capturer en sautant (prise obligatoire), promouvoir en dame.",
+    "comps": [
+      "G",
+      "PC",
+      "MV",
+      "T",
+      "AI",
+      "DF"
+    ],
+    "cx": 3,
+    "dev": [
+      4,
+      7
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "G",
+      "PC",
+      "MV",
+      "T",
+      "AI",
+      "DF",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.28
+  },
+  {
+    "id": "morpion",
+    "nom": "Morpion",
+    "cat": "strategie",
+    "joueurs": [
+      2,
+      2
+    ],
+    "regle": "Aligner trois symboles sur une grille 3×3.",
+    "comps": [
+      "G",
+      "PL",
+      "PAT",
+      "T",
+      "AI"
+    ],
+    "cx": 1,
+    "dev": [
+      0.25,
+      0.5
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "G",
+      "PL",
+      "PAT",
+      "T",
+      "AI",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.29
+  },
+  {
+    "id": "alignement-4",
+    "nom": "Alignement 4 (gravité)",
+    "cat": "strategie",
+    "joueurs": [
+      2,
+      2
+    ],
+    "regle": "Laisser tomber des jetons dans sept colonnes ; aligner quatre jetons.",
+    "comps": [
+      "G",
+      "PL",
+      "PAT",
+      "T",
+      "AI",
+      "DF"
+    ],
+    "cx": 1,
+    "dev": [
+      0.5,
+      1
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "nom",
+      "note": "Puissance 4 et Connect Four sont des marques de Hasbro."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "G",
+      "PL",
+      "PAT",
+      "T",
+      "AI",
+      "DF",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.28
+  },
+  {
+    "id": "gomoku",
+    "nom": "Gomoku (cinq en ligne)",
+    "cat": "strategie",
+    "joueurs": [
+      2,
+      2
+    ],
+    "regle": "Poser des pierres sur une grande grille ; aligner cinq.",
+    "comps": [
+      "G",
+      "PL",
+      "PAT",
+      "T",
+      "AI",
+      "DF"
+    ],
+    "cx": 2,
+    "dev": [
+      1,
+      3
+    ],
+    "mobile": 2,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "C",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "G",
+      "PL",
+      "PAT",
+      "T",
+      "AI",
+      "DF",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.28
+  },
+  {
+    "id": "reversi",
+    "nom": "Reversi",
+    "cat": "strategie",
+    "joueurs": [
+      2,
+      2
+    ],
+    "regle": "Poser un pion qui encadre des pions adverses pour les retourner ; finir avec le plus de pions.",
+    "comps": [
+      "G",
+      "PL",
+      "PAT",
+      "T",
+      "AI",
+      "SC",
+      "DF"
+    ],
+    "cx": 2,
+    "dev": [
+      2,
+      3
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "nom",
+      "note": "Othello est une marque ; Reversi est générique."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "G",
+      "PL",
+      "PAT",
+      "T",
+      "AI",
+      "SC",
+      "DF",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.32
+  },
+  {
+    "id": "go",
+    "nom": "Go",
+    "cat": "strategie",
+    "joueurs": [
+      2,
+      2
+    ],
+    "regle": "Poser des pierres pour entourer du territoire et capturer les groupes sans liberté.",
+    "comps": [
+      "G",
+      "PL",
+      "PAT",
+      "T",
+      "AI",
+      "SC",
+      "TM"
+    ],
+    "cx": 5,
+    "dev": [
+      8,
+      15
+    ],
+    "mobile": 2,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "G",
+      "PL",
+      "PAT",
+      "T",
+      "AI",
+      "SC",
+      "TM",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.34
+  },
+  {
+    "id": "backgammon",
+    "nom": "Backgammon",
+    "cat": "strategie",
+    "joueurs": [
+      2,
+      2
+    ],
+    "regle": "Déplacer quinze pions selon deux dés, frapper les pions isolés, sortir ses pions en premier.",
+    "comps": [
+      "P",
+      "PC",
+      "MV",
+      "DI",
+      "T",
+      "AI",
+      "DF"
+    ],
+    "cx": 4,
+    "dev": [
+      5,
+      8
+    ],
+    "mobile": 2,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": "Sans mise d'argent réel."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "P",
+      "PC",
+      "MV",
+      "DI",
+      "T",
+      "AI",
+      "DF",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.23
+  },
+  {
+    "id": "awale",
+    "nom": "Awalé (mancala)",
+    "cat": "strategie",
+    "joueurs": [
+      2,
+      2
+    ],
+    "regle": "Semer les graines case par case et capturer selon le nombre obtenu.",
+    "comps": [
+      "P",
+      "MV",
+      "T",
+      "AI",
+      "SC"
+    ],
+    "cx": 2,
+    "dev": [
+      2,
+      3
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "C",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "P",
+      "MV",
+      "T",
+      "AI",
+      "SC",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.35
+  },
+  {
+    "id": "bataille-navale",
+    "nom": "Bataille navale",
+    "cat": "strategie",
+    "joueurs": [
+      2,
+      2
+    ],
+    "regle": "Placer sa flotte en secret puis tirer case par case pour couler celle de l'adversaire.",
+    "comps": [
+      "G",
+      "PL",
+      "HID",
+      "T",
+      "AI"
+    ],
+    "cx": 2,
+    "dev": [
+      2,
+      3
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "nom",
+      "note": "Battleship est une marque de Hasbro ; la version papier-crayon est traditionnelle."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "G",
+      "PL",
+      "HID",
+      "T",
+      "AI",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.33
+  },
+  {
+    "id": "nim",
+    "nom": "Nim (allumettes)",
+    "cat": "strategie",
+    "joueurs": [
+      2,
+      2
+    ],
+    "regle": "Retirer des allumettes à tour de rôle ; prendre la dernière fait perdre (ou gagner).",
+    "comps": [
+      "PC",
+      "T",
+      "AI"
+    ],
+    "cx": 1,
+    "dev": [
+      0.25,
+      0.5
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "C",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "PC",
+      "T",
+      "AI",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.34
+  },
+  {
+    "id": "pipopipette",
+    "nom": "Pipopipette (points et carrés)",
+    "cat": "strategie",
+    "joueurs": [
+      2,
+      4
+    ],
+    "regle": "Tracer des traits entre des points ; fermer un carré rapporte un point et fait rejouer.",
+    "comps": [
+      "G",
+      "PL",
+      "T",
+      "SC",
+      "AI"
+    ],
+    "cx": 2,
+    "dev": [
+      1,
+      2
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "C",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "G",
+      "PL",
+      "T",
+      "SC",
+      "AI",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.39
+  },
+  {
+    "id": "petits-chevaux",
+    "nom": "Petits chevaux (ludo)",
+    "cat": "strategie",
+    "joueurs": [
+      2,
+      4
+    ],
+    "regle": "Sortir ses pions sur un 6, faire le tour du plateau, capturer en tombant sur un adversaire.",
+    "comps": [
+      "P",
+      "PC",
+      "MV",
+      "DI",
+      "T",
+      "AI"
+    ],
+    "cx": 2,
+    "dev": [
+      2,
+      3
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": "Parcheesi et Sorry! sont des marques ; Ludo et Petits chevaux sont traditionnels."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "P",
+      "PC",
+      "MV",
+      "DI",
+      "T",
+      "AI",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.23
+  },
+  {
+    "id": "serpents-echelles",
+    "nom": "Serpents et échelles",
+    "cat": "strategie",
+    "joueurs": [
+      2,
+      6
+    ],
+    "regle": "Avancer au dé ; les échelles font monter, les serpents redescendre.",
+    "comps": [
+      "P",
+      "PC",
+      "MV",
+      "DI",
+      "T"
+    ],
+    "cx": 1,
+    "dev": [
+      0.5,
+      1
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "P",
+      "PC",
+      "MV",
+      "DI",
+      "T",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.19
+  },
+  {
+    "id": "conquete",
+    "nom": "Conquête de territoires",
+    "cat": "strategie",
+    "joueurs": [
+      2,
+      6
+    ],
+    "regle": "Répartir des armées, attaquer les territoires voisins aux dés, conquérir la carte.",
+    "comps": [
+      "P",
+      "PC",
+      "DI",
+      "T",
+      "AI",
+      "CD",
+      "DF"
+    ],
+    "cx": 4,
+    "dev": [
+      7,
+      12
+    ],
+    "mobile": 2,
+    "modes": "SLE",
+    "pi": {
+      "code": "habillage",
+      "note": "Risk est une marque de Hasbro : carte, règles détaillées et nom originaux."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "P",
+      "PC",
+      "DI",
+      "T",
+      "AI",
+      "CD",
+      "DF",
+      "V",
+      "SV",
+      "RNG",
+      "NET",
+      "SH"
+    ],
+    "reutilisation": 0.25
+  },
+  {
+    "id": "proprietes",
+    "nom": "Jeu de propriétés",
+    "cat": "strategie",
+    "joueurs": [
+      2,
+      6
+    ],
+    "regle": "Tourner sur un parcours, acheter des cases, percevoir des loyers, ruiner ses adversaires.",
+    "comps": [
+      "P",
+      "PC",
+      "MV",
+      "DI",
+      "T",
+      "SC",
+      "CD",
+      "AI"
+    ],
+    "cx": 4,
+    "dev": [
+      7,
+      12
+    ],
+    "mobile": 2,
+    "modes": "SLE",
+    "pi": {
+      "code": "habillage",
+      "note": "Monopoly (nom, plateau, cartes) appartient à Hasbro : thème et noms originaux."
+    },
+    "pop": {
+      "niveau": "A",
+      "preuves": [
+        {
+          "fait": "Monopoly : plus de 275 millions d'exemplaires vendus.",
+          "source": "ventes"
+        }
+      ]
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "P",
+      "PC",
+      "MV",
+      "DI",
+      "T",
+      "SC",
+      "CD",
+      "AI",
+      "V",
+      "SV",
+      "RNG",
+      "NET",
+      "SH"
+    ],
+    "reutilisation": 0.28
+  },
+  {
+    "id": "colons",
+    "nom": "Colonisation et échanges",
+    "cat": "strategie",
+    "joueurs": [
+      3,
+      4
+    ],
+    "regle": "Produire des ressources aux dés, échanger, construire routes et villes jusqu'à dix points.",
+    "comps": [
+      "P",
+      "PC",
+      "PL",
+      "DI",
+      "CD",
+      "T",
+      "AI",
+      "SC"
+    ],
+    "cx": 5,
+    "dev": [
+      12,
+      20
+    ],
+    "mobile": 2,
+    "modes": "SLE",
+    "pi": {
+      "code": "habillage",
+      "note": "Catan (nom, illustrations, textes) est protégé : rester nettement différent."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": [
+        {
+          "fait": "Catan : plus de 32 millions d'exemplaires vendus.",
+          "source": "ventes"
+        }
+      ]
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "P",
+      "PC",
+      "PL",
+      "DI",
+      "CD",
+      "T",
+      "AI",
+      "SC",
+      "V",
+      "SV",
+      "RNG",
+      "NET",
+      "SH"
+    ],
+    "reutilisation": 0.29
+  },
+  {
+    "id": "enquete",
+    "nom": "Enquête et déduction",
+    "cat": "strategie",
+    "joueurs": [
+      3,
+      6
+    ],
+    "regle": "Éliminer des hypothèses en interrogeant les autres pour trouver le coupable, l'objet et le lieu.",
+    "comps": [
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "P",
+      "AI"
+    ],
+    "cx": 3,
+    "dev": [
+      4,
+      6
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "habillage",
+      "note": "Cluedo/Clue est une marque de Hasbro."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "P",
+      "AI",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.32
+  },
+  {
+    "id": "devine-qui",
+    "nom": "Devine qui",
+    "cat": "strategie",
+    "joueurs": [
+      2,
+      2
+    ],
+    "regle": "Poser des questions oui/non pour éliminer des personnages et trouver celui de l'adversaire.",
+    "comps": [
+      "G",
+      "HID",
+      "Q",
+      "T",
+      "AI",
+      "MED"
+    ],
+    "cx": 2,
+    "dev": [
+      2,
+      3
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "habillage",
+      "note": "Qui est-ce ? / Guess Who est une marque de Hasbro : dessiner ses propres personnages."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "G",
+      "HID",
+      "Q",
+      "T",
+      "AI",
+      "MED",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.29
+  },
+  {
+    "id": "pose-tuiles",
+    "nom": "Pose de tuiles",
+    "cat": "strategie",
+    "joueurs": [
+      2,
+      5
+    ],
+    "regle": "Poser une tuile qui prolonge routes et villes, y placer un pion, marquer les zones complétées.",
+    "comps": [
+      "G",
+      "PL",
+      "PAT",
+      "CD",
+      "SH",
+      "T",
+      "SC",
+      "AI"
+    ],
+    "cx": 4,
+    "dev": [
+      7,
+      10
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "habillage",
+      "note": "Carcassonne est protégé : créer des tuiles et un thème originaux."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": [
+        {
+          "fait": "Carcassonne : plus de 12 millions d'exemplaires vendus.",
+          "source": "ventes"
+        }
+      ]
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "G",
+      "PL",
+      "PAT",
+      "CD",
+      "SH",
+      "T",
+      "SC",
+      "AI",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.34
+  },
+  {
+    "id": "solitaire",
+    "nom": "Solitaire (Klondike)",
+    "cat": "cartes",
+    "joueurs": [
+      1,
+      1
+    ],
+    "regle": "Trier les 52 cartes en quatre piles par couleur, de l'as au roi, via sept colonnes alternées.",
+    "comps": [
+      "CD",
+      "SH",
+      "HID",
+      "MV",
+      "SC",
+      "TM"
+    ],
+    "cx": 2,
+    "dev": [
+      2,
+      3
+    ],
+    "mobile": 3,
+    "modes": "S",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "A",
+      "preuves": [
+        {
+          "fait": "83 % des adultes américains interrogés y ont déjà joué (YouGov, mai 2023).",
+          "source": "yougov"
+        },
+        {
+          "fait": "Microsoft Solitaire : environ 35 millions de joueurs mensuels (mai 2020).",
+          "source": "mssolitaire"
+        }
+      ]
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "CD",
+      "SH",
+      "HID",
+      "MV",
+      "SC",
+      "TM",
+      "V",
+      "SV",
+      "RNG"
+    ],
+    "reutilisation": 0.33
+  },
+  {
+    "id": "cellules-libres",
+    "nom": "Cellules libres (FreeCell)",
+    "cat": "cartes",
+    "joueurs": [
+      1,
+      1
+    ],
+    "regle": "Ranger toutes les cartes en s'aidant de quatre cellules de réserve ; presque toutes les donnes sont gagnables.",
+    "comps": [
+      "CD",
+      "SH",
+      "MV"
+    ],
+    "cx": 2,
+    "dev": [
+      1,
+      2
+    ],
+    "mobile": 3,
+    "modes": "S",
+    "pi": {
+      "code": "nom",
+      "note": "Nom associé à Microsoft ; jeu générique."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "CD",
+      "SH",
+      "MV",
+      "V",
+      "SV",
+      "RNG"
+    ],
+    "reutilisation": 0.27
+  },
+  {
+    "id": "araignee",
+    "nom": "Araignée (Spider)",
+    "cat": "cartes",
+    "joueurs": [
+      1,
+      1
+    ],
+    "regle": "Former des suites complètes du roi à l'as dans une même couleur pour les retirer.",
+    "comps": [
+      "CD",
+      "SH",
+      "HID",
+      "MV"
+    ],
+    "cx": 2,
+    "dev": [
+      1,
+      2
+    ],
+    "mobile": 3,
+    "modes": "S",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "CD",
+      "SH",
+      "HID",
+      "MV",
+      "V",
+      "SV",
+      "RNG"
+    ],
+    "reutilisation": 0.27
+  },
+  {
+    "id": "bataille",
+    "nom": "Bataille",
+    "cat": "cartes",
+    "joueurs": [
+      2,
+      2
+    ],
+    "regle": "Chacun retourne sa carte ; la plus forte remporte le pli ; en cas d'égalité, bataille.",
+    "comps": [
+      "CD",
+      "SH",
+      "T"
+    ],
+    "cx": 1,
+    "dev": [
+      0.5,
+      1
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": [
+        {
+          "fait": "62 % des adultes américains interrogés ont déjà joué à War.",
+          "source": "yougov"
+        }
+      ]
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "CD",
+      "SH",
+      "T",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.38
+  },
+  {
+    "id": "huit-americain",
+    "nom": "Huit américain",
+    "cat": "cartes",
+    "joueurs": [
+      2,
+      6
+    ],
+    "regle": "Poser une carte de même couleur ou valeur que la défausse ; le 8 change la couleur ; vider sa main.",
+    "comps": [
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "AI"
+    ],
+    "cx": 2,
+    "dev": [
+      1,
+      2
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": "Uno (nom, cartes spéciales, visuels) est une marque de Mattel ; le Huit américain est traditionnel."
+    },
+    "pop": {
+      "niveau": "A",
+      "preuves": [
+        {
+          "fait": "56 % des adultes américains interrogés ont déjà joué à Crazy Eights.",
+          "source": "yougov"
+        },
+        {
+          "fait": "Uno, sa variante commerciale : plus de 150 millions d'exemplaires vendus.",
+          "source": "ventes"
+        }
+      ]
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "AI",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.36
+  },
+  {
+    "id": "president",
+    "nom": "Président",
+    "cat": "cartes",
+    "joueurs": [
+      3,
+      7
+    ],
+    "regle": "Poser des combinaisons plus fortes que la précédente ; le premier à vider sa main devient président.",
+    "comps": [
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "MLD",
+      "AI",
+      "R"
+    ],
+    "cx": 2,
+    "dev": [
+      2,
+      3
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "MLD",
+      "AI",
+      "R",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.28
+  },
+  {
+    "id": "belote",
+    "nom": "Belote",
+    "cat": "cartes",
+    "joueurs": [
+      4,
+      4
+    ],
+    "regle": "Choisir l'atout, jouer des plis en équipes de deux, compter cartes et annonces.",
+    "comps": [
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "TE",
+      "BID",
+      "TR",
+      "SC",
+      "AI",
+      "R"
+    ],
+    "cx": 4,
+    "dev": [
+      6,
+      10
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "TE",
+      "BID",
+      "TR",
+      "SC",
+      "AI",
+      "R",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.27
+  },
+  {
+    "id": "tarot",
+    "nom": "Tarot",
+    "cat": "cartes",
+    "joueurs": [
+      3,
+      5
+    ],
+    "regle": "Enchérir, jouer des plis avec atouts et excuse ; le preneur doit atteindre un contrat.",
+    "comps": [
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "BID",
+      "TR",
+      "SC",
+      "AI",
+      "R"
+    ],
+    "cx": 4,
+    "dev": [
+      6,
+      10
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "BID",
+      "TR",
+      "SC",
+      "AI",
+      "R",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.29
+  },
+  {
+    "id": "poker",
+    "nom": "Poker Texas hold'em (jetons fictifs)",
+    "cat": "cartes",
+    "joueurs": [
+      2,
+      9
+    ],
+    "regle": "Combiner deux cartes privées et cinq communes ; miser, relancer ou se coucher.",
+    "comps": [
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "BID",
+      "MLD",
+      "SC",
+      "AI",
+      "R"
+    ],
+    "cx": 4,
+    "dev": [
+      6,
+      10
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "reglemente",
+      "note": "Aucune mise ni achat de jetons en argent réel ; prudence pour un public adolescent."
+    },
+    "pop": {
+      "niveau": "A",
+      "preuves": [
+        {
+          "fait": "60 % des adultes américains interrogés ont déjà joué au poker, 41 % au Texas hold'em.",
+          "source": "yougov"
+        }
+      ]
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "BID",
+      "MLD",
+      "SC",
+      "AI",
+      "R",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.29
+  },
+  {
+    "id": "vingt-et-un",
+    "nom": "Vingt-et-un (blackjack, jetons fictifs)",
+    "cat": "cartes",
+    "joueurs": [
+      1,
+      7
+    ],
+    "regle": "Approcher 21 sans le dépasser, face au croupier.",
+    "comps": [
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "BID",
+      "SC",
+      "AI"
+    ],
+    "cx": 2,
+    "dev": [
+      1,
+      2
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "reglemente",
+      "note": "Aucun argent réel."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": [
+        {
+          "fait": "70 % des adultes américains interrogés ont déjà joué au blackjack.",
+          "source": "yougov"
+        }
+      ]
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "BID",
+      "SC",
+      "AI",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.35
+  },
+  {
+    "id": "rami",
+    "nom": "Rami",
+    "cat": "cartes",
+    "joueurs": [
+      2,
+      6
+    ],
+    "regle": "Former des suites et des groupes, piocher, défausser, poser ses combinaisons.",
+    "comps": [
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "MLD",
+      "SC",
+      "AI"
+    ],
+    "cx": 3,
+    "dev": [
+      3,
+      5
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": "Rummikub est une marque pour la version à tuiles."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": [
+        {
+          "fait": "52 % des adultes américains interrogés ont déjà joué au gin rummy.",
+          "source": "yougov"
+        }
+      ]
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "MLD",
+      "SC",
+      "AI",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.35
+  },
+  {
+    "id": "dame-de-pique",
+    "nom": "Dame de pique (Hearts)",
+    "cat": "cartes",
+    "joueurs": [
+      4,
+      4
+    ],
+    "regle": "Éviter de remporter les cœurs et la dame de pique en jouant des plis.",
+    "comps": [
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "TR",
+      "SC",
+      "AI",
+      "R"
+    ],
+    "cx": 3,
+    "dev": [
+      3,
+      4
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": [
+        {
+          "fait": "46 % des adultes américains interrogés ont déjà joué à Hearts.",
+          "source": "yougov"
+        }
+      ]
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "TR",
+      "SC",
+      "AI",
+      "R",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.32
+  },
+  {
+    "id": "pique",
+    "nom": "Pique (Spades)",
+    "cat": "cartes",
+    "joueurs": [
+      4,
+      4
+    ],
+    "regle": "Annoncer un nombre de plis en équipe, le pique est toujours atout.",
+    "comps": [
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "TE",
+      "BID",
+      "TR",
+      "SC",
+      "AI",
+      "R"
+    ],
+    "cx": 3,
+    "dev": [
+      3,
+      5
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": [
+        {
+          "fait": "50 % des adultes américains interrogés ont déjà joué à Spades.",
+          "source": "yougov"
+        }
+      ]
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "TE",
+      "BID",
+      "TR",
+      "SC",
+      "AI",
+      "R",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.27
+  },
+  {
+    "id": "bridge",
+    "nom": "Bridge",
+    "cat": "cartes",
+    "joueurs": [
+      4,
+      4
+    ],
+    "regle": "Enchères pour fixer un contrat, puis jeu de plis avec le mort en équipes de deux.",
+    "comps": [
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "TE",
+      "BID",
+      "TR",
+      "SC",
+      "AI",
+      "R"
+    ],
+    "cx": 5,
+    "dev": [
+      12,
+      20
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "C",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "TE",
+      "BID",
+      "TR",
+      "SC",
+      "AI",
+      "R",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.27
+  },
+  {
+    "id": "pouilleux",
+    "nom": "Pouilleux (Mistigri)",
+    "cat": "cartes",
+    "joueurs": [
+      2,
+      6
+    ],
+    "regle": "Piocher chez son voisin, défausser ses paires, ne pas finir avec la carte seule.",
+    "comps": [
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "MLD",
+      "AI"
+    ],
+    "cx": 1,
+    "dev": [
+      1,
+      1
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": [
+        {
+          "fait": "66 % des adultes américains interrogés ont déjà joué à Old Maid.",
+          "source": "yougov"
+        }
+      ]
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "MLD",
+      "AI",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.31
+  },
+  {
+    "id": "peche",
+    "nom": "Pêche (familles)",
+    "cat": "cartes",
+    "joueurs": [
+      2,
+      6
+    ],
+    "regle": "Demander une carte précise à un joueur pour compléter des familles de quatre.",
+    "comps": [
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "MLD",
+      "AI"
+    ],
+    "cx": 1,
+    "dev": [
+      1,
+      2
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "A",
+      "preuves": [
+        {
+          "fait": "79 % des adultes américains interrogés ont déjà joué à Go Fish.",
+          "source": "yougov"
+        }
+      ]
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "MLD",
+      "AI",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.31
+  },
+  {
+    "id": "speed",
+    "nom": "Speed (vitesse)",
+    "cat": "cartes",
+    "joueurs": [
+      2,
+      2
+    ],
+    "regle": "Sans tour de jeu, poser au plus vite des cartes de valeur voisine sur deux piles centrales.",
+    "comps": [
+      "CD",
+      "SH",
+      "RT"
+    ],
+    "cx": 3,
+    "dev": [
+      3,
+      5
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "CD",
+      "SH",
+      "RT",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.24
+  },
+  {
+    "id": "bataille-corse",
+    "nom": "Bataille corse",
+    "cat": "cartes",
+    "joueurs": [
+      2,
+      6
+    ],
+    "regle": "Poser à tour de rôle et taper sur la pile au bon moment (doublé, sandwich) pour la gagner.",
+    "comps": [
+      "CD",
+      "SH",
+      "T",
+      "RT"
+    ],
+    "cx": 2,
+    "dev": [
+      2,
+      3
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "C",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "CD",
+      "SH",
+      "T",
+      "RT",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.31
+  },
+  {
+    "id": "menteur",
+    "nom": "Menteur (bluff)",
+    "cat": "cartes",
+    "joueurs": [
+      3,
+      8
+    ],
+    "regle": "Poser des cartes face cachée en annonçant une valeur ; accuser un joueur de mentir.",
+    "comps": [
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "AI"
+    ],
+    "cx": 2,
+    "dev": [
+      2,
+      3
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "AI",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.36
+  },
+  {
+    "id": "quiz",
+    "nom": "Quiz de culture générale (QCM)",
+    "cat": "culture",
+    "joueurs": [
+      1,
+      8
+    ],
+    "regle": "Répondre à des questions à choix multiples ; les bonnes réponses rapportent des points.",
+    "comps": [
+      "Q",
+      "IN",
+      "TM",
+      "SC",
+      "DF",
+      "MED"
+    ],
+    "cx": 1,
+    "dev": [
+      1,
+      2
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "contenu",
+      "note": "Rédiger ses propres questions ; les banques des jeux télévisés et commerciaux sont protégées."
+    },
+    "pop": {
+      "niveau": "A",
+      "preuves": [
+        {
+          "fait": "Trivial Pursuit : plus de 100 millions d'exemplaires vendus.",
+          "source": "ventes"
+        }
+      ]
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "Q",
+      "IN",
+      "TM",
+      "SC",
+      "DF",
+      "MED",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.28
+  },
+  {
+    "id": "vrai-faux",
+    "nom": "Vrai ou faux",
+    "cat": "culture",
+    "joueurs": [
+      1,
+      8
+    ],
+    "regle": "Dire si une affirmation est vraie ou fausse avant la fin du chrono.",
+    "comps": [
+      "Q",
+      "IN",
+      "TM",
+      "SC"
+    ],
+    "cx": 1,
+    "dev": [
+      0.5,
+      1
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "contenu",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "Q",
+      "IN",
+      "TM",
+      "SC",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.34
+  },
+  {
+    "id": "drapeaux",
+    "nom": "Drapeaux du monde",
+    "cat": "culture",
+    "joueurs": [
+      1,
+      8
+    ],
+    "regle": "Reconnaître le pays correspondant à un drapeau.",
+    "comps": [
+      "Q",
+      "IN",
+      "MED",
+      "TM",
+      "SC",
+      "DF"
+    ],
+    "cx": 1,
+    "dev": [
+      1,
+      1
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "contenu",
+      "note": "Vérifier la licence des images de drapeaux utilisées."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "Q",
+      "IN",
+      "MED",
+      "TM",
+      "SC",
+      "DF",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.28
+  },
+  {
+    "id": "capitales",
+    "nom": "Capitales du monde",
+    "cat": "culture",
+    "joueurs": [
+      1,
+      8
+    ],
+    "regle": "Retrouver la capitale d'un pays parmi plusieurs propositions.",
+    "comps": [
+      "Q",
+      "IN",
+      "TM",
+      "SC",
+      "DF"
+    ],
+    "cx": 1,
+    "dev": [
+      0.5,
+      1
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "Q",
+      "IN",
+      "TM",
+      "SC",
+      "DF",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.32
+  },
+  {
+    "id": "quiz-direct",
+    "nom": "Quiz en direct multijoueur",
+    "cat": "culture",
+    "joueurs": [
+      2,
+      100
+    ],
+    "regle": "Un hôte lance les questions, chacun répond sur son téléphone ; la rapidité donne un bonus.",
+    "comps": [
+      "Q",
+      "IN",
+      "TM",
+      "SC",
+      "RT",
+      "MED"
+    ],
+    "cx": 3,
+    "dev": [
+      5,
+      8
+    ],
+    "mobile": 3,
+    "modes": "LE",
+    "pi": {
+      "code": "habillage",
+      "note": "Kahoot! est une marque ; le format de quiz en direct est générique."
+    },
+    "pop": {
+      "niveau": "A",
+      "preuves": [
+        {
+          "fait": "Kahoot! annonçait 70 millions d'utilisateurs uniques mensuels (article non daté, vers 2018).",
+          "source": "kahoot"
+        }
+      ]
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "Q",
+      "IN",
+      "TM",
+      "SC",
+      "RT",
+      "MED",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.26
+  },
+  {
+    "id": "quiz-plateau",
+    "nom": "Quiz sur plateau",
+    "cat": "culture",
+    "joueurs": [
+      2,
+      6
+    ],
+    "regle": "Avancer aux dés ; répondre juste dans chaque thème pour gagner toutes les parts.",
+    "comps": [
+      "P",
+      "PC",
+      "MV",
+      "DI",
+      "Q",
+      "IN",
+      "T",
+      "SC",
+      "TE"
+    ],
+    "cx": 3,
+    "dev": [
+      4,
+      6
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "habillage",
+      "note": "Trivial Pursuit est une marque de Hasbro."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "P",
+      "PC",
+      "MV",
+      "DI",
+      "Q",
+      "IN",
+      "T",
+      "SC",
+      "TE",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.23
+  },
+  {
+    "id": "quiz-paliers",
+    "nom": "Quiz à paliers",
+    "cat": "culture",
+    "joueurs": [
+      1,
+      1
+    ],
+    "regle": "Répondre à des questions de difficulté croissante, avec jokers ; s'arrêter ou continuer.",
+    "comps": [
+      "Q",
+      "IN",
+      "DF",
+      "SC",
+      "TM"
+    ],
+    "cx": 2,
+    "dev": [
+      2,
+      3
+    ],
+    "mobile": 3,
+    "modes": "S",
+    "pi": {
+      "code": "habillage",
+      "note": "Les formats télévisés (Qui veut gagner des millions…) sont protégés : format générique."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "Q",
+      "IN",
+      "DF",
+      "SC",
+      "TM",
+      "V",
+      "SV",
+      "RNG"
+    ],
+    "reutilisation": 0.32
+  },
+  {
+    "id": "frise",
+    "nom": "Frise chronologique",
+    "cat": "culture",
+    "joueurs": [
+      1,
+      8
+    ],
+    "regle": "Placer des événements au bon endroit sur une frise chronologique.",
+    "comps": [
+      "CD",
+      "SH",
+      "PL",
+      "Q",
+      "T",
+      "SC"
+    ],
+    "cx": 2,
+    "dev": [
+      2,
+      3
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "nom",
+      "note": "Timeline est une marque d'Asmodee ; mécanique générique."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "CD",
+      "SH",
+      "PL",
+      "Q",
+      "T",
+      "SC",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.34
+  },
+  {
+    "id": "carte-geo",
+    "nom": "Placer sur la carte",
+    "cat": "culture",
+    "joueurs": [
+      1,
+      8
+    ],
+    "regle": "Situer une ville ou un pays sur une carte ; les points dépendent de la distance.",
+    "comps": [
+      "Q",
+      "IN",
+      "MED",
+      "TM",
+      "SC"
+    ],
+    "cx": 3,
+    "dev": [
+      4,
+      6
+    ],
+    "mobile": 2,
+    "modes": "SLE",
+    "pi": {
+      "code": "contenu",
+      "note": "Utiliser des fonds de carte libres (ex. Natural Earth) ; pas d'images Street View."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "Q",
+      "IN",
+      "MED",
+      "TM",
+      "SC",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.29
+  },
+  {
+    "id": "blind-test",
+    "nom": "Blind test musical",
+    "cat": "culture",
+    "joueurs": [
+      1,
+      20
+    ],
+    "regle": "Reconnaître un extrait musical le plus vite possible.",
+    "comps": [
+      "Q",
+      "IN",
+      "MED",
+      "TM",
+      "SC",
+      "RT"
+    ],
+    "cx": 3,
+    "dev": [
+      3,
+      5
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "contenu",
+      "note": "Risque élevé : droits musicaux ; licences nécessaires ou musiques libres."
+    },
+    "pop": {
+      "niveau": "A",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "Q",
+      "IN",
+      "MED",
+      "TM",
+      "SC",
+      "RT",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.26
+  },
+  {
+    "id": "pendu",
+    "nom": "Pendu",
+    "cat": "mots",
+    "joueurs": [
+      1,
+      2
+    ],
+    "regle": "Deviner un mot lettre par lettre avant que le dessin soit complet.",
+    "comps": [
+      "W",
+      "IN",
+      "GEN",
+      "DF",
+      "SC"
+    ],
+    "cx": 1,
+    "dev": [
+      0.5,
+      1
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "W",
+      "IN",
+      "GEN",
+      "DF",
+      "SC",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.28
+  },
+  {
+    "id": "mot-mystere",
+    "nom": "Mot mystère (cinq lettres)",
+    "cat": "mots",
+    "joueurs": [
+      1,
+      2
+    ],
+    "regle": "Deviner un mot en six essais ; chaque lettre est colorée selon qu'elle est bien ou mal placée.",
+    "comps": [
+      "W",
+      "IN",
+      "GEN",
+      "DF",
+      "SC"
+    ],
+    "cx": 1,
+    "dev": [
+      1,
+      2
+    ],
+    "mobile": 3,
+    "modes": "SE",
+    "pi": {
+      "code": "habillage",
+      "note": "Wordle est une marque du New York Times et Motus un format TV : nom, couleurs et grille originaux."
+    },
+    "pop": {
+      "niveau": "A",
+      "preuves": [
+        {
+          "fait": "Wordle : 5,3 milliards de parties en 2024.",
+          "source": "nytgames"
+        }
+      ]
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "W",
+      "IN",
+      "GEN",
+      "DF",
+      "SC",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.28
+  },
+  {
+    "id": "mots-croises",
+    "nom": "Mots croisés",
+    "cat": "mots",
+    "joueurs": [
+      1,
+      1
+    ],
+    "regle": "Remplir une grille à partir de définitions horizontales et verticales.",
+    "comps": [
+      "Q",
+      "IN",
+      "G",
+      "W",
+      "GEN"
+    ],
+    "cx": 3,
+    "dev": [
+      4,
+      8
+    ],
+    "mobile": 2,
+    "modes": "S",
+    "pi": {
+      "code": "contenu",
+      "note": "Rédiger ses propres définitions et grilles."
+    },
+    "pop": {
+      "niveau": "A",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "Q",
+      "IN",
+      "G",
+      "W",
+      "GEN",
+      "V",
+      "SV",
+      "RNG"
+    ],
+    "reutilisation": 0.22
+  },
+  {
+    "id": "mots-meles",
+    "nom": "Mots mêlés",
+    "cat": "mots",
+    "joueurs": [
+      1,
+      4
+    ],
+    "regle": "Retrouver une liste de mots cachés dans une grille de lettres.",
+    "comps": [
+      "G",
+      "W",
+      "GEN",
+      "IN",
+      "TM"
+    ],
+    "cx": 1,
+    "dev": [
+      1,
+      2
+    ],
+    "mobile": 3,
+    "modes": "SE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "G",
+      "W",
+      "GEN",
+      "IN",
+      "TM",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.25
+  },
+  {
+    "id": "mots-plateau",
+    "nom": "Mots sur plateau",
+    "cat": "mots",
+    "joueurs": [
+      2,
+      4
+    ],
+    "regle": "Poser des lettres sur un plateau pour former des mots croisés, avec cases bonus.",
+    "comps": [
+      "G",
+      "PL",
+      "W",
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "SC",
+      "AI"
+    ],
+    "cx": 4,
+    "dev": [
+      7,
+      10
+    ],
+    "mobile": 2,
+    "modes": "SLE",
+    "pi": {
+      "code": "habillage",
+      "note": "Scrabble est une marque (Hasbro/Mattel) : plateau, valeurs des lettres et nom à différencier."
+    },
+    "pop": {
+      "niveau": "A",
+      "preuves": [
+        {
+          "fait": "Scrabble : plus de 150 millions d'exemplaires vendus.",
+          "source": "ventes"
+        }
+      ]
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "G",
+      "PL",
+      "W",
+      "CD",
+      "SH",
+      "HID",
+      "T",
+      "SC",
+      "AI",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.33
+  },
+  {
+    "id": "grille-lettres",
+    "nom": "Grille de lettres (type Boggle)",
+    "cat": "mots",
+    "joueurs": [
+      1,
+      8
+    ],
+    "regle": "Trouver un maximum de mots en reliant des lettres voisines en temps limité.",
+    "comps": [
+      "G",
+      "W",
+      "GEN",
+      "IN",
+      "TM",
+      "SC"
+    ],
+    "cx": 2,
+    "dev": [
+      2,
+      3
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "nom",
+      "note": "Boggle est une marque de Hasbro."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "G",
+      "W",
+      "GEN",
+      "IN",
+      "TM",
+      "SC",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.3
+  },
+  {
+    "id": "anagrammes",
+    "nom": "Anagrammes",
+    "cat": "mots",
+    "joueurs": [
+      1,
+      8
+    ],
+    "regle": "Former un maximum de mots avec un ensemble de lettres imposé.",
+    "comps": [
+      "W",
+      "GEN",
+      "IN",
+      "TM",
+      "SC"
+    ],
+    "cx": 1,
+    "dev": [
+      1,
+      2
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": "Spelling Bee est une marque du New York Times."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "W",
+      "GEN",
+      "IN",
+      "TM",
+      "SC",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.3
+  },
+  {
+    "id": "groupes-mots",
+    "nom": "Groupes de mots",
+    "cat": "mots",
+    "joueurs": [
+      1,
+      1
+    ],
+    "regle": "Classer seize mots en quatre groupes cachés de quatre ; quatre erreurs au maximum.",
+    "comps": [
+      "Q",
+      "IN",
+      "SC"
+    ],
+    "cx": 1,
+    "dev": [
+      1,
+      2
+    ],
+    "mobile": 3,
+    "modes": "SE",
+    "pi": {
+      "code": "habillage",
+      "note": "Connections est une marque du New York Times : produire ses propres grilles et un nom original."
+    },
+    "pop": {
+      "niveau": "A",
+      "preuves": [
+        {
+          "fait": "Connections : 3,3 milliards de parties terminées en 2024.",
+          "source": "nytgames"
+        }
+      ]
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "Q",
+      "IN",
+      "SC",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.35
+  },
+  {
+    "id": "petit-bac",
+    "nom": "Petit bac",
+    "cat": "mots",
+    "joueurs": [
+      2,
+      10
+    ],
+    "regle": "Trouver un mot par catégorie commençant par la lettre tirée, avant la fin du chrono.",
+    "comps": [
+      "W",
+      "IN",
+      "TM",
+      "SC",
+      "VO"
+    ],
+    "cx": 2,
+    "dev": [
+      2,
+      3
+    ],
+    "mobile": 3,
+    "modes": "LE",
+    "pi": {
+      "code": "libre",
+      "note": "Scattergories est une marque de Hasbro."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "W",
+      "IN",
+      "TM",
+      "SC",
+      "VO",
+      "V",
+      "SV",
+      "NET"
+    ],
+    "reutilisation": 0.27
+  },
+  {
+    "id": "indices-equipes",
+    "nom": "Indices en équipes",
+    "cat": "mots",
+    "joueurs": [
+      4,
+      8
+    ],
+    "regle": "Un meneur donne un mot-indice et un nombre ; son équipe désigne les mots liés sur une grille.",
+    "comps": [
+      "G",
+      "W",
+      "HID",
+      "TE",
+      "T",
+      "RO",
+      "SC"
+    ],
+    "cx": 2,
+    "dev": [
+      2,
+      4
+    ],
+    "mobile": 3,
+    "modes": "LE",
+    "pi": {
+      "code": "habillage",
+      "note": "Codenames est protégé : ne pas copier grille, cartes et règles à l'identique."
+    },
+    "pop": {
+      "niveau": "A",
+      "preuves": [
+        {
+          "fait": "Codenames : plus de 16 millions d'exemplaires vendus en dix ans (2025).",
+          "source": "codenames"
+        }
+      ]
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "G",
+      "W",
+      "HID",
+      "TE",
+      "T",
+      "RO",
+      "SC",
+      "V",
+      "SV",
+      "NET"
+    ],
+    "reutilisation": 0.27
+  },
+  {
+    "id": "mots-interdits",
+    "nom": "Faire deviner sans les mots interdits",
+    "cat": "mots",
+    "joueurs": [
+      4,
+      12
+    ],
+    "regle": "Faire deviner un mot à son équipe sans prononcer les mots interdits, en temps limité.",
+    "comps": [
+      "CD",
+      "SH",
+      "TE",
+      "TM",
+      "SC",
+      "RO",
+      "VO"
+    ],
+    "cx": 1,
+    "dev": [
+      1,
+      2
+    ],
+    "mobile": 3,
+    "modes": "LE",
+    "pi": {
+      "code": "nom",
+      "note": "Taboo est une marque de Hasbro."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "CD",
+      "SH",
+      "TE",
+      "TM",
+      "SC",
+      "RO",
+      "VO",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.25
+  },
+  {
+    "id": "atteindre-cible",
+    "nom": "Atteindre la cible (calcul)",
+    "cat": "maths",
+    "joueurs": [
+      1,
+      4
+    ],
+    "regle": "Combiner six nombres avec + − × ÷ pour approcher un nombre cible.",
+    "comps": [
+      "GEN",
+      "IN",
+      "TM",
+      "SC",
+      "DF"
+    ],
+    "cx": 2,
+    "dev": [
+      1,
+      2
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "habillage",
+      "note": "« Le compte est bon » est un format télévisé ; mécanique générique."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "GEN",
+      "IN",
+      "TM",
+      "SC",
+      "DF",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.32
+  },
+  {
+    "id": "calcul-mental",
+    "nom": "Calcul mental chrono",
+    "cat": "maths",
+    "joueurs": [
+      1,
+      8
+    ],
+    "regle": "Résoudre le plus d'opérations possible avant la fin du temps.",
+    "comps": [
+      "GEN",
+      "IN",
+      "TM",
+      "SC",
+      "DF"
+    ],
+    "cx": 1,
+    "dev": [
+      0.5,
+      1
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "GEN",
+      "IN",
+      "TM",
+      "SC",
+      "DF",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.32
+  },
+  {
+    "id": "faire-24",
+    "nom": "Faire 24",
+    "cat": "maths",
+    "joueurs": [
+      1,
+      4
+    ],
+    "regle": "Utiliser quatre nombres et les quatre opérations pour obtenir 24.",
+    "comps": [
+      "GEN",
+      "IN",
+      "TM",
+      "SC"
+    ],
+    "cx": 1,
+    "dev": [
+      0.5,
+      1
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "nom",
+      "note": "24 Game est une marque de Suntex."
+    },
+    "pop": {
+      "niveau": "C",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "GEN",
+      "IN",
+      "TM",
+      "SC",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.35
+  },
+  {
+    "id": "calcudoku",
+    "nom": "Calcudoku (cages arithmétiques)",
+    "cat": "maths",
+    "joueurs": [
+      1,
+      1
+    ],
+    "regle": "Remplir une grille latine où chaque cage doit donner un résultat avec une opération.",
+    "comps": [
+      "G",
+      "PL",
+      "GEN",
+      "DF"
+    ],
+    "cx": 3,
+    "dev": [
+      3,
+      4
+    ],
+    "mobile": 3,
+    "modes": "S",
+    "pi": {
+      "code": "nom",
+      "note": "KenKen est une marque de Nextoy."
+    },
+    "pop": {
+      "niveau": "C",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "G",
+      "PL",
+      "GEN",
+      "DF",
+      "V",
+      "SV",
+      "RNG"
+    ],
+    "reutilisation": 0.23
+  },
+  {
+    "id": "plus-moins",
+    "nom": "Plus ou moins",
+    "cat": "maths",
+    "joueurs": [
+      1,
+      2
+    ],
+    "regle": "Deviner un nombre secret en sachant à chaque essai s'il est plus grand ou plus petit.",
+    "comps": [
+      "GEN",
+      "IN",
+      "SC",
+      "AI"
+    ],
+    "cx": 1,
+    "dev": [
+      0.25,
+      0.5
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "C",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "GEN",
+      "IN",
+      "SC",
+      "AI",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.37
+  },
+  {
+    "id": "loup-garou",
+    "nom": "Loup-garou (rôles cachés)",
+    "cat": "groupe",
+    "joueurs": [
+      6,
+      18
+    ],
+    "regle": "La nuit, les loups éliminent un villageois ; le jour, le village vote pour démasquer un loup.",
+    "comps": [
+      "RO",
+      "HID",
+      "VO",
+      "R",
+      "TM"
+    ],
+    "cx": 3,
+    "dev": [
+      4,
+      6
+    ],
+    "mobile": 3,
+    "modes": "LE",
+    "pi": {
+      "code": "nom",
+      "note": "Les Loups-garous de Thiercelieux est une marque ; Mafia/Werewolf sont traditionnels."
+    },
+    "pop": {
+      "niveau": "A",
+      "preuves": []
+    },
+    "reuseLabel": "Faible",
+    "composants": [
+      "RO",
+      "HID",
+      "VO",
+      "R",
+      "TM",
+      "V",
+      "SV",
+      "NET"
+    ],
+    "reutilisation": 0.16
+  },
+  {
+    "id": "dessine-devine",
+    "nom": "Dessine et devine",
+    "cat": "groupe",
+    "joueurs": [
+      3,
+      12
+    ],
+    "regle": "Un joueur dessine un mot, les autres devinent le plus vite possible.",
+    "comps": [
+      "DR",
+      "W",
+      "IN",
+      "TM",
+      "SC",
+      "TE",
+      "RO"
+    ],
+    "cx": 3,
+    "dev": [
+      4,
+      6
+    ],
+    "mobile": 3,
+    "modes": "LE",
+    "pi": {
+      "code": "nom",
+      "note": "Pictionary est une marque de Mattel."
+    },
+    "pop": {
+      "niveau": "A",
+      "preuves": [
+        {
+          "fait": "Pictionary : plus de 38 millions d'exemplaires vendus.",
+          "source": "ventes"
+        }
+      ]
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "DR",
+      "W",
+      "IN",
+      "TM",
+      "SC",
+      "TE",
+      "RO",
+      "V",
+      "SV",
+      "NET"
+    ],
+    "reutilisation": 0.21
+  },
+  {
+    "id": "telephone-dessine",
+    "nom": "Téléphone dessiné",
+    "cat": "groupe",
+    "joueurs": [
+      4,
+      16
+    ],
+    "regle": "Alterner phrase et dessin de joueur en joueur, puis révéler la chaîne déformée.",
+    "comps": [
+      "DR",
+      "IN",
+      "TM",
+      "R"
+    ],
+    "cx": 3,
+    "dev": [
+      4,
+      5
+    ],
+    "mobile": 3,
+    "modes": "LE",
+    "pi": {
+      "code": "habillage",
+      "note": "Gartic Phone et Telestrations sont protégés ; le téléphone arabe est traditionnel."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "DR",
+      "IN",
+      "TM",
+      "R",
+      "V",
+      "SV",
+      "NET"
+    ],
+    "reutilisation": 0.19
+  },
+  {
+    "id": "celebrites",
+    "nom": "Célébrités en trois manches",
+    "cat": "groupe",
+    "joueurs": [
+      4,
+      12
+    ],
+    "regle": "Faire deviner des noms : description libre, puis un seul mot, puis mime.",
+    "comps": [
+      "CD",
+      "SH",
+      "TE",
+      "TM",
+      "SC",
+      "R"
+    ],
+    "cx": 1,
+    "dev": [
+      1,
+      2
+    ],
+    "mobile": 3,
+    "modes": "L",
+    "pi": {
+      "code": "nom",
+      "note": "Time's Up! est une marque ; le « salad bowl » est traditionnel."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "CD",
+      "SH",
+      "TE",
+      "TM",
+      "SC",
+      "R",
+      "V",
+      "SV",
+      "RNG"
+    ],
+    "reutilisation": 0.29
+  },
+  {
+    "id": "intrus",
+    "nom": "L'intrus (mot secret)",
+    "cat": "groupe",
+    "joueurs": [
+      3,
+      12
+    ],
+    "regle": "Tous reçoivent le même mot sauf l'intrus ; chacun donne un indice, puis on vote.",
+    "comps": [
+      "RO",
+      "HID",
+      "W",
+      "VO",
+      "T"
+    ],
+    "cx": 2,
+    "dev": [
+      2,
+      3
+    ],
+    "mobile": 3,
+    "modes": "LE",
+    "pi": {
+      "code": "nom",
+      "note": "Undercover et Spyfall sont des marques."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "RO",
+      "HID",
+      "W",
+      "VO",
+      "T",
+      "V",
+      "SV",
+      "NET"
+    ],
+    "reutilisation": 0.2
+  },
+  {
+    "id": "tu-preferes",
+    "nom": "Tu préfères ?",
+    "cat": "groupe",
+    "joueurs": [
+      2,
+      20
+    ],
+    "regle": "Choisir entre deux options et comparer avec le groupe.",
+    "comps": [
+      "Q",
+      "VO"
+    ],
+    "cx": 1,
+    "dev": [
+      0.5,
+      1
+    ],
+    "mobile": 3,
+    "modes": "LE",
+    "pi": {
+      "code": "libre",
+      "note": "Contenus à modérer pour un public adolescent."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Faible",
+    "composants": [
+      "Q",
+      "VO",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.12
+  },
+  {
+    "id": "action-verite",
+    "nom": "Action ou vérité",
+    "cat": "groupe",
+    "joueurs": [
+      2,
+      12
+    ],
+    "regle": "Choisir action ou vérité et relever le défi tiré.",
+    "comps": [
+      "Q",
+      "T"
+    ],
+    "cx": 1,
+    "dev": [
+      0.5,
+      1
+    ],
+    "mobile": 3,
+    "modes": "L",
+    "pi": {
+      "code": "libre",
+      "note": "Contenus à modérer pour un public adolescent."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "Q",
+      "T",
+      "V",
+      "SV",
+      "RNG"
+    ],
+    "reutilisation": 0.34
+  },
+  {
+    "id": "devinettes",
+    "nom": "Devinettes et énigmes",
+    "cat": "groupe",
+    "joueurs": [
+      1,
+      8
+    ],
+    "regle": "Trouver la réponse d'une devinette avant les autres.",
+    "comps": [
+      "Q",
+      "IN",
+      "TM",
+      "SC"
+    ],
+    "cx": 1,
+    "dev": [
+      1,
+      1
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "contenu",
+      "note": "Rédiger ses propres devinettes."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "Q",
+      "IN",
+      "TM",
+      "SC",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.34
+  },
+  {
+    "id": "qui-suis-je",
+    "nom": "Qui suis-je ?",
+    "cat": "groupe",
+    "joueurs": [
+      3,
+      10
+    ],
+    "regle": "Chacun a un nom secret visible de tous sauf de lui ; il pose des questions oui/non.",
+    "comps": [
+      "HID",
+      "CD",
+      "T",
+      "TM"
+    ],
+    "cx": 1,
+    "dev": [
+      1,
+      2
+    ],
+    "mobile": 3,
+    "modes": "LE",
+    "pi": {
+      "code": "nom",
+      "note": "Heads Up! est une marque."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "HID",
+      "CD",
+      "T",
+      "TM",
+      "V",
+      "SV",
+      "RNG",
+      "NET",
+      "SH"
+    ],
+    "reutilisation": 0.35
+  },
+  {
+    "id": "reponses-drolles",
+    "nom": "Réponses drôles votées",
+    "cat": "groupe",
+    "joueurs": [
+      3,
+      10
+    ],
+    "regle": "Répondre à une question ouverte le plus drôlement possible ; les autres votent.",
+    "comps": [
+      "Q",
+      "IN",
+      "VO",
+      "TM",
+      "SC"
+    ],
+    "cx": 2,
+    "dev": [
+      3,
+      4
+    ],
+    "mobile": 3,
+    "modes": "LE",
+    "pi": {
+      "code": "habillage",
+      "note": "Quiplash/Jackbox sont protégés ; format générique."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "Q",
+      "IN",
+      "VO",
+      "TM",
+      "SC",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.29
+  },
+  {
+    "id": "symbole-commun",
+    "nom": "Symbole commun",
+    "cat": "rapidite",
+    "joueurs": [
+      2,
+      8
+    ],
+    "regle": "Trouver avant les autres l'unique symbole commun à deux cartes.",
+    "comps": [
+      "CD",
+      "GEN",
+      "RT",
+      "SC",
+      "MED"
+    ],
+    "cx": 2,
+    "dev": [
+      2,
+      3
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "habillage",
+      "note": "Dobble/Spot It est une marque d'Asmodee ; le principe mathématique est libre, créer ses symboles."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "CD",
+      "GEN",
+      "RT",
+      "SC",
+      "MED",
+      "V",
+      "SV",
+      "RNG",
+      "NET",
+      "SH"
+    ],
+    "reutilisation": 0.26
+  },
+  {
+    "id": "reflexes",
+    "nom": "Test de réflexes",
+    "cat": "rapidite",
+    "joueurs": [
+      1,
+      8
+    ],
+    "regle": "Toucher l'écran dès que le signal apparaît ; le plus rapide gagne.",
+    "comps": [
+      "RT",
+      "TM",
+      "SC"
+    ],
+    "cx": 1,
+    "dev": [
+      0.5,
+      1
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "C",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "RT",
+      "TM",
+      "SC",
+      "V",
+      "SV",
+      "NET"
+    ],
+    "reutilisation": 0.33
+  },
+  {
+    "id": "course-frappe",
+    "nom": "Course de frappe",
+    "cat": "rapidite",
+    "joueurs": [
+      1,
+      8
+    ],
+    "regle": "Taper un texte le plus vite et le plus juste possible.",
+    "comps": [
+      "W",
+      "IN",
+      "TM",
+      "SC",
+      "RT"
+    ],
+    "cx": 2,
+    "dev": [
+      1,
+      2
+    ],
+    "mobile": 1,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "W",
+      "IN",
+      "TM",
+      "SC",
+      "RT",
+      "V",
+      "SV",
+      "NET"
+    ],
+    "reutilisation": 0.28
+  },
+  {
+    "id": "serpent",
+    "nom": "Serpent",
+    "cat": "rapidite",
+    "joueurs": [
+      1,
+      4
+    ],
+    "regle": "Diriger un serpent qui grandit en mangeant, sans se mordre ni toucher les murs.",
+    "comps": [
+      "G",
+      "MV",
+      "RT",
+      "SC"
+    ],
+    "cx": 1,
+    "dev": [
+      1,
+      1
+    ],
+    "mobile": 2,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "G",
+      "MV",
+      "RT",
+      "SC",
+      "V",
+      "SV",
+      "NET"
+    ],
+    "reutilisation": 0.28
+  },
+  {
+    "id": "attrape-totem",
+    "nom": "Attrape le totem",
+    "cat": "rapidite",
+    "joueurs": [
+      3,
+      8
+    ],
+    "regle": "Retourner ses cartes ; quand deux symboles identiques apparaissent, attraper le totem le premier.",
+    "comps": [
+      "CD",
+      "SH",
+      "RT",
+      "T"
+    ],
+    "cx": 3,
+    "dev": [
+      3,
+      4
+    ],
+    "mobile": 3,
+    "modes": "LE",
+    "pi": {
+      "code": "nom",
+      "note": "Jungle Speed est une marque."
+    },
+    "pop": {
+      "niveau": "C",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "CD",
+      "SH",
+      "RT",
+      "T",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.31
+  },
+  {
+    "id": "yams",
+    "nom": "Yams (cinq dés)",
+    "cat": "des",
+    "joueurs": [
+      1,
+      6
+    ],
+    "regle": "Lancer cinq dés jusqu'à trois fois et remplir une grille de combinaisons.",
+    "comps": [
+      "DI",
+      "T",
+      "SC",
+      "MLD",
+      "AI",
+      "R"
+    ],
+    "cx": 2,
+    "dev": [
+      2,
+      3
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "nom",
+      "note": "Yahtzee est une marque de Hasbro ; Yams et Yacht sont traditionnels."
+    },
+    "pop": {
+      "niveau": "A",
+      "preuves": [
+        {
+          "fait": "Yahtzee : 50 millions de boîtes vendues par an selon Hasbro (2007).",
+          "source": "yahtzee"
+        }
+      ]
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "DI",
+      "T",
+      "SC",
+      "MLD",
+      "AI",
+      "R",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.3
+  },
+  {
+    "id": "cochon",
+    "nom": "Cochon (stop ou encore)",
+    "cat": "des",
+    "joueurs": [
+      2,
+      6
+    ],
+    "regle": "Lancer le dé et cumuler ; s'arrêter pour encaisser ; un 1 fait tout perdre ; premier à 100.",
+    "comps": [
+      "DI",
+      "T",
+      "SC",
+      "AI"
+    ],
+    "cx": 1,
+    "dev": [
+      0.5,
+      1
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "C",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "DI",
+      "T",
+      "SC",
+      "AI",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.4
+  },
+  {
+    "id": "des-menteurs",
+    "nom": "Dés menteurs",
+    "cat": "des",
+    "joueurs": [
+      2,
+      6
+    ],
+    "regle": "Enchérir sur l'ensemble des dés cachés de tous ; contester ou surenchérir.",
+    "comps": [
+      "DI",
+      "HID",
+      "BID",
+      "T",
+      "AI"
+    ],
+    "cx": 3,
+    "dev": [
+      3,
+      4
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "nom",
+      "note": "Perudo est une marque."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Moyen",
+    "composants": [
+      "DI",
+      "HID",
+      "BID",
+      "T",
+      "AI",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.27
+  },
+  {
+    "id": "dix-mille",
+    "nom": "Dix mille (Farkle)",
+    "cat": "des",
+    "joueurs": [
+      2,
+      6
+    ],
+    "regle": "Lancer six dés, mettre de côté les combinaisons qui rapportent, relancer ou encaisser.",
+    "comps": [
+      "DI",
+      "T",
+      "SC",
+      "MLD",
+      "AI"
+    ],
+    "cx": 2,
+    "dev": [
+      1,
+      2
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "C",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "DI",
+      "T",
+      "SC",
+      "MLD",
+      "AI",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.33
+  },
+  {
+    "id": "loto",
+    "nom": "Loto (bingo, sans argent)",
+    "cat": "des",
+    "joueurs": [
+      2,
+      50
+    ],
+    "regle": "Cocher les numéros tirés sur sa grille ; le premier à compléter une ligne gagne.",
+    "comps": [
+      "G",
+      "MED",
+      "SC"
+    ],
+    "cx": 1,
+    "dev": [
+      1,
+      2
+    ],
+    "mobile": 3,
+    "modes": "LE",
+    "pi": {
+      "code": "reglemente",
+      "note": "Aucune mise ni lot payant."
+    },
+    "pop": {
+      "niveau": "B",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "G",
+      "MED",
+      "SC",
+      "V",
+      "SV",
+      "NET"
+    ],
+    "reutilisation": 0.33
+  },
+  {
+    "id": "pierre-feuille-ciseaux",
+    "nom": "Pierre-feuille-ciseaux",
+    "cat": "des",
+    "joueurs": [
+      2,
+      2
+    ],
+    "regle": "Choisir en secret, révéler en même temps ; la pierre bat les ciseaux, etc.",
+    "comps": [
+      "HID",
+      "IN",
+      "SC",
+      "R",
+      "AI"
+    ],
+    "cx": 1,
+    "dev": [
+      0.25,
+      0.5
+    ],
+    "mobile": 3,
+    "modes": "SLE",
+    "pi": {
+      "code": "libre",
+      "note": ""
+    },
+    "pop": {
+      "niveau": "C",
+      "preuves": []
+    },
+    "reuseLabel": "Élevé",
+    "composants": [
+      "HID",
+      "IN",
+      "SC",
+      "R",
+      "AI",
+      "V",
+      "SV",
+      "RNG",
+      "NET"
+    ],
+    "reutilisation": 0.33
+  }
+]
