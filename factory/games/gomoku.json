@@ -1,0 +1,16 @@
+{
+  "format": "kzavo-game/1",
+  "id": "gomoku",
+  "version": 1,
+  "name": { "fr": "Cinq en ligne", "en": "Five in a row" },
+  "description": { "fr": "Sur une grande grille, aligne cinq pierres avant ton adversaire.", "en": "On a large grid, line up five stones before your opponent." },
+  "category": ["strategie"],
+  "players": { "min": 2, "max": 2 },
+  "modes": ["solo", "local", "online"],
+  "components": [
+    { "id": "turns", "type": "turns" },
+    { "id": "board", "type": "grid", "options": { "rows": 15, "cols": 15, "lineLength": 5 } },
+    { "id": "victory", "type": "victory", "options": { "conditions": [{ "kind": "line", "grid": "board", "length": 5 }, { "kind": "boardFull", "grid": "board", "result": "draw" }] } }
+  ],
+  "ai": { "strategy": "greedy" }
+}

@@ -1,0 +1,24 @@
+{
+  "format": "kzavo-game/1",
+  "id": "alignement-4",
+  "version": 1,
+  "name": { "fr": "Alignement 4", "en": "Four in a row" },
+  "description": { "fr": "Laisse tomber tes jetons dans les colonnes et aligne-en quatre avant ton adversaire.", "en": "Drop your tokens into the columns and line up four before your opponent." },
+  "category": ["strategie", "reflexion"],
+  "players": { "min": 2, "max": 2 },
+  "modes": ["solo", "local", "online"],
+  "components": [
+    { "id": "turns", "type": "turns" },
+    { "id": "board", "type": "grid", "options": { "rows": 6, "cols": 7, "gravity": "down", "lineLength": 4 } },
+    { "id": "victory", "type": "victory", "options": { "conditions": [{ "kind": "line", "grid": "board", "length": 4 }, { "kind": "boardFull", "grid": "board", "result": "draw" }] } }
+  ],
+  "ai": { "strategy": "minimax", "depth": 4 },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": { "ai": { "strategy": "minimax", "depth": 1 } },
+      "normal": {},
+      "difficile": { "ai": { "depth": 5 } }
+    }
+  }
+}

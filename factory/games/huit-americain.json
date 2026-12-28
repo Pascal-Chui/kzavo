@@ -1,0 +1,19 @@
+{
+  "format": "kzavo-game/1",
+  "id": "huit-americain",
+  "version": 1,
+  "name": { "fr": "Huit américain", "en": "Crazy eights" },
+  "description": { "fr": "Pose une carte de même couleur ou de même valeur. Le 8 change la couleur. Vide ta main le premier.", "en": "Play a card of the same suit or rank. Eights change the suit. Empty your hand first." },
+  "category": ["cartes"],
+  "players": { "min": 2, "max": 6 },
+  "modes": ["solo", "local", "online"],
+  "components": [
+    { "id": "turns", "type": "turns", "options": { "start": "random" } },
+    { "id": "cards", "type": "cards", "options": { "deck": "standard52", "deal": { "2": 7, "default": 5 }, "flipToDiscard": 1, "maxDrawsPerTurn": 1, "endTurnOnPlay": true } },
+    { "id": "victory", "type": "victory", "options": { "conditions": [{ "kind": "emptyHand", "cards": "cards" }] } }
+  ],
+  "rules": [
+    { "id": "shedding", "type": "rule.shedding", "options": { "wildRank": "8" } }
+  ],
+  "ai": { "strategy": "rule" }
+}
