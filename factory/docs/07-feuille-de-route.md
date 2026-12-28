@@ -60,7 +60,7 @@ Règles à écrire en parallèle, par ordre de popularité : Mot mystère, Sudok
 | **Salles de groupe** : QR code, lien ou code ; jusqu'à 100 joueurs ; profil invité temporaire ; points gardés en connectant son compte Google | Base livrée en vague 5 (`net/room.js`, `net/qr.js`). Fonctionne entre onglets d'un même navigateur. Entre téléphones : activer `realtimeRooms` dans `config.js` (Supabase Realtime, offre gratuite), puis mesurer les quotas de messages |
 | **Téléphone sur le front** : incliner vers l'avant ou l'arrière, ou glisser à gauche ou à droite, pour valider ou passer | À faire. Il faut une brique « mouvement » : capteur d'orientation, avec permission sur iPhone, et repli sur le glissement du doigt. Passe-mots et Devine qui en profiteront |
 | **Plein écran** | Livré en vague 5 (bouton sur la page de jeu) |
-| **Passe-mots** (thèmes, chrono réglable et visible, diapositives par équipe) | Livré en vague 5 |
+| **Passe-mots** (thèmes, chrono réglable et visible, diapositives par équipe) | Livré en vague 5. Banques enrichies : 18 thèmes, au moins 40 mots par niveau, dans les cinq langues |
 | **Drapeaux et visuels** | Provisoires (vague 8) ; les visuels définitifs seront fournis par l'utilisateur |
 
 ## Chantiers transversaux
