@@ -1,0 +1,115 @@
+{
+  "format": "kzavo-game/1",
+  "id": "fais-deviner",
+  "version": 1,
+  "category": [
+    "groupe",
+    "mots"
+  ],
+  "players": {
+    "min": 4,
+    "max": 12
+  },
+  "modes": [
+    "local"
+  ],
+  "components": [
+    {
+      "id": "teams",
+      "type": "teams"
+    },
+    {
+      "id": "turns",
+      "type": "turns"
+    },
+    {
+      "id": "score",
+      "type": "score",
+      "options": {
+        "teams": "teams"
+      }
+    },
+    {
+      "id": "timer",
+      "type": "timer",
+      "options": {
+        "ms": 60000,
+        "startOn": [
+          "clues.started"
+        ],
+        "stopOn": [
+          "turn.end"
+        ],
+        "onExpire": "endTurn"
+      }
+    },
+    {
+      "id": "words",
+      "type": "words",
+      "options": {
+        "bank": "$content:words-{lang}"
+      },
+      "settings": [
+        "themes",
+        "custom"
+      ]
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "roundLimit",
+            "turns": "turns",
+            "rounds": 2
+          },
+          {
+            "kind": "finished",
+            "module": "clues"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "clues",
+      "type": "rule.clue-rounds",
+      "options": {
+        "holder": "giver"
+      }
+    }
+  ],
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "components": {
+          "timer": {
+            "options": {
+              "ms": 90000
+            }
+          }
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "components": {
+          "timer": {
+            "options": {
+              "ms": 45000
+            }
+          }
+        },
+        "rules": {
+          "clues": {
+            "options": {
+              "skipPenalty": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

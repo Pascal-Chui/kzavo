@@ -1,0 +1,67 @@
+{
+  "format": "kzavo-game/1",
+  "id": "taquin",
+  "version": 1,
+  "category": [
+    "reflexion"
+  ],
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "modes": [
+    "solo"
+  ],
+  "components": [
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "puzzle"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "puzzle",
+      "type": "rule.sliding",
+      "options": {
+        "size": 3,
+        "moves": 80
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "rule"
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "rules": {
+          "puzzle": {
+            "options": {
+              "moves": 25
+            }
+          }
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "rules": {
+          "puzzle": {
+            "options": {
+              "size": 4,
+              "moves": 150
+            }
+          }
+        }
+      }
+    }
+  }
+}

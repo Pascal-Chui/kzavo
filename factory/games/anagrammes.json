@@ -1,0 +1,132 @@
+{
+  "format": "kzavo-game/1",
+  "id": "anagrammes",
+  "version": 1,
+  "category": [
+    "mots",
+    "groupe"
+  ],
+  "players": {
+    "min": 1,
+    "max": 4
+  },
+  "modes": [
+    "solo",
+    "local"
+  ],
+  "components": [
+    {
+      "id": "turns",
+      "type": "turns"
+    },
+    {
+      "id": "score",
+      "type": "score"
+    },
+    {
+      "id": "timer",
+      "type": "timer",
+      "options": {
+        "ms": 45000,
+        "startOn": [
+          "turn.start"
+        ],
+        "onExpire": "endTurn"
+      }
+    },
+    {
+      "id": "words",
+      "type": "words",
+      "options": {
+        "bank": "$content:words-{lang}",
+        "letters": true,
+        "minLength": 4,
+        "maxLength": 8
+      },
+      "settings": [
+        "themes",
+        "custom"
+      ]
+    },
+    {
+      "id": "entry",
+      "type": "entry",
+      "options": {
+        "keys": "letters",
+        "maxLength": 12
+      }
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "roundLimit",
+            "turns": "turns",
+            "rounds": 4
+          },
+          {
+            "kind": "finished",
+            "module": "anagram"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "anagram",
+      "type": "rule.anagram",
+      "options": {
+        "points": 5,
+        "speedBonus": 5
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "rule",
+    "accuracy": 0.6
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "components": {
+          "timer": {
+            "options": {
+              "ms": 60000
+            }
+          },
+          "words": {
+            "options": {
+              "maxLength": 6
+            }
+          }
+        },
+        "ai": {
+          "accuracy": 0.4
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "components": {
+          "timer": {
+            "options": {
+              "ms": 30000
+            }
+          },
+          "words": {
+            "options": {
+              "minLength": 6,
+              "maxLength": 10
+            }
+          }
+        },
+        "ai": {
+          "accuracy": 0.8
+        }
+      }
+    }
+  }
+}

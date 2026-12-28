@@ -5,6 +5,7 @@ import { GameRegistry } from "../factory/registry.js";
 import { chooseAction } from "../components/ai.js";
 import { el, renderBoard } from "../renderer/dom.js";
 import { nameOf } from "../renderer/text.js";
+import { contentRefs } from "../factory/factory.js";
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -13,7 +14,7 @@ const registry = new GameRegistry();
 const savedLang = () => { try { return localStorage.getItem("kzavo:locale"); } catch { return null; } };
 const browserLang = () => (navigator.languages || [navigator.language]).map((code) => String(code || "").slice(0, 2).toLowerCase()).find((code) => registry.locales[code]);
 let tr = registry.translator(params.get("lang") || savedLang() || browserLang() || "fr");
-let info = null, game = null, humans = new Set(), aiTimer = null, clock = null, revealedFor = null, lastError = null;
+let info = null, game = null, humans = new Set(), aiTimer = null, clock = null, revealedFor = null, lastError = null, manifest = null;
 
 function applyStatic() {
   document.documentElement.lang = tr.lang;
@@ -34,10 +35,47 @@ function applyStatic() {
     const players = $("players").value;
     $("players").replaceChildren(...Array.from({ length: info.players.max - info.players.min + 1 }, (_, i) => info.players.min + i).map((n) => el("option", { value: String(n), textContent: tr.number(n) })));
     $("players").value = players || String(Math.max(info.players.min, Math.min(2, info.players.max)));
+    syncThemes();
   } else {
     document.title = "KZAVO";
   }
   if (lastError) showLoadError(lastError);
+}
+
+// Réglages « thème » et « tes propres mots » des jeux qui utilisent le générateur de mots.
+const wordSettings = () => info?.settings.find((s) => s.type === "words") ?? null;
+
+function syncThemes() {
+  const setting = wordSettings();
+  $("theme-field").hidden = !setting?.options.includes("themes");
+  $("custom-field").hidden = !setting?.options.includes("custom");
+  if ($("theme-field").hidden) return;
+  const entry = registry.get(info.id).components.find((c) => c.id === setting.id);
+  const bank = registry.content[contentRefs({ components: [entry] }, tr.lang, manifest.content)[0]];
+  const ids = entry.options?.themes ?? Object.keys(bank?.themes ?? {});
+  const current = $("theme").value;
+  $("theme").replaceChildren(
+    el("option", { value: "", textContent: tr.t(entry.options?.themes ? "ui.difficultyDefault" : "play.themeAll") }),
+    ...Object.keys(bank?.themes ?? {}).map((id) => el("option", { value: id, textContent: tr.t(`theme.${id}`) })),
+  );
+  $("theme").value = ids.includes(current) || Object.hasOwn(bank?.themes ?? {}, current) ? current : "";
+}
+
+// Réglages choisis par les joueurs, limités à ce que le jeu autorise (factory : settings).
+function overrides() {
+  const setting = wordSettings();
+  if (!setting) return {};
+  const out = {};
+  if (setting.options.includes("themes") && $("theme").value) out.themes = [$("theme").value];
+  if (setting.options.includes("custom") && $("custom").value.trim()) out.custom = $("custom").value;
+  return Object.keys(out).length ? { [setting.id]: out } : {};
+}
+
+// Charge les contenus du jeu dans la langue voulue (banques de mots par langue).
+async function ensureContent(lang) {
+  for (const id of contentRefs(registry.get(gameId), lang, manifest.content)) {
+    if (!registry.content[id]) registry.registerContent(id, await (await fetch(`../content/${id}.json`)).json());
+  }
 }
 
 function showLoadError(key) {
@@ -49,19 +87,26 @@ function showLoadError(key) {
 async function boot() {
   $("lang").replaceChildren(...Object.entries(registry.locales).map(([code, cat]) => el("option", { value: code, lang: code, textContent: cat.language })));
   $("lang").value = tr.lang;
-  $("lang").onchange = () => {
+  $("lang").onchange = async () => {
     tr = registry.translator($("lang").value);
     try { localStorage.setItem("kzavo:locale", tr.lang); } catch { /* stockage indisponible */ }
     try { const url = new URL(location.href); url.searchParams.set("lang", tr.lang); history.replaceState(null, "", url); } catch { /* adresse inchangée */ }
+    // Un jeu de mots change de banque avec la langue : on recommence une partie.
+    if (info && game?.def.lang && game.def.lang !== tr.lang && contentRefs(registry.get(info.id), "xx").some((id) => id.includes("xx"))) {
+      try { await ensureContent(tr.lang); } catch { showLoadError("play.loadError"); return; }
+      applyStatic();
+      start();
+      return;
+    }
     applyStatic();
     render();
   };
   applyStatic();
   try {
-    const manifest = await (await fetch("../games/manifest.json")).json();
+    manifest = await (await fetch("../games/manifest.json")).json();
     if (!manifest.games.includes(gameId)) { showLoadError("play.unknown"); return; }
-    for (const id of manifest.content) registry.registerContent(id, await (await fetch(`../content/${id}.json`)).json());
     registry.register(await (await fetch(`../games/${gameId}.json`)).json());
+    await ensureContent(tr.lang);
   } catch {
     showLoadError("play.loadError");
     return;
@@ -74,7 +119,7 @@ async function boot() {
   $("game-area").hidden = false;
   applyStatic();
   $("start").onclick = start;
-  ["mode", "players", "difficulty"].forEach((id) => { $(id).onchange = start; });
+  ["mode", "players", "difficulty", "theme", "custom"].forEach((id) => { $(id).onchange = start; });
   start();
 }
 
@@ -85,7 +130,13 @@ function start() {
   revealedFor = null;
   lastKey = null;
   $("error").hidden = true;
-  game = registry.create(info.id, { players: Number($("players").value), difficulty: $("difficulty").value || undefined, seed: Date.now() % 1e6, now: Date.now() });
+  const options = { players: Number($("players").value), difficulty: $("difficulty").value || undefined, seed: Date.now() % 1e6, now: Date.now(), lang: tr.lang };
+  try {
+    game = registry.create(info.id, { ...options, overrides: overrides() });
+  } catch {
+    // Réglage impossible (ex. mots perso qui ne conviennent pas à ce jeu) : réglages du jeu.
+    game = registry.create(info.id, options);
+  }
   humans = new Set($("mode").value === "local" ? game.players : ["p1"]);
   game.subscribe(() => render());
   if (game.def.modules.some((m) => m.type === "timer")) clock = setInterval(() => { game.tick(Date.now()); render(); }, 250);
@@ -99,8 +150,9 @@ const viewer = () => {
   return game.current ?? game.players.find((p) => game.legalActions(p).length) ?? "p1";
 };
 // Des mains de cartes secrètes (pas seulement des cartes posées sur un plateau, comme
-// aux Paires) : à plusieurs sur un appareil, on passe l'appareil.
-const hasSecrets = () => Object.values(game.view(game.players[0]).modules).some(({ type, data }) => type === "cards" && data.inUse);
+// aux Paires) ou un écran secret annoncé par une règle (rôle, vote) : à plusieurs sur un
+// appareil, on passe l'appareil.
+const hasSecrets = () => Object.values(game.view(game.players[0]).modules).some(({ type, data }) => (type === "cards" && data.inUse) || data?.secret === true);
 // Le chrono ne change que le temps restant : on ne redessine pas les boutons pour lui
 // (sinon le focus clavier et les appuis en cours seraient perdus toutes les 250 ms).
 const boardKey = (view) => JSON.stringify([tr.lang, viewer(), revealedFor, view.status, view.current,

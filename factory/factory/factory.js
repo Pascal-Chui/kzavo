@@ -59,19 +59,49 @@ export function validateConfig(config, modules = builtinModules) {
   return errors;
 }
 
-function resolveContent(value, content) {
+// "$content:<id>" charge un contenu du registre. "{lang}" dans l'id choisit la version de la
+// langue de la partie (banques de mots : "$content:words-{lang}"), avec repli sur le français.
+export const FALLBACK_LANG = "fr";
+export const contentKey = (value, lang = FALLBACK_LANG, content = {}) => {
+  const raw = value.slice(9);
+  if (!raw.includes("{lang}")) return raw;
+  const wanted = raw.replaceAll("{lang}", lang);
+  return wanted in content ? wanted : raw.replaceAll("{lang}", FALLBACK_LANG);
+};
+
+function resolveContent(value, content, lang) {
   if (typeof value === "string" && value.startsWith("$content:")) {
-    const key = value.slice(9);
+    const key = contentKey(value, lang, content);
     if (!(key in content)) throw new Error(`Contenu introuvable : ${key}`);
     return structuredClone(content[key]);
   }
-  if (Array.isArray(value)) return value.map((v) => resolveContent(v, content));
-  if (isObject(value)) return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, resolveContent(v, content)]));
+  if (Array.isArray(value)) return value.map((v) => resolveContent(v, content, lang));
+  if (isObject(value)) return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, resolveContent(v, content, lang)]));
   return value;
 }
 
+// Contenus dont un jeu a besoin (pour ne charger que ceux-là dans le navigateur).
+export function contentRefs(config, lang = FALLBACK_LANG, available = null) {
+  const refs = new Set();
+  const walk = (v) => {
+    if (typeof v === "string" && v.startsWith("$content:")) {
+      const raw = v.slice(9);
+      refs.add(raw.includes("{lang}") && available && !available.includes(raw.replaceAll("{lang}", lang)) ? raw.replaceAll("{lang}", FALLBACK_LANG) : raw.replaceAll("{lang}", lang));
+    } else if (Array.isArray(v)) v.forEach(walk);
+    else if (isObject(v)) Object.values(v).forEach(walk);
+  };
+  walk([config.components, config.rules || []]);
+  return [...refs];
+}
+
+// Réglages qu'un joueur peut changer avant la partie (thèmes, mots perso…) : seulement les
+// options listées dans « settings » de l'entrée du module.
+export function settingsOf(config) {
+  return [...(config.components || []), ...(config.rules || [])].filter((e) => Array.isArray(e.settings) && e.settings.length).map((e) => ({ id: e.id, type: e.type, options: [...e.settings] }));
+}
+
 // Applique le niveau de difficulté puis résout types, options par défaut et contenus.
-export function resolveConfig(config, { difficulty, content = {}, modules = builtinModules } = {}) {
+export function resolveConfig(config, { difficulty, content = {}, modules = builtinModules, lang = FALLBACK_LANG, overrides = {} } = {}) {
   const errors = validateConfig(config, modules);
   if (errors.length) throw new ConfigError(config?.id, errors);
   let cfg = config;
@@ -90,14 +120,20 @@ export function resolveConfig(config, { difficulty, content = {}, modules = buil
     }
   }
   const moduleErrors = [];
+  const allowed = Object.fromEntries(settingsOf(cfg).map((s) => [s.id, s.options]));
+  for (const [id, values] of Object.entries(overrides || {})) {
+    const bad = Object.keys(values || {}).filter((k) => !allowed[id]?.includes(k));
+    if (bad.length) throw new ConfigError(config.id, [`réglage non autorisé : ${id}.${bad.join(", ")}`]);
+  }
   const list = [...cfg.components, ...(cfg.rules || [])].map((entry) => {
     const impl = modules[entry.type];
-    const options = resolveContent(deepMerge(impl.defaults || {}, entry.options || {}), content);
+    const merged = deepMerge(deepMerge(impl.defaults || {}, entry.options || {}), overrides?.[entry.id] || {});
+    const options = resolveContent(merged, content, lang);
     for (const e of impl.validateOptions?.(options) || []) moduleErrors.push(`${entry.id} : ${e}`);
     return { id: entry.id, type: entry.type, impl, options };
   });
   if (moduleErrors.length) throw new ConfigError(config.id, moduleErrors);
-  return { id: cfg.id, version: cfg.version, difficulty: level, ai: cfg.ai || {}, players: cfg.players, modules: list, config: cfg };
+  return { id: cfg.id, version: cfg.version, difficulty: level, lang, overrides: structuredClone(overrides || {}), ai: cfg.ai || {}, players: cfg.players, modules: list, config: cfg };
 }
 
 export function normalizePlayers(players, range) {

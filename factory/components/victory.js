@@ -9,6 +9,8 @@
 // - emptyHand   { cards }                 → le premier qui vide sa main gagne.
 // - exhausted   { questions, result }     → plus de question.
 // - roundLimit  { turns, rounds, result } → limite de manches dépassée.
+// - finished    { module, result }        → une règle annonce la fin (api.finished()) ; son
+//                                           api.outcome() donne le résultat (défaite en solo…).
 // `result` : "draw" (égalité) ou "highestScore" (meilleur score, défaut).
 const KINDS = {
   line(ctx, c) {
@@ -29,6 +31,11 @@ const KINDS = {
   },
   exhausted: (ctx, c) => ctx.api(c.questions || "questions").done() && resolve(ctx, c.result || "highestScore"),
   roundLimit: (ctx, c) => ctx.api(c.turns || "turns").round() > c.rounds && resolve(ctx, c.result || "highestScore"),
+  finished(ctx, c) {
+    const api = ctx.api(c.module);
+    if (!api.finished()) return null;
+    return api.outcome?.() ?? resolve(ctx, c.result || "highestScore");
+  },
 };
 
 function resolve(ctx, result) {

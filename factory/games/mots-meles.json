@@ -1,0 +1,131 @@
+{
+  "format": "kzavo-game/1",
+  "id": "mots-meles",
+  "version": 1,
+  "category": [
+    "mots",
+    "reflexion"
+  ],
+  "players": {
+    "min": 1,
+    "max": 4
+  },
+  "modes": [
+    "solo",
+    "local"
+  ],
+  "components": [
+    {
+      "id": "turns",
+      "type": "turns"
+    },
+    {
+      "id": "score",
+      "type": "score"
+    },
+    {
+      "id": "words",
+      "type": "words",
+      "options": {
+        "bank": "$content:words-{lang}",
+        "letters": true,
+        "minLength": 3,
+        "maxLength": 8
+      },
+      "settings": [
+        "themes",
+        "custom"
+      ]
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "search"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "search",
+      "type": "rule.word-search",
+      "options": {
+        "rows": 10,
+        "cols": 10,
+        "count": 8,
+        "directions": [
+          "h",
+          "v",
+          "d"
+        ]
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "rule",
+    "accuracy": 0.5
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "rules": {
+          "search": {
+            "options": {
+              "rows": 8,
+              "cols": 8,
+              "count": 6,
+              "directions": [
+                "h",
+                "v"
+              ]
+            }
+          }
+        },
+        "components": {
+          "words": {
+            "options": {
+              "maxLength": 7
+            }
+          }
+        },
+        "ai": {
+          "accuracy": 0.3
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "rules": {
+          "search": {
+            "options": {
+              "rows": 11,
+              "cols": 11,
+              "count": 10,
+              "directions": [
+                "h",
+                "v",
+                "d",
+                "r"
+              ]
+            }
+          }
+        },
+        "components": {
+          "words": {
+            "options": {
+              "maxLength": 10
+            }
+          }
+        },
+        "ai": {
+          "accuracy": 0.7
+        }
+      }
+    }
+  }
+}

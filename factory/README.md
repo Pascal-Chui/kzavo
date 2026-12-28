@@ -12,13 +12,13 @@ Node 20 ou plus récent, rien à installer :
 
 ```sh
 cd factory
-npm test                 # 51 tests déterministes
+npm test                 # 82 tests déterministes
 npm run play -- morpion  # jouer dans le terminal contre l'IA (ajouter --lang=en, es, pt ou it)
 npm run docs             # régénérer catalogue, matrice et priorités
 npm run measure          # régénérer les mesures de la preuve de concept
 ```
 
-Banc d'essai dans le navigateur (page de test distincte de l'interface KZAVO) : depuis la racine du dépôt, lancer `python3 -m http.server 8000` puis ouvrir http://localhost:8000/factory/playground/. Les huit jeux y sont dessinés par un même renderer générique.
+Banc d'essai dans le navigateur (page de test distincte de l'interface KZAVO) : depuis la racine du dépôt, lancer `python3 -m http.server 8000` puis ouvrir http://localhost:8000/factory/playground/. Les 22 jeux y sont dessinés par un même renderer générique.
 
 Dans du code :
 
@@ -47,17 +47,20 @@ console.log(game.view("p1"), game.status, game.result);
 | Mesures et limites | [docs/06-preuve-de-concept.md](docs/06-preuve-de-concept.md) |
 | Tests automatisés | [tests/](tests/) |
 | Feuille de route | [docs/07-feuille-de-route.md](docs/07-feuille-de-route.md) |
+| Deuxième vague : 14 jeux sans IA générative | [docs/08-vague-2.md](docs/08-vague-2.md) |
 
 ## Organisation
 
 ```
 factory/
 ├── engine/       moteur pur : état, actions, événements, aléatoire, sauvegarde, synchro
-├── components/   briques génériques : turns, grid, cards, dice, score, teams, timer, questions, victory, ai
-├── rules/        règles spécialisées : shedding, push-your-luck, pairs
+├── components/   briques génériques : turns, grid, cards, dice, score, teams, timer, questions, victory, ai, words, entry
+├── rules/        règles spécialisées : shedding, push-your-luck, pairs, hangman, mystery-word, anagram,
+│                 word-search, clue-rounds, secret-role, higher-lower, code-breaker, minesweeper, sliding
+├── generators/   générateurs d'énigmes à graine : calculs, suites, codes, mines, taquin, mots mêlés
 ├── factory/      fabrique (config → partie) et registre (catalogue)
 ├── games/        configurations JSON des jeux
-├── content/      contenus sans texte (structure des questions, bonnes réponses)
+├── content/      contenus : structure des questions (sans texte) et banques de mots par langue (words-<langue>.json)
 ├── locales/      textes en fr, en, es, pt, it (jeux, questions, libellés, erreurs)
 ├── i18n/         traducteur, indépendant du moteur
 ├── renderer/     rendu texte (text.js) et rendu DOM partagé (dom.js)

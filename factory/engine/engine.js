@@ -264,6 +264,9 @@ export class Game {
       seed: this.seed,
       now: this.startedAt,
       players: this.state.meta.players,
+      // Langue et réglages de la partie : à redonner à la factory pour restaurer.
+      lang: this.def.lang ?? null,
+      overrides: structuredClone(this.def.overrides ?? {}),
       log: structuredClone(this.log),
       hash: this.hash(),
     };

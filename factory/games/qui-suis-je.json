@@ -1,0 +1,112 @@
+{
+  "format": "kzavo-game/1",
+  "id": "qui-suis-je",
+  "version": 1,
+  "category": [
+    "groupe"
+  ],
+  "players": {
+    "min": 2,
+    "max": 10
+  },
+  "modes": [
+    "local"
+  ],
+  "components": [
+    {
+      "id": "turns",
+      "type": "turns"
+    },
+    {
+      "id": "score",
+      "type": "score"
+    },
+    {
+      "id": "timer",
+      "type": "timer",
+      "options": {
+        "ms": 60000,
+        "startOn": [
+          "clues.started"
+        ],
+        "stopOn": [
+          "turn.end"
+        ],
+        "onExpire": "endTurn"
+      }
+    },
+    {
+      "id": "words",
+      "type": "words",
+      "options": {
+        "bank": "$content:words-{lang}",
+        "themes": [
+          "characters",
+          "animals",
+          "jobs"
+        ]
+      },
+      "settings": [
+        "themes",
+        "custom"
+      ]
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "roundLimit",
+            "turns": "turns",
+            "rounds": 2
+          },
+          {
+            "kind": "finished",
+            "module": "clues"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "clues",
+      "type": "rule.clue-rounds",
+      "options": {
+        "holder": "guesser"
+      }
+    }
+  ],
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "components": {
+          "timer": {
+            "options": {
+              "ms": 90000
+            }
+          }
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "components": {
+          "timer": {
+            "options": {
+              "ms": 45000
+            }
+          }
+        },
+        "rules": {
+          "clues": {
+            "options": {
+              "skipPenalty": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

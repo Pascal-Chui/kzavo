@@ -1,16 +1,36 @@
 {
   "games": [
     "alignement-4",
+    "anagrammes",
+    "calcul-mental",
     "capitales-equipes",
     "cochon",
+    "code-secret",
+    "demineur",
+    "devinettes-indices",
+    "fais-deviner",
     "gomoku",
     "huit-americain",
+    "intrus",
     "morpion",
+    "mot-mystere",
+    "mots-meles",
     "paires",
-    "quiz-eclair"
+    "pendu",
+    "plus-moins",
+    "qui-suis-je",
+    "quiz-eclair",
+    "suites-logiques",
+    "taquin"
   ],
   "content": [
     "capitales",
-    "culture-generale"
+    "culture-generale",
+    "devinettes",
+    "words-en",
+    "words-es",
+    "words-fr",
+    "words-it",
+    "words-pt"
   ]
 }

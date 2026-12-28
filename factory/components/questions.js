@@ -12,10 +12,21 @@
 // - points         : points d'une bonne réponse.
 // - speedBonus     : points supplémentaires maximum, proportionnels au temps restant.
 // - score, timer   : ids des composants score et chronomètre (facultatifs).
+// - generator      : { kind, ...paramètres } : questions générées au lieu d'une banque
+//                    (calcul mental, suites logiques… voir generators/). L'énoncé est alors
+//                    une clé de traduction avec paramètres, les propositions des nombres.
+// - clueMs         : pour une question à indices (champ `clues` du contenu), un indice de
+//                    plus s'affiche toutes les clueMs millisecondes (chrono requis).
+import { questionGenerators } from "../generators/index.js";
+
 export default {
   type: "questions",
-  defaults: { bank: [], count: null, shuffle: true, shuffleChoices: true, mode: "all", points: 1, speedBonus: 0, score: "score", timer: null },
+  defaults: { bank: [], count: null, shuffle: true, shuffleChoices: true, mode: "all", points: 1, speedBonus: 0, score: "score", timer: null, generator: null, clueMs: 8000 },
   validateOptions(o) {
+    if (o.generator) {
+      if (!questionGenerators[o.generator.kind]) return [`générateur inconnu : ${o.generator.kind}`]; // message développeur
+      return Number.isInteger(o.count) && o.count > 0 ? [] : ["count est requis avec un générateur"]; // message développeur
+    }
     if (!Array.isArray(o.bank) || !o.bank.length) return ["bank doit contenir au moins une question"]; // message développeur
     const bad = o.bank.find((q) => typeof q.id !== "string" || !Number.isInteger(q.choices) || q.choices < 2 || !Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.choices);
     if (bad) return [`question mal formée : ${bad.id ?? JSON.stringify(bad)}`]; // message développeur
@@ -23,13 +34,21 @@ export default {
   },
   setup(ctx) {
     const o = ctx.options;
+    if (o.generator) {
+      const { kind, ...params } = o.generator;
+      const deck = Array.from({ length: o.count }, (_, i) => {
+        const g = questionGenerators[kind](ctx.rng, params);
+        return { id: `${kind}-${i + 1}`, theme: null, prompt: g.prompt, labels: g.labels, choices: g.labels.map((_, k) => k), answer: g.answer };
+      });
+      return { deck, index: 0, answers: {}, history: [], done: false };
+    }
     let bank = o.shuffle ? ctx.rng.shuffle(o.bank) : [...o.bank];
     if (o.count) bank = bank.slice(0, o.count);
     // choices : indices d'origine des propositions, dans l'ordre affiché.
     const deck = bank.map((item) => {
       const original = [...Array(item.choices).keys()];
       const order = o.shuffleChoices ? ctx.rng.shuffle(original) : original;
-      return { id: item.id, theme: item.theme ?? null, choices: order, answer: order.indexOf(item.answer) };
+      return { id: item.id, theme: item.theme ?? null, choices: order, answer: order.indexOf(item.answer), clues: item.clues ?? null };
     });
     return { deck, index: 0, answers: {}, history: [], done: false };
   },
@@ -81,19 +100,27 @@ export default {
       index: s.index,
       total: s.deck.length,
       done: s.done,
-      current: s.done ? null : { id: item.id, theme: item.theme, choices: item.choices },
+      current: s.done ? null : { id: item.id, theme: item.theme, choices: item.choices, prompt: item.prompt ?? null, labels: item.labels ?? null, clues: item.clues ? revealed(ctx, item) : null },
       answered: Object.keys(s.answers),
       mine: s.answers[viewer] ? { choice: s.answers[viewer].choice } : null,
       // La bonne réponse n'est révélée qu'une fois la question passée.
-      previous: last && { id: last.id, choices: last.choices, answer: last.answer, results: last.results },
+      previous: last && { id: last.id, choices: last.choices, answer: last.answer, results: last.results, labels: last.labels ?? null },
     };
   },
 };
 
+// Indices déjà visibles d'une question à indices : un de plus toutes les clueMs.
+function revealed(ctx, item) {
+  const timer = ctx.options.timer && ctx.has(ctx.options.timer) ? ctx.api(ctx.options.timer) : null;
+  if (!timer || !timer.running()) return 1;
+  const elapsed = (1 - timer.fractionLeft()) * timer.duration();
+  return Math.min(item.clues, 1 + Math.floor(elapsed / ctx.options.clueMs));
+}
+
 function next(ctx) {
   const s = ctx.slice;
   const item = s.deck[s.index];
-  s.history.push({ id: item.id, choices: item.choices, answer: item.answer, results: Object.fromEntries(Object.entries(s.answers).map(([p, a]) => [p, a.correct])) });
+  s.history.push({ id: item.id, choices: item.choices, answer: item.answer, labels: item.labels ?? null, results: Object.fromEntries(Object.entries(s.answers).map(([p, a]) => [p, a.correct])) });
   s.answers = {};
   s.index++;
   if (s.index >= s.deck.length) {

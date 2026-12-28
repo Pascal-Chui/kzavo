@@ -9,7 +9,7 @@ Un jeu « couvert » a toutes ses **briques** disponibles. Pour certains, il res
 | Phase | Contenu | Jeux couverts (cumul) | Durée (estimation) |
 |---|---|:-:|:-:|
 | 1 — fait | Moteur, 9 composants, IA, sauvegarde, synchro, 8 jeux en 5 langues, 51 tests | 23 / 100 | — |
-| 2 | Générateurs, dictionnaire, déplacements | 46 / 100 | 3 à 4 semaines |
+| 2 — en grande partie fait (vague 2) | Générateur de mots, saisie, générateurs d'énigmes, 14 jeux de plus ([08-vague-2.md](08-vague-2.md)). Reste : déplacements (`MV`), dictionnaire complet, sudoku et nonogramme | 40 / 100 | Reste : 1 à 2 semaines |
 | 3 | Temps réel, médias, pièces | 66 / 100 | 3 à 4 semaines |
 | 4 | Plateaux-parcours, combinaisons, manches | 83 / 100 | 3 à 4 semaines |
 | 5 | Enchères, plis, vote, rôles secrets, dessin | 100 / 100 | 4 à 6 semaines |

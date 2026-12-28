@@ -34,11 +34,13 @@ test("chaque jeu et chaque question existent dans les cinq langues", () => {
     for (const lang of LANGS) assert.ok(locales[lang].games[id]?.name && locales[lang].games[id]?.description, `${lang} : games.${id}`);
   }
   for (const [contentId, bank] of Object.entries(registry.content)) {
+    if (!Array.isArray(bank)) continue; // banques de mots : voir le test suivant
     for (const item of bank) {
       for (const lang of LANGS) {
         const text = locales[lang].questions[item.id];
         assert.ok(text?.q, `${lang} : ${contentId}/${item.id}`);
         assert.equal(text.choices.length, item.choices, `${lang} : propositions de ${item.id}`);
+        if (item.clues) assert.equal(text.clues?.length, item.clues, `${lang} : indices de ${item.id}`);
       }
       assert.ok(locales.fr.strings[`theme.${item.theme}`], `thème ${item.theme}`);
     }
@@ -52,7 +54,28 @@ test("les configurations et contenus ne contiennent aucun texte affiché", () =>
     assert.ok(!("name" in config) && !("description" in config), file);
   }
   for (const file of filesIn("content", ".json")) {
-    for (const item of JSON.parse(read(file))) assert.deepEqual(Object.keys(item).sort(), ["answer", "choices", "id", "theme"], `${file} ${item.id}`);
+    if (/\/words-[a-z]+\.json$/.test(file)) continue; // banques de mots par langue : test suivant
+    for (const item of JSON.parse(read(file))) {
+      const keys = Object.keys(item).filter((k) => k !== "clues").sort();
+      assert.deepEqual(keys, ["answer", "choices", "id", "theme"], `${file} ${item.id}`);
+    }
+  }
+});
+
+// Les banques de mots sont du contenu propre à chaque langue (pas des traductions mot à
+// mot) : une par langue, mêmes thèmes partout, chaque thème traduit (theme.<id>).
+test("une banque de mots par langue, avec les mêmes thèmes, tous nommés dans les catalogues", () => {
+  const banks = Object.fromEntries(LANGS.map((lang) => [lang, JSON.parse(read(`content/words-${lang}.json`))]));
+  const themes = Object.keys(banks.fr.themes).sort();
+  for (const lang of LANGS) {
+    const bank = banks[lang];
+    assert.deepEqual(Object.keys(bank.themes).sort(), themes, `${lang} : thèmes`);
+    assert.equal(new Set(bank.alphabet).size, [...bank.alphabet].length, `${lang} : alphabet`);
+    for (const theme of themes) {
+      assert.ok(bank.themes[theme].length >= 20, `${lang} : ${theme}`);
+      assert.ok(locales[lang].strings[`theme.${theme}`], `${lang} : theme.${theme}`);
+    }
+    assert.ok(bank.five.length >= 50, `${lang} : mots de cinq lettres`);
   }
 });
 
@@ -99,7 +122,7 @@ test("aucun texte d'interface codé en dur dans le moteur, les composants, les r
 test("chaque jeu s'affiche dans les cinq langues sans clé non traduite", () => {
   const raw = /\b(?:error|ui|status|result|player|team|cards|card|suit|dice|score|timer|questions|luck|shedding|action|difficulty|theme)\.[A-Za-z_]+/;
   for (const { id, players } of registry.list()) {
-    const game = autoplay(registry.create(id, { players: Math.max(players.min, 2), seed: 1 }), { settings: { strategy: "random" }, limit: 6 });
+    const game = autoplay(registry.create(id, { players: Math.max(players.min, Math.min(2, players.max)), seed: 1 }), { settings: { strategy: "random" }, limit: 6 });
     for (const lang of LANGS) {
       const tr = translatorFor(lang);
       const out = renderText(game, "p1", tr);

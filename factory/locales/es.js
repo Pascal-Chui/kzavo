@@ -123,9 +123,112 @@ export default {
     "play.unknown": "Este juego no existe o ya no está disponible.",
     "play.loadError": "No se pudo cargar el juego. Revisa tu conexión y recarga la página.",
     "play.handoff": "Pasa el dispositivo a {player}.",
-    "play.handoffNote": "Su mano queda oculta hasta que pulse el botón.",
-    "play.ready": "Mostrar mi mano",
-    "site.playable": "Ya se puede jugar: contra el ordenador o con amigos en el mismo dispositivo."
+    "play.handoffNote": "No se muestra nada secreto hasta que alguien toque el botón.",
+    "play.ready": "Soy yo, mostrar",
+    "site.playable": "Ya se puede jugar: contra el ordenador o con amigos en el mismo dispositivo.",
+    "result.lost": "¡Has perdido!",
+    "theme.animals": "Animales",
+    "theme.food": "Comida",
+    "theme.home": "Casa",
+    "theme.jobs": "Profesiones",
+    "theme.transport": "Transportes",
+    "theme.characters": "Personajes",
+    "theme.custom": "Tus palabras",
+    "entry.draft": "Tu respuesta: {value}",
+    "entry.key": "{key}",
+    "entry.keyState": "{key}, {state}",
+    "entry.erase": "Borrar",
+    "entry.submit": "Validar",
+    "mark.correct": "bien colocada",
+    "mark.present": "mal colocada",
+    "mark.absent": "no está",
+    "color.red": "Rojo",
+    "color.blue": "Azul",
+    "color.green": "Verde",
+    "color.yellow": "Amarillo",
+    "color.purple": "Morado",
+    "color.orange": "Naranja",
+    "color.pink": "Rosa",
+    "color.cyan": "Turquesa",
+    "error.entry.badKey": "Esa tecla no existe.",
+    "error.entry.disabled": "Esa tecla ya no está disponible.",
+    "error.entry.full": "Tu respuesta ya está completa.",
+    "error.entry.empty": "Tu respuesta está vacía.",
+    "error.entry.length": "Tu respuesta debe tener {n} elementos.",
+    "error.anagram.none": "No hay ninguna palabra en juego.",
+    "error.clues.started": "El turno ya ha empezado.",
+    "error.clues.notStarted": "Toca primero «¡Vamos!».",
+    "error.role.phase": "No es el momento.",
+    "error.role.self": "No puedes votar contra ti.",
+    "error.number.range": "Elige un número entre {min} y {max}.",
+    "error.mines.flagged": "Quita primero la bandera.",
+    "error.mines.open": "Esa casilla ya está descubierta.",
+    "error.sliding.notNext": "Solo puede deslizarse una ficha junto a la casilla vacía.",
+    "hangman.word": "Palabra {round}/{rounds} · tema: {theme}",
+    "hangman.errors": "Errores: {errors}/{max}",
+    "hangman.missed": "Letras que no están: {letters}",
+    "hangman.solved": "Era «{word}»: ¡la encontró {player}!",
+    "hangman.failed": "Era «{word}».",
+    "mystery.tries": "Intento {n}/{max}",
+    "mystery.solution": "La palabra era «{word}».",
+    "anagram.word": "Ordena las letras · tema: {theme}",
+    "anagram.solved": "¡{player} encontró «{word}»!",
+    "anagram.failed": "Era «{word}».",
+    "search.help": "Toca la primera letra de una palabra y luego la última.",
+    "search.anchor": "Ahora toca la última letra de la palabra.",
+    "search.words": "Palabras encontradas: {found}/{total}",
+    "clues.readyGiver": "{player} toma el dispositivo y hace adivinar a su equipo el máximo de palabras, sin decirlas.",
+    "clues.readyGuesser": "{player} toca «¡Vamos!» y luego se pone el dispositivo en la frente, con la pantalla hacia los demás.",
+    "clues.start": "¡Vamos!",
+    "clues.found": "Acertada",
+    "clues.skip": "Pasar",
+    "clues.count": "Acertadas: {found} · pasadas: {skipped}",
+    "clues.last": "Turno de {player}: {found} acertadas.",
+    "clues.remaining": "Cartas restantes: {count}",
+    "clues.theme": "Tema: {theme}",
+    "role.caught": "¡{player} era el intruso y ha sido descubierto!",
+    "role.escaped": "¡{player} era el intruso y no lo han descubierto!",
+    "role.wordWas": "La palabra secreta era «{word}».",
+    "role.intruderWas": "El intruso: {player}",
+    "role.voteLine": "{player}: {count}",
+    "role.intruder": "¡Eres el intruso! Tema: {theme}. Haz como si conocieras la palabra.",
+    "role.word": "La palabra secreta: {word}",
+    "role.seen": "Visto, ocultar la pantalla",
+    "role.talk": "Por turnos, cada uno dice una sola palabra relacionada con la palabra secreta. Luego, votad.",
+    "role.startVote": "Pasar a la votación",
+    "role.vote": "{player}, ¿quién es el intruso?",
+    "number.range": "Número secreto entre {min} y {max}",
+    "number.tries": "Intentos: {n}/{max}",
+    "number.higher": "{player}: {value}, es mayor.",
+    "number.lower": "{player}: {value}, es menor.",
+    "number.found": "{player}: {value}, ¡acertado!",
+    "number.secret": "El número secreto era {value}.",
+    "code.tries": "Intentos: {n}/{max} · código de {length} colores",
+    "code.result": "{exact} bien colocados · {near} mal colocados",
+    "code.secret": "El código era:",
+    "mines.count": "{count} minas alrededor",
+    "mines.mine": "Mina",
+    "mines.flag": "Bandera",
+    "mines.hidden": "Casilla oculta",
+    "mines.left": "Minas: {mines} · banderas: {flags}",
+    "mines.modeFlag": "Modo: bandera",
+    "mines.modeReveal": "Modo: descubrir",
+    "mines.switch": "Cambiar de modo",
+    "sliding.tile": "Ficha {n}",
+    "sliding.blank": "Casilla vacía",
+    "sliding.moves": "Movimientos: {moves}",
+    "gen.arith": "{a} {op} {b} = ?",
+    "gen.sequence": "¿Qué número viene después? {terms}, …",
+    "questions.clue": "Pista {n}: {clue}",
+    "action.key": "Tecla {key}",
+    "action.reveal": "Descubrir fila {row}, columna {col}",
+    "action.flag": "Bandera en fila {row}, columna {col}",
+    "action.vote": "Votar contra {player}",
+    "play.theme": "Tema",
+    "play.themeAll": "Todos los temas",
+    "play.customWords": "Tus propias palabras",
+    "play.customHint": "Al menos 3 palabras, separadas por comas. Sustituyen a los temas.",
+    "status.solo": "Te toca"
   },
   "games": {
     "quiz-eclair": {
@@ -159,6 +262,62 @@ export default {
     "gomoku": {
       "name": "Cinco en línea",
       "description": "En una cuadrícula grande, alinea cinco piedras antes que tu rival."
+    },
+    "pendu": {
+      "name": "Ahorcado",
+      "description": "Adivina la palabra letra a letra antes de cometer siete errores. Elige un tema o juega con tus propias palabras."
+    },
+    "mot-mystere": {
+      "name": "Palabra misteriosa",
+      "description": "Encuentra la palabra de cinco letras en seis intentos. Los colores indican las letras bien colocadas, mal colocadas o que no están."
+    },
+    "anagrammes": {
+      "name": "Anagramas",
+      "description": "Ordena las letras desordenadas antes de que acabe el tiempo. Cuanto más rápido, más puntos."
+    },
+    "mots-meles": {
+      "name": "Sopa de letras",
+      "description": "Encuentra las palabras escondidas en la cuadrícula: toca la primera letra y luego la última."
+    },
+    "fais-deviner": {
+      "name": "Hazlo adivinar",
+      "description": "Por equipos: haz que tu equipo adivine el máximo de palabras en un minuto, sin decir nunca la palabra. Elige un tema o usa tus propias palabras."
+    },
+    "qui-suis-je": {
+      "name": "¿Quién soy?",
+      "description": "Ponte el dispositivo en la frente: los demás te dan pistas para adivinar el personaje o el objeto que aparece."
+    },
+    "intrus": {
+      "name": "El intruso",
+      "description": "Todos reciben la misma palabra secreta, menos el intruso. Cada uno da una pista y luego se vota para descubrirlo."
+    },
+    "devinettes-indices": {
+      "name": "Adivinanzas con pistas",
+      "description": "Cada ocho segundos aparece una pista nueva: encuentra la respuesta cuanto antes para sumar más puntos."
+    },
+    "calcul-mental": {
+      "name": "Cálculo mental",
+      "description": "Cálculos siempre nuevos que resolver antes de que acabe el tiempo. Las tablas de multiplicar llegan en difícil."
+    },
+    "suites-logiques": {
+      "name": "Series lógicas",
+      "description": "Encuentra el número que continúa la serie. Cada partida se genera: nunca se repite."
+    },
+    "plus-moins": {
+      "name": "Mayor o menor",
+      "description": "Encuentra el número secreto entre 1 y 100. En cada intento sabrás si es mayor o menor."
+    },
+    "code-secret": {
+      "name": "Código secreto",
+      "description": "Descubre la combinación de cuatro colores. Tras cada intento sabrás cuántos están bien colocados y cuántos mal colocados."
+    },
+    "demineur": {
+      "name": "Buscaminas",
+      "description": "Descubre todas las casillas sin tocar ninguna mina. Cada número indica cuántas minas tocan la casilla."
+    },
+    "taquin": {
+      "name": "Puzle deslizante",
+      "description": "Desliza las fichas hacia la casilla vacía para ponerlas en orden."
     }
   },
   "questions": {
@@ -394,6 +553,230 @@ export default {
         "Córdoba",
         "Rosario",
         "Mendoza"
+      ]
+    },
+    "dev-01": {
+      "q": "¿Qué animal soy?",
+      "clues": [
+        "Vivo donde hace mucho frío.",
+        "No sé volar, pero nado muy bien.",
+        "Mis plumas son blancas y negras."
+      ],
+      "choices": [
+        "El pingüino",
+        "El oso polar",
+        "La foca",
+        "La gaviota"
+      ]
+    },
+    "dev-02": {
+      "q": "¿Qué animal soy?",
+      "clues": [
+        "Tengo el cuello muy largo.",
+        "Como las hojas de lo alto de los árboles.",
+        "Vivo en la sabana africana."
+      ],
+      "choices": [
+        "La jirafa",
+        "La cebra",
+        "El avestruz",
+        "El elefante"
+      ]
+    },
+    "dev-03": {
+      "q": "¿Qué objeto soy?",
+      "clues": [
+        "Tengo agujas, pero no coso.",
+        "A menudo estoy colgado en la pared.",
+        "Te digo la hora."
+      ],
+      "choices": [
+        "El reloj",
+        "El calendario",
+        "La brújula",
+        "El termómetro"
+      ]
+    },
+    "dev-04": {
+      "q": "¿Qué soy?",
+      "clues": [
+        "Caigo del cielo.",
+        "Soy blanca y fría.",
+        "Con ella se hace un muñeco."
+      ],
+      "choices": [
+        "La nieve",
+        "La lluvia",
+        "El granizo",
+        "La niebla"
+      ]
+    },
+    "dev-05": {
+      "q": "¿Qué soy?",
+      "clues": [
+        "Soy una fruta amarilla.",
+        "Soy alargado y curvo.",
+        "Hay que pelarme antes de comerme."
+      ],
+      "choices": [
+        "El plátano",
+        "El limón",
+        "La piña",
+        "El mango"
+      ]
+    },
+    "dev-06": {
+      "q": "¿Qué soy?",
+      "clues": [
+        "Tengo alas, pero no soy un pájaro.",
+        "Vuelo muy alto en el cielo.",
+        "Me tomas en el aeropuerto."
+      ],
+      "choices": [
+        "El avión",
+        "El helicóptero",
+        "El cohete",
+        "La cometa"
+      ]
+    },
+    "dev-07": {
+      "q": "¿Qué soy?",
+      "clues": [
+        "Brillo en el cielo.",
+        "Salgo por la mañana y me pongo por la tarde.",
+        "Soy una estrella."
+      ],
+      "choices": [
+        "El Sol",
+        "La Luna",
+        "Marte",
+        "Un cometa"
+      ]
+    },
+    "dev-08": {
+      "q": "¿Qué objeto soy?",
+      "clues": [
+        "Tengo dientes, pero no como.",
+        "Paso por tu pelo.",
+        "Deshago los nudos."
+      ],
+      "choices": [
+        "El peine",
+        "El cepillo de dientes",
+        "El tenedor",
+        "La pinza de la ropa"
+      ]
+    },
+    "dev-09": {
+      "q": "¿Qué animal soy?",
+      "clues": [
+        "Puedo cambiar de color.",
+        "Mis ojos se mueven cada uno por su lado.",
+        "Atrapo insectos con mi larguísima lengua."
+      ],
+      "choices": [
+        "El camaleón",
+        "El lagarto",
+        "La rana",
+        "La serpiente"
+      ]
+    },
+    "dev-10": {
+      "q": "¿Qué deporte soy?",
+      "clues": [
+        "Se juega en una pista.",
+        "Hace falta una raqueta.",
+        "La pelota pasa por encima de una red."
+      ],
+      "choices": [
+        "El tenis",
+        "El golf",
+        "El baloncesto",
+        "El voleibol"
+      ]
+    },
+    "dev-11": {
+      "q": "¿Qué soy?",
+      "clues": [
+        "Tengo muchas hojas, pero no soy un libro.",
+        "Tengo raíces.",
+        "Los pájaros hacen su nido en mis ramas."
+      ],
+      "choices": [
+        "El árbol",
+        "La flor",
+        "El cuaderno",
+        "La seta"
+      ]
+    },
+    "dev-12": {
+      "q": "¿Qué soy?",
+      "clues": [
+        "Cuanto más seco, más mojada estoy.",
+        "Me usas después de la ducha.",
+        "Suelo ser de algodón."
+      ],
+      "choices": [
+        "La toalla",
+        "La esponja",
+        "El jabón",
+        "La alfombrilla de baño"
+      ]
+    },
+    "dev-13": {
+      "q": "¿Qué animal soy?",
+      "clues": [
+        "Soy el animal más grande del mundo.",
+        "Vivo en el océano.",
+        "Respiro aire por un agujero en la cabeza."
+      ],
+      "choices": [
+        "La ballena azul",
+        "El tiburón ballena",
+        "El calamar gigante",
+        "El delfín"
+      ]
+    },
+    "dev-14": {
+      "q": "¿Qué soy?",
+      "clues": [
+        "Me hacen con leche.",
+        "Puedo tener agujeros.",
+        "En los dibujos animados, a los ratones les encanto."
+      ],
+      "choices": [
+        "El queso",
+        "La mantequilla",
+        "El yogur",
+        "El pan"
+      ]
+    },
+    "dev-15": {
+      "q": "¿Qué soy?",
+      "clues": [
+        "Aparezco cuando llueve y hace sol.",
+        "Tengo varios colores.",
+        "Dibujo un gran arco en el cielo."
+      ],
+      "choices": [
+        "El arcoíris",
+        "La nube",
+        "El relámpago",
+        "La puesta de sol"
+      ]
+    },
+    "dev-16": {
+      "q": "¿Qué soy?",
+      "clues": [
+        "Tengo cara y cruz.",
+        "Soy redonda y plana.",
+        "Me lanzan al aire para decidir."
+      ],
+      "choices": [
+        "La moneda",
+        "El dado",
+        "La carta",
+        "El botón"
       ]
     }
   }

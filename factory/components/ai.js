@@ -20,7 +20,9 @@ export function chooseAction(game, player, settings = {}) {
   const random = rngApi({ rng: (seed * 2654435761) | 0 });
 
   if (strategy === "rule") {
-    const chosen = askPolicy(def, game.state, "ai.choose", player, actions, settings);
+    // La règle reçoit les réglages du jeu et un hasard local : elle ne doit jamais tirer
+    // dans le générateur de la partie (l'état ne bouge pas pendant la réflexion de l'IA).
+    const chosen = askPolicy(def, game.state, "ai.choose", player, actions, { ...game.def.ai, ...settings, random });
     if (chosen) return chosen;
   }
   if (strategy === "random" || actions.length === 1) return random.pick(actions);

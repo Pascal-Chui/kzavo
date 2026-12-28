@@ -7,7 +7,7 @@
 <title>KZAVO</title>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../styles.css?v=i18n1">
-<link rel="stylesheet" href="./play.css?v=1">
+<link rel="stylesheet" href="./play.css?v=2">
 </head>
 <body class="kz-play">
 <!-- Aucun texte d'interface ici : les éléments data-i18n sont remplis depuis factory/locales. -->
@@ -28,6 +28,8 @@
    <label><span data-i18n="ui.mode"></span><select id="mode"><option value="ai" data-i18n="ui.modeAi"></option><option value="local" data-i18n="ui.modeLocal"></option></select></label>
    <label><span data-i18n="ui.players"></span><select id="players"></select></label>
    <label id="difficulty-field"><span data-i18n="ui.difficulty"></span><select id="difficulty"></select></label>
+   <label id="theme-field" hidden><span data-i18n="play.theme"></span><select id="theme"></select></label>
+   <label id="custom-field" class="kz-custom" hidden><span data-i18n="play.customWords"></span><textarea id="custom" rows="2" maxlength="2000" autocomplete="off"></textarea><small data-i18n="play.customHint"></small></label>
   </div>
  </details>
  <div id="game-area" hidden>
@@ -37,6 +39,6 @@
   <button type="button" class="button primary kz-new" id="start" data-i18n="ui.newGame"></button>
  </div>
 </main>
-<script type="module" src="./play.js?v=1"></script>
+<script type="module" src="./play.js?v=2"></script>
 </body>
 </html>

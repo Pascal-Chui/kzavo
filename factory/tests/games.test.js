@@ -9,7 +9,9 @@ const place = (player, col, row) => ({ type: "board.place", player, payload: row
 test("chaque jeu du registre se joue jusqu'au bout avec l'IA, de façon reproductible", () => {
   for (const { id, players } of registry.list()) {
     const n = Math.max(players.min, Math.min(3, players.max));
-    const run = () => autoplay(registry.create(id, { players: n, seed: 2026 }), { settings: { strategy: "random" } });
+    // IA au hasard, sauf pour les jeux dont la règle fournit son IA (un taquin ne se résout pas au hasard).
+    const settings = registry.get(id).ai?.strategy === "rule" ? {} : { strategy: "random" };
+    const run = () => autoplay(registry.create(id, { players: n, seed: 2026 }), { settings });
     const a = run();
     assert.equal(a.status, "ended", id);
     assert.equal(run().hash(), a.hash(), `${id} doit être déterministe`);
