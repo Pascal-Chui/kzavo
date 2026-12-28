@@ -51,6 +51,7 @@ const gameTime=(game)=>t("game.time",{min:game.time[0],max:game.time[1]});
 function iconMarkup(id,extra=""){return `<span class="sprite ${extra}" data-icon="${id}" aria-hidden="true"></span>`;}
 function gameCard(game){
  const article=document.createElement("article");article.className="game-card";article.dataset.game=game.id;
+ article.addEventListener("click",(event)=>{if(event.target.closest("button"))return;openGame(game.id);});
  article.innerHTML=`<div class="game-thumb" aria-hidden="true"></div><button type="button" class="favorite" data-favorite="${game.id}" aria-label="${h(favorites.has(game.id)?"fav.remove":"fav.add")} : ${esc(game.name)}" aria-pressed="${favorites.has(game.id)}" title="${h("fav.title")}"><span aria-hidden="true">${favorites.has(game.id)?"★":"☆"}</span></button><div class="game-info"><h3>${esc(game.name)}</h3><div class="game-meta"><div><p><span class="mini-icon" aria-hidden="true">♟</span>${esc(playerText(game))}</p><p><span class="mini-icon" aria-hidden="true">◷</span>${esc(gameTime(game))}</p></div><button type="button" class="play-button" data-play="${game.id}" aria-label="${h("game.discover",{game:game.name})}"><span aria-hidden="true">▶</span></button></div></div>`;
  setArtwork(article.querySelector(".game-thumb"),game);hydrateIcons(article);return article;
 }

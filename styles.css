@@ -75,7 +75,6 @@ main{padding-top:18px}
 #popular-grid .game-card:nth-child(1) .game-info h3{font-size:26px}
 #popular-grid .game-meta{margin-top:4px}
 #popular-grid .game-meta p{color:#d9d6cf}
-#popular-grid .play-button{display:none}
 #popular-grid .favorite{z-index:3}
 .categories{gap:10px}
 .category-card{min-height:88px;border-radius:14px}
@@ -104,3 +103,4 @@ main{padding-top:18px}
 #popular-grid .game-card:nth-child(n+2){grid-column:span 1}
 .footer-cols{grid-template-columns:1fr 1fr}
 }
+.game-card{cursor:pointer}
