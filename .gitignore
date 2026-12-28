@@ -1,0 +1,22 @@
+# Secrets : ne jamais versionner de clé (OpenAI, Supabase service role…).
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+supabase/.env
+supabase/functions/.env
+supabase/functions/**/.env
+
+# Fichiers locaux de la CLI Supabase
+supabase/.temp/
+supabase/.branches/
+
+# Cache et journaux locaux de la couche IA (factory/server)
+.kzavo/
+
+# Outils
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

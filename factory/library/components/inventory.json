@@ -1,0 +1,101 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.inventory",
+  "type": "inventory",
+  "kind": "component",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.inventory",
+  "docs": "docs/05-format-configuration.md",
+  "source": "components/inventory.js",
+  "features": [
+    "inventory"
+  ],
+  "inputs": {
+    "events": [],
+    "modules": [
+      {
+        "option": "score",
+        "type": "score",
+        "required": false
+      }
+    ]
+  },
+  "outputs": {
+    "actions": [],
+    "events": [
+      "inventory.changed"
+    ],
+    "api": [
+      "add",
+      "all",
+      "get",
+      "items"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "items": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 8,
+        "items": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        }
+      },
+      "initial": {
+        "type": "object"
+      },
+      "max": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 1
+      },
+      "hidden": {
+        "type": "boolean"
+      },
+      "score": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "scoreItem": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "type": "score",
+      "range": "^1.0.0",
+      "optional": true
+    }
+  ],
+  "tests": [
+    "tests/library.test.js",
+    "tests/track.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ]
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-27"
+}

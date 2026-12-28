@@ -1,0 +1,49 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.difficulty",
+  "type": "@difficulty",
+  "kind": "capability",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.difficulty",
+  "docs": "docs/05-format-configuration.md",
+  "source": "factory/factory.js",
+  "features": [
+    "difficulty"
+  ],
+  "inputs": {
+    "events": [],
+    "modules": []
+  },
+  "outputs": {
+    "actions": [],
+    "events": [],
+    "api": [
+      "resolveConfig"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  },
+  "dependencies": [],
+  "tests": [
+    "tests/library.test.js",
+    "tests/factory.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ]
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-26"
+}

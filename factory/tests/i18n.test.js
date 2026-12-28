@@ -80,7 +80,7 @@ test("une banque de mots par langue, avec les mêmes thèmes, tous nommés dans 
 });
 
 test("toute clé utilisée dans le code existe dans les catalogues", () => {
-  const sources = [...filesIn("engine"), ...filesIn("components"), ...filesIn("rules"), ...filesIn("renderer"), ...filesIn("playground"), ...filesIn("play"), "scripts/play.mjs", "scripts/build-site.mjs", "playground/index.html", "play/index.html"];
+  const sources = [...filesIn("engine"), ...filesIn("components"), ...filesIn("rules"), ...filesIn("renderer"), ...filesIn("playground"), ...filesIn("play"), "scripts/play.mjs", "scripts/build-site.mjs", "playground/index.html", "play/index.html", ...filesIn("studio"), "studio/index.html"];
   const keys = new Set();
   for (const file of sources) {
     const text = read(file);
@@ -95,7 +95,7 @@ test("toute clé utilisée dans le code existe dans les catalogues", () => {
 });
 
 test("aucun texte d'interface codé en dur dans le moteur, les composants, les règles et les renderers", () => {
-  const sources = [...filesIn("engine"), ...filesIn("components"), ...filesIn("rules"), ...filesIn("renderer"), ...filesIn("playground"), ...filesIn("play"), ...filesIn("i18n"), "scripts/play.mjs", "scripts/build-site.mjs"];
+  const sources = [...filesIn("engine"), ...filesIn("components"), ...filesIn("rules"), ...filesIn("renderer"), ...filesIn("playground"), ...filesIn("play"), ...filesIn("studio"), ...filesIn("i18n"), "scripts/play.mjs", "scripts/build-site.mjs"];
   // Exceptions : messages destinés aux développeurs (configuration invalide, erreurs internes),
   // reconnus par leur contexte ou par le commentaire « message développeur ».
   const developerOnly = /throw new Error|errors\.push|validateOptions|ConfigError|^\s*return \[/;
@@ -117,6 +117,28 @@ test("aucun texte d'interface codé en dur dans le moteur, les composants, les r
   // Page de jeu du site : seuls la marque KZAVO et une flèche sont écrits dans le HTML.
   const play = read("play/index.html").split("<body")[1].replace(/<script[\s\S]*?<\/script>/g, "").replace(/<!--[\s\S]*?-->/g, "");
   assert.match(play.replace(/^[^>]*>/, "").replace(/<[^>]+>/g, "").replace(/\s+/g, ""), /^(KZAVO\.)?←?$/);
+  // Atelier : même règle.
+  const studio = read("studio/index.html").split("<body")[1].replace(/<script[\s\S]*?<\/script>/g, "").replace(/<!--[\s\S]*?-->/g, "");
+  assert.match(studio.replace(/^[^>]*>/, "").replace(/<[^>]+>/g, "").replace(/\s+/g, ""), /^(KZAVO\.)?←?$/);
+});
+
+// Clés produites par la fabrique intelligente et la couche IA (décisions, contrôles,
+// fonctionnalités, briques, erreurs) : toutes traduites, pour que l'atelier n'affiche
+// jamais une clé brute.
+test("les clés de la fabrique, de la bibliothèque et de la couche IA existent dans les catalogues", async () => {
+  const { FEATURE_IDS } = await import("../builder/features.js");
+  const { ComponentLibrary } = await import("../library/registry.js");
+  const { AIError } = await import("../ai/core/errors.js");
+  const keys = new Set();
+  for (const file of [...filesIn("builder"), ...filesIn("library"), ...filesIn("ai/core")]) {
+    for (const m of read(file).matchAll(/key: ["'`]((?:decision|check|builder|schema)\.[A-Za-z_.]+)["'`]/g)) keys.add(m[1]);
+  }
+  for (const id of FEATURE_IDS) keys.add(`feature.${id}`);
+  for (const m of new ComponentLibrary().list()) keys.add(m.summary);
+  for (const code of ["disabled", "unauthorized", "forbidden", "rate_limited", "budget_exceeded", "invalid_input", "invalid_output", "refused", "truncated", "timeout", "upstream", "unavailable", "not_configured"]) keys.add(new AIError(code).key);
+  for (const stage of ["schema", "factory", "library", "resolve", "simulation", "assemble"]) keys.add(`studio.stage.${stage}`);
+  assert.ok(keys.size > 100, `${keys.size} clés`);
+  for (const lang of LANGS) assert.deepEqual([...keys].filter((k) => !(k in locales[lang].strings)), [], lang);
 });
 
 test("chaque jeu s'affiche dans les cinq langues sans clé non traduite", () => {

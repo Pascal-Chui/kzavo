@@ -1,0 +1,110 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.cards",
+  "type": "cards",
+  "kind": "component",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.cards",
+  "docs": "docs/05-format-configuration.md",
+  "source": "components/cards.js",
+  "features": [
+    "cards.deck",
+    "cards.hand"
+  ],
+  "inputs": {
+    "events": [
+      "turn.start"
+    ],
+    "modules": []
+  },
+  "outputs": {
+    "actions": [
+      "draw",
+      "play"
+    ],
+    "events": [
+      "cards.drawn",
+      "cards.played",
+      "cards.reshuffled"
+    ],
+    "api": [
+      "canDraw",
+      "card",
+      "drawCount",
+      "drawnThisTurn",
+      "give",
+      "hand",
+      "handSize",
+      "takeAll",
+      "top"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "deck": {
+        "type": [
+          "string",
+          "object"
+        ]
+      },
+      "copies": {
+        "type": "number"
+      },
+      "shuffle": {
+        "type": "boolean"
+      },
+      "deal": {
+        "type": [
+          "integer",
+          "object"
+        ]
+      },
+      "flipToDiscard": {
+        "type": "number"
+      },
+      "reshuffleDiscard": {
+        "type": "boolean"
+      },
+      "drawAction": {
+        "type": "boolean"
+      },
+      "playAction": {
+        "type": "boolean"
+      },
+      "maxDrawsPerTurn": {},
+      "endTurnOnPlay": {
+        "type": "boolean"
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "type": "turns",
+      "range": "^1.0.0",
+      "optional": true
+    }
+  ],
+  "tests": [
+    "tests/library.test.js",
+    "tests/catalogue.test.js",
+    "tests/components.test.js",
+    "tests/games.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ]
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-26"
+}

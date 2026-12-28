@@ -34,3 +34,4 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
 }
 @media(max-width:720px){.header-inner{gap:6px}.header-actions{gap:3px}.language-control{width:49px;height:38px}.main-nav a .sprite{display:inline-block}}
 @media(max-width:360px){.header-inner{padding-inline:12px}.brand{font-size:25px;gap:6px}.brand-mark{width:32px;height:32px}.language-control{width:47px}.header-actions{gap:2px}}
+.account-box{display:grid;gap:10px;margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#faf8f5}.account-box p{margin:0}.google-button{justify-self:start}.google-mark{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:#1a73e8;font-weight:900;font-size:14px}.account-in{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.account-avatar{border-radius:50%}

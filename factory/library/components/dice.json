@@ -1,0 +1,80 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.dice",
+  "type": "dice",
+  "kind": "component",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.dice",
+  "docs": "docs/05-format-configuration.md",
+  "source": "components/dice.js",
+  "features": [
+    "dice"
+  ],
+  "inputs": {
+    "events": [
+      "turn.start"
+    ],
+    "modules": []
+  },
+  "outputs": {
+    "actions": [
+      "roll"
+    ],
+    "events": [
+      "dice.rolled"
+    ],
+    "api": [
+      "rolls",
+      "sum",
+      "values"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "count": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10
+      },
+      "sides": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 100
+      },
+      "maxRolls": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 1
+      },
+      "allowKeep": {
+        "type": "boolean"
+      }
+    }
+  },
+  "dependencies": [],
+  "tests": [
+    "tests/library.test.js",
+    "tests/components.test.js",
+    "tests/engine.test.js",
+    "tests/games.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ]
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-26"
+}

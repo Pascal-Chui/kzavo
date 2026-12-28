@@ -11,6 +11,8 @@ import questions from "./questions.js";
 import victory from "./victory.js";
 import words from "./words.js";
 import entry from "./entry.js";
+import track from "./track.js";
+import inventory from "./inventory.js";
 import shedding from "../rules/shedding.js";
 import pushYourLuck from "../rules/push-your-luck.js";
 import pairs from "../rules/pairs.js";
@@ -25,6 +27,6 @@ import codeBreaker from "../rules/code-breaker.js";
 import minesweeper from "../rules/minesweeper.js";
 import sliding from "../rules/sliding.js";
 
-export const builtinComponents = [turns, grid, cards, dice, score, teams, timer, questions, victory, words, entry];
+export const builtinComponents = [turns, grid, cards, dice, score, teams, timer, questions, victory, words, entry, track, inventory];
 export const builtinRules = [shedding, pushYourLuck, pairs, hangman, mysteryWord, anagram, wordSearch, clueRounds, secretRole, higherLower, codeBreaker, minesweeper, sliding];
 export const builtinModules = Object.fromEntries([...builtinComponents, ...builtinRules].map((m) => [m.type, m]));

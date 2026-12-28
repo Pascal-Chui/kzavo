@@ -1,0 +1,27 @@
+/* Atelier : reprend styles.css du site et play.css ; seulement la mise en page des blocs. */
+.st-main { max-width: 980px; }
+.st-form { display: grid; gap: 10px; margin-bottom: 16px; }
+.st-form textarea, .st-json textarea { width: 100%; min-height: 120px; resize: vertical; line-height: 1.45; }
+.st-json textarea { min-height: 320px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+.st-label { font-weight: 800; }
+.st-examples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.st-check { display: flex; gap: 8px; align-items: center; font-weight: 650; }
+.st-check input { min-height: 0; width: 20px; height: 20px; }
+.st-form .button { justify-self: start; }
+.st-result { display: grid; gap: 12px; margin-bottom: 16px; }
+.st-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.st-result h2, .st-saved h2, .st-preview h2 { font-size: 18px; margin: 0 0 8px; letter-spacing: -.02em; }
+.st-result h3 { font-size: 15px; margin: 12px 0 6px; }
+.st-list { margin: 0; padding-left: 20px; display: grid; gap: 4px; line-height: 1.4; }
+.st-list code { font-size: 13px; background: #eeeae3; border-radius: 5px; padding: 1px 5px; }
+.st-warn { color: #8a5a00; }
+.st-error { color: var(--red); font-weight: 700; }
+.st-json { margin: 10px 0; }
+.st-json summary { cursor: pointer; font-weight: 760; min-height: 32px; display: flex; align-items: center; }
+#editor .kz-fields input { min-height: 44px; }
+#editor .kz-row { margin-top: 10px; }
+.st-preview { display: grid; gap: 8px; }
+.st-saved { display: grid; gap: 10px; }
+.st-saved-item { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.st-import { justify-self: start; cursor: pointer; }
+.st-import:focus-within { outline: 3px solid #147ab6; outline-offset: 4px; }

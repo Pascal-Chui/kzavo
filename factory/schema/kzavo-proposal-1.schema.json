@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pascal-chui.github.io/kzavo/factory/schema/kzavo-proposal-1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "id",
+    "feature",
+    "status",
+    "suggested",
+    "evidence",
+    "createdAt",
+    "source"
+  ],
+  "properties": {
+    "format": {
+      "const": "kzavo-proposal/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^proposal\\.[a-z][A-Za-z0-9.-]*$"
+    },
+    "feature": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "pending-review",
+        "accepted",
+        "rejected",
+        "implemented"
+      ]
+    },
+    "suggested": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "actions",
+        "events",
+        "options"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "pattern": "^(rule\\.)?[a-z][a-z0-9-]*$"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "string",
+        "maxLength": 80
+      }
+    },
+    "games": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "createdAt": {
+      "type": "string"
+    },
+    "source": {
+      "enum": [
+        "builder",
+        "human"
+      ]
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "by": {
+          "type": "string"
+        },
+        "at": {
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "accepted",
+            "rejected"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    }
+  }
+}

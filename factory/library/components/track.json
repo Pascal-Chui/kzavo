@@ -1,0 +1,200 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.track",
+  "type": "track",
+  "kind": "component",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.track",
+  "docs": "docs/05-format-configuration.md",
+  "source": "components/track.js",
+  "features": [
+    "board.track",
+    "board.loop",
+    "pawns",
+    "dice.choose",
+    "random.layout"
+  ],
+  "inputs": {
+    "events": [
+      "dice.rolled",
+      "turn.start"
+    ],
+    "modules": [
+      {
+        "option": "dice",
+        "type": "dice",
+        "required": true
+      },
+      {
+        "option": "inventory",
+        "type": "inventory",
+        "required": false
+      }
+    ]
+  },
+  "outputs": {
+    "actions": [
+      "move"
+    ],
+    "events": [
+      "track.finished",
+      "track.lap",
+      "track.moved"
+    ],
+    "api": [
+      "cell",
+      "finished",
+      "laps",
+      "position",
+      "waiting"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "length": {
+        "type": "integer",
+        "minimum": 4,
+        "maximum": 200
+      },
+      "loop": {
+        "type": "boolean"
+      },
+      "dice": {
+        "type": "string"
+      },
+      "moveBy": {
+        "enum": [
+          "sum",
+          "choose"
+        ]
+      },
+      "exact": {
+        "type": "boolean"
+      },
+      "inventory": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "cells": {
+        "type": "object"
+      },
+      "specials": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "boost": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50
+          },
+          "back": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50
+          },
+          "gain": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50
+          },
+          "lose": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50
+          }
+        }
+      },
+      "effects": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "boost": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "steps": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20
+              }
+            }
+          },
+          "back": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "steps": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20
+              }
+            }
+          },
+          "gain": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "item": {
+                "type": "string"
+              },
+              "amount": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20
+              }
+            }
+          },
+          "lose": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "item": {
+                "type": "string"
+              },
+              "amount": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "type": "dice",
+      "range": "^1.0.0"
+    },
+    {
+      "type": "inventory",
+      "range": "^1.0.0",
+      "optional": true
+    }
+  ],
+  "tests": [
+    "tests/library.test.js",
+    "tests/track.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ],
+    "requiresTurns": true
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-27"
+}

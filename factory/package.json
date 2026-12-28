@@ -2,7 +2,7 @@
   "name": "kzavo-game-factory",
   "version": "0.1.0",
   "private": true,
-  "description": "Moteur générique et fabrique de jeux de KZAVO (sans dépendance).",
+  "description": "Moteur générique, fabrique de jeux et couche IA hybride de KZAVO (sans dépendance).",
   "type": "module",
   "engines": {
     "node": ">=20"
@@ -12,6 +12,14 @@
     "docs": "node scripts/build-docs.mjs",
     "measure": "node scripts/measure.mjs",
     "play": "node scripts/play.mjs",
-    "site": "node scripts/build-site.mjs"
+    "site": "node scripts/build-site.mjs",
+    "dev": "node server/dev-server.mjs",
+    "ai:check": "node scripts/ai-check.mjs",
+    "library": "node scripts/library.mjs",
+    "edge": "node scripts/build-edge.mjs",
+    "schemas": "node scripts/schemas.mjs",
+    "proposals": "node scripts/proposals.mjs",
+    "import-draft": "node scripts/import-draft.mjs",
+    "check": "node scripts/library.mjs --check && node scripts/build-edge.mjs --check && node scripts/schemas.mjs --check && node scripts/build-site.mjs --check"
   }
 }

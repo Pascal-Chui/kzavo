@@ -1,0 +1,84 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.rule.code-breaker",
+  "type": "rule.code-breaker",
+  "kind": "rule",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.code-breaker",
+  "docs": "docs/05-format-configuration.md",
+  "source": "rules/code-breaker.js",
+  "features": [
+    "code-breaker",
+    "random.layout"
+  ],
+  "inputs": {
+    "events": [
+      "entry.submitted"
+    ],
+    "modules": [
+      {
+        "option": "entry",
+        "type": "entry",
+        "required": true
+      }
+    ]
+  },
+  "outputs": {
+    "actions": [],
+    "events": [],
+    "api": [
+      "finished",
+      "outcome"
+    ],
+    "policies": [
+      "ai.choose",
+      "entry.keys"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "entry": {
+        "type": "string"
+      },
+      "colors": {
+        "type": "array"
+      },
+      "length": {
+        "type": "number"
+      },
+      "repeats": {
+        "type": "boolean"
+      },
+      "maxTries": {
+        "type": "number"
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "type": "entry",
+      "range": "^1.0.0"
+    }
+  ],
+  "tests": [
+    "tests/library.test.js",
+    "tests/vague2.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ]
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-26"
+}

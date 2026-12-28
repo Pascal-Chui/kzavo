@@ -1,0 +1,73 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.entry",
+  "type": "entry",
+  "kind": "component",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.entry",
+  "docs": "docs/05-format-configuration.md",
+  "source": "components/entry.js",
+  "features": [
+    "entry.keyboard"
+  ],
+  "inputs": {
+    "events": [
+      "turn.start"
+    ],
+    "modules": []
+  },
+  "outputs": {
+    "actions": [
+      "erase",
+      "key",
+      "submit"
+    ],
+    "events": [
+      "entry.submitted"
+    ],
+    "api": [
+      "clear",
+      "draft"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "keys": {
+        "type": [
+          "string",
+          "array"
+        ]
+      },
+      "words": {
+        "type": "string"
+      },
+      "length": {},
+      "maxLength": {},
+      "autoSubmit": {
+        "type": "boolean"
+      }
+    }
+  },
+  "dependencies": [],
+  "tests": [
+    "tests/library.test.js",
+    "tests/vague2.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ]
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-26"
+}

@@ -1,0 +1,23 @@
+# Configuration Supabase de KZAVO (CLI : https://supabase.com/docs/guides/cli).
+# Lier au projet : supabase link --project-ref <ref du projet>
+project_id = "kzavo"
+
+[functions.ai-gateway]
+# La plateforme exige un JWT valide ; la fonction vérifie en plus qu'il s'agit d'un vrai
+# compte inscrit sur la liste blanche (ai_allowlist).
+verify_jwt = true
+
+[auth]
+# Adresse du site et pages autorisées au retour de Google (flux PKCE : ?code=…).
+site_url = "https://pascal-chui.github.io/kzavo/"
+additional_redirect_urls = ["https://pascal-chui.github.io/kzavo/**", "http://127.0.0.1:8787/**", "http://localhost:8787/**"]
+# Pas de comptes anonymes : la passerelle IA les refuse de toute façon.
+enable_anonymous_sign_ins = false
+
+[auth.external.google]
+# Connexion avec Google. L'identifiant et le secret OAuth (Google Cloud Console) ne sont jamais
+# écrits ici : variables d'environnement lues par la CLI (supabase start / supabase config push).
+enabled = true
+client_id = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)"
+secret = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)"
+skip_nonce_check = false

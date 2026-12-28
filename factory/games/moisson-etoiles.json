@@ -1,0 +1,44 @@
+{
+  "format": "kzavo-game/1",
+  "id": "moisson-etoiles",
+  "version": 1,
+  "category": ["des", "strategie"],
+  "players": {"min": 2, "max": 4},
+  "modes": ["solo", "local"],
+  "components": [
+    {"id": "turns", "type": "turns"},
+    {"id": "dice", "type": "dice", "options": {"count": 2, "sides": 6, "maxRolls": 1}},
+    {"id": "score", "type": "score"},
+    {"id": "stars", "type": "inventory", "options": {"items": ["star"], "score": "score", "scoreItem": "star"}},
+    {
+      "id": "track",
+      "type": "track",
+      "options": {
+        "length": 20,
+        "loop": true,
+        "dice": "dice",
+        "moveBy": "choose",
+        "inventory": "stars",
+        "specials": {"gain": 7, "lose": 4, "boost": 2},
+        "effects": {"gain": {"amount": 2}, "lose": {"amount": 3}, "boost": {"steps": 2}}
+      }
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {"conditions": [
+        {"kind": "itemAtLeast", "inventory": "stars", "item": "star", "value": 12},
+        {"kind": "roundLimit", "turns": "turns", "rounds": 10, "result": "highestScore"}
+      ]}
+    }
+  ],
+  "ai": {"strategy": "mcts", "playouts": 24},
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {"ai": {"strategy": "random"}},
+      "normal": {"ai": {"strategy": "greedy"}},
+      "difficile": {}
+    }
+  }
+}

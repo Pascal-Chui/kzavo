@@ -1,0 +1,85 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.rule.shedding",
+  "type": "rule.shedding",
+  "kind": "rule",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.shedding",
+  "docs": "docs/05-format-configuration.md",
+  "source": "rules/shedding.js",
+  "features": [
+    "shedding",
+    "win.emptyHand"
+  ],
+  "inputs": {
+    "events": [
+      "cards.played"
+    ],
+    "modules": [
+      {
+        "option": "cards",
+        "type": "cards",
+        "required": true
+      }
+    ]
+  },
+  "outputs": {
+    "actions": [
+      "pass"
+    ],
+    "events": [
+      "shedding.passed"
+    ],
+    "api": [],
+    "policies": [
+      "ai.choose",
+      "cards.canPlay",
+      "cards.playVariants"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "cards": {
+        "type": "string"
+      },
+      "wildRank": {
+        "type": "string"
+      },
+      "suits": {
+        "type": "array"
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "type": "cards",
+      "range": "^1.0.0"
+    },
+    {
+      "type": "turns",
+      "range": "^1.0.0"
+    }
+  ],
+  "tests": [
+    "tests/library.test.js",
+    "tests/games.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ],
+    "requiresTurns": true
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-26"
+}

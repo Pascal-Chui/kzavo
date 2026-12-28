@@ -6,6 +6,7 @@ import { chooseAction } from "../components/ai.js";
 import { el, renderBoard } from "../renderer/dom.js";
 import { nameOf } from "../renderer/text.js";
 import { contentRefs } from "../factory/factory.js";
+import { summarizeResult } from "../factory/result.js";
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -40,6 +41,7 @@ function applyStatic() {
     document.title = "KZAVO";
   }
   if (lastError) showLoadError(lastError);
+  if (accountKey) $("account-text").textContent = tr.t(accountKey);
 }
 
 // Réglages « thème » et « tes propres mots » des jeux qui utilisent le générateur de mots.
@@ -138,6 +140,8 @@ function start() {
     game = registry.create(info.id, options);
   }
   humans = new Set($("mode").value === "local" ? game.players : ["p1"]);
+  recorded = false;
+  $("account-note").hidden = true;
   game.subscribe(() => render());
   if (game.def.modules.some((m) => m.type === "timer")) clock = setInterval(() => { game.tick(Date.now()); render(); }, 250);
   render();
@@ -209,7 +213,26 @@ function render() {
   $("status").textContent = sharedTurn ? tr.t("status.turn", { player: nameOf(game.view(me), me, tr) }) : status;
   $("status").classList.toggle("ended", game.status !== "playing");
   $("board").replaceChildren(...nodes);
+  if (game.status === "ended") keepResult();
   scheduleAi();
 }
+
+// Fin de partie : avec un compte Google, les points sont gardés ; sinon, on propose la connexion.
+let recorded = false, accountKey = null;
+const auth = globalThis.KZAVO_AUTH;
+function showAccount(key, withButton = false) {
+  accountKey = key;
+  $("account-text").textContent = tr.t(key);
+  $("account-signin").hidden = !withButton;
+  $("account-note").hidden = false;
+}
+function keepResult() {
+  if (recorded || !auth?.configured) return;
+  recorded = true;
+  const summary = summarizeResult(game, "p1", { humans: humans.size });
+  if (!auth.user) { showAccount("auth.keepPoints", true); return; }
+  auth.recordResult(summary).then(() => showAccount("auth.saved"), () => showAccount("auth.saveError"));
+}
+$("account-signin").onclick = () => auth?.signInWithGoogle().catch(() => showAccount("auth.saveError"));
 
 boot();

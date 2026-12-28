@@ -1,0 +1,53 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.ai-opponent",
+  "type": "@ai-opponent",
+  "kind": "capability",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.ai-opponent",
+  "docs": "docs/09-ia-hybride.md",
+  "source": "components/ai.js",
+  "features": [
+    "ai.opponent"
+  ],
+  "inputs": {
+    "events": [],
+    "modules": []
+  },
+  "outputs": {
+    "actions": [],
+    "events": [],
+    "api": [
+      "chooseAction"
+    ],
+    "policies": [
+      "ai.choose"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  },
+  "dependencies": [],
+  "tests": [
+    "tests/library.test.js",
+    "tests/games.test.js",
+    "tests/ai.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ]
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-26"
+}

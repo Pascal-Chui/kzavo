@@ -1,0 +1,82 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.score",
+  "type": "score",
+  "kind": "component",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.score",
+  "docs": "docs/05-format-configuration.md",
+  "source": "components/score.js",
+  "features": [
+    "score"
+  ],
+  "inputs": {
+    "events": [],
+    "modules": [
+      {
+        "option": "teams",
+        "type": "teams",
+        "required": false
+      }
+    ]
+  },
+  "outputs": {
+    "actions": [],
+    "events": [
+      "score.changed"
+    ],
+    "api": [
+      "add",
+      "all",
+      "byTeam",
+      "get",
+      "leaders",
+      "playersOf"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "initial": {
+        "type": "integer",
+        "minimum": -100000,
+        "maximum": 100000
+      },
+      "teams": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "type": "teams",
+      "range": "^1.0.0",
+      "optional": true
+    }
+  ],
+  "tests": [
+    "tests/library.test.js",
+    "tests/components.test.js",
+    "tests/games.test.js",
+    "tests/vague2.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ]
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-26"
+}

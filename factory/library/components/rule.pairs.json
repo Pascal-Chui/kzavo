@@ -1,0 +1,88 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.rule.pairs",
+  "type": "rule.pairs",
+  "kind": "rule",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.pairs",
+  "docs": "docs/05-format-configuration.md",
+  "source": "rules/pairs.js",
+  "features": [
+    "cards.memory"
+  ],
+  "inputs": {
+    "events": [],
+    "modules": [
+      {
+        "option": "grid",
+        "type": "grid",
+        "required": true
+      },
+      {
+        "option": "score",
+        "type": "score",
+        "required": true
+      }
+    ]
+  },
+  "outputs": {
+    "actions": [
+      "flip"
+    ],
+    "events": [
+      "pairs.flipped",
+      "pairs.matched",
+      "pairs.missed"
+    ],
+    "api": []
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "grid": {
+        "type": "string"
+      },
+      "score": {
+        "type": "string"
+      },
+      "matchBy": {
+        "type": "string"
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "type": "grid",
+      "range": "^1.0.0"
+    },
+    {
+      "type": "score",
+      "range": "^1.0.0"
+    },
+    {
+      "type": "cards",
+      "range": "^1.0.0"
+    }
+  ],
+  "tests": [
+    "tests/library.test.js",
+    "tests/factory.test.js",
+    "tests/games.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ]
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-26"
+}

@@ -6,14 +6,16 @@
 // - greedy  : l'action qui maximise l'évaluation après un coup.
 // - minimax : recherche alpha-bêta à profondeur fixe (jeux à tour de rôle, information complète).
 // - skill   : greedy avec une probabilité `accuracy`, sinon random (quiz, jeux d'adresse).
+// - mcts    : Monte-Carlo (fins de partie simulées), pour les jeux de hasard.
 // - rule    : délègue à la règle du jeu (policy "ai.choose"), sinon greedy.
 import { legalActions, step, evaluate, askPolicy } from "../engine/engine.js";
 import { rngApi } from "../engine/rng.js";
+import { monteCarloChoose } from "../ai/engines/montecarlo.js";
 
 const WIN = 1e6;
 
 export function chooseAction(game, player, settings = {}) {
-  const { strategy = "random", depth = 2, accuracy = 0.7, seed = game.log.length + 1 } = { ...game.def.ai, ...settings };
+  const { strategy = "random", depth = 2, accuracy = 0.7, playouts = 40, seed = game.log.length + 1 } = { ...game.def.ai, ...settings };
   const def = game.def;
   const actions = legalActions(def, game.state, player);
   if (!actions.length) return null;
@@ -27,6 +29,7 @@ export function chooseAction(game, player, settings = {}) {
   }
   if (strategy === "random" || actions.length === 1) return random.pick(actions);
   if (strategy === "skill" && random.float() > accuracy) return random.pick(actions);
+  if (strategy === "mcts") return monteCarloChoose(def, game.state, player, actions, { playouts, seed });
   if (strategy === "minimax") {
     return bestBy(actions, random, (a) => {
       const next = after(def, game.state, a);

@@ -112,3 +112,19 @@
 @media (max-width: 480px) {
   .kz-head .brand > span:last-child { display: none; }
 }
+
+/* Parcours (composant track) : cases en rangées qui passent à la ligne, pions dans leur case. */
+.kz-track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(2.6rem, 1fr)); gap: 4px; }
+.kz-step { position: relative; min-height: 2.6rem; border: 1px solid var(--line, #8884); border-radius: 8px; display: grid; place-items: center; font-size: 0.8rem; }
+.kz-step .kz-step-mark { opacity: 0.6; }
+.kz-step.boost { background: #2e9e6b22; }
+.kz-step.back { background: #7a3cd622; }
+.kz-step.gain { background: #f5b80033; }
+.kz-step.lose { background: #d6453c22; }
+.kz-step.start, .kz-step.finish { font-weight: 700; }
+.kz-pawns { position: absolute; inset: auto 2px 2px auto; display: flex; gap: 1px; }
+.kz-pawn { font-size: 0.7rem; font-weight: 700; line-height: 1; padding: 1px 3px; border-radius: 6px; background: var(--ink, #10121b); color: #fff; }
+.kz-pawn[data-owner="1"] { background: #d6453c; }
+.kz-pawn[data-owner="2"] { background: #2e7bd6; }
+.kz-pawn[data-owner="3"] { background: #2e9e6b; }
+.kz-account { display: grid; gap: 8px; justify-items: start; margin-top: 14px; }

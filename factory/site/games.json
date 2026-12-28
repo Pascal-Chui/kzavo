@@ -22,6 +22,8 @@
     {"game": "plus-moins", "categories": ["reflexion"], "time": [1, 5], "icon": "dice"},
     {"game": "code-secret", "categories": ["reflexion", "strategie"], "time": [5, 10], "icon": "security"},
     {"game": "demineur", "categories": ["reflexion"], "time": [3, 15], "icon": "layers"},
-    {"game": "taquin", "categories": ["reflexion"], "time": [2, 10], "icon": "games"}
+    {"game": "taquin", "categories": ["reflexion"], "time": [2, 10], "icon": "games"},
+    {"game": "course-cometes", "categories": ["societe", "groupe"], "time": [5, 15], "icon": "dice"},
+    {"game": "moisson-etoiles", "categories": ["strategie", "societe"], "time": [10, 20], "icon": "trophy"}
   ]
 }

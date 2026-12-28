@@ -1,0 +1,70 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.turns",
+  "type": "turns",
+  "kind": "component",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.turns",
+  "docs": "docs/05-format-configuration.md",
+  "source": "components/turns.js",
+  "features": [
+    "turns"
+  ],
+  "inputs": {
+    "events": [],
+    "modules": []
+  },
+  "outputs": {
+    "actions": [],
+    "events": [],
+    "api": [
+      "advance",
+      "current",
+      "order",
+      "reverse",
+      "round",
+      "skipNext",
+      "turn"
+    ],
+    "victory": []
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "start": {
+        "enum": [
+          "first",
+          "random"
+        ]
+      },
+      "direction": {
+        "enum": [
+          1,
+          -1
+        ]
+      }
+    }
+  },
+  "dependencies": [],
+  "tests": [
+    "tests/library.test.js",
+    "tests/components.test.js",
+    "tests/factory.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ]
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-26"
+}
