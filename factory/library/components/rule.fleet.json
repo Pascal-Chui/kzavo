@@ -1,0 +1,85 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.rule.fleet",
+  "type": "rule.fleet",
+  "kind": "rule",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.fleet",
+  "docs": "docs/05-format-configuration.md",
+  "source": "rules/fleet.js",
+  "features": [
+    "board.grid",
+    "random.layout"
+  ],
+  "inputs": {
+    "events": [],
+    "modules": []
+  },
+  "outputs": {
+    "actions": [
+      "fire",
+      "ready",
+      "shuffle"
+    ],
+    "events": [
+      "fleet.shot"
+    ],
+    "api": [
+      "finished",
+      "outcome"
+    ],
+    "policies": [
+      "ai.choose"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "size": {
+        "type": "integer",
+        "minimum": 5,
+        "maximum": 12
+      },
+      "ships": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "minItems": 1
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "type": "turns",
+      "range": "^1.0.0"
+    }
+  ],
+  "tests": [
+    "tests/library.test.js",
+    "tests/vague3.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ],
+    "players": {
+      "min": 2,
+      "max": 2
+    },
+    "requiresTurns": true
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-28"
+}

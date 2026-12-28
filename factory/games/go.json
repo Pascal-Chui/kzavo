@@ -1,0 +1,78 @@
+{
+  "format": "kzavo-game/1",
+  "id": "go",
+  "version": 1,
+  "category": [
+    "strategie"
+  ],
+  "players": {
+    "min": 2,
+    "max": 2
+  },
+  "modes": [
+    "solo",
+    "local"
+  ],
+  "components": [
+    {
+      "id": "turns",
+      "type": "turns"
+    },
+    {
+      "id": "board",
+      "type": "grid",
+      "options": {
+        "rows": 9,
+        "cols": 9,
+        "style": "stones"
+      }
+    },
+    {
+      "id": "score",
+      "type": "score"
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "go"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "go",
+      "type": "rule.surround",
+      "options": {
+        "grid": "board",
+        "komi": 6.5,
+        "score": "score"
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "rule",
+    "noise": 0.1
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "ai": {
+          "noise": 0.45
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "ai": {
+          "noise": 0
+        }
+      }
+    }
+  }
+}

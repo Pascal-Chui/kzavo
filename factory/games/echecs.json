@@ -1,0 +1,221 @@
+{
+  "format": "kzavo-game/1",
+  "id": "echecs",
+  "version": 1,
+  "category": [
+    "strategie"
+  ],
+  "players": {
+    "min": 2,
+    "max": 2
+  },
+  "modes": [
+    "solo",
+    "local"
+  ],
+  "components": [
+    {
+      "id": "turns",
+      "type": "turns"
+    },
+    {
+      "id": "board",
+      "type": "board",
+      "options": {
+        "rows": 8,
+        "cols": 8,
+        "layout": [
+          "rnbqkbnr",
+          "pppppppp",
+          "........",
+          "........",
+          "........",
+          "........",
+          "PPPPPPPP",
+          "RNBQKBNR"
+        ],
+        "legend": {
+          "r": {
+            "owner": "p2",
+            "kind": "rook"
+          },
+          "R": {
+            "owner": "p1",
+            "kind": "rook"
+          },
+          "n": {
+            "owner": "p2",
+            "kind": "knight"
+          },
+          "N": {
+            "owner": "p1",
+            "kind": "knight"
+          },
+          "b": {
+            "owner": "p2",
+            "kind": "bishop"
+          },
+          "B": {
+            "owner": "p1",
+            "kind": "bishop"
+          },
+          "q": {
+            "owner": "p2",
+            "kind": "queen"
+          },
+          "Q": {
+            "owner": "p1",
+            "kind": "queen"
+          },
+          "k": {
+            "owner": "p2",
+            "kind": "king"
+          },
+          "K": {
+            "owner": "p1",
+            "kind": "king"
+          },
+          "p": {
+            "owner": "p2",
+            "kind": "pawn"
+          },
+          "P": {
+            "owner": "p1",
+            "kind": "pawn"
+          }
+        },
+        "pieces": {
+          "pawn": {
+            "value": 1,
+            "promote": {
+              "to": [
+                "queen",
+                "rook",
+                "bishop",
+                "knight"
+              ]
+            },
+            "moves": [
+              {
+                "dirs": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "mode": "move",
+                "firstRange": 2
+              },
+              {
+                "dirs": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    -1
+                  ]
+                ],
+                "mode": "capture"
+              }
+            ]
+          },
+          "knight": {
+            "value": 3,
+            "moves": [
+              {
+                "dirs": "knight"
+              }
+            ]
+          },
+          "bishop": {
+            "value": 3.2,
+            "moves": [
+              {
+                "dirs": "diagonal",
+                "range": 0
+              }
+            ]
+          },
+          "rook": {
+            "value": 5,
+            "moves": [
+              {
+                "dirs": "orthogonal",
+                "range": 0
+              }
+            ]
+          },
+          "queen": {
+            "value": 9,
+            "moves": [
+              {
+                "dirs": "all",
+                "range": 0
+              }
+            ]
+          },
+          "king": {
+            "value": 0,
+            "royal": true,
+            "moves": [
+              {
+                "dirs": "all"
+              }
+            ]
+          }
+        },
+        "royalCheck": true,
+        "castling": {
+          "king": "king",
+          "rook": "rook"
+        },
+        "enPassant": [
+          "pawn"
+        ],
+        "quietLimit": 100,
+        "resetQuiet": [
+          "pawn"
+        ],
+        "drawIfOnly": [
+          "king"
+        ]
+      }
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "board"
+          }
+        ]
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "rule",
+    "depth": 2
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "ai": {
+          "strategy": "rule",
+          "depth": 1,
+          "noise": 0.25
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "ai": {
+          "depth": 3
+        }
+      }
+    }
+  }
+}

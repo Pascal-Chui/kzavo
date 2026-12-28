@@ -1,0 +1,250 @@
+// Renderer DOM des plateaux de la vague 3 : pièces et déplacements, pierres, tas, trous,
+// flottes, traits, tuiles, gemmes, blocs. Même principe que dom.js : il ne lit que la vue et
+// les actions légales ; aucun texte n'est écrit ici (tout vient du traducteur).
+//
+// Sélection en deux temps (pièce puis case d'arrivée, ou deux tuiles) : gérée dans le DOM,
+// sans action du moteur, pour que l'IA et les sauvegardes ne voient que des coups complets.
+import { el } from "./dom.js";
+import { PIECE_GLYPHS, GEM_GLYPHS, TILE_GLYPHS, STONES, pieceName, heapsLine, sowingStores, fleetLine, tiltLine, matchLine, blocksLine, tilesLine, flankLine, surroundLine, dotsLine, boardLine } from "./boards-text.js";
+
+// Relie des cases cliquables : `moves` = [{ a, b, action }] (a : départ, b : arrivée).
+// Une seule pièce jouable : ses arrivées sont directement cliquables.
+export function twoStep(nodes, moves, onAct, { choices, tr, describe } = {}) {
+  let selected = null;
+  const sources = new Set(moves.map((m) => m.a));
+  const paint = () => {
+    for (const [key, node] of nodes) {
+      const isSource = sources.has(key);
+      const isTarget = selected !== null && moves.some((m) => m.a === selected && m.b === key);
+      node.disabled = !(isSource || isTarget);
+      node.classList.toggle("selected", key === selected);
+      node.classList.toggle("target", isTarget);
+      if (isSource) node.setAttribute("aria-pressed", String(key === selected));
+      else node.removeAttribute("aria-pressed");
+    }
+  };
+  if (sources.size === 1) selected = [...sources][0];
+  for (const [key, node] of nodes) {
+    node.onclick = () => {
+      if (selected !== null) {
+        const options = moves.filter((m) => m.a === selected && m.b === key);
+        if (options.length === 1) return onAct(options[0].action);
+        if (options.length > 1 && choices) {
+          choices.replaceChildren(...options.map((m) => el("button", { type: "button", className: "kz-choice", textContent: describe(m.action), onclick: () => onAct(m.action) })));
+          choices.hidden = false;
+          return undefined;
+        }
+      }
+      if (sources.has(key)) selected = selected === key && sources.size > 1 ? null : key;
+      if (choices) choices.hidden = true;
+      paint();
+      return undefined;
+    };
+  }
+  paint();
+}
+
+const cellGrid = (cols, ...classes) => {
+  const grid = el("div", { className: ["kz-grid", ...classes].join(" ") });
+  grid.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
+  grid.style.setProperty("--cols", cols);
+  return grid;
+};
+const ownerIndex = (view, id) => view.players.findIndex((p) => p.id === id);
+
+// Glissement du doigt sur un plateau : appelle onSwipe("up" | "down" | "left" | "right").
+function swipe(node, onSwipe) {
+  let start = null;
+  node.addEventListener("pointerdown", (e) => { start = [e.clientX, e.clientY]; });
+  node.addEventListener("pointerup", (e) => {
+    if (!start) return;
+    const dx = e.clientX - start[0], dy = e.clientY - start[1];
+    start = null;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 30) return;
+    onSwipe(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : dy > 0 ? "down" : "up");
+  });
+}
+const ARROWS = { up: "↑", down: "↓", left: "←", right: "→" };
+
+export function renderBoards(type, id, data, h) {
+  const { view, tr, legal, used, button, line, onAct, describe } = h;
+  const mine = (verb) => legal.filter((a) => a.type === `${id}.${verb}`);
+  const mark = (list) => { for (const a of list) used.add(a); return list; };
+
+  if (type === "board") {
+    const grid = cellGrid(data.cols, "kz-pieces");
+    const nodes = new Map();
+    data.cells.forEach((piece, i) => {
+      const row = Math.floor(i / data.cols), col = i % data.cols;
+      const floor = data.floor[i];
+      const owner = piece ? ownerIndex(view, piece.owner) : -1;
+      const shade = data.floor.some((f) => f) ? "" : (row + col) % 2 ? " dark" : " light";
+      const last = data.last && (data.last.from === i || data.last.to === i) ? " last" : "";
+      const check = piece && data.check.includes(piece.owner) && data.royal.includes(piece.kind) ? " check" : "";
+      const spoken = [tr.t("ui.cell", { row: row + 1, col: col + 1 }), floor && tr.t(`board.floor.${floor}`), piece ? pieceName(tr, view, piece) : !floor && tr.t("ui.emptyCell")].filter(Boolean).join(" : ");
+      const node = el("button", { type: "button", className: `kz-cell piece-cell${shade}${floor ? ` floor-${floor}` : ""}${last}${check}`, dataset: { owner: String(owner), kind: piece?.kind ?? "" }, textContent: piece ? PIECE_GLYPHS[piece.kind] ?? "?" : "", ariaLabel: spoken });
+      grid.append(node);
+      nodes.set(i, node);
+    });
+    const moves = mark(mine("move")).map((action) => ({ a: action.payload.from, b: action.payload.to, action }));
+    const choices = el("div", { className: "kz-row kz-promote", hidden: true });
+    if (moves.length) twoStep(nodes, moves, onAct, { choices, tr, describe });
+    else for (const node of nodes.values()) node.disabled = true;
+    const block = el("section", { className: "kz-block" }, grid, choices);
+    // Une seule pièce qui bouge (pousse-caisses) : croix directionnelle en plus des cases.
+    const sources = new Set(moves.map((m) => m.a));
+    if (sources.size === 1 && moves.every((m) => m.action.payload.promote === undefined)) {
+      const from = [...sources][0];
+      const dir = (to) => (to === from - data.cols ? "up" : to === from + data.cols ? "down" : to === from - 1 ? "left" : to === from + 1 ? "right" : null);
+      const pad = el("div", { className: "kz-pad" }, ["up", "left", "right", "down"].map((d) => {
+        const m = moves.find((x) => dir(x.b) === d);
+        return button(ARROWS[d], m?.action, { className: `kz-arrow ${d}`, ariaLabel: tr.t(`dir.${d}`) });
+      }));
+      if (data.goal) block.append(pad);
+    }
+    block.append(line(boardLine(data, view, tr)));
+    return [block];
+  }
+
+  if (type === "rule.flank") return [line(flankLine(data, view, tr))];
+  if (type === "rule.surround") return [line(surroundLine(data, view, tr))];
+
+  if (type === "rule.heaps") {
+    const takes = mark(mine("take"));
+    const block = el("section", { className: "kz-block kz-heaps" });
+    data.heaps.forEach((size, heap) => {
+      // Toucher la k-ième allumette retire celle-ci et toutes celles qui la suivent.
+      const row = el("div", { className: "kz-heap", ariaLabel: tr.t("heaps.heap", { n: heap + 1, count: size }) });
+      for (let k = 0; k < size; k++) {
+        const action = takes.find((a) => a.payload.heap === heap && a.payload.count === size - k);
+        row.append(button("", action, { className: "kz-stick", ariaLabel: tr.t("heaps.take", { count: size - k, n: heap + 1 }) }));
+      }
+      if (!size) row.append(el("span", { className: "kz-note", textContent: tr.t("heaps.empty") }));
+      block.append(el("div", { className: "kz-heap-row" }, el("span", { className: "kz-heap-label", textContent: tr.number(heap + 1) }), row));
+    });
+    block.append(line(heapsLine(data, view, tr), "kz-note"));
+    return [block];
+  }
+
+  if (type === "rule.sowing") {
+    const sows = mark(mine("sow"));
+    const pit = (i) => button(String(data.board[i]), sows.find((a) => a.payload.pit === i), { className: `kz-pit${data.last?.end === i ? " last" : ""}`, ariaLabel: tr.t("sowing.pit", { n: (i % data.pits) + 1, count: data.board[i] }) });
+    const top = el("div", { className: "kz-pits top" }, Array.from({ length: data.pits }, (_, k) => pit(2 * data.pits - 1 - k)));
+    const bottom = el("div", { className: "kz-pits" }, Array.from({ length: data.pits }, (_, k) => pit(k)));
+    return [el("section", { className: "kz-block kz-sowing" }, line(sowingStores(data, view, tr, 1)), top, bottom, line(sowingStores(data, view, tr, 0)))];
+  }
+
+  if (type === "rule.fleet") {
+    const block = el("section", { className: "kz-block kz-fleet" });
+    const fires = mark(mine("fire"));
+    const size = data.size;
+    if (data.phase !== "place") {
+      const target = cellGrid(size, "kz-sea", "target");
+      for (let i = 0; i < size * size; i++) {
+        const shot = data.target.shots[i];
+        const sunk = data.target.sunk.includes(i);
+        const ship = data.target.ships?.some((s) => s.includes(i));
+        target.append(button(shot === "hit" ? "✸" : shot === "miss" ? "·" : "", fires.find((a) => a.payload.index === i), { className: `kz-cell sea${shot ? ` ${shot}` : ""}${sunk ? " sunk" : ""}${ship ? " ship" : ""}`, ariaLabel: `${tr.t("ui.cell", { row: Math.floor(i / size) + 1, col: (i % size) + 1 })} : ${tr.t(shot ? `fleet.${sunk ? "sunk" : shot}` : "fleet.unknown")}` }));
+      }
+      block.append(line(tr.t("fleet.targetTitle")), target);
+    }
+    const own = cellGrid(size, "kz-sea", "own");
+    const ships = new Set(data.own.ships.flat());
+    for (let i = 0; i < size * size; i++) {
+      const hit = data.own.hits[i];
+      own.append(el("span", { className: `kz-cell sea${ships.has(i) ? " ship" : ""}${hit ? ` ${hit}` : ""}`, textContent: hit === "hit" ? "✸" : hit === "miss" ? "·" : "", ariaLabel: `${tr.t("ui.cell", { row: Math.floor(i / size) + 1, col: (i % size) + 1 })} : ${tr.t(ships.has(i) ? (hit ? "fleet.shipHit" : "fleet.ship") : hit ? "fleet.miss" : "fleet.water")}` }));
+    }
+    block.append(line(tr.t("fleet.ownTitle")), own, line(fleetLine(data, view, tr), "kz-note"));
+    return [block];
+  }
+
+  if (type === "rule.dots") {
+    const { rows, cols } = data;
+    const draws = mark(mine("trace"));
+    const H = (rows + 1) * cols;
+    const grid = el("div", { className: "kz-dots" });
+    grid.style.gridTemplateColumns = Array.from({ length: 2 * cols + 1 }, (_, k) => (k % 2 ? "minmax(0, 1fr)" : "14px")).join(" ");
+    grid.style.setProperty("--cols", cols);
+    for (let y = 0; y <= 2 * rows; y++) {
+      for (let x = 0; x <= 2 * cols; x++) {
+        if (y % 2 === 0 && x % 2 === 0) { grid.append(el("span", { className: "kz-dot", ariaHidden: "true" })); continue; }
+        if (y % 2 === 1 && x % 2 === 1) {
+          const box = ((y - 1) / 2) * cols + (x - 1) / 2;
+          const owner = data.boxes[box];
+          grid.append(el("span", { className: "kz-box", dataset: { owner: String(owner ? ownerIndex(view, owner) : -1) }, textContent: owner ? String(ownerIndex(view, owner) + 1) : "", ariaLabel: owner ? tr.t("dots.box", { player: h.name(owner) }) : tr.t("ui.emptyCell") }));
+          continue;
+        }
+        const edge = y % 2 === 0 ? (y / 2) * cols + (x - 1) / 2 : H + ((y - 1) / 2) * (cols + 1) + x / 2;
+        const owner = data.edges[edge];
+        grid.append(button("", draws.find((a) => a.payload.edge === edge), { className: `kz-edge ${y % 2 === 0 ? "h" : "v"}${owner ? " on" : ""}${data.last?.edge === edge ? " last" : ""}`, dataset: { owner: String(owner ? ownerIndex(view, owner) : -1) }, ariaLabel: tr.t(y % 2 === 0 ? "dots.edgeH" : "dots.edgeV", { row: Math.floor(y / 2) + 1, col: Math.floor(x / 2) + 1 }) }));
+      }
+    }
+    return [el("section", { className: "kz-block" }, grid, line(dotsLine(data, view, tr), "kz-note"))];
+  }
+
+  if (type === "rule.tilt") {
+    const slides = mark(mine("slide"));
+    const grid = cellGrid(data.size, "kz-tilt");
+    data.cells.forEach((v, i) => grid.append(el("span", { className: "kz-cell tile", dataset: { v: String(v) }, textContent: v ? tr.number(v) : "", ariaLabel: v ? tr.number(v) : tr.t("ui.emptyCell") })));
+    swipe(grid, (dir) => { const a = slides.find((x) => x.payload.dir === dir); if (a) onAct(a); });
+    const pad = el("div", { className: "kz-pad" }, ["up", "left", "right", "down"].map((d) => button(ARROWS[d], slides.find((a) => a.payload.dir === d), { className: `kz-arrow ${d}`, ariaLabel: tr.t(`dir.${d}`) })));
+    return [el("section", { className: "kz-block" }, line(tiltLine(data, view, tr)), grid, pad)];
+  }
+
+  if (type === "rule.match") {
+    const grid = cellGrid(data.cols, "kz-gems");
+    const nodes = new Map();
+    data.cells.forEach((k, i) => {
+      const node = el("button", { type: "button", className: "kz-cell gem", dataset: { kind: String(k) }, textContent: GEM_GLYPHS[k], ariaLabel: `${tr.t("ui.cell", { row: Math.floor(i / data.cols) + 1, col: (i % data.cols) + 1 })} : ${tr.t(`gem.${k}`)}` });
+      grid.append(node);
+      nodes.set(i, node);
+    });
+    const swaps = mark(mine("swap"));
+    twoStep(nodes, swaps.flatMap((action) => [{ a: action.payload.a, b: action.payload.b, action }, { a: action.payload.b, b: action.payload.a, action }]), onAct);
+    return [el("section", { className: "kz-block" }, line(matchLine(data, view, tr)), grid)];
+  }
+
+  if (type === "rule.blocks") {
+    const n = data.size;
+    const places = mark(mine("place"));
+    const grid = cellGrid(n, "kz-blocks");
+    const nodes = new Map();
+    data.cells.forEach((v, i) => {
+      const node = el("button", { type: "button", className: `kz-cell block${v ? " filled" : ""}`, dataset: { shape: v ?? "" }, ariaLabel: `${tr.t("ui.cell", { row: Math.floor(i / n) + 1, col: (i % n) + 1 })} : ${tr.t(v ? "blocks.filled" : "ui.emptyCell")}` });
+      grid.append(node);
+      nodes.set(`c${i}`, node);
+    });
+    const tray = el("div", { className: "kz-tray" });
+    data.tray.forEach((shape, slot) => {
+      const node = el("button", { type: "button", className: "kz-shape", ariaLabel: shape ? tr.t("blocks.shape", { n: slot + 1, count: shape.cells.length }) : tr.t("blocks.used") });
+      if (shape) {
+        const h = Math.max(...shape.cells.map(([r]) => r)) + 1, w = Math.max(...shape.cells.map(([, c]) => c)) + 1;
+        const mini = el("span", { className: "kz-mini" });
+        mini.style.gridTemplateColumns = `repeat(${w}, 1fr)`;
+        for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) mini.append(el("span", { className: shape.cells.some(([y, x]) => y === r && x === c) ? "on" : "" }));
+        node.append(mini);
+      }
+      tray.append(node);
+      nodes.set(`s${slot}`, node);
+    });
+    twoStep(nodes, places.map((action) => ({ a: `s${action.payload.slot}`, b: `c${action.payload.row * n + action.payload.col}`, action })), onAct);
+    return [el("section", { className: "kz-block" }, line(blocksLine(data, view, tr)), grid, line(tr.t("blocks.help"), "kz-note"), tray)];
+  }
+
+  if (type === "rule.tile-pairs") {
+    const grid = cellGrid(data.cols, "kz-tiles");
+    const nodes = new Map();
+    data.tiles.forEach((t, i) => {
+      const node = el("button", { type: "button", className: `kz-cell tile-stack${t ? ` h${Math.min(t.height, 4)}` : " gone"}${t?.free ? " free" : ""}`, textContent: t ? TILE_GLYPHS[t.symbol % TILE_GLYPHS.length] : "", dataset: { symbol: t ? String(t.symbol) : "" }, ariaLabel: `${tr.t("ui.cell", { row: Math.floor(i / data.cols) + 1, col: (i % data.cols) + 1 })} : ${t ? tr.t(t.free ? "tiles.free" : "tiles.blocked", { symbol: TILE_GLYPHS[t.symbol % TILE_GLYPHS.length], height: t.height }) : tr.t("ui.emptyCell")}` });
+      if (t && t.height > 1) node.append(el("span", { className: "kz-height", ariaHidden: "true", textContent: String(t.height) }));
+      grid.append(node);
+      nodes.set(i, node);
+    });
+    const pairs = mark(mine("pair"));
+    twoStep(nodes, pairs.flatMap((action) => [{ a: action.payload.a, b: action.payload.b, action }, { a: action.payload.b, b: action.payload.a, action }]), onAct);
+    return [el("section", { className: "kz-block" }, line(tilesLine(data, view, tr)), grid)];
+  }
+  return null;
+}
+
+export { STONES };

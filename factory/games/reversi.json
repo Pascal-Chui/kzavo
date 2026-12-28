@@ -1,0 +1,100 @@
+{
+  "format": "kzavo-game/1",
+  "id": "reversi",
+  "version": 1,
+  "category": [
+    "strategie",
+    "reflexion"
+  ],
+  "players": {
+    "min": 2,
+    "max": 2
+  },
+  "modes": [
+    "solo",
+    "local"
+  ],
+  "components": [
+    {
+      "id": "turns",
+      "type": "turns"
+    },
+    {
+      "id": "board",
+      "type": "grid",
+      "options": {
+        "rows": 8,
+        "cols": 8,
+        "style": "stones",
+        "initial": [
+          {
+            "row": 3,
+            "col": 3,
+            "owner": "p2"
+          },
+          {
+            "row": 4,
+            "col": 4,
+            "owner": "p2"
+          },
+          {
+            "row": 3,
+            "col": 4,
+            "owner": "p1"
+          },
+          {
+            "row": 4,
+            "col": 3,
+            "owner": "p1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "score",
+      "type": "score"
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "flank"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "flank",
+      "type": "rule.flank",
+      "options": {
+        "grid": "board",
+        "score": "score"
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "minimax",
+    "depth": 2
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "ai": {
+          "strategy": "greedy"
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "ai": {
+          "depth": 3
+        }
+      }
+    }
+  }
+}

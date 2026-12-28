@@ -1,0 +1,103 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.rule.blocks",
+  "type": "rule.blocks",
+  "kind": "rule",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.blocks",
+  "docs": "docs/05-format-configuration.md",
+  "source": "rules/blocks.js",
+  "features": [
+    "board.grid",
+    "score",
+    "random.layout"
+  ],
+  "inputs": {
+    "events": [],
+    "modules": [
+      {
+        "option": "score",
+        "type": "score",
+        "required": false
+      }
+    ]
+  },
+  "outputs": {
+    "actions": [
+      "place"
+    ],
+    "events": [
+      "blocks.placed"
+    ],
+    "api": [
+      "finished",
+      "outcome"
+    ],
+    "policies": [
+      "ai.choose"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "size": {
+        "type": "integer",
+        "minimum": 5,
+        "maximum": 10
+      },
+      "tray": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5
+      },
+      "shapes": {
+        "enum": [
+          "easy",
+          "standard"
+        ]
+      },
+      "target": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000000
+      },
+      "score": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "type": "score",
+      "range": "^1.0.0",
+      "optional": true
+    }
+  ],
+  "tests": [
+    "tests/library.test.js",
+    "tests/vague3.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ],
+    "players": {
+      "min": 1,
+      "max": 1
+    }
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-28"
+}
