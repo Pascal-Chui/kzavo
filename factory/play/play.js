@@ -16,6 +16,9 @@ import { contentRefs } from "../factory/factory.js";
 import { summarizeResult } from "../factory/result.js";
 import { encodeQR, qrSvgPath } from "../net/qr.js";
 import { createHost, createClient, localTransport, supabaseTransport, makeRoomCode, normalizeCode, guestProfile, saveGuest, keepPending, takePending } from "../net/room.js";
+import { askConfirm, inProgress } from "../ui/confirm.js";
+import { fitBoard, stageHeight, watchResize } from "../ui/fit.js";
+import { renderField, summarize } from "../ui/settings-panel.js";
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -51,12 +54,14 @@ function applyStatic() {
     $("players").value = players || String(Math.max(info.players.min, Math.min(2, info.players.max)));
     syncThemes();
     buildExtraSettings();
+    updateSummary();
   } else {
     document.title = "KZAVO";
   }
   if (lastError) showLoadError(lastError);
   if (accountKey) $("account-text").textContent = tr.t(accountKey);
   if (room) renderRoom();
+  syncFullscreenLabel();
 }
 
 // Réglages « thème » et « tes propres mots » des jeux qui utilisent le générateur de mots.
@@ -78,54 +83,80 @@ function syncThemes() {
   $("theme").value = ids.includes(current) || Object.hasOwn(bank?.themes ?? {}, current) ? current : "";
 }
 
-// Réglages déclarés par une règle (settingsSpec) : thèmes à cocher, nombres (chrono, séries…).
-// Les valeurs choisies survivent au changement de langue (sauf les thèmes absents de la banque).
+// Réglages déclarés par une règle (settingsSpec) : thèmes à cocher, nombres (chrono, séries…),
+// équipes. Le panneau (ui/settings-panel.js) les dessine ; les valeurs choisies survivent au
+// changement de langue (sauf les thèmes absents de la banque).
 const extraValues = {};
 const ruleSettings = () => (info?.settings ?? []).filter((s) => builtinModules[s.type]?.settingsSpec);
-function buildExtraSettings() {
-  const box = $("extra-settings");
-  const list = ruleSettings();
-  box.hidden = list.length === 0;
-  if (!list.length) return;
+function extraFields() {
   const config = registry.get(info.id);
   const fields = [];
-  for (const setting of list) {
-    const spec = builtinModules[setting.type].settingsSpec;
+  for (const setting of ruleSettings()) {
+    const impl = builtinModules[setting.type];
     const entry = [...config.components, ...(config.rules || [])].find((e) => e.id === setting.id);
-    const values = (extraValues[setting.id] ??= {});
     for (const option of setting.options) {
-      const s = spec[option];
+      const s = impl.settingsSpec[option];
       if (!s) continue;
-      if (s.kind === "number") {
-        const base = entry.options?.[option] ?? builtinModules[setting.type].defaults[option];
-        const input = el("input", { type: "number", min: String(s.min), max: String(s.max), step: String(s.step), value: String(values[option] ?? base), inputMode: "numeric" });
-        input.onchange = () => {
-          const n = Math.round(Number(input.value));
-          values[option] = Number.isFinite(n) ? Math.min(s.max, Math.max(s.min, n)) : base;
-          input.value = String(values[option]);
-          start();
-        };
-        fields.push(el("label", { className: "kz-number" }, el("span", { textContent: tr.t(`settings.${setting.type}.${option}`) }), input));
-      } else if (s.kind === "themes") {
+      const key = `${setting.id}.${option}`;
+      const label = tr.t(`settings.${setting.type}.${option}`);
+      const base = entry.options?.[option] ?? impl.defaults[option];
+      if (s.kind === "number") fields.push({ key, setting, option, kind: "number", label, base, min: s.min, max: s.max, step: s.step });
+      else if (s.kind === "themes") {
         const ref = contentRefs({ components: [{ ...entry, options: { [s.bank]: entry.options?.[s.bank] } }] }, tr.lang, manifest.content)[0];
-        const themes = Object.keys(registry.content[ref]?.themes ?? {});
-        const chosen = new Set((values[option] ?? []).filter((t) => themes.includes(t)));
-        const group = el("fieldset", { className: "kz-themes" }, el("legend", { textContent: tr.t(`settings.${setting.type}.${option}`) }));
-        for (const theme of themes) {
-          const box = el("input", { type: "checkbox", value: theme, checked: chosen.has(theme) });
-          box.onchange = () => {
-            if (box.checked) chosen.add(theme); else chosen.delete(theme);
-            values[option] = [...chosen];
-            start();
-          };
-          group.append(el("label", { className: "kz-check" }, box, el("span", { textContent: tr.t(`theme.${theme}`) })));
-        }
-        group.append(el("small", { textContent: tr.t("play.themesHint") }));
-        fields.push(group);
+        const themes = Object.keys(registry.content[ref]?.themes ?? {}).map((value) => ({ value, label: tr.t(`theme.${value}`) }));
+        fields.push({ key, setting, option, kind: "themes", label, themes });
       }
     }
   }
-  box.replaceChildren(...fields);
+  return fields;
+}
+function buildExtraSettings() {
+  const box = $("extra-settings");
+  const fields = extraFields();
+  box.hidden = fields.length === 0;
+  box.replaceChildren(...fields.map((field) => renderField(field, extraValues, { el, tr, onChange: settingsChanged })).filter(Boolean));
+}
+
+// Résumé des réglages en cours, visible même panneau replié (téléphone, partie en cours).
+function updateSummary() {
+  if (!info) return;
+  const parts = [];
+  const label = (id) => $(id).selectedOptions?.[0]?.textContent ?? "";
+  if (!$("mode-field").hidden) parts.push(label("mode"));
+  if (!$("players-field").hidden) parts.push(tr.t("play.summaryItem", { label: tr.t("ui.players"), value: label("players") }));
+  if (!$("difficulty-field").hidden && $("difficulty").value) parts.push(label("difficulty"));
+  if (!$("theme-field").hidden && $("theme").value) parts.push(label("theme"));
+  parts.push(...summarize(extraFields(), extraValues, tr));
+  $("settings-summary").textContent = parts.join(" · ");
+}
+
+// Un réglage a changé. Tant que la partie n'a pas commencé, elle est relancée aussitôt avec
+// les nouveaux réglages ; sinon, ils attendent « Lancer la partie » (rien n'est perdu par erreur).
+function settingsChanged() {
+  updateSummary();
+  if (room) return;
+  if (inProgress(game)) { $("settings-pending").hidden = false; return; }
+  start();
+}
+
+// Recommencer ou quitter une partie en cours : on demande confirmation.
+let leaving = false;
+function confirmLoss(kind) {
+  if (room || !inProgress(game)) return Promise.resolve(true);
+  return askConfirm($("confirm"), { text: tr.t(`play.confirm.${kind}`), ok: tr.t(`play.confirm.${kind}Yes`), cancel: tr.t("play.confirm.cancel") });
+}
+const restart = () => confirmLoss("restart").then((ok) => { if (ok) start(); });
+function guardLink(link) {
+  link.addEventListener("click", (e) => {
+    if (room || !inProgress(game) || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    confirmLoss("quit").then((ok) => { if (ok) leave(link.href); });
+  });
+}
+function leave(href) {
+  leaving = true;
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  location.href = href;
 }
 
 // Réglages choisis par les joueurs, limités à ce que le jeu autorise (factory : settings).
@@ -139,7 +170,11 @@ function overrides() {
     if (Object.keys(words).length) out[setting.id] = words;
   }
   for (const s of ruleSettings()) {
-    const values = Object.fromEntries(Object.entries(extraValues[s.id] ?? {}).filter(([k, v]) => s.options.includes(k) && !(Array.isArray(v) && !v.length)));
+    const values = {};
+    for (const option of s.options) {
+      const v = extraValues[`${s.id}.${option}`];
+      if (v !== undefined && !(Array.isArray(v) && !v.length)) values[option] = v;
+    }
     if (Object.keys(values).length) out[s.id] = values;
   }
   return out;
@@ -199,6 +234,8 @@ async function boot() {
   if (code) { joinRoom(code); return; }
   // Un jeu sans mode solo se joue d'abord à plusieurs sur le même appareil.
   $("mode").value = info.modes.includes("solo") ? "ai" : "local";
+  $("mode-field").hidden = !info.modes.includes("solo");
+  $("players-field").hidden = info.players.min === info.players.max;
   $("difficulty-field").hidden = info.difficulties.length === 0;
   $("settings").hidden = false;
   $("game-area").hidden = false;
@@ -206,8 +243,14 @@ async function boot() {
   $("room-create").onclick = hostRoom;
   $("room-join").onclick = () => { const c = normalizeCode($("room-code").value); if (c) location.search = `?game=${encodeURIComponent(gameId)}&room=${c}&lang=${tr.lang}`; };
   applyStatic();
-  $("start").onclick = start;
-  ["mode", "players", "difficulty", "theme", "custom"].forEach((id) => { $(id).onchange = start; });
+  $("start").onclick = restart;
+  $("apply").onclick = () => confirmLoss("restart").then((ok) => { if (ok) start(); });
+  ["mode", "players", "difficulty", "theme", "custom"].forEach((id) => { $(id).onchange = settingsChanged; });
+  $("quit").onclick = () => confirmLoss("quit").then((ok) => { if (ok) leave($("back-link").href); });
+  guardLink($("back-link"));
+  guardLink($("home-link"));
+  addEventListener("beforeunload", (e) => { if (!leaving && !room && inProgress(game)) e.preventDefault(); });
+  watchResize(fit);
   start();
 }
 
@@ -253,6 +296,8 @@ function start() {
   humans = new Set($("mode").value === "local" ? game.players : ["p1"]);
   recorded = false;
   $("account-note").hidden = true;
+  $("settings-pending").hidden = true;
+  updateSummary();
   game.subscribe(() => render());
   startClock();
   render();
@@ -336,6 +381,8 @@ function render() {
   $("status").textContent = sharedTurn ? tr.t("status.turn", { player: nameOf(game.view(me), me, tr) }) : status;
   $("status").classList.toggle("ended", game.status !== "playing");
   $("board").replaceChildren(...nodes);
+  fit();
+  closeSettingsOnPhone();
   const text = timerText(view);
   const line = $("board").querySelector(".kz-timer");
   if (text && line && !line.querySelector("[data-until]")) line.textContent = text;
@@ -343,14 +390,47 @@ function render() {
   scheduleAi();
 }
 
-// ── Plein écran (Passe-mots, jeux de vitesse…) ──
+// ── Ajustement à l'écran et plein écran (tous les jeux) ──
+const immersive = () => $("game-area").classList.contains("kz-immersive");
+function fit() {
+  const board = $("board");
+  if ($("game-area").hidden) return;
+  fitBoard(board, stageHeight(board, { immersive: immersive() }), { shrinkAll: immersive() });
+}
+// Sur téléphone, le panneau se replie dès que la partie commence (le résumé reste visible).
+const narrow = () => globalThis.matchMedia?.("(max-width: 959px)").matches;
+let folded = null;
+function closeSettingsOnPhone() {
+  if (!narrow() || !inProgress(game) || folded === game) return;
+  folded = game;
+  $("settings").open = false;
+}
+
+// Plein écran : l'API du navigateur quand elle existe, sinon un mode « immersif » qui couvre
+// la fenêtre (iPhone). Dans les deux cas, la page ne défile plus : tout tient à l'écran.
+function setImmersive(on) {
+  $("game-area").classList.toggle("kz-immersive", on);
+  document.body.classList.toggle("kz-is-immersive", on);
+  syncFullscreenLabel();
+  fit();
+}
+function syncFullscreenLabel() {
+  $("fullscreen-label").textContent = tr.t(immersive() ? "play.fullscreenExit" : "play.fullscreen");
+  $("fullscreen").setAttribute("aria-pressed", String(immersive()));
+}
 function setupFullscreen() {
   const area = $("game-area");
   const button = $("fullscreen");
-  if (!area.requestFullscreen) return;
   button.hidden = false;
-  button.onclick = () => (document.fullscreenElement ? document.exitFullscreen() : area.requestFullscreen()).catch(() => {});
-  document.addEventListener("fullscreenchange", () => area.classList.toggle("kz-immersive", document.fullscreenElement === area));
+  button.onclick = () => {
+    if (!area.requestFullscreen) { setImmersive(!immersive()); return; }
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else area.requestFullscreen().catch(() => setImmersive(true));
+  };
+  document.addEventListener("fullscreenchange", () => setImmersive(document.fullscreenElement === area));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && immersive() && !document.fullscreenElement && !$("confirm").open) setImmersive(false);
+  });
 }
 
 // ── Salle : hôte ──

@@ -229,6 +229,54 @@ export const manifests = [
  },
  {
   "format": "kzavo-component/1",
+  "id": "kzavo.confirm",
+  "type": "@confirm",
+  "kind": "capability",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.confirm",
+  "docs": "docs/18-ecran-et-mot-de-passe.md",
+  "source": "ui/confirm.js",
+  "features": [
+   "save"
+  ],
+  "inputs": {
+   "events": [],
+   "modules": []
+  },
+  "outputs": {
+   "actions": [],
+   "events": [],
+   "api": [
+    "askConfirm",
+    "inProgress"
+   ]
+  },
+  "params": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {}
+  },
+  "dependencies": [],
+  "tests": [
+   "tests/library.test.js",
+   "tests/ecran.test.js"
+  ],
+  "compatibility": {
+   "engine": "kzavo-engine/1",
+   "format": "kzavo-game/1",
+   "runtimes": [
+    "browser"
+   ]
+  },
+  "license": {
+   "spdx": "LicenseRef-KZAVO",
+   "origin": "original"
+  },
+  "since": "2026-12-28"
+ },
+ {
+  "format": "kzavo-component/1",
   "id": "kzavo.difficulty",
   "type": "@difficulty",
   "kind": "capability",
@@ -486,6 +534,111 @@ export const manifests = [
    "origin": "original"
   },
   "since": "2026-12-26"
+ },
+ {
+  "format": "kzavo-component/1",
+  "id": "kzavo.settings-panel",
+  "type": "@settings-panel",
+  "kind": "capability",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.settings-panel",
+  "docs": "docs/18-ecran-et-mot-de-passe.md",
+  "source": "ui/settings-panel.js",
+  "features": [
+   "players",
+   "teams",
+   "difficulty",
+   "words",
+   "timer"
+  ],
+  "inputs": {
+   "events": [],
+   "modules": []
+  },
+  "outputs": {
+   "actions": [],
+   "events": [],
+   "api": [
+    "renderField",
+    "summarize",
+    "numberValue",
+    "teamsValue"
+   ]
+  },
+  "params": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {}
+  },
+  "dependencies": [],
+  "tests": [
+   "tests/library.test.js",
+   "tests/ecran.test.js"
+  ],
+  "compatibility": {
+   "engine": "kzavo-engine/1",
+   "format": "kzavo-game/1",
+   "runtimes": [
+    "browser"
+   ]
+  },
+  "license": {
+   "spdx": "LicenseRef-KZAVO",
+   "origin": "original"
+  },
+  "since": "2026-12-28"
+ },
+ {
+  "format": "kzavo-component/1",
+  "id": "kzavo.stage-fit",
+  "type": "@stage-fit",
+  "kind": "capability",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.stage-fit",
+  "docs": "docs/18-ecran-et-mot-de-passe.md",
+  "source": "ui/fit.js",
+  "features": [
+   "realtime"
+  ],
+  "inputs": {
+   "events": [],
+   "modules": []
+  },
+  "outputs": {
+   "actions": [],
+   "events": [],
+   "api": [
+    "fitBoard",
+    "shrinkWidths",
+    "stageHeight",
+    "viewportHeight",
+    "watchResize"
+   ]
+  },
+  "params": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {}
+  },
+  "dependencies": [],
+  "tests": [
+   "tests/library.test.js",
+   "tests/ecran.test.js"
+  ],
+  "compatibility": {
+   "engine": "kzavo-engine/1",
+   "format": "kzavo-game/1",
+   "runtimes": [
+    "browser"
+   ]
+  },
+  "license": {
+   "spdx": "LicenseRef-KZAVO",
+   "origin": "original"
+  },
+  "since": "2026-12-28"
  },
  {
   "format": "kzavo-component/1",

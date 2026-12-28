@@ -1,0 +1,54 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.settings-panel",
+  "type": "@settings-panel",
+  "kind": "capability",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.settings-panel",
+  "docs": "docs/18-ecran-et-mot-de-passe.md",
+  "source": "ui/settings-panel.js",
+  "features": [
+    "players",
+    "teams",
+    "difficulty",
+    "words",
+    "timer"
+  ],
+  "inputs": {
+    "events": [],
+    "modules": []
+  },
+  "outputs": {
+    "actions": [],
+    "events": [],
+    "api": [
+      "renderField",
+      "summarize",
+      "numberValue",
+      "teamsValue"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  },
+  "dependencies": [],
+  "tests": [
+    "tests/library.test.js",
+    "tests/ecran.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser"
+    ]
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-28"
+}

@@ -88,7 +88,7 @@ test("une banque de mots par langue, avec les mêmes thèmes, tous nommés dans 
 });
 
 test("toute clé utilisée dans le code existe dans les catalogues", () => {
-  const sources = [...filesIn("engine"), ...filesIn("components"), ...filesIn("rules"), ...filesIn("renderer"), ...filesIn("playground"), ...filesIn("play"), "scripts/play.mjs", "scripts/build-site.mjs", "playground/index.html", "play/index.html", ...filesIn("studio"), "studio/index.html"];
+  const sources = [...filesIn("engine"), ...filesIn("components"), ...filesIn("rules"), ...filesIn("renderer"), ...filesIn("playground"), ...filesIn("play"), "scripts/play.mjs", "scripts/build-site.mjs", "playground/index.html", "play/index.html", ...filesIn("studio"), "studio/index.html", ...filesIn("ui")];
   const keys = new Set();
   for (const file of sources) {
     const text = read(file);
@@ -104,7 +104,7 @@ test("toute clé utilisée dans le code existe dans les catalogues", () => {
 });
 
 test("aucun texte d'interface codé en dur dans le moteur, les composants, les règles et les renderers", () => {
-  const sources = [...filesIn("engine"), ...filesIn("components"), ...filesIn("rules"), ...filesIn("renderer"), ...filesIn("playground"), ...filesIn("play"), ...filesIn("studio"), ...filesIn("i18n"), "scripts/play.mjs", "scripts/build-site.mjs"];
+  const sources = [...filesIn("engine"), ...filesIn("components"), ...filesIn("rules"), ...filesIn("renderer"), ...filesIn("playground"), ...filesIn("play"), ...filesIn("studio"), ...filesIn("i18n"), ...filesIn("ui"), "scripts/play.mjs", "scripts/build-site.mjs"];
   // Exceptions : messages destinés aux développeurs (configuration invalide, erreurs internes),
   // reconnus par leur contexte ou par le commentaire « message développeur ».
   const developerOnly = /throw new Error|errors\.push|validateOptions|ConfigError|^\s*return \[/;

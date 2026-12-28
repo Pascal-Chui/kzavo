@@ -3,7 +3,6 @@
 .kz-head { justify-content: space-between; }
 .kz-back { margin-right: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 12px; border-radius: 11px; color: #dedde2; font-size: 14px; font-weight: 680; }
 .kz-lang select { min-height: 40px; padding: 6px 10px; background: #20222b; color: #f6f5f7; border: 1px solid #42444f; border-radius: 9px; font-size: 14px; font-weight: 700; }
-.kz-main { max-width: 760px; }
 .kz-main h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.05; font-weight: 950; letter-spacing: -.05em; margin: 8px 0 8px; }
 .kz-desc { color: var(--muted); line-height: 1.5; margin: 0 0 16px; }
 .kz-settings { background: #fff; border: 1px solid var(--line); border-radius: 15px; padding: 12px 16px; margin-bottom: 16px; }
@@ -272,16 +271,12 @@
 /* ── Vague 5 : temps réel, salles, plein écran ── */
 .kz-statusbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .kz-statusbar .kz-status { margin: 0 0 12px; }
-.kz-fullscreen { min-height: 40px; padding: 6px 12px; border: 1px solid var(--line); background: #fff; margin-bottom: 12px; }
-.kz-fullscreen::before { content: "⛶ "; }
-#game-area.kz-immersive { background: var(--paper); padding: 14px; overflow: auto; display: flex; flex-direction: column; }
-#game-area.kz-immersive .kz-board { flex: 1; align-content: center; }
 .kz-extra { display: grid; gap: 12px; grid-column: 1 / -1; }
 .kz-number input { min-height: 44px; }
 .kz-themes { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
 .kz-themes legend { font-size: 13px; font-weight: 700; color: var(--muted); padding: 0 4px; }
 .kz-check { display: inline-flex !important; grid-template-columns: none; align-items: center; gap: 6px; min-height: 36px; color: var(--ink) !important; }
-.kz-check input { min-height: 0; width: 20px; height: 20px; }
+.kz-check input { min-height: 0; width: 20px; height: 20px; flex: none; padding: 0; }
 /* Salles (un téléphone par joueur) */
 .kz-room-entry, .kz-room { background: #fff; border: 1px solid var(--line); border-radius: 15px; padding: 12px 16px; margin-bottom: 16px; }
 .kz-room-entry .kz-row { align-items: center; }
@@ -297,7 +292,7 @@
 .kz-rpads { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
 .kz-rpads.count-1 { grid-template-columns: 1fr; }
 .kz-board .kz-rpad { min-height: 120px; font-size: clamp(18px, 5vw, 26px); font-weight: 900; border-radius: 16px; border: 2px solid #1b1d26; background: #eeeae3; color: var(--ink); user-select: none; touch-action: manipulation; }
-.kz-rpads.count-1 .kz-rpad { min-height: 34vh; }
+.kz-rpads.count-1 .kz-rpad { min-height: max(120px, calc(var(--stage-h, 60vh) * .45)); }
 .kz-board .kz-rpad.wait { background: #c81d36; color: #fff; border-color: #8f1426; }
 .kz-board .kz-rpad.go { background: #1f8a4c; color: #fff; border-color: #14633a; }
 .kz-board .kz-rpad.decoy { background: #1654cc; color: #fff; border-color: #0f3c94; }
@@ -363,7 +358,7 @@
 .kz-symbol.size-0 { font-size: 26px; } .kz-symbol.size-1 { font-size: 34px; } .kz-symbol.size-2 { font-size: 44px; }
 .kz-spot-seats { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 /* Passe-mots : diapositives */
-.kz-slide { text-align: center; display: grid; gap: 12px; justify-items: center; min-height: 60vh; align-content: center; }
+.kz-slide { text-align: center; display: grid; gap: 12px; justify-items: center; min-height: max(320px, calc(var(--stage-h, 70vh) - 4px)); align-content: center; }
 .kz-slide h2 { font-size: clamp(28px, 8vw, 48px); font-weight: 950; letter-spacing: -.04em; margin: 0; }
 .kz-slide.ready { background: #ffd119; border-color: #c9a100; }
 .kz-slide.end { background: #f78c19; border-color: #b8640c; color: #1b1d26; }
@@ -383,10 +378,98 @@
 .kz-slide-summary li.found::before { content: "✓ "; color: #1f8a4c; }
 .kz-slide-summary li.passed::before { content: "→ "; color: #a86a00; }
 .kz-slide-summary li.timeout::before { content: "⏱ "; color: #c81d36; }
-#game-area.kz-immersive .kz-slide { min-height: calc(100dvh - 120px); }
 
 /* KZAVO — écrans de jeu sur téléphone : le mot domine, les actions sont de grandes cibles tactiles. */
 @media (max-width: 720px) {
   .kz-slide button { min-height: 56px; font-size: 18px; padding: 12px 20px; }
   .kz-slide-word { font-size: clamp(40px, 13vw, 84px); }
 }
+
+/* ── Disposition de l'écran (tous les jeux) ──
+   Ordinateur : panneau de réglages à gauche, zone de jeu à droite, qui prend toute la place.
+   Téléphone : panneau repliable au-dessus (son résumé reste visible), puis la zone de jeu.
+   Plein écran : la zone de jeu couvre l'écran, sans défilement ; les boutons de sortie sont
+   en haut, à l'écart de la zone où l'on touche pour jouer. */
+.kz-main.kz-layout { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px 26px; align-items: start; }
+.kz-panel { min-width: 0; }
+.kz-panel h1 { margin-top: 0; }
+.kz-stagecol { min-width: 0; display: grid; gap: 12px; }
+.kz-settings { padding: 0; overflow: hidden; }
+.kz-settings > summary { list-style: none; display: grid; gap: 2px; padding: 12px 16px; min-height: 52px; }
+.kz-settings > summary::-webkit-details-marker { display: none; }
+.kz-settings-title { display: flex; align-items: center; gap: 8px; }
+.kz-settings-title::before { content: "▸"; font-size: 13px; transition: transform .15s; }
+.kz-settings[open] .kz-settings-title::before { transform: rotate(90deg); }
+.kz-summary { font-size: 13px; font-weight: 650; color: var(--muted); line-height: 1.35; }
+.kz-settings[open] .kz-summary { display: none; }
+.kz-settings .kz-fields { padding: 0 16px; margin-top: 0; }
+.kz-pending { margin: 12px 16px 0; padding: 8px 10px; border-radius: 9px; background: #fff3cf; color: #5f3b00; font-size: 13px; font-weight: 700; }
+.kz-apply { margin: 12px 16px 16px; width: calc(100% - 32px); }
+.kz-fields input, .kz-fields textarea { width: 100%; }
+.kz-themes-all { display: flex; gap: 12px; width: 100%; }
+.kz-link { background: none; border: 0; padding: 4px 0; min-height: 32px; color: #147ab6; font-weight: 750; font-size: 13px; text-decoration: underline; }
+/* Barre d'état et outils (nouvelle partie, plein écran, quitter) */
+.kz-statusbar { flex-wrap: nowrap; align-items: flex-start; }
+.kz-statusbar .kz-status { margin: 0; padding-top: 8px; min-width: 0; }
+.kz-tools { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; flex-shrink: 0; }
+.kz-tool { min-height: 42px; padding: 6px 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 13px; }
+.kz-restart::before { content: "↻"; font-size: 16px; }
+.kz-fullscreen::before { content: "⛶"; font-size: 16px; }
+.kz-quit::before { content: "✕"; font-size: 15px; }
+.kz-quit { display: none; }
+.kz-new { display: none; }
+/* Plateaux agrandis : les grilles prennent toute la largeur, fit.js les réduit à la hauteur. */
+.kz-board.kz-fit .kz-grid:not(.own), .kz-board.kz-fit .kz-dots { max-width: 100%; }
+.kz-board.kz-fit .kz-grid { container-type: inline-size; --cell-ratio: .5; }
+.kz-board.kz-fit .kz-grid > .kz-cell { font-size: clamp(12px, calc(var(--cell-ratio) * 100cqi / var(--cols)), 72px); }
+.kz-board.kz-fit .kz-pieces { --cell-ratio: .72; }
+.kz-board.kz-fit .kz-sliding { --cell-ratio: .42; }
+.kz-board.kz-fit .kz-snake { --cell-ratio: 0; }
+.kz-board.kz-fit .kz-fill, .kz-board.kz-fit .kz-nonogram { --cell-ratio: .45; }
+.kz-board.kz-fit .kz-fill.kind-deduction > .kz-cell { font-size: 14px; }
+.kz-board .kz-spot-card { width: min(100%, max(260px, calc(var(--stage-h, 640px) * .42))); }
+.kz-board .kz-simon { max-width: min(100%, max(280px, calc(var(--stage-h, 640px) * .8))); }
+.kz-confirm { padding: 22px; width: min(440px, calc(100% - 26px)); }
+.kz-confirm p { font-size: 17px; font-weight: 750; line-height: 1.45; margin: 0 0 18px; }
+.kz-confirm-actions { justify-content: flex-end; }
+@media (min-width: 960px) {
+  .kz-main.kz-layout { grid-template-columns: 300px minmax(0, 1fr); }
+  .kz-panel { position: sticky; top: 92px; max-height: calc(100dvh - 104px); overflow: auto; padding-right: 4px; }
+  .kz-panel h1 { font-size: clamp(28px, 2.6vw, 40px); }
+  .kz-settings .kz-fields { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 1500px) { .kz-main.kz-layout { grid-template-columns: 340px minmax(0, 1fr); } }
+@media (max-width: 959px) {
+  .kz-desc { display: none; }
+  .kz-panel h1 { font-size: clamp(24px, 6vw, 34px); margin-bottom: 8px; }
+  .kz-settings { margin-bottom: 0; }
+}
+@media (max-width: 520px) {
+  .kz-tool > span { display: none; }
+  .kz-tool { min-width: 44px; padding: 6px 10px; }
+  .kz-tool::before { font-size: 18px; }
+}
+/* Plein écran (API du navigateur ou mode immersif) */
+html:has(body.kz-is-immersive), body.kz-is-immersive { overflow: hidden; }
+#game-area.kz-immersive { position: fixed; inset: 0; z-index: 60; height: 100vh; height: 100dvh; display: flex; flex-direction: column; gap: 10px; padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); background: var(--paper); overflow: hidden; overscroll-behavior: none; }
+#game-area.kz-immersive .kz-quit { display: inline-flex; }
+#game-area.kz-immersive > * { flex: none; }
+#game-area.kz-immersive .kz-board { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; align-content: center; }
+#game-area.kz-immersive .kz-account { margin: 0; }
+#game-area:fullscreen { width: 100%; height: 100%; }
+/* Clavier de lettres : les touches se partagent la largeur (jamais de chevauchement). */
+.kz-board .kz-keys .kz-key { min-width: 0; }
+/* Écran peu haut (téléphone couché) : outils réduits à leur icône, état sur une ligne. */
+@media (max-height: 500px) {
+  .kz-tool > span { display: none; }
+  .kz-tool { min-width: 44px; min-height: 40px; padding: 4px 10px; }
+  .kz-tool::before { font-size: 18px; }
+  #game-area.kz-immersive { gap: 6px; padding-top: max(6px, env(safe-area-inset-top)); padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+  #game-area.kz-immersive .kz-status { font-size: 15px; padding-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+/* Diapositives (Mot de passe…) : la diapo remplit exactement la hauteur disponible, avec les
+   lignes d'information éventuelles au-dessus. */
+.kz-board.kz-fit:has(.kz-slide) { display: flex; flex-direction: column; height: var(--stage-h, auto); }
+.kz-board.kz-fit:has(.kz-slide) > * { flex: none; }
+.kz-board.kz-fit:has(.kz-slide) > .kz-slide { flex: 1 1 auto; min-height: 0; }
+#game-area.kz-immersive .kz-board:has(.kz-slide) { height: auto; }
