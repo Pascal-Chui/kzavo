@@ -9,9 +9,7 @@ const categories = [
  {id:"groupe",icon:"group",color:"linear-gradient(135deg,#ab3153,#7a1537)"},
  {id:"culture",icon:"stats",color:"linear-gradient(135deg,#146958,#093f3e)"},
  {id:"strategie",icon:"trophy",color:"linear-gradient(135deg,#254c86,#152c53)"},
- {id:"cartes",icon:"dice",color:"linear-gradient(135deg,#ac6808,#754700)"},
- {id:"mots",icon:"messages",color:"linear-gradient(135deg,#1d6f8f,#0f3f58)"},
- {id:"rapidite",icon:"history",color:"linear-gradient(135deg,#b3261e,#6e1010)"}
+ {id:"cartes",icon:"dice",color:"linear-gradient(135deg,#ac6808,#754700)"}
 ].map(category=>({...category,get name(){return t("category."+category.id);}}));
 // Les jeux de la Game Factory s'ajoutent via factory/site/catalog.js (si chargé).
 const games = (globalThis.KZAVO_FACTORY?.merge??(list=>list))([
@@ -22,7 +20,7 @@ const games = (globalThis.KZAVO_FACTORY?.merge??(list=>list))([
  {id:"devinettes",categories:["reflexion","groupe"],min:2,max:10,time:[5,20],crop:[1044,645,234,84],demo:"riddles"},
  {id:"drapeaux",categories:["culture","reflexion"],min:1,max:4,time:[5,15],crop:[1293,645,231,84],demo:"flags"},
  {id:"memoire",categories:["reflexion"],min:1,max:2,time:[5,10],icon:"layers"},
- {id:"duelmots",categories:["mots","groupe"],min:2,max:6,time:[5,10],icon:"group"},
+ {id:"duelmots",categories:["groupe","culture"],min:2,max:6,time:[5,10],icon:"group"},
  {id:"cartes",categories:["cartes","strategie"],min:2,max:4,time:[10,20],icon:"dice"},
  {id:"enigmes",categories:["reflexion"],min:1,max:4,time:[3,10],icon:"create",demo:"riddles"},
  {id:"capitales",categories:["culture"],min:1,max:6,time:[5,15],icon:"stats",demo:"quiz"},
@@ -44,7 +42,7 @@ function readLocal(key,fallback){try {const value=JSON.parse(localStorage.getIte
 function writeLocal(key,value){try{localStorage.setItem("kzavo:"+key,JSON.stringify(value));return true;}catch{return false;}}
 let favorites=new Set(readLocal("favorites",[]).filter(id=>games.some(g=>g.id===id)));
 let ideas=readLocal("ideas",[]).filter(item=>item && typeof item.name==="string" && typeof item.description==="string");
-let category="all", query="", mode="all", duration="all", sort="name";
+let category="all", query="", mode="all", duration="all", sort="popular";
 let currentRoute="accueil", toastTimer, currentGame=null, quizSession=null;
 const categoryById=(id)=>categories.find(c=>c.id===id);
 const normal=(value)=>String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
@@ -87,35 +85,26 @@ function filtered(){
   const matchTime=duration==="all"||(duration==="short"&&g.time[1]<=10)||(duration==="medium"&&g.time[1]<=15)||(duration==="long"&&g.time[1]>15);
   return (category==="all"||g.categories.includes(category))&&match&&matchMode&&matchTime;
  });
- if(sort==="name")result.sort((a,b)=>I18n.compare(a.name,b.name));if(sort==="duration")result.sort((a,b)=>a.time[1]-b.time[1]||a.time[0]-b.time[0]||I18n.compare(a.name,b.name));
+ if(sort==="name")result.sort((a,b)=>I18n.compare(a.name,b.name));if(sort==="duration")result.sort((a,b)=>a.time[1]-b.time[1]||a.time[0]-b.time[0]);
  return result;
 }
 function renderCatalog(){const result=filtered();renderCards($("catalog-grid"),result);$("catalog-empty").hidden=result.length>0;$("result-count").textContent=I18n.translateCount("catalog.resultOne","catalog.resultMany",result.length);$("filter-chips").querySelectorAll("button").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.category===category)));}
 function renderFavorites(){const items=games.filter(g=>favorites.has(g.id));renderCards($("favorites-grid"),items);$("favorites-empty").hidden=items.length>0;}
-function resetFilters(){category="all";query="";mode="all";duration="all";sort="name";syncControls();renderCatalog();updateFilterHash();}
+function resetFilters(){category="all";query="";mode="all";duration="all";sort="popular";syncControls();renderCatalog();updateFilterHash();}
 function syncControls(){$("search-input").value=query;$("mode-filter").value=mode;$("duration-filter").value=duration;$("sort-filter").value=sort;}
 function notify(message){const toast=$("toast");toast.textContent=message;toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toast.hidden=true;},2800);}
-function updateFilterHash(){const p=new URLSearchParams();if(category!=="all")p.set("cat",category);if(query)p.set("q",query);if(mode!=="all")p.set("mode",mode);if(duration!=="all")p.set("duration",duration);if(sort!=="name")p.set("sort",sort);history.replaceState(null,"",`#jeux${p.size?"?"+p:""}`);}
-// Position de défilement gardée quand on quitte la page (ouvrir un jeu, recharger) :
-// au retour sur la même vue, on reprend là où on s'était arrêté, avec les mêmes filtres.
-const RETURN_KEY="kzavo:return";
-function rememberPosition(){try{sessionStorage.setItem(RETURN_KEY,JSON.stringify({route:currentRoute,hash:location.hash,y:Math.round(window.scrollY),at:Date.now()}));}catch{}}
-function takePosition(name){try{const saved=JSON.parse(sessionStorage.getItem(RETURN_KEY));sessionStorage.removeItem(RETURN_KEY);if(saved&&saved.route===name&&Date.now()-saved.at<3600000)return saved;}catch{}return null;}
+function updateFilterHash(){const p=new URLSearchParams();if(category!=="all")p.set("cat",category);if(query)p.set("q",query);if(mode!=="all")p.set("mode",mode);if(duration!=="all")p.set("duration",duration);if(sort!=="popular")p.set("sort",sort);history.replaceState(null,"",`#jeux${p.size?"?"+p:""}`);}
 function route(){
- let [name,params=""]=(location.hash.slice(1)||"accueil").split("?");
- const saved=takePosition(name);
- // Le lien « Retour au catalogue » ne porte pas les filtres : on reprend ceux du départ.
- if(saved&&!params&&saved.hash&&saved.hash!==location.hash){history.replaceState(null,"",saved.hash);params=(saved.hash.split("?")[1]||"");}
+ const [name,params=""]=(location.hash.slice(1)||"accueil").split("?");
  const views={accueil:"home-view",jeux:"catalog-view",favoris:"favorites-view",creer:"create-view",classement:"ranking-view",communaute:"community-view"};
  if(!Object.hasOwn(views,name)){location.hash="#accueil";return;}
  currentRoute=name;Object.entries(views).forEach(([key,id])=>{$(id).hidden=key!==name;});
  document.querySelectorAll("[data-route]").forEach(el=>{if(el.dataset.route===name)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current");});
- if(name==="jeux"){const p=new URLSearchParams(params);category=categoryById(p.get("cat"))?p.get("cat"):"all";query=p.get("q")||"";mode=["solo","duo","group"].includes(p.get("mode"))?p.get("mode"):"all";duration=["short","medium","long"].includes(p.get("duration"))?p.get("duration"):"all";sort=p.get("sort")==="duration"?"duration":"name";syncControls();renderCatalog();}
+ if(name==="jeux"){const p=new URLSearchParams(params);category=categoryById(p.get("cat"))?p.get("cat"):"all";query=p.get("q")||"";mode=["solo","duo","group"].includes(p.get("mode"))?p.get("mode"):"all";duration=["short","medium","long"].includes(p.get("duration"))?p.get("duration"):"all";sort=["name","duration"].includes(p.get("sort"))?p.get("sort"):"popular";syncControls();renderCatalog();}
  if(name==="favoris")renderFavorites();if(name==="creer")renderIdeas();
  $("main-nav").classList.remove("open");$("menu-toggle").setAttribute("aria-expanded","false");$("menu-toggle").setAttribute("aria-label",t("nav.openMenu"));
  document.title=`KZAVO — ${I18n.title(name)}`;
- if(saved&&saved.y>0){window.scrollTo({top:saved.y,behavior:"instant"});requestAnimationFrame(()=>window.scrollTo({top:saved.y,behavior:"instant"}));}
- else window.scrollTo({top:0,behavior:"instant"});
+ window.scrollTo({top:0,behavior:"instant"});
 }
 function toggleFavorite(id){
  const game=games.find(g=>g.id===id);if(!game)return;
@@ -129,7 +118,7 @@ function openGame(id){
  currentGame=game;quizSession=null;setArtwork($("dialog-art"),game);
  const body=$("dialog-body");body.innerHTML=`<h2 id="dialog-title">${esc(game.name)}</h2><div class="dialog-tags"><span>${esc(playerText(game))}</span><span>${esc(gameTime(game))}</span><span>${esc(categoryById(game.categories[0]).name)}</span></div><p>${esc(game.description)}</p>`;
  if(game.demo)body.insertAdjacentHTML("beforeend",`<p class="muted">${h("game.demo")}</p><button class="button primary" data-start="${game.demo}">${h("game.play")}</button>`);
- else if(game.factory)body.insertAdjacentHTML("beforeend",`<p class="muted">${h("factory.playable")}</p><a class="button primary" href="${esc(KZAVO_FACTORY.playUrl(game.factory,I18n.locale))}">${h("game.play")}</a>`);
+ else if(game.factory){const playHref=game.factory==="paires"?`./demo/paires.html?lang=${encodeURIComponent(I18n.locale)}`:KZAVO_FACTORY.playUrl(game.factory,I18n.locale);body.insertAdjacentHTML("beforeend",`<p class="muted">${h("factory.playable")}</p><a class="button primary" href="${esc(playHref)}">${h("game.play")}</a>`);}
  else if(game.external)body.insertAdjacentHTML("beforeend",`<p>${h("game.squareChess")}</p><a class="button primary" href="${game.external}" target="_blank" rel="noopener noreferrer">${h("game.squareLink")} ↗</a>`);
  else body.insertAdjacentHTML("beforeend",`<p class="muted">${h("game.planned")}</p>`);
  body.insertAdjacentHTML("beforeend",`<button class="button dark dialog-fav" data-favorite="${id}" aria-pressed="${favorites.has(id)}">${h(favorites.has(id)?"fav.remove":"fav.add")}</button>`);
@@ -179,9 +168,6 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("main-nav").class
 $("idea-form").addEventListener("submit",event=>{event.preventDefault();const idea={name:$("idea-name").value.trim(),category:$("idea-category").value,description:$("idea-description").value.trim()};if(!idea.name||!idea.description){notify(t("create.missing"));return;}ideas.unshift(idea);const saved=writeLocal("ideas",ideas);event.target.reset();renderIdeas();notify(t(saved?"create.saved":"create.unsaved"));});
 document.querySelector(".skip-link").addEventListener("click",e=>{e.preventDefault();$("main").focus();$("main").scrollIntoView({block:"start"});});
 window.addEventListener("hashchange",route);
-window.addEventListener("pagehide",rememberPosition);
-// Retour par le bouton du navigateur depuis le cache : la page est déjà à sa place.
-window.addEventListener("pageshow",e=>{if(e.persisted)try{sessionStorage.removeItem(RETURN_KEY);}catch{}});
 function applyLocale(){
  I18n.apply();
  $("language-code").textContent=I18n.locale.toUpperCase();

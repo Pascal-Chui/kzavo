@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paires — Démo — KZAVO</title>
+<link rel="stylesheet" href="../styles.css?v=font2">
+<style>
+.demo-wrap{max-width:880px;margin:0 auto;padding:26px 18px 60px}
+.demo-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.demo-pill{font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#14161c;color:#fff;border-radius:999px;padding:6px 12px}
+.demo-time{font-size:13px;color:var(--muted);font-weight:600}
+.demo-board-wrap{background:#fff;border:1px solid #e7e0d2;border-radius:20px;padding:22px;display:grid;place-items:center;box-shadow:0 10px 30px rgba(20,22,28,.05)}
+.demo-board{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;width:min(430px,86vw)}
+.demo-card{aspect-ratio:1;border-radius:16px;perspective:600px;background:none;border:0;padding:0}
+.demo-card .in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,.7,.3,1)}
+.demo-card.up .in{transform:rotateY(180deg)}
+.demo-face{position:absolute;inset:0;border-radius:16px;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.demo-face.back{background:repeating-linear-gradient(45deg,#171a26 0 7px,#1e2233 7px 14px);border:1px solid #262a3d}
+.demo-face.front{background:#fdf6e3;border:1.5px solid #2a2d3a;transform:rotateY(180deg);font-size:clamp(26px,7vw,40px);color:#171a26}
+.demo-card.done .demo-face.front{border-color:#e8a33c;box-shadow:0 0 0 2px #e8a33c inset}
+.demo-caption{min-height:30px;text-align:center;font-size:17px;font-weight:600;margin:18px 0 4px}
+.demo-score{text-align:center;color:var(--muted);font-size:14px;margin:2px 0 0}
+.demo-progress{height:8px;background:#efe9db;border-radius:99px;overflow:hidden;margin:18px auto 6px;max-width:430px}
+.demo-progress i{display:block;height:100%;width:0;background:#e8a33c;border-radius:99px}
+.demo-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="header-inner">
+   <a class="brand" href="../" aria-label="KZAVO, accueil"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>KZ<span class="brand-accent">A</span>VO<span class="brand-dot">.</span></span></a>
+   <nav class="main-nav" aria-label="Navigation principale"><a href="../">← Retour au catalogue</a></nav>
+ </div>
+</header>
+<main class="demo-wrap">
+  <h1 style="font-size:34px;margin:0 0 6px">Paires</h1>
+  <p style="color:var(--muted);margin:0 0 18px">Retourne deux cartes : si elles sont identiques, tu les gagnes et tu rejoues.</p>
+  <div class="demo-head"><span class="demo-pill">Démo</span><span class="demo-time" id="demo-time">30 s</span></div>
+  <div class="demo-board-wrap"><div class="demo-board" id="board"></div></div>
+  <p class="demo-caption" id="caption">Regarde : voici comment se joue une partie de Paires.</p>
+  <p class="demo-score" id="score">Paires trouvées : 0 / 8</p>
+  <div class="demo-progress"><i id="bar"></i></div>
+  <div class="demo-btns">
+    <a class="button dark" id="btn-skip" href="#">Passer la démo →</a>
+    <a class="button primary" id="btn-start" href="#" style="display:none">À toi de jouer</a>
+  </div>
+</main>
+<script>
+"use strict";
+const lang = new URLSearchParams(location.search).get("lang") || "fr";
+const playUrl = "../factory/play/?game=paires&lang=" + encodeURIComponent(lang);
+document.getElementById("btn-skip").href = playUrl;
+document.getElementById("btn-start").href = playUrl;
+// Plateau fixe de la démo : 0★ 1☀ 2☾ 3⚡ / 4☁ 5★ 6❄ 7☾ / 8♥ 9☁ 10⚡ 11♣ / 12❄ 13♥ 14♣ 15☀
+const DECK = ["★","☀","☾","⚡","☁","★","❄","☾","♥","☁","⚡","♣","❄","♥","♣","☀"];
+const board = document.getElementById("board");
+const cards = DECK.map((sym) => {
+  const b = document.createElement("div");
+  b.className = "demo-card";
+  b.innerHTML = `<span class="in"><span class="demo-face back"></span><span class="demo-face front">${sym}</span></span>`;
+  board.appendChild(b);
+  return b;
+});
+const cap = document.getElementById("caption"), score = document.getElementById("score"),
+      bar = document.getElementById("bar"), time = document.getElementById("demo-time");
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const flip = (i) => cards[i].classList.add("up");
+const unflip = (i) => cards[i].classList.remove("up");
+const done = (i) => cards[i].classList.add("done");
+const say = (t) => { cap.textContent = t; };
+let found = 0;
+const TOTAL = 30000, t0 = performance.now();
+requestAnimationFrame(() => { bar.style.transition = `width ${TOTAL}ms linear`; bar.style.width = "100%"; });
+const tick = setInterval(() => {
+  const left = Math.max(0, Math.ceil((TOTAL - (performance.now() - t0)) / 1000));
+  time.textContent = left + " s";
+  if (left <= 0) clearInterval(tick);
+}, 250);
+(async () => {
+  const steps = [
+    [600,  () => say("16 cartes face cachée. Retourne deux cartes…")],
+    [1500, () => flip(1)], [2300, () => flip(0)],
+    [3400, () => say("Soleil et étoile : raté ! Les cartes se retournent — retiens leur place.")],
+    [4600, () => { unflip(1); unflip(0); }],
+    [5600, () => say("On retourne l'étoile, et on cherche sa jumelle…")],
+    [6400, () => flip(0)], [7200, () => flip(5)],
+    [8300, () => { done(0); done(5); found++; score.textContent = `Paires trouvées : ${found} / 8`; say("Paire trouvée ! +1 point, et on rejoue."); }],
+    [10200, () => say("La lune avait été vue tout à l'heure, à droite…")],
+    [11000, () => flip(7)], [11800, () => flip(2)],
+    [12900, () => { done(7); done(2); found++; score.textContent = `Paires trouvées : ${found} / 8`; say("Deuxième paire ! La mémoire, c'est tout le jeu."); }],
+    [14800, () => say("Encore un essai : le nuage…")],
+    [15600, () => flip(4)], [16400, () => flip(8)],
+    [17500, () => say("Nuage et cœur : raté. Mais maintenant, on sait où est le nuage.")],
+    [18700, () => { unflip(4); unflip(8); }],
+    [19700, () => flip(9)], [20500, () => flip(4)],
+    [21600, () => { done(9); done(4); found++; score.textContent = `Paires trouvées : ${found} / 8`; say("Et voilà : le nuage retrouve sa paire. À toi de finir la partie !"); }],
+  ];
+  for (const [at, fn] of steps){
+    const wait = at - (performance.now() - t0);
+    if (wait > 0) await sleep(wait);
+    fn();
+  }
+  await sleep(2500);
+  clearInterval(tick);
+  time.textContent = "0 s";
+  say("Tu as compris le principe ? À toi de jouer !");
+  document.getElementById("btn-skip").style.display = "none";
+  document.getElementById("btn-start").style.display = "";
+})();
+</script>
+</body>
+</html>
