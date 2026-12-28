@@ -12,6 +12,7 @@ Un jeu « couvert » a toutes ses **briques** disponibles. Pour certains, il res
 | 2 — en grande partie fait (vague 2) | Générateur de mots, saisie, générateurs d'énigmes, 14 jeux de plus ([08-vague-2.md](08-vague-2.md)). Reste : dictionnaire complet (vague 9), sudoku et nonogramme (vague 4) | 40 / 100 | — |
 | Vague 3 — fait | Pièces et déplacements (`PC`, `MV`) : brique `board`, 10 règles, 13 jeux de plateau et de réflexion ([15-vague-3.md](15-vague-3.md)) | 51 / 100 | — |
 | Vague 4 — fait | Grilles logiques (`puzzle`), chemins, calculs, groupes de mots, paliers, frise : 11 jeux ([16-vague-4.md](16-vague-4.md)). 48 jeux jouables au total | 51 / 100 (briques déjà comptées) | — |
+| Vague 5 — fait | Temps réel (`RT`), réflexes, cartes rapides, Passe-mots en plein écran, salles avec QR code (base) : 11 jeux ([17-vague-5.md](17-vague-5.md)). 59 jeux jouables au total | 57 / 100 | — |
 | 3 | Temps réel, médias, pièces | 66 / 100 | 3 à 4 semaines |
 | 4 | Plateaux-parcours, combinaisons, manches | 83 / 100 | 3 à 4 semaines |
 | 5 | Enchères, plis, vote, rôles secrets, dessin | 100 / 100 | 4 à 6 semaines |
@@ -46,11 +47,21 @@ Règles à écrire en parallèle, par ordre de popularité : Mot mystère, Sudok
 | Vague | Briques | Jeux |
 |---|---|---|
 | 4 — fait | grilles logiques (`puzzle`), `flow`, `combine`, `groups`, `ladder`, `timeline` | Sudoku, Calcudoku, Nonogramme, Relier les couleurs, Énigmes logiques, Atteindre la cible, Faire 24, Groupes de mots, Vrai ou faux, Quiz à paliers, Frise |
-| 5 — prochaine | temps réel, réflexes ; protocole multi-téléphones préparé (sans serveur) | Serpent, Réflexes, Séquence, Course de frappe, Speed, Bataille corse, Attrape-totem, Symbole commun, Bataille, Quiz en direct |
-| 6 | plateau-parcours, dés avancés | Petits chevaux, Serpents et échelles, Backgammon, Quiz sur plateau, Propriétés, Conquête, Colons, Enquête, Pose de tuiles, Loto, Devine qui |
+| 5 — fait | temps réel, réflexes, salles multi-téléphones (base) | Serpent, Réflexes, Séquence, Course de frappe, Speed, Bataille corse, Attrape-totem, Symbole commun, Bataille, Quiz en direct, Passe-mots |
+| 6 — prochaine | plateau-parcours, dés avancés | Petits chevaux, Serpents et échelles, Backgammon, Quiz sur plateau, Propriétés, Conquête, Colons, Enquête, Pose de tuiles, Loto, Devine qui |
 | 7 | combinaisons, manches | Solitaire, Cellules libres, Araignée, Président, Rami, Pouilleux, Pêche, Menteur, Yams, Dix mille, Dés menteurs, Pierre-feuille-ciseaux, Vingt-et-un |
 | 8 | vote, rôles, dessin, cartes et drapeaux (provisoires) | Loup-garou, Célébrités, Indices en équipes, Tu préfères, Action ou vérité, Réponses drôles, Petit bac, Dessine et devine, Téléphone dessiné, Drapeaux, Carte |
 | 9 | plis, enchères, dictionnaire complet | Belote, Tarot, Dame de pique, Pique, Bridge, Poker, Mots sur plateau, Grille de lettres, Mots croisés, Blind test |
+
+## Demandes à venir
+
+| Demande | État |
+|---|---|
+| **Salles de groupe** : QR code, lien ou code ; jusqu'à 100 joueurs ; profil invité temporaire ; points gardés en connectant son compte Google | Base livrée en vague 5 (`net/room.js`, `net/qr.js`). Fonctionne entre onglets d'un même navigateur. Entre téléphones : activer `realtimeRooms` dans `config.js` (Supabase Realtime, offre gratuite), puis mesurer les quotas de messages |
+| **Téléphone sur le front** : incliner vers l'avant ou l'arrière, ou glisser à gauche ou à droite, pour valider ou passer | À faire. Il faut une brique « mouvement » : capteur d'orientation, avec permission sur iPhone, et repli sur le glissement du doigt. Passe-mots et Devine qui en profiteront |
+| **Plein écran** | Livré en vague 5 (bouton sur la page de jeu) |
+| **Passe-mots** (thèmes, chrono réglable et visible, diapositives par équipe) | Livré en vague 5 |
+| **Drapeaux et visuels** | Provisoires (vague 8) ; les visuels définitifs seront fournis par l'utilisateur |
 
 ## Chantiers transversaux
 

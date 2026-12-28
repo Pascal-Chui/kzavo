@@ -5,6 +5,7 @@ import { createTranslator } from "../i18n/translator.js";
 import { locales } from "../locales/index.js";
 import { textRenderers, describeBoardAction, STONES } from "./boards-text.js";
 import { puzzleTextRenderers, describePuzzleAction } from "./puzzles-text.js";
+import { realtimeTextRenderers, describeRealtimeAction } from "./realtime-text.js";
 
 const SUIT_SYMBOLS = { S: "♠", H: "♥", D: "♦", C: "♣" };
 const MARKS = ["X", "O", "△", "□", "◇", "☆"];
@@ -49,7 +50,7 @@ export const suitText = (tr, suit) => `${SUIT_SYMBOLS[suit]} ${tr.t(`suit.${suit
 // Nom affiché : nom fourni par l'hôte, sinon « Joueur n » traduit ; équipe : team.<id>.
 export function nameOf(view, id, tr) {
   const index = view.players.findIndex((p) => p.id === id);
-  if (index >= 0) return view.players[index].name || tr.t("player.default", { n: index + 1 });
+  if (index >= 0) return view.players[index].name || (view.players[index].nameKey ? tr.t(view.players[index].nameKey) : tr.t("player.default", { n: index + 1 }));
   return tr.t(`team.${id}`);
 }
 
@@ -156,7 +157,7 @@ const renderers = {
   ].join("\n"),
 };
 
-Object.assign(renderers, textRenderers, puzzleTextRenderers);
+Object.assign(renderers, textRenderers, puzzleTextRenderers, realtimeTextRenderers);
 
 export function renderText(game, viewer, tr = translatorFor("fr")) {
   const view = game.view(viewer);
@@ -173,7 +174,7 @@ export function describeAction(game, action, tr = translatorFor("fr")) {
   const [module, verb] = action.type.split(".");
   const p = action.payload;
   const data = view.modules[module]?.data;
-  const special = describeBoardAction(view, action, tr) ?? describePuzzleAction(view, action, tr);
+  const special = describeBoardAction(view, action, tr) ?? describePuzzleAction(view, action, tr) ?? describeRealtimeAction(view, action, tr);
   if (special) return special;
   switch (verb) {
     case "place": return p.row === undefined ? tr.t("action.placeColumn", { col: p.col + 1 }) : tr.t("action.placeCell", { row: p.row + 1, col: p.col + 1 });

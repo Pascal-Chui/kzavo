@@ -30,7 +30,7 @@
 | `DI` | Dés | Livré (v1) | 11 |
 | `P` | Plateau-parcours (graphe de cases) | Prévu | 9 |
 | `PAT` | Détection d'alignements et de motifs | Livré (v1) | 9 |
-| `RT` | Temps réel et réflexes | Prévu | 9 |
+| `RT` | Temps réel et réflexes | Livré (v1) | 9 |
 | `MED` | Médias (images, sons) | Prévu | 9 |
 | `TE` | Équipes | Livré (v1) | 8 |
 | `BID` | Enchères et mises | Prévu | 7 |

@@ -1,0 +1,186 @@
+{
+ "themes": {
+  "home": {
+   "easy": [
+    "sofá",
+    "tenedor",
+    "almohada",
+    "nevera",
+    "lámpara",
+    "ventana",
+    "bañera",
+    "cama"
+   ],
+   "medium": [
+    "tostadora",
+    "escalera",
+    "cortina",
+    "aspiradora",
+    "persiana",
+    "chimenea"
+   ],
+   "hard": [
+    "lavavajillas",
+    "desván",
+    "enchufe",
+    "botijo"
+   ]
+  },
+  "food": {
+   "easy": [
+    "paella",
+    "tortilla",
+    "churros",
+    "naranja",
+    "helado",
+    "pan",
+    "queso",
+    "sopa"
+   ],
+   "medium": [
+    "gazpacho",
+    "croqueta",
+    "empanada",
+    "chorizo",
+    "turrón",
+    "tapas"
+   ],
+   "hard": [
+    "salmorejo",
+    "polvorón",
+    "fabada",
+    "horchata"
+   ]
+  },
+  "jobs": {
+   "easy": [
+    "profesor",
+    "médico",
+    "bombero",
+    "cartero",
+    "peluquero",
+    "piloto",
+    "cocinero",
+    "policía"
+   ],
+   "medium": [
+    "veterinario",
+    "arquitecto",
+    "fontanero",
+    "periodista",
+    "camarero",
+    "torero"
+   ],
+   "hard": [
+    "notario",
+    "farmacéutico",
+    "socorrista",
+    "albañil"
+   ]
+  },
+  "animals": {
+   "easy": [
+    "perro",
+    "gato",
+    "vaca",
+    "caballo",
+    "pato",
+    "conejo",
+    "león",
+    "mono"
+   ],
+   "medium": [
+    "erizo",
+    "búho",
+    "pulpo",
+    "pingüino",
+    "jirafa",
+    "toro"
+   ],
+   "hard": [
+    "ornitorrinco",
+    "camaleón",
+    "perezoso",
+    "lince"
+   ]
+  },
+  "sport": {
+   "easy": [
+    "fútbol",
+    "baloncesto",
+    "tenis",
+    "natación",
+    "ciclismo",
+    "balón",
+    "gol",
+    "carrera"
+   ],
+   "medium": [
+    "pádel",
+    "balonmano",
+    "portero",
+    "maratón",
+    "árbitro",
+    "esquí"
+   ],
+   "hard": [
+    "fuera de juego",
+    "triatlón",
+    "pelota vasca",
+    "jabalina"
+   ]
+  },
+  "transport": {
+   "easy": [
+    "coche",
+    "autobús",
+    "tren",
+    "avión",
+    "barco",
+    "moto",
+    "taxi",
+    "bicicleta"
+   ],
+   "medium": [
+    "metro",
+    "patinete",
+    "helicóptero",
+    "teleférico",
+    "tranvía",
+    "camión"
+   ],
+   "hard": [
+    "aerodeslizador",
+    "funicular",
+    "submarino",
+    "globo aerostático"
+   ]
+  },
+  "places": {
+   "easy": [
+    "playa",
+    "escuela",
+    "hospital",
+    "parque",
+    "zoo",
+    "biblioteca",
+    "mercado",
+    "montaña"
+   ],
+   "medium": [
+    "castillo",
+    "faro",
+    "estadio",
+    "museo",
+    "aeropuerto",
+    "plaza mayor"
+   ],
+   "hard": [
+    "ayuntamiento",
+    "observatorio",
+    "embajada",
+    "estanco"
+   ]
+  }
+ }
+}

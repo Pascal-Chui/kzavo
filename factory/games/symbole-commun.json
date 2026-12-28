@@ -1,0 +1,166 @@
+{
+  "format": "kzavo-game/1",
+  "id": "symbole-commun",
+  "version": 1,
+  "category": [
+    "rapidite",
+    "groupe"
+  ],
+  "players": {
+    "min": 2,
+    "max": 8
+  },
+  "modes": [
+    "solo",
+    "local"
+  ],
+  "components": [
+    {
+      "id": "realtime",
+      "type": "realtime",
+      "options": {
+        "tick": 50,
+        "reaction": [
+          2200,
+          4200
+        ],
+        "miss": 0.1
+      }
+    },
+    {
+      "id": "score",
+      "type": "score"
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "spot"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "spot",
+      "type": "rule.spot",
+      "options": {
+        "order": 7,
+        "cards": 30,
+        "symbols": [
+          "apple",
+          "banana",
+          "cherry",
+          "grapes",
+          "lemon",
+          "carrot",
+          "mushroom",
+          "cheese",
+          "cake",
+          "icecream",
+          "cat",
+          "dog",
+          "rabbit",
+          "fox",
+          "bear",
+          "panda",
+          "frog",
+          "owl",
+          "penguin",
+          "fish",
+          "whale",
+          "turtle",
+          "snail",
+          "butterfly",
+          "bee",
+          "ladybug",
+          "octopus",
+          "horse",
+          "unicorn",
+          "dragon",
+          "sun",
+          "moon",
+          "star",
+          "rainbow",
+          "snowman",
+          "fire",
+          "drop",
+          "tree",
+          "sunflower",
+          "leaf",
+          "cactus",
+          "house",
+          "car",
+          "bike",
+          "rocket",
+          "boat",
+          "helicopter",
+          "balloon",
+          "gift",
+          "bell",
+          "key",
+          "lock",
+          "clock",
+          "bulb",
+          "hammer",
+          "guitar",
+          "crown"
+        ]
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "rule"
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "components": {
+          "realtime": {
+            "options": {
+              "reaction": [
+                3000,
+                5500
+              ],
+              "miss": 0.2
+            }
+          }
+        },
+        "rules": {
+          "spot": {
+            "options": {
+              "order": 5,
+              "cards": 20
+            }
+          }
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "components": {
+          "realtime": {
+            "options": {
+              "reaction": [
+                1500,
+                2800
+              ],
+              "miss": 0.05
+            }
+          }
+        },
+        "rules": {
+          "spot": {
+            "options": {
+              "cards": 50
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.rule.snake",
+  "type": "rule.snake",
+  "kind": "rule",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.snake",
+  "docs": "docs/05-format-configuration.md",
+  "source": "rules/snake.js",
+  "features": [
+    "realtime",
+    "score",
+    "simultaneous",
+    "difficulty"
+  ],
+  "inputs": {
+    "events": [
+      "clock"
+    ],
+    "modules": []
+  },
+  "outputs": {
+    "actions": [
+      "turn"
+    ],
+    "events": [
+      "snake.died"
+    ],
+    "api": [
+      "finished",
+      "outcome"
+    ],
+    "policies": [
+      "ai.choose"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "size": {
+        "type": "integer",
+        "minimum": 8,
+        "maximum": 30
+      },
+      "speed": {
+        "type": "number",
+        "minimum": 40,
+        "maximum": 2000
+      },
+      "minSpeed": {
+        "type": "number",
+        "minimum": 40,
+        "maximum": 2000
+      },
+      "speedUp": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 500
+      },
+      "walls": {
+        "enum": [
+          "solid",
+          "wrap"
+        ]
+      },
+      "fruits": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10
+      },
+      "points": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000
+      },
+      "length": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 6
+      },
+      "score": {
+        "type": "string"
+      },
+      "realtime": {
+        "type": "string"
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "type": "realtime",
+      "range": "^1.0.0"
+    },
+    {
+      "type": "score",
+      "range": "^1.0.0",
+      "optional": true
+    }
+  ],
+  "tests": [
+    "tests/library.test.js",
+    "tests/vague5.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ],
+    "players": {
+      "min": 1,
+      "max": 4
+    }
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-28"
+}

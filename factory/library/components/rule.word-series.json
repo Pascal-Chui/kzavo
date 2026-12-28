@@ -1,0 +1,123 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.rule.word-series",
+  "type": "rule.word-series",
+  "kind": "rule",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.series",
+  "docs": "docs/05-format-configuration.md",
+  "source": "rules/word-series.js",
+  "features": [
+    "turns",
+    "teams",
+    "score",
+    "words",
+    "timer",
+    "difficulty"
+  ],
+  "inputs": {
+    "events": [
+      "clock",
+      "turn.start"
+    ],
+    "modules": []
+  },
+  "outputs": {
+    "actions": [
+      "found",
+      "next",
+      "pass",
+      "start"
+    ],
+    "events": [
+      "series.word"
+    ],
+    "api": [
+      "finished"
+    ],
+    "policies": []
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "bank": {
+        "type": [
+          "object",
+          "string"
+        ]
+      },
+      "themes": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "mix": {
+        "type": "array",
+        "items": {
+          "enum": [
+            "easy",
+            "medium",
+            "hard"
+          ]
+        },
+        "minItems": 1,
+        "maxItems": 10
+      },
+      "seconds": {
+        "type": "number",
+        "minimum": 5,
+        "maximum": 600
+      },
+      "series": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 20
+      },
+      "points": {
+        "type": "object"
+      },
+      "score": {
+        "type": "string"
+      },
+      "turns": {
+        "type": "string"
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "type": "turns",
+      "range": "^1.0.0"
+    },
+    {
+      "type": "score",
+      "range": "^1.0.0",
+      "optional": true
+    }
+  ],
+  "tests": [
+    "tests/library.test.js",
+    "tests/vague5.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ],
+    "players": {
+      "min": 2,
+      "max": 4
+    }
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-28"
+}

@@ -1,0 +1,92 @@
+{
+  "format": "kzavo-game/1",
+  "id": "passe-mots",
+  "version": 1,
+  "category": [
+    "groupe",
+    "mots"
+  ],
+  "players": {
+    "min": 2,
+    "max": 4
+  },
+  "modes": [
+    "local"
+  ],
+  "components": [
+    {
+      "id": "turns",
+      "type": "turns"
+    },
+    {
+      "id": "score",
+      "type": "score"
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "series"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "series",
+      "type": "rule.word-series",
+      "options": {
+        "bank": "$content:passe-mots-{lang}",
+        "seconds": 30,
+        "series": 2
+      },
+      "settings": [
+        "themes",
+        "seconds",
+        "series"
+      ]
+    }
+  ],
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "rules": {
+          "series": {
+            "options": {
+              "mix": [
+                "easy",
+                "easy",
+                "easy",
+                "medium",
+                "medium"
+              ],
+              "seconds": 45
+            }
+          }
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "rules": {
+          "series": {
+            "options": {
+              "mix": [
+                "medium",
+                "medium",
+                "hard",
+                "hard",
+                "hard"
+              ],
+              "seconds": 25
+            }
+          }
+        }
+      }
+    }
+  }
+}

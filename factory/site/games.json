@@ -48,6 +48,17 @@
     {"game": "groupes-mots", "categories": ["reflexion"], "time": [5, 10], "icon": "search"},
     {"game": "vrai-faux", "categories": ["culture", "groupe"], "time": [3, 6], "icon": "stats"},
     {"game": "quiz-paliers", "categories": ["culture"], "time": [5, 15], "icon": "trophy"},
-    {"game": "frise", "categories": ["culture", "groupe"], "time": [10, 20], "icon": "history"}
+    {"game": "frise", "categories": ["culture", "groupe"], "time": [10, 20], "icon": "history"},
+    {"game": "serpent", "categories": ["reflexion"], "time": [2, 10], "icon": "games"},
+    {"game": "reflexes", "categories": ["reflexion", "groupe"], "time": [1, 3], "icon": "stats"},
+    {"game": "sequence", "categories": ["reflexion", "groupe"], "time": [2, 10], "icon": "layers"},
+    {"game": "course-frappe", "categories": ["reflexion", "groupe"], "time": [1, 5], "icon": "create"},
+    {"game": "bataille", "categories": ["cartes"], "time": [3, 10], "icon": "layers"},
+    {"game": "bataille-corse", "categories": ["cartes", "groupe"], "time": [5, 15], "icon": "layers"},
+    {"game": "attrape-totem", "categories": ["cartes", "groupe"], "time": [5, 15], "icon": "group"},
+    {"game": "speed", "categories": ["cartes"], "time": [2, 5], "icon": "dice"},
+    {"game": "symbole-commun", "categories": ["groupe", "reflexion"], "time": [3, 8], "icon": "search"},
+    {"game": "quiz-direct", "categories": ["culture", "groupe"], "time": [5, 15], "icon": "multiplayer"},
+    {"game": "passe-mots", "categories": ["groupe", "societe"], "time": [10, 30], "icon": "messages"}
   ]
 }

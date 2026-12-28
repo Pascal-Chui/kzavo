@@ -1,0 +1,94 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.rule.slap",
+  "type": "rule.slap",
+  "kind": "rule",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.slap",
+  "docs": "docs/05-format-configuration.md",
+  "source": "rules/slap.js",
+  "features": [
+    "realtime",
+    "simultaneous",
+    "difficulty"
+  ],
+  "inputs": {
+    "events": [
+      "clock"
+    ],
+    "modules": []
+  },
+  "outputs": {
+    "actions": [
+      "flip",
+      "slap"
+    ],
+    "events": [
+      "slap.missed",
+      "slap.taken"
+    ],
+    "api": [
+      "finished",
+      "outcome"
+    ],
+    "policies": [
+      "ai.choose"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "penalty": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 5
+      },
+      "claimMs": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 5000
+      },
+      "sandwich": {
+        "type": "boolean"
+      },
+      "maxFlips": {
+        "type": "integer",
+        "minimum": 21,
+        "maximum": 5000
+      },
+      "realtime": {
+        "type": "string"
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "type": "realtime",
+      "range": "^1.0.0"
+    }
+  ],
+  "tests": [
+    "tests/library.test.js",
+    "tests/vague5.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ],
+    "players": {
+      "min": 2,
+      "max": 6
+    }
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-28"
+}

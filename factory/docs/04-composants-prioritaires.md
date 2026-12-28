@@ -36,7 +36,7 @@ Méthode : on part des composants présents partout (`V`, `RNG`, `SV`, `NET`). �
 
 ## Couverture de la bibliothèque v1
 
-Avec les composants livrés en v1, **51 jeux sur 100** ont tous leurs composants disponibles (règles spécifiques à écrire pour certains) :
+Avec les composants livrés en v1, **57 jeux sur 100** ont tous leurs composants disponibles (règles spécifiques à écrire pour certains) :
 
 - Sudoku
 - Démineur
@@ -67,6 +67,8 @@ Avec les composants livrés en v1, **51 jeux sur 100** ont tous leurs composants
 - Araignée (Spider)
 - Bataille
 - Huit américain
+- Speed (vitesse)
+- Bataille corse
 - Menteur (bluff)
 - Vrai ou faux
 - Capitales du monde
@@ -88,6 +90,10 @@ Avec les composants livrés en v1, **51 jeux sur 100** ont tous leurs composants
 - Action ou vérité
 - Devinettes et énigmes
 - Qui suis-je ?
+- Test de réflexes
+- Course de frappe
+- Serpent
+- Attrape le totem
 - Cochon (stop ou encore)
 
 ## Ordre conseillé après la v1
@@ -96,16 +102,15 @@ Même calcul, en partant des composants déjà livrés :
 
 | Étape | Composant | Jeux débloqués | Jeux couverts (cumul) |
 |:-:|---|:-:|:-:|
-| 1 | `P` Plateau-parcours (graphe de cases) | 9 | 60 |
-| 2 | `RT` Temps réel et réflexes | 6 | 66 |
-| 3 | `MED` Médias (images, sons) | 9 | 75 |
-| 4 | `MLD` Combinaisons (suites, brelans…) | 4 | 79 |
-| 5 | `R` Manches et phases | 4 | 83 |
-| 6 | `BID` Enchères et mises | 3 | 86 |
-| 7 | `TR` Plis | 5 | 91 |
-| 8 | `VO` Vote | 3 | 94 |
-| 9 | `RO` Rôles secrets | 4 | 98 |
-| 10 | `DR` Dessin libre | 2 | 100 |
+| 1 | `P` Plateau-parcours (graphe de cases) | 9 | 66 |
+| 2 | `MED` Médias (images, sons) | 9 | 75 |
+| 3 | `MLD` Combinaisons (suites, brelans…) | 4 | 79 |
+| 4 | `R` Manches et phases | 4 | 83 |
+| 5 | `BID` Enchères et mises | 3 | 86 |
+| 6 | `TR` Plis | 5 | 91 |
+| 7 | `VO` Vote | 3 | 94 |
+| 8 | `RO` Rôles secrets | 4 | 98 |
+| 9 | `DR` Dessin libre | 2 | 100 |
 
 ## Fréquence des composants
 

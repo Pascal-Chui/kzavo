@@ -1,0 +1,99 @@
+{
+  "format": "kzavo-game/1",
+  "id": "sequence",
+  "version": 1,
+  "category": [
+    "memoire",
+    "groupe"
+  ],
+  "players": {
+    "min": 1,
+    "max": 4
+  },
+  "modes": [
+    "solo",
+    "local"
+  ],
+  "components": [
+    {
+      "id": "turns",
+      "type": "turns"
+    },
+    {
+      "id": "realtime",
+      "type": "realtime",
+      "options": {
+        "tick": 50,
+        "reaction": [
+          350,
+          700
+        ],
+        "miss": 0
+      }
+    },
+    {
+      "id": "score",
+      "type": "score"
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "sequence"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "sequence",
+      "type": "rule.sequence",
+      "options": {
+        "pads": 4,
+        "show": 550
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "rule",
+    "span": 7
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "rules": {
+          "sequence": {
+            "options": {
+              "show": 700,
+              "gap": 250,
+              "lives": 2
+            }
+          }
+        },
+        "ai": {
+          "span": 5
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "rules": {
+          "sequence": {
+            "options": {
+              "pads": 5,
+              "show": 400,
+              "gap": 150
+            }
+          }
+        },
+        "ai": {
+          "span": 10
+        }
+      }
+    }
+  }
+}
