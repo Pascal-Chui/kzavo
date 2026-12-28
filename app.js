@@ -55,6 +55,14 @@ function gameCard(game){
  setArtwork(article.querySelector(".game-thumb"),game);hydrateIcons(article);return article;
 }
 function setArtwork(el,game){
+ el.replaceChildren();el.classList.remove("alternate","has-banner");el.style.removeProperty("--category");
+ const img=document.createElement("img");
+ img.className="game-banner";img.alt="";img.loading="lazy";img.decoding="async";
+ img.addEventListener("error",()=>{el.classList.remove("has-banner");legacyArtwork(el,game);},{once:true});
+ img.src=`./assets/cards/${game.id}.webp`;
+ el.classList.add("has-banner");el.appendChild(img);
+}
+function legacyArtwork(el,game){
  el.classList.toggle("alternate",!game.crop);el.replaceChildren();
  if(game.crop){sprite(el,game.crop);el.style.removeProperty("--category");}
  else{el.style.setProperty("--category",categoryById(game.categories[0]).color);el.innerHTML=iconMarkup(game.icon||"games","large");hydrateIcons(el);}
