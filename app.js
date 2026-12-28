@@ -97,8 +97,16 @@ function resetFilters(){category="all";query="";mode="all";duration="all";sort="
 function syncControls(){$("search-input").value=query;$("mode-filter").value=mode;$("duration-filter").value=duration;$("sort-filter").value=sort;}
 function notify(message){const toast=$("toast");toast.textContent=message;toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toast.hidden=true;},2800);}
 function updateFilterHash(){const p=new URLSearchParams();if(category!=="all")p.set("cat",category);if(query)p.set("q",query);if(mode!=="all")p.set("mode",mode);if(duration!=="all")p.set("duration",duration);if(sort!=="name")p.set("sort",sort);history.replaceState(null,"",`#jeux${p.size?"?"+p:""}`);}
+// Position de défilement gardée quand on quitte la page (ouvrir un jeu, recharger) :
+// au retour sur la même vue, on reprend là où on s'était arrêté, avec les mêmes filtres.
+const RETURN_KEY="kzavo:return";
+function rememberPosition(){try{sessionStorage.setItem(RETURN_KEY,JSON.stringify({route:currentRoute,hash:location.hash,y:Math.round(window.scrollY),at:Date.now()}));}catch{}}
+function takePosition(name){try{const saved=JSON.parse(sessionStorage.getItem(RETURN_KEY));sessionStorage.removeItem(RETURN_KEY);if(saved&&saved.route===name&&Date.now()-saved.at<3600000)return saved;}catch{}return null;}
 function route(){
- const [name,params=""]=(location.hash.slice(1)||"accueil").split("?");
+ let [name,params=""]=(location.hash.slice(1)||"accueil").split("?");
+ const saved=takePosition(name);
+ // Le lien « Retour au catalogue » ne porte pas les filtres : on reprend ceux du départ.
+ if(saved&&!params&&saved.hash&&saved.hash!==location.hash){history.replaceState(null,"",saved.hash);params=(saved.hash.split("?")[1]||"");}
  const views={accueil:"home-view",jeux:"catalog-view",favoris:"favorites-view",creer:"create-view",classement:"ranking-view",communaute:"community-view"};
  if(!Object.hasOwn(views,name)){location.hash="#accueil";return;}
  currentRoute=name;Object.entries(views).forEach(([key,id])=>{$(id).hidden=key!==name;});
@@ -107,7 +115,8 @@ function route(){
  if(name==="favoris")renderFavorites();if(name==="creer")renderIdeas();
  $("main-nav").classList.remove("open");$("menu-toggle").setAttribute("aria-expanded","false");$("menu-toggle").setAttribute("aria-label",t("nav.openMenu"));
  document.title=`KZAVO — ${I18n.title(name)}`;
- window.scrollTo({top:0,behavior:"instant"});
+ if(saved&&saved.y>0){window.scrollTo({top:saved.y,behavior:"instant"});requestAnimationFrame(()=>window.scrollTo({top:saved.y,behavior:"instant"}));}
+ else window.scrollTo({top:0,behavior:"instant"});
 }
 function toggleFavorite(id){
  const game=games.find(g=>g.id===id);if(!game)return;
@@ -171,6 +180,9 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("main-nav").class
 $("idea-form").addEventListener("submit",event=>{event.preventDefault();const idea={name:$("idea-name").value.trim(),category:$("idea-category").value,description:$("idea-description").value.trim()};if(!idea.name||!idea.description){notify(t("create.missing"));return;}ideas.unshift(idea);const saved=writeLocal("ideas",ideas);event.target.reset();renderIdeas();notify(t(saved?"create.saved":"create.unsaved"));});
 document.querySelector(".skip-link").addEventListener("click",e=>{e.preventDefault();$("main").focus();$("main").scrollIntoView({block:"start"});});
 window.addEventListener("hashchange",route);
+window.addEventListener("pagehide",rememberPosition);
+// Retour par le bouton du navigateur depuis le cache : la page est déjà à sa place.
+window.addEventListener("pageshow",e=>{if(e.persisted)try{sessionStorage.removeItem(RETURN_KEY);}catch{}});
 function applyLocale(){
  I18n.apply();
  $("language-code").textContent=I18n.locale.toUpperCase();
