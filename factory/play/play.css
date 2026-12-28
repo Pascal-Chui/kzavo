@@ -274,7 +274,17 @@
 .kz-extra { display: grid; gap: 12px; grid-column: 1 / -1; }
 .kz-number input { min-height: 44px; }
 .kz-themes { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
-.kz-themes legend { font-size: 13px; font-weight: 700; color: var(--muted); padding: 0 4px; }
+.kz-themes legend, .kz-teams legend { font-size: 13px; font-weight: 700; color: var(--muted); padding: 0 4px; }
+.kz-teams { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px 12px; display: grid; gap: 8px; min-width: 0; }
+.kz-team-counts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.kz-teams select { min-width: 0; width: 100%; }
+.kz-team { border-radius: 9px; background: #f6f3ef; padding: 2px 10px; }
+.kz-team > summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; gap: 8px; font-weight: 800; color: var(--ink); }
+.kz-team[open] { padding-bottom: 10px; }
+.kz-team label, .kz-team-players { display: grid; gap: 6px; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.kz-team input { min-height: 42px; width: 100%; }
+.kz-team-dot { width: 14px; height: 14px; border-radius: 50%; background: #1654cc; flex: none; }
+.team-1 .kz-team-dot { background: #c81d36; } .team-2 .kz-team-dot { background: #1f8a4c; } .team-3 .kz-team-dot { background: #a86a00; }
 .kz-check { display: inline-flex !important; grid-template-columns: none; align-items: center; gap: 6px; min-height: 36px; color: var(--ink) !important; }
 .kz-check input { min-height: 0; width: 20px; height: 20px; flex: none; padding: 0; }
 /* Salles (un téléphone par joueur) */
@@ -357,32 +367,55 @@
 .kz-board .kz-symbol { min-height: 0; padding: 2px; border: 0; background: none; line-height: 1; }
 .kz-symbol.size-0 { font-size: 26px; } .kz-symbol.size-1 { font-size: 34px; } .kz-symbol.size-2 { font-size: 44px; }
 .kz-spot-seats { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-/* Passe-mots : diapositives */
-.kz-slide { text-align: center; display: grid; gap: 12px; justify-items: center; min-height: max(320px, calc(var(--stage-h, 70vh) - 4px)); align-content: center; }
-.kz-slide h2 { font-size: clamp(28px, 8vw, 48px); font-weight: 950; letter-spacing: -.04em; margin: 0; }
-.kz-slide.ready { background: #ffd119; border-color: #c9a100; }
-.kz-slide.end { background: #f78c19; border-color: #b8640c; color: #1b1d26; }
-.kz-slide.word { color: #fff; }
-.kz-slide.word.blue { background: #1654cc; } .kz-slide.word.red { background: #c81d36; } .kz-slide.word.green { background: #1f8a4c; } .kz-slide.word.yellow { background: #a86a00; }
-.kz-slide .kz-note { color: inherit; opacity: .85; }
-.kz-slide-team { font-weight: 900; font-size: 22px; padding: 4px 14px; border-radius: 10px; color: #fff; margin: 0 !important; }
-.kz-slide-team.blue { background: #1654cc; } .kz-slide-team.red { background: #c81d36; } .kz-slide-team.green { background: #1f8a4c; } .kz-slide-team.yellow { background: #a86a00; }
-.kz-slide-head { font-weight: 800; opacity: .9; }
-.kz-slide-word { font-size: clamp(36px, 12vw, 84px); font-weight: 950; text-transform: uppercase; letter-spacing: .02em; line-height: 1.05; overflow-wrap: anywhere; margin: 0 !important; }
-.kz-slide-clock { margin: 0 !important; }
-.kz-slide-actions { justify-content: center; }
-.kz-board .kz-slide button.ok { background: #fff; color: #174e32; border-color: #fff; min-width: 140px; }
-.kz-board .kz-slide button.next { background: #1b1d26; color: #fff; }
-.kz-slide-summary { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; width: min(100%, 420px); }
-.kz-slide-summary li { padding: 8px 12px; border-radius: 10px; background: #fff; font-weight: 800; text-align: left; }
+/* Passe-mots : diapositives, comme un diaporama projeté.
+   Fort contraste, texte dimensionné d'après la hauteur disponible (--stage-h, voir ui/fit.js),
+   rien d'inutile à l'écran. Le mot n'existe dans la page qu'après « Prêts ! ». */
+.kz-slide { --u: calc(var(--stage-h, 640px) / 100); text-align: center; display: grid; gap: max(8px, calc(var(--u) * 2)); justify-items: center; align-content: center; min-height: max(320px, calc(var(--stage-h, 70vh) - 4px)); padding: max(14px, calc(var(--u) * 3)); border: 0; color: #fff; background: #10121b; overflow: hidden; }
+.kz-slide h2 { font-size: clamp(28px, max(5vw, calc(var(--u) * 8)), 140px); font-weight: 950; letter-spacing: -.04em; line-height: 1.02; margin: 0; overflow-wrap: anywhere; }
+.kz-slide p { margin: 0 !important; }
+.kz-slide .kz-note { color: inherit; opacity: .8; max-width: 60ch; font-size: clamp(14px, calc(var(--u) * 2.3), 24px); }
+.kz-slide-head { font-weight: 800; font-size: clamp(15px, calc(var(--u) * 3), 32px); opacity: .9; }
+.kz-slide-keys { font-size: clamp(12px, calc(var(--u) * 1.8), 18px) !important; opacity: .6 !important; color: inherit !important; }
+.kz-slide-scores { font-size: clamp(13px, calc(var(--u) * 2.2), 22px) !important; }
+/* Couleurs d'équipe : fond de la diapo « mot », titre de la diapo « prête ? » */
+.kz-slide.blue { --team: #1654cc; } .kz-slide.red { --team: #c81d36; } .kz-slide.green { --team: #1f8a4c; } .kz-slide.yellow { --team: #a86a00; }
+.kz-slide-team { color: #fff; margin: 0 !important; }
+h2.kz-slide-team { padding: .12em .45em; border-radius: .25em; background: var(--team, #1654cc); }
+p.kz-slide-team { font-weight: 900; font-size: clamp(18px, calc(var(--u) * 3.5), 40px); padding: .1em .6em; border-radius: 10px; }
+p.kz-slide-team.blue { background: #1654cc; } p.kz-slide-team.red { background: #c81d36; } p.kz-slide-team.green { background: #1f8a4c; } p.kz-slide-team.yellow { background: #a86a00; }
+.kz-slide-giver { font-size: clamp(18px, calc(var(--u) * 4.5), 54px); font-weight: 850; color: #ffd84d; }
+.kz-slide.word { background: var(--team, #1654cc); }
+.kz-slide.word.paused { background: #2b2e3a; }
+.kz-slide-word { font-size: clamp(36px, min(13vw, calc(var(--u) * 20)), 260px); font-weight: 950; text-transform: uppercase; letter-spacing: .01em; line-height: 1; overflow-wrap: anywhere; hyphens: auto; max-width: 100%; }
+.kz-slide .kz-countdown.big { font-size: clamp(40px, calc(var(--u) * 14), 200px); font-weight: 950; line-height: 1; font-variant-numeric: tabular-nums; }
+.kz-slide .kz-countdown.low { color: #ffd84d; }
+.kz-slide-actions { justify-content: center; gap: max(10px, calc(var(--u) * 2)); }
+.kz-board .kz-slide button { min-height: max(56px, calc(var(--u) * 9)); font-size: clamp(18px, calc(var(--u) * 3.4), 36px); padding: .3em 1.1em; border-radius: 14px; border: 2px solid #fff; background: transparent; color: #fff; font-weight: 900; }
+.kz-board .kz-slide button.ok, .kz-board .kz-slide button.kz-go, .kz-board .kz-slide button.next { background: #fff; color: #10121b; }
+.kz-board .kz-slide button:disabled { opacity: .35; }
+.kz-board .kz-slide .kz-pass::before { content: "← "; }
+.kz-board .kz-slide .kz-pause::before { content: "⏸ "; }
+.kz-board .kz-slide .kz-resume::before { content: "▶ "; }
+.kz-board .kz-slide .kz-found::after, .kz-board .kz-slide .kz-go::after, .kz-board .kz-slide button.next::after { content: " →"; }
+.kz-slide.end { background: #fff; color: #10121b; }
+.kz-board .kz-slide.end button.next { background: #10121b; color: #fff; border-color: #10121b; }
+.kz-slide-summary { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; width: min(100%, 640px); font-size: clamp(16px, calc(var(--u) * 3), 32px); }
+.kz-slide-summary li { padding: .3em .7em; border-radius: 10px; background: #f1eee9; font-weight: 800; text-align: left; }
 .kz-slide-summary li.found::before { content: "✓ "; color: #1f8a4c; }
 .kz-slide-summary li.passed::before { content: "→ "; color: #a86a00; }
 .kz-slide-summary li.timeout::before { content: "⏱ "; color: #c81d36; }
-
-/* KZAVO — écrans de jeu sur téléphone : le mot domine, les actions sont de grandes cibles tactiles. */
+.kz-slide-gained { font-size: clamp(18px, calc(var(--u) * 4), 44px); font-weight: 900; color: #1f8a4c; }
+.kz-slide-ranking { list-style: none; padding: 0; margin: 0; display: grid; gap: .3em; width: min(100%, 720px); font-size: clamp(18px, calc(var(--u) * 4.2), 48px); font-weight: 850; }
+.kz-slide-ranking li { padding: .25em .7em; border-radius: 12px; background: #ffffff1a; text-align: left; }
+.kz-slide-ranking li.first { background: #ffd84d; color: #10121b; }
+.kz-slide-next { font-size: clamp(16px, calc(var(--u) * 3.4), 36px); font-weight: 800; }
+.kz-slide-winner { font-size: clamp(26px, calc(var(--u) * 8), 110px); font-weight: 950; color: #ffd84d; line-height: 1.05; }
 @media (max-width: 720px) {
-  .kz-slide button { min-height: 56px; font-size: 18px; padding: 12px 20px; }
-  .kz-slide-word { font-size: clamp(40px, 13vw, 84px); }
+  .kz-slide-rules { display: none; }
+}
+/* Écran tactile sans clavier : pas d'aide clavier. */
+@media (hover: none) and (pointer: coarse) {
+  .kz-slide-keys { display: none; }
 }
 
 /* ── Disposition de l'écran (tous les jeux) ──
@@ -405,7 +438,7 @@
 .kz-settings .kz-fields { padding: 0 16px; margin-top: 0; }
 .kz-pending { margin: 12px 16px 0; padding: 8px 10px; border-radius: 9px; background: #fff3cf; color: #5f3b00; font-size: 13px; font-weight: 700; }
 .kz-apply { margin: 12px 16px 16px; width: calc(100% - 32px); }
-.kz-fields input, .kz-fields textarea { width: 100%; }
+.kz-fields input:not([type=checkbox]), .kz-fields textarea { width: 100%; }
 .kz-themes-all { display: flex; gap: 12px; width: 100%; }
 .kz-link { background: none; border: 0; padding: 4px 0; min-height: 32px; color: #147ab6; font-weight: 750; font-size: 13px; text-decoration: underline; }
 /* Barre d'état et outils (nouvelle partie, plein écran, quitter) */
@@ -471,5 +504,7 @@ html:has(body.kz-is-immersive), body.kz-is-immersive { overflow: hidden; }
    lignes d'information éventuelles au-dessus. */
 .kz-board.kz-fit:has(.kz-slide) { display: flex; flex-direction: column; height: var(--stage-h, auto); }
 .kz-board.kz-fit:has(.kz-slide) > * { flex: none; }
+/* Mode présentation : rien d'autre que la diapo (les scores y sont déjà). */
+.kz-board:has(.kz-slide) > :not(.kz-slide) { display: none; }
 .kz-board.kz-fit:has(.kz-slide) > .kz-slide { flex: 1 1 auto; min-height: 0; }
 #game-area.kz-immersive .kz-board:has(.kz-slide) { height: auto; }

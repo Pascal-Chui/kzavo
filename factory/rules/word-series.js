@@ -1,41 +1,75 @@
 // Règle « séries de mots en équipe » (Mot de passe) : chaque équipe joue à son tour
-// une série de mots (par défaut 2 faciles, 2 moyens, 1 difficile) tirés des thèmes
-// choisis. Un joueur fait deviner chaque mot à son équipe, sans le dire, sans mot
-// de la même famille, sans traduction et sans l’épeler.
+// une série de mots tirés des thèmes choisis. Un joueur fait deviner chaque mot à son
+// équipe, sans le dire, sans mot de la même famille, sans traduction et sans l'épeler.
 //
-// Déroulé, comme un diaporama : page « Prêts ? » de l’équipe → un écran par mot →
-// page de fin de série → équipe suivante. Seule l’équipe qui joue voit ses mots.
+// Déroulé, comme un diaporama (pensé pour un grand écran ou un vidéoprojecteur) :
+//   « Équipe X, prête ? » → un écran par mot → fin de série → (après chaque tour complet)
+//   scores → équipe suivante … → classement final.
+// Le mot n'est jamais dans la vue avant « Prêts ! », ni pendant une pause.
 //
-// Un seul chrono pour TOUTE la série : l’équipe a le temps choisi (options.seconds)
-// pour trouver tous ses mots. « Passer » met le mot de côté et on passe au
-// suivant ; quand tous les autres mots ont été joués, les mots passés reviennent,
-// tant qu’il reste du temps. La série se termine quand tous les mots sont trouvés
-// ou quand le temps est écoulé (les mots restants sont alors « temps écoulé »).
+// Un seul chrono pour TOUTE la série : l'équipe a le temps choisi (options.seconds)
+// pour trouver tous ses mots. « Passer » met le mot de côté ; quand tous les autres mots
+// ont été joués, les mots passés reviennent, tant qu'il reste du temps. La série se
+// termine quand tous les mots sont trouvés ou quand le temps est écoulé.
 //
-// Pas d’IA : on joue à plusieurs équipes autour d’un même appareil (chaque « joueur » du
-// moteur est une équipe).
+// Pause : avec le composant `pause`, le chrono s'arrête (politique « pause.allowed » :
+// seulement pendant un mot) et l'échéance est repoussée de la durée de la pause.
+//
+// Pas d'IA : on joue à plusieurs équipes autour d'un même appareil (chaque « joueur » du
+// moteur est une équipe ; son nom est le nom de l'équipe).
 //
 // Options
 // - bank    : { themes: { id: { easy: [], medium: [], hard: [] } } } ;
 // - themes  : thèmes retenus (vide = tous) ;
-// - mix     : difficultés des mots d’une série, dans l’ordre ;
-// - seconds : temps TOTAL de la série, en secondes ; series : séries par équipe ;
-// - points  : points par difficulté ;
-// - score   : id du composant score.
+// - mix     : difficultés des mots d'une série, dans l'ordre ;
+// - rare    : true = les mots difficiles sont tirés dans la seconde moitié des listes
+//             (les mots les plus rares ou abstraits, rangés en fin de liste) ;
+// - seconds : temps TOTAL de la série, en secondes ; series : séries PAR ÉQUIPE ;
+// - points  : points par difficulté de mot ;
+// - roster  : joueurs de chaque équipe, [[noms…], …] (noms vides = noms par défaut) ;
+//             celui qui fait deviner change à chaque série de l'équipe ;
+// - perTeam : joueurs par équipe quand roster ne le dit pas ;
+// - score, turns, pause : ids des composants.
+import { isPaused } from "../components/pause.js";
+
 const LEVELS = ["easy", "medium", "hard"];
 export const SERIES_COLORS = ["blue", "red", "green", "yellow"];
 
-function pool(ctx, level) {
+// Noms des joueurs par défaut : équipe 1 en chiffres (Joueur 1, 2, 3…), équipe 2 en
+// lettres (A, B, C…), équipe 3 en chiffres romains (I, II, III…), équipe 4 en lettres
+// grecques (α, β, γ…).
+const GREEK = "αβγδεζηθικλμνξοπρστυφχψω";
+const ROMAN = [["M", 1000], ["CM", 900], ["D", 500], ["CD", 400], ["C", 100], ["XC", 90], ["L", 50], ["XL", 40], ["X", 10], ["IX", 9], ["V", 5], ["IV", 4], ["I", 1]];
+export function roman(n) {
+  let out = "";
+  for (const [s, v] of ROMAN) while (n >= v) { out += s; n -= v; }
+  return out;
+}
+const letters = (j) => (j < 26 ? String.fromCharCode(65 + j) : letters(Math.floor(j / 26) - 1) + String.fromCharCode(65 + (j % 26)));
+export function playerMark(team, j) {
+  const style = team % 4;
+  if (style === 0) return String(j + 1);
+  if (style === 1) return letters(j);
+  if (style === 2) return roman(j + 1);
+  return j < GREEK.length ? GREEK[j] : `${GREEK[j % GREEK.length]}${Math.floor(j / GREEK.length) + 1}`;
+}
+
+function pool(ctx, level, rare = false) {
   const { bank, themes } = ctx.options;
   const ids = themes?.length ? themes.filter((t) => bank.themes[t]) : Object.keys(bank.themes);
-  return ids.flatMap((t) => (bank.themes[t][level] ?? []).map((word) => ({ word, theme: t, level })));
+  return ids.flatMap((t) => {
+    const list = bank.themes[t][level] ?? [];
+    const part = rare ? list.slice(Math.floor(list.length / 2)) : list;
+    return part.map((word) => ({ word, theme: t, level }));
+  });
 }
 
 function draw(ctx, level) {
   const s = ctx.slice;
-  const order = [level, ...LEVELS.filter((l) => l !== level)];
-  for (const l of order) {
-    const free = pool(ctx, l).filter((w) => !s.used.includes(w.word));
+  const rare = ctx.options.rare && level === "hard";
+  const tries = [[level, rare], ...(rare ? [[level, false]] : []), ...LEVELS.filter((l) => l !== level).map((l) => [l, false])];
+  for (const [l, r] of tries) {
+    const free = pool(ctx, l, r).filter((w) => !s.used.includes(w.word));
     if (free.length) {
       const pick = ctx.rng.pick(free);
       s.used.push(pick.word);
@@ -71,18 +105,16 @@ function resolveFound(ctx) {
 
 function resolvePass(ctx) {
   const s = ctx.slice;
-  const o = ctx.options;
-  const team = ctx.api(o.turns).current();
+  const team = ctx.api(ctx.options.turns).current();
   if (!s.queue.length) return;
-  // Le mot est mis de côté : il reviendra après les autres, tant qu’il reste du temps.
+  // Le mot est mis de côté : il reviendra après les autres, tant qu'il reste du temps.
   s.queue.push(s.queue.shift());
   ctx.emit("series.word", { team, result: "passed" });
 }
 
 function resolveTimeout(ctx) {
   const s = ctx.slice;
-  const o = ctx.options;
-  const team = ctx.api(o.turns).current();
+  const team = ctx.api(ctx.options.turns).current();
   for (const i of s.queue) {
     s.words[i].result = "timeout";
     ctx.emit("series.word", { team, result: "timeout" });
@@ -92,23 +124,38 @@ function resolveTimeout(ctx) {
   s.deadline = null;
 }
 
+const paused = (ctx) => isPaused(ctx);
+const wordPhase = (ctx) => ctx.slice.phase === "word" && !paused(ctx);
+
 export default {
   type: "rule.word-series",
-  defaults: { bank: null, themes: [], mix: ["easy", "easy", "medium", "medium", "hard"], seconds: 90, series: 2, points: { easy: 1, medium: 2, hard: 3 }, score: "score", turns: "turns" },
-  // Noms des « joueurs » (les équipes), clés de traduction données à la page de jeu.
-  playerNames: SERIES_COLORS.map((c) => `series.team.${c}`),
-  // Réglages proposés par la page de jeu (voir play/play.js).
+  defaults: { bank: null, themes: [], mix: ["easy", "easy", "medium", "medium", "hard"], rare: false, seconds: 50, series: 5, points: { easy: 1, medium: 2, hard: 3 }, roster: [], perTeam: 2, score: "score", turns: "turns", pause: "pause" },
+  // Noms des « joueurs » (les équipes) par défaut, clés de traduction données à la page de jeu.
+  playerNames: [1, 2, 3, 4].map((n) => `series.team.${n}`),
+  // Repère des joueurs sans nom (Joueur 1, Joueur A, Joueur II, Joueur β…).
+  playerMark,
+  // Réglages proposés par la page de jeu (voir play/play.js et ui/settings-panel.js).
   settingsSpec: {
     themes: { kind: "themes", bank: "bank" },
-    seconds: { kind: "number", min: 10, max: 120, step: 5 },
-    series: { kind: "number", min: 1, max: 10, step: 1 },
+    seconds: { kind: "number", min: 10, max: 300, step: 5 },
+    series: { kind: "number", min: 1, max: 20, step: 1 },
+    roster: { kind: "teams", playerKey: "series.defaultPlayer", perTeam: 2, maxPerTeam: 8 },
   },
+  // Pilotage au clavier et à la télécommande de présentation (voir ui/presenter.js).
+  presenterKeys: Object.fromEntries([
+    ...["ArrowRight", "PageDown", "Enter"].map((k) => [k, ["start", "found", "next", "resume"]]),
+    ...["ArrowLeft", "PageUp"].map((k) => [k, ["pass"]]),
+    [" ", ["start", "next", "pause", "resume"]],
+    ...["p", "b", "."].map((k) => [k, ["pause", "resume"]]),
+  ]),
   validateOptions(o) {
     const errors = [];
     if (!o.bank?.themes || !Object.keys(o.bank.themes).length) errors.push("bank : au moins un thème"); // message développeur
     if (!Array.isArray(o.mix) || !o.mix.length || o.mix.some((l) => !LEVELS.includes(l))) errors.push("mix : liste de easy, medium, hard"); // message développeur
     if (!Number.isFinite(o.seconds) || o.seconds < 5 || o.seconds > 600) errors.push("seconds : entre 5 et 600"); // message développeur
     if (!Number.isInteger(o.series) || o.series < 1 || o.series > 20) errors.push("series : entre 1 et 20"); // message développeur
+    if (!Array.isArray(o.roster) || o.roster.some((team) => !Array.isArray(team) || team.some((p) => typeof p !== "string"))) errors.push("roster : liste de listes de noms"); // message développeur
+    if (!Number.isInteger(o.perTeam) || o.perTeam < 1 || o.perTeam > 8) errors.push("perTeam : entre 1 et 8"); // message développeur
     if (o.bank?.themes && Array.isArray(o.themes) && o.themes.length && !o.themes.some((t) => o.bank.themes[t])) errors.push("themes : aucun thème connu"); // message développeur
     return errors;
   },
@@ -127,26 +174,32 @@ export default {
       enumerate: (ctx) => (ctx.slice.phase === "ready" && !ctx.slice.over ? [{}] : []),
     },
     found: {
-      validate: (ctx) => (ctx.slice.phase === "word" ? null : "error.series.notNow"),
+      validate: (ctx) => (paused(ctx) ? "error.series.paused" : ctx.slice.phase === "word" ? null : "error.series.notNow"),
       apply: (ctx) => resolveFound(ctx),
-      enumerate: (ctx) => (ctx.slice.phase === "word" ? [{}] : []),
+      enumerate: (ctx) => (wordPhase(ctx) ? [{}] : []),
     },
     pass: {
-      validate: (ctx) => (ctx.slice.phase === "word" ? null : "error.series.notNow"),
+      validate: (ctx) => (paused(ctx) ? "error.series.paused" : ctx.slice.phase === "word" ? null : "error.series.notNow"),
       apply: (ctx) => resolvePass(ctx),
-      enumerate: (ctx) => (ctx.slice.phase === "word" ? [{}] : []),
+      enumerate: (ctx) => (wordPhase(ctx) ? [{}] : []),
     },
-    // Fin de série : on passe l'appareil à l'équipe suivante.
+    // Fin de série → scores (après chaque tour complet) → équipe suivante.
     next: {
-      validate: (ctx) => (ctx.slice.phase === "end" ? null : "error.series.notNow"),
+      validate: (ctx) => (["end", "scores"].includes(ctx.slice.phase) ? null : "error.series.notNow"),
       apply(ctx) {
         const s = ctx.slice;
+        if (s.phase === "scores") { ctx.endTurn(); return; }
         s.played++;
         if (s.played >= ctx.options.series * ctx.players.length) { s.over = true; s.phase = "over"; return; }
+        if (s.played % ctx.players.length === 0) { s.phase = "scores"; return; }
         ctx.endTurn();
       },
-      enumerate: (ctx) => (ctx.slice.phase === "end" ? [{}] : []),
+      enumerate: (ctx) => (["end", "scores"].includes(ctx.slice.phase) ? [{}] : []),
     },
+  },
+  policies: {
+    // La pause n'a de sens que pendant un mot (le chrono tourne).
+    "pause.allowed": (ctx) => ctx.slice.phase === "word",
   },
   on: {
     "turn.start"(ctx) {
@@ -157,9 +210,14 @@ export default {
       s.queue = [];
       s.deadline = null;
     },
+    // La pause est finie : le chrono reprend là où il s'était arrêté.
+    "pause.end"(ctx, ev) {
+      const s = ctx.slice;
+      if (s.deadline !== null) s.deadline += ev.duration;
+    },
     clock(ctx) {
       const s = ctx.slice;
-      if (s.phase === "word" && s.deadline !== null && ctx.now >= s.deadline) resolveTimeout(ctx);
+      if (s.phase === "word" && s.deadline !== null && !paused(ctx) && ctx.now >= s.deadline) resolveTimeout(ctx);
     },
   },
   api: (ctx) => ({
@@ -168,25 +226,41 @@ export default {
   view(ctx) {
     const s = ctx.slice;
     const o = ctx.options;
+    const n = ctx.players.length;
     const team = ctx.api(o.turns).current();
-    const current = s.phase === "word" ? currentWord(ctx) : null;
+    const teamIndex = ctx.players.indexOf(team);
+    const isPausedNow = paused(ctx);
+    const current = s.phase === "word" && !isPausedNow ? currentWord(ctx) : null;
     const foundCount = s.words.filter((w) => w.result === "found").length;
+    // Qui fait deviner : chaque équipe change de joueur à chaque série.
+    const members = o.roster[teamIndex]?.length || o.perTeam;
+    const slot = Math.floor(s.played / n) % members;
+    const frozen = isPausedNow ? ctx.api(o.pause).frozenAt() : null;
     return {
       phase: s.phase,
       team,
-      color: SERIES_COLORS[ctx.players.indexOf(team) % SERIES_COLORS.length],
+      teamIndex,
+      paused: isPausedNow,
+      color: SERIES_COLORS[teamIndex % SERIES_COLORS.length],
       colors: Object.fromEntries(ctx.players.map((p, i) => [p, SERIES_COLORS[i % SERIES_COLORS.length]])),
-      series: Math.floor(s.played / ctx.players.length) + 1,
+      series: Math.min(o.series, Math.floor(s.played / n) + 1),
+      // Série qui vient de se finir (écran des scores).
+      round: Math.floor(s.played / n),
       totalSeries: o.series,
+      giver: { name: o.roster[teamIndex]?.[slot] || null, mark: playerMark(teamIndex, slot) },
+      nextTeam: s.phase === "scores" || s.phase === "end" ? ctx.players[(teamIndex + 1) % n] : null,
       // Numéro du mot affiché dans la série (0 = premier) : un mot passé qui revient garde
       // son numéro (« Mot 2/5 »), au lieu d'un compteur de mots trouvés.
-      index: current ? s.queue[0] : foundCount,
+      index: s.phase === "word" && s.queue.length ? s.queue[0] : foundCount,
       count: o.mix.length,
       word: current ? { word: current.word, level: current.level, theme: current.theme } : null,
-      deadline: s.deadline,
+      deadline: isPausedNow ? null : s.deadline,
+      // Temps restant figé pendant la pause (ms).
+      left: isPausedNow && s.deadline !== null ? Math.max(0, s.deadline - frozen) : null,
       seconds: o.seconds,
       // Bilan de la série, montré seulement sur la page de fin.
       summary: s.phase === "end" ? s.words.map(({ word, level, result, points }) => ({ word, level, result, points: points ?? 0 })) : null,
+      gained: s.phase === "end" ? s.words.reduce((sum, w) => sum + (w.points ?? 0), 0) : null,
     };
   },
 };

@@ -3,10 +3,10 @@
   "id": "kzavo.rule.word-series",
   "type": "rule.word-series",
   "kind": "rule",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "status": "stable",
   "summary": "lib.series",
-  "docs": "docs/05-format-configuration.md",
+  "docs": "docs/18-ecran-et-mot-de-passe.md",
   "source": "rules/word-series.js",
   "features": [
     "turns",
@@ -19,6 +19,7 @@
   "inputs": {
     "events": [
       "clock",
+      "pause.end",
       "turn.start"
     ],
     "modules": []
@@ -36,7 +37,9 @@
     "api": [
       "finished"
     ],
-    "policies": []
+    "policies": [
+      "pause.allowed"
+    ]
   },
   "params": {
     "type": "object",
@@ -84,6 +87,28 @@
       },
       "turns": {
         "type": "string"
+      },
+      "rare": {
+        "type": "boolean"
+      },
+      "roster": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 24
+          }
+        },
+        "maxItems": 4
+      },
+      "perTeam": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8
+      },
+      "pause": {
+        "type": "string"
       }
     }
   },
@@ -96,11 +121,17 @@
       "type": "score",
       "range": "^1.0.0",
       "optional": true
+    },
+    {
+      "type": "pause",
+      "range": "^1.0.0",
+      "optional": true
     }
   ],
   "tests": [
     "tests/library.test.js",
-    "tests/vague5.test.js"
+    "tests/vague5.test.js",
+    "tests/mot-de-passe.test.js"
   ],
   "compatibility": {
     "engine": "kzavo-engine/1",

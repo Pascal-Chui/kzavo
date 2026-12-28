@@ -18,7 +18,8 @@ import { encodeQR, qrSvgPath } from "../net/qr.js";
 import { createHost, createClient, localTransport, supabaseTransport, makeRoomCode, normalizeCode, guestProfile, saveGuest, keepPending, takePending } from "../net/room.js";
 import { askConfirm, inProgress } from "../ui/confirm.js";
 import { fitBoard, stageHeight, watchResize } from "../ui/fit.js";
-import { renderField, summarize } from "../ui/settings-panel.js";
+import { renderField, summarize, teamsValue } from "../ui/settings-panel.js";
+import { listenPresenter } from "../ui/presenter.js";
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -105,6 +106,15 @@ function extraFields() {
         const ref = contentRefs({ components: [{ ...entry, options: { [s.bank]: entry.options?.[s.bank] } }] }, tr.lang, manifest.content)[0];
         const themes = Object.keys(registry.content[ref]?.themes ?? {}).map((value) => ({ value, label: tr.t(`theme.${value}`) }));
         fields.push({ key, setting, option, kind: "themes", label, themes });
+      } else if (s.kind === "teams") {
+        // Équipes : chaque « joueur » du moteur est une équipe (nom), avec ses joueurs (roster).
+        const names = impl.playerNames ?? [];
+        fields.push({
+          key, setting, option, kind: "teams", label,
+          base: { count: Math.max(info.players.min, Math.min(2, info.players.max)), min: info.players.min, max: info.players.max, perTeam: s.perTeam ?? 2, maxPerTeam: s.maxPerTeam ?? 8 },
+          defaultTeam: (i) => (names[i] ? tr.t(names[i]) : tr.t("player.default", { n: i + 1 })),
+          defaultPlayer: (i, j) => tr.t(s.playerKey, { mark: impl.playerMark ? impl.playerMark(i, j) : tr.number(j + 1) }),
+        });
       }
     }
   }
@@ -169,9 +179,11 @@ function overrides() {
     if (setting.options.includes("custom") && $("custom").value.trim()) words.custom = $("custom").value;
     if (Object.keys(words).length) out[setting.id] = words;
   }
+  const teams = teamsField();
   for (const s of ruleSettings()) {
     const values = {};
     for (const option of s.options) {
+      if (teams && teams.setting === s && teams.option === option) { values[option] = teamsValue(teams, extraValues).players; continue; }
       const v = extraValues[`${s.id}.${option}`];
       if (v !== undefined && !(Array.isArray(v) && !v.length)) values[option] = v;
     }
@@ -180,8 +192,16 @@ function overrides() {
   return out;
 }
 
-// Noms des joueurs imposés par une règle (équipes de couleur de Passe-mots…).
+// Réglage « équipes » d'une règle (Passe-mots…), s'il existe : il donne le nombre de joueurs.
+const teamsField = () => (info ? extraFields().find((f) => f.kind === "teams") ?? null : null);
+
+// Noms des joueurs : équipes nommées dans le panneau, sinon noms imposés par une règle.
 function playersFor(count) {
+  const teams = teamsField();
+  if (teams) {
+    const v = teamsValue(teams, extraValues);
+    return v.names.map((name, i) => ({ id: `p${i + 1}`, ...(name ? { name } : { nameKey: builtinModules[teams.setting.type].playerNames?.[i] }) }));
+  }
   const config = registry.get(info.id);
   const named = [...config.components, ...(config.rules || [])].map((e) => builtinModules[e.type]?.playerNames).find(Boolean);
   return named ? Array.from({ length: count }, (_, i) => ({ id: `p${i + 1}`, nameKey: named[i % named.length] })) : count;
@@ -235,7 +255,7 @@ async function boot() {
   // Un jeu sans mode solo se joue d'abord à plusieurs sur le même appareil.
   $("mode").value = info.modes.includes("solo") ? "ai" : "local";
   $("mode-field").hidden = !info.modes.includes("solo");
-  $("players-field").hidden = info.players.min === info.players.max;
+  $("players-field").hidden = info.players.min === info.players.max || Boolean(teamsField());
   $("difficulty-field").hidden = info.difficulties.length === 0;
   $("settings").hidden = false;
   $("game-area").hidden = false;
@@ -251,6 +271,7 @@ async function boot() {
   guardLink($("home-link"));
   addEventListener("beforeunload", (e) => { if (!leaving && !room && inProgress(game)) e.preventDefault(); });
   watchResize(fit);
+  listenPresenter(document, presenterTarget);
   start();
 }
 
@@ -272,7 +293,8 @@ function startClock() {
       }
       render();
     }, rt.options.tick);
-  } else if (game.def.modules.some((m) => m.type === "timer")) {
+  } else if (game.def.modules.some((m) => m.type === "timer" || m.impl?.on?.clock)) {
+    // Chrono ou règle qui réagit à l'horloge (fin de série de Passe-mots à 0 s…).
     clock = setInterval(() => { game.tick(Date.now()); render(); }, 250);
   }
 }
@@ -388,6 +410,15 @@ function render() {
   if (text && line && !line.querySelector("[data-until]")) line.textContent = text;
   if (game.status === "ended") keepResult();
   scheduleAi();
+}
+
+// ── Pilotage au clavier ou à la télécommande (règles qui déclarent presenterKeys) ──
+function presenterTarget() {
+  if (!game || room || game.status !== "playing") return null;
+  const keys = game.def.modules.map((m) => m.impl?.presenterKeys).find(Boolean);
+  if (!keys) return null;
+  const me = viewer();
+  return { keys, legal: humans.has(me) ? game.legalActions(me) : [], act };
 }
 
 // ── Ajustement à l'écran et plein écran (tous les jeux) ──

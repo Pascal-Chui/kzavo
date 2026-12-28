@@ -94,6 +94,7 @@ La page envoie un top d'horloge régulier (`tick`, réglable). À chaque top, le
   - l'équipe suivante prend ensuite l'appareil ;
   - les mots mélangent les niveaux et ne reviennent pas dans la même partie ;
   - comme les mots ne s'affichent qu'au moment de jouer, une équipe ne peut pas voir ceux d'une autre.
+  - **mis à jour après la vague 5** : chrono de 50 s, 5 séries par équipe, 5 niveaux, équipes et joueurs nommés, pause, écran des scores et mode présentation. Voir [18-ecran-et-mot-de-passe.md](18-ecran-et-mot-de-passe.md).
 
 ### Salles : un téléphone par joueur (`net/room.js`, `net/qr.js`)
 
