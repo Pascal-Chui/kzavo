@@ -90,7 +90,8 @@ test("toute clé utilisée dans le code existe dans les catalogues", () => {
     for (const m of text.matchAll(/fail\("([A-Z_]+)"(?:\)|, undefined)/g)) keys.add(`error.${m[1]}`);
   }
   assert.ok(keys.size > 50, `${keys.size} clés trouvées`);
-  const missing = [...keys].filter((k) => !k.endsWith(".") && !(k in locales.fr.strings));
+  // Une clé plurielle est appelée sans suffixe : elle existe sous sa forme « .other ».
+  const missing = [...keys].filter((k) => !k.endsWith(".") && !(k in locales.fr.strings) && !(`${k}.other` in locales.fr.strings));
   assert.deepEqual(missing, []);
 });
 
@@ -138,7 +139,7 @@ test("les clés de la fabrique, de la bibliothèque et de la couche IA existent 
   for (const code of ["disabled", "unauthorized", "forbidden", "rate_limited", "budget_exceeded", "invalid_input", "invalid_output", "refused", "truncated", "timeout", "upstream", "unavailable", "not_configured"]) keys.add(new AIError(code).key);
   for (const stage of ["schema", "factory", "library", "resolve", "simulation", "assemble"]) keys.add(`studio.stage.${stage}`);
   assert.ok(keys.size > 100, `${keys.size} clés`);
-  for (const lang of LANGS) assert.deepEqual([...keys].filter((k) => !(k in locales[lang].strings)), [], lang);
+  for (const lang of LANGS) assert.deepEqual([...keys].filter((k) => !(k in locales[lang].strings) && !(`${k}.other` in locales[lang].strings)), [], lang);
 });
 
 test("chaque jeu s'affiche dans les cinq langues sans clé non traduite", () => {
@@ -162,4 +163,34 @@ test("les erreurs du moteur se traduisent dans chaque langue", () => {
   assert.equal(translatorFor("en").error(res.error), "It's not your turn.");
   assert.equal(translatorFor("it").error(res.error), "Non è il tuo turno.");
   assert.equal(translatorFor("de").lang, "fr"); // langue absente : repli sur le français
+});
+
+// Pluriel générique (Intl.PluralRules) : une clé « x.one » a toujours sa forme « x.other »,
+// et la forme est choisie selon la langue affichée, nombre brut en paramètre.
+test("pluriel : formes CLDR complètes et choisies selon la langue", () => {
+  const categories = new Set(["zero", "one", "two", "few", "many", "other"]);
+  for (const lang of LANGS) {
+    const keys = Object.keys(locales[lang].strings);
+    for (const key of keys) {
+      const m = key.match(/^(.+)\.(zero|one|two|few|many)$/);
+      if (m && categories.has(m[2])) assert.ok(keys.includes(`${m[1]}.other`), `${lang} : ${m[1]}.other manquant`);
+      assert.ok(!(keys.includes(`${key}.one`) || keys.includes(`${key}.other`)), `${lang} : ${key} existe aussi au pluriel`);
+    }
+  }
+  const it = translatorFor("it");
+  assert.equal(it.t("mines.count", { count: 1 }), "1 mina intorno");
+  assert.equal(it.t("mines.count", { count: 3 }), "3 mine intorno");
+  const fr = translatorFor("fr");
+  assert.equal(fr.t("mines.count", { count: 0 }), "0 mine autour"); // en français, 0 est au singulier
+  assert.equal(fr.t("mines.count", { count: 2 }), "2 mines autour");
+  assert.equal(fr.t("cards.count", { count: 1000 }), `${fr.number(1000)} cartes`); // nombre formaté
+  const en = translatorFor("en");
+  assert.equal(en.t("mines.count", { count: 0 }), "0 mines around");
+  assert.equal(en.t("cards.count", { count: 1 }), "1 card");
+  assert.equal(translatorFor("es").t("inventory.hidden", { player: "Ana", count: 1 }), "Ana 1 objeto");
+  assert.equal(translatorFor("pt").plural("builder.badBrief", 2), "A análise produziu um resultado inválido (2 problemas): foi recusado.");
+  // « many » (1 000 000 en italien) : repli sur « other ».
+  assert.equal(it.t("cards.count", { count: 1e6 }), `${it.number(1e6)} carte`);
+  // Clé inconnue : la clé elle-même, comme pour t().
+  assert.equal(it.t("absent.key", { count: 2 }), "absent.key");
 });
