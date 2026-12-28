@@ -7,8 +7,8 @@
 <meta name="description" content="KZAVO — Explore des jeux de réflexion, de stratégie et de société." data-i18n-content="meta.description">
 <title>KZAVO — À toi de jouer.</title>
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./styles.css?v=font2">
-<script src="./locales/fr.js?v=1" defer></script><script src="./locales/en.js?v=1" defer></script><script src="./locales/es.js?v=1" defer></script><script src="./locales/pt.js?v=1" defer></script><script src="./locales/it.js?v=1" defer></script><script src="./factory/site/catalog.js?v=2" defer></script><script src="./i18n.js?v=1" defer></script><script src="./app.js?v=cards1" defer></script><script src="./config.js?v=1" defer></script><script src="./auth.js?v=1" defer></script><script src="./account.js?v=1" defer></script>
+<link rel="stylesheet" href="./styles.css?v=cat1">
+<script src="./locales/fr.js?v=2" defer></script><script src="./locales/en.js?v=2" defer></script><script src="./locales/es.js?v=2" defer></script><script src="./locales/pt.js?v=2" defer></script><script src="./locales/it.js?v=2" defer></script><script src="./factory/site/catalog.js?v=3" defer></script><script src="./i18n.js?v=1" defer></script><script src="./app.js?v=cat1" defer></script><script src="./config.js?v=1" defer></script><script src="./auth.js?v=1" defer></script><script src="./account.js?v=1" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="skip">Aller au contenu</a>
@@ -57,7 +57,7 @@
      <label class="search-field"><span class="sprite small" data-icon="search" aria-hidden="true"></span><span class="sr-only" data-i18n="catalog.searchLabel">Rechercher par nom ou catégorie</span><input id="search-input" type="search" placeholder="Rechercher un jeu…" autocomplete="off" data-i18n-placeholder="catalog.searchPlaceholder"></label>
      <div class="select-wrap"><label for="mode-filter" data-i18n="catalog.players">Joueurs</label><select id="mode-filter"><option value="all" data-i18n="catalog.modes">Tous les modes</option><option value="solo" data-i18n="catalog.solo">Solo</option><option value="duo" data-i18n="catalog.duo">2 joueurs</option><option value="group" data-i18n="catalog.group">Groupe (3+)</option></select></div>
      <div class="select-wrap"><label for="duration-filter" data-i18n="catalog.duration">Durée</label><select id="duration-filter"><option value="all" data-i18n="catalog.allTimes">Toutes les durées</option><option value="short" data-i18n="catalog.short">10 min ou moins</option><option value="medium" data-i18n="catalog.medium">15 min ou moins</option><option value="long" data-i18n="catalog.long">Plus de 15 min</option></select></div>
-     <div class="select-wrap"><label for="sort-filter" data-i18n="catalog.sort">Tri</label><select id="sort-filter"><option value="popular" data-i18n="catalog.popularity">Popularité</option><option value="name" data-i18n="catalog.nameSort">Nom A–Z</option><option value="duration" data-i18n="catalog.timeSort">Durée croissante</option></select></div>
+     <div class="select-wrap"><label for="sort-filter" data-i18n="catalog.sort">Tri</label><select id="sort-filter"><option value="name" data-i18n="catalog.nameSort">Nom A–Z</option><option value="duration" data-i18n="catalog.timeSort">Durée croissante</option></select></div>
    </div>
    <div class="filter-chips" id="filter-chips" aria-label="Filtrer par catégorie" data-i18n-aria-label="catalog.categoryFilter"></div>
    <div class="results-line"><p id="result-count" aria-live="polite"></p><button class="text-link" id="clear-filters" data-i18n="catalog.reset">Réinitialiser les filtres</button></div>

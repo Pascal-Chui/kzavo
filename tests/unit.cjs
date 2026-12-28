@@ -7,18 +7,22 @@ vm.runInContext(source,context);
 function exec(code){return vm.runInContext(code,context);}
 function equal(actual,expected){assert.deepEqual(JSON.parse(JSON.stringify(actual)),expected);}
 function filter(values){
- exec(`category="all";query="";mode="all";duration="all";sort="popular";${Object.entries(values).map(([key,value])=>key+"="+JSON.stringify(value)).join(";")}`);
+ exec(`category="all";query="";mode="all";duration="all";sort="name";${Object.entries(values).map(([key,value])=>key+"="+JSON.stringify(value)).join(";")}`);
  return JSON.parse(JSON.stringify(exec("filtered().map(g=>g.id)")));
 }
 equal(exec("games.length"),12);
 equal(filter({query:"echecs"}),["echecs"]);
-equal(filter({query:"CULTURE GENERALE"}),["quiz","drapeaux","duelmots","capitales"]);
+equal(filter({query:"CULTURE GENERALE"}),["drapeaux","quiz","capitales"]);
 equal(filter({query:"introuvable"}),[]);
-equal(filter({category:"strategie"}),["echecs","dames","alignement","cartes"]);
+equal(filter({category:"strategie"}),["dames","cartes","echecs","alignement"]);
 equal(filter({category:"strategie",duration:"short"}),["alignement"]);
 equal(filter({category:"strategie",duration:"short",mode:"solo"}),[]);
 equal(filter({category:"cartes"}),["cartes"]);
-equal(filter({mode:"group"}),["quiz","devinettes","drapeaux","duelmots","cartes","enigmes","capitales","association"]);
+equal(filter({mode:"group"}),["association","devinettes","drapeaux","cartes","duelmots","enigmes","quiz","capitales"]);
+equal(filter({category:"mots"}),["duelmots"]);
+equal(filter({category:"rapidite"}),[]);
+assert.equal(exec("categories.length"),8);
+assert.equal(exec("sort"),"name");
 assert.equal(filter({sort:"name"})[0],"association");
 assert.equal(filter({sort:"duration"})[0],"enigmes");
 assert.equal(exec('normal(" ÉCHÉANÇES ")'),"echeances");

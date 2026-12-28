@@ -68,6 +68,8 @@ globalThis.KZAVO_LOCALES["fr"] = {
     "category.culture": "Culture générale",
     "category.strategie": "Stratégie",
     "category.cartes": "Jeux de cartes",
+    "category.mots": "Jeux de mots",
+    "category.rapidite": "Rapidité",
     "fav.kicker": "TA COLLECTION",
     "fav.subtitle": "Retrouve rapidement tes jeux préférés.",
     "fav.none": "Pas encore de favoris",
