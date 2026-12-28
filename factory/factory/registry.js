@@ -2,7 +2,7 @@
 // Indépendant de l'environnement (navigateur ou Node) : le chargement des fichiers JSON
 // se fait à l'extérieur (voir games/load-node.js).
 import { builtinModules } from "../components/index.js";
-import { validateConfig, createGame, ConfigError } from "./factory.js";
+import { validateConfig, createGame, ConfigError, settingsOf, contentRefs } from "./factory.js";
 import { locales as builtinLocales } from "../locales/index.js";
 import { createTranslator } from "../i18n/translator.js";
 
@@ -64,7 +64,13 @@ export class GameRegistry {
         difficulties: Object.keys(c.difficulty?.levels || {}),
         components: c.components.map((e) => e.type),
         rules: (c.rules || []).map((e) => e.type),
+        settings: settingsOf(c),
       }));
+  }
+
+  // Contenus à charger pour jouer ce jeu dans cette langue.
+  contentFor(id, lang) {
+    return contentRefs(this.get(id), lang, Object.keys(this.content));
   }
 
   create(id, options = {}) {

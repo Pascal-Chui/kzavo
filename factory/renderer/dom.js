@@ -1,7 +1,7 @@
 // Renderer DOM générique, partagé par le banc d'essai (playground/) et la page de jeu du
 // site (play/). Il ne connaît que les types de modules et les actions légales du moteur.
 // Aucun texte n'est écrit ici : tout vient de factory/locales via le traducteur.
-import { cardLabel, describeAction, nameOf, statusText, questionText, choiceText, suitText } from "./text.js";
+import { cardLabel, describeAction, nameOf, statusText, questionText, choiceText, suitText, themeText, keyLabel } from "./text.js";
 
 const MARKS = ["X", "O", "△", "□", "◇", "☆"];
 
@@ -29,6 +29,9 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
   let status = statusText(view, tr);
   if (view.status === "playing" && view.current && !humans.has(view.current)) status = tr.t("status.turn", { player: tr.t("player.ai", { player: name(view.current) }) });
   const nodes = [];
+  const controls = [];
+  const line = (text, className = "kz-line") => el("p", { className, textContent: text });
+  const by = (verb, pred = () => true) => find((a) => a.type.endsWith(`.${verb}`) && pred(a.payload));
 
   for (const [id, { type, data }] of Object.entries(view.modules)) {
     if (type === "grid") {
@@ -62,11 +65,13 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
       nodes.push(el("section", { className: "kz-block" }, el("p", { className: "kz-big", textContent: tr.t("dice.values", { values: data.values.join(" ") || tr.t("dice.none") }) })));
     } else if (type === "questions") {
       if (data.done) continue;
-      const { id: qid, choices } = data.current;
+      const { choices } = data.current;
+      const clues = data.current.clues ? (tr.question(data.current.id).clues || []).slice(0, data.current.clues) : [];
       nodes.push(el("section", { className: "kz-block" },
-        el("p", { className: "kz-question", textContent: tr.t("questions.header", { n: data.index + 1, total: data.total, question: questionText(tr, qid) }) }),
-        el("div", { className: "kz-choices" }, choices.map((original, i) => button(choiceText(tr, qid, original), find((a) => a.type === `${id}.answer` && a.payload.choice === i)))),
-        data.previous && el("p", { className: "kz-note", textContent: tr.t("questions.previous", { answer: choiceText(tr, data.previous.id, data.previous.choices[data.previous.answer]) }) }),
+        el("p", { className: "kz-question", textContent: tr.t("questions.header", { n: data.index + 1, total: data.total, question: questionText(tr, data.current) }) }),
+        clues.map((clue, i) => el("p", { className: "kz-clue", textContent: tr.t("questions.clue", { n: i + 1, clue }) })),
+        el("div", { className: "kz-choices" }, choices.map((original, i) => button(choiceText(tr, data.current, original), find((a) => a.type === `${id}.answer` && a.payload.choice === i)))),
+        data.previous && el("p", { className: "kz-note", textContent: tr.t("questions.previous", { answer: choiceText(tr, data.previous, data.previous.choices[data.previous.answer]) }) }),
       ));
     } else if (type === "score") {
       nodes.push(el("p", { className: "kz-line", textContent: tr.t("score.line", { scores: Object.entries(data.scores).map(([k, v]) => tr.t("score.entry", { name: name(k), points: tr.number(v) })).join(" · ") }) }));
@@ -76,8 +81,142 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
       nodes.push(el("p", { className: "kz-line", textContent: [tr.t("luck.total", { total: tr.number(data.turnTotal) }), data.lastBust && tr.t("luck.bust", { player: name(data.lastBust.player) })].filter(Boolean).join(" · ") }));
     } else if (type === "rule.shedding" && data.declaredSuit) {
       nodes.push(el("p", { className: "kz-line", textContent: tr.t("shedding.declared", { suit: suitText(tr, data.declaredSuit) }) }));
+    } else if (type === "entry") {
+      if (view.status !== "playing" || !legal.some((a) => a.type.startsWith(`${id}.`))) continue;
+      const slots = data.length ?? Math.max(data.draft.length, 1);
+      const labelOf = (key) => keyLabel(data, key, tr);
+      const shown = data.kind === "list" && data.keys.some((k) => k.key.length > 1 && !k.label) ? "colors" : "text";
+      const draft = el("div", { className: `kz-draft ${shown}`, ariaLabel: tr.t("entry.draft", { value: data.draft.map(labelOf).join(" ") || "-" }) },
+        Array.from({ length: data.length ? slots : data.draft.length || 1 }, (_, i) => {
+          const key = data.draft[i];
+          return el("span", { className: `kz-slot${key ? " filled" : ""}`, dataset: shown === "colors" && key ? { color: key } : {}, textContent: key && shown !== "colors" ? labelOf(key) : "" });
+        }));
+      const keys = el("div", { className: `kz-keys ${shown}` }, data.keys.map((k) => {
+        const action = find((a) => a.type === `${id}.key` && a.payload.key === k.key);
+        return button(shown === "colors" ? "" : labelOf(k.key), action, { className: `kz-key${k.state ? ` ${k.state}` : ""}`, dataset: shown === "colors" ? { color: k.key } : {}, ariaLabel: tr.t(k.state ? "entry.keyState" : "entry.key", { key: labelOf(k.key), state: k.state ? tr.t(`mark.${k.state}`) : "" }) });
+      }));
+      const tools = el("div", { className: "kz-row kz-entry-tools" },
+        !data.autoSubmit && button(tr.t("entry.erase"), find((a) => a.type === `${id}.erase`)),
+        !data.autoSubmit && button(tr.t("entry.submit"), find((a) => a.type === `${id}.submit`), { className: "kz-submit" }));
+      for (const a of legal) if (a.type.startsWith(`${id}.`)) used.add(a);
+      controls.push(el("section", { className: "kz-block kz-entry" }, !data.autoSubmit && draft, keys, tools));
+    } else if (type === "rule.hangman") {
+      const block = el("section", { className: "kz-block" });
+      if (data.pattern.length) block.append(line(tr.t("hangman.word", { round: tr.number(data.round), rounds: tr.number(data.rounds), theme: themeText(tr, data.theme) })));
+      if (data.pattern.length) block.append(el("p", { className: "kz-word", ariaLabel: data.pattern.map((l) => l ?? "_").join(" "), textContent: data.pattern.map((l) => l ?? "_").join(" ") }));
+      block.append(el("div", { className: "kz-gauge", ariaHidden: "true" }, Array.from({ length: data.maxErrors }, (_, i) => el("span", { className: i < data.errors ? "on" : "" }))));
+      block.append(line(tr.t("hangman.errors", { errors: tr.number(data.errors), max: tr.number(data.maxErrors) })));
+      if (data.missed.length) block.append(line(tr.t("hangman.missed", { letters: data.missed.join(" ") })));
+      if (data.last) block.append(line(data.last.solved ? tr.t("hangman.solved", { word: data.last.text, player: name(data.last.player) }) : tr.t("hangman.failed", { word: data.last.text }), "kz-note"));
+      nodes.push(block);
+    } else if (type === "rule.mystery-word") {
+      const rows = Array.from({ length: data.maxTries }, (_, r) => {
+        const t = data.tries[r];
+        return el("div", { className: "kz-tryrow" }, Array.from({ length: data.length }, (_, i) => el("span", { className: `kz-tile ${t ? t.marks[i] : ""}`, textContent: t ? t.word[i] : "", ariaLabel: t ? `${t.word[i]} : ${tr.t(`mark.${t.marks[i]}`)}` : tr.t("ui.emptyCell") })));
+      });
+      nodes.push(el("section", { className: "kz-block" },
+        line(tr.t("mystery.tries", { n: tr.number(Math.min(data.tries.length + 1, data.maxTries)), max: tr.number(data.maxTries) })),
+        el("div", { className: "kz-tries" }, rows),
+        data.solution && line(tr.t("mystery.solution", { word: data.solution }), "kz-note")));
+    } else if (type === "rule.anagram") {
+      const block = el("section", { className: "kz-block" });
+      if (data.active) block.append(line(tr.t("anagram.word", { theme: themeText(tr, data.theme) })));
+      if (data.last) block.append(line(data.last.solved ? tr.t("anagram.solved", { word: data.last.text, player: name(data.last.player) }) : tr.t("anagram.failed", { word: data.last.text }), "kz-note"));
+      if (block.childNodes.length) nodes.push(block);
+    } else if (type === "rule.word-search") {
+      const grid = el("div", { className: "kz-grid kz-letters" });
+      grid.style.gridTemplateColumns = `repeat(${data.cols}, minmax(0, 1fr))`;
+      grid.style.setProperty("--cols", data.cols);
+      const found = new Map();
+      data.words.forEach((w) => w.cells?.forEach((c) => found.set(c, view.players.findIndex((p) => p.id === w.by))));
+      data.letters.forEach((letter, i) => {
+        const row = Math.floor(i / data.cols), col = i % data.cols;
+        const cls = ["kz-cell", "letter", found.has(i) ? "found" : "", data.anchor === i ? "anchor" : "", data.miss?.includes(i) ? "miss" : ""].filter(Boolean).join(" ");
+        grid.append(button(letter, find((a) => a.type === `${id}.tap` && a.payload.row === row && a.payload.col === col), { className: cls, dataset: found.has(i) ? { owner: String(found.get(i)) } : {}, ariaLabel: `${tr.t("ui.cell", { row: row + 1, col: col + 1 })} : ${letter}` }));
+      });
+      const done = data.words.filter((w) => w.by).length;
+      nodes.push(el("section", { className: "kz-block" },
+        line(data.anchor === null ? tr.t("search.help") : tr.t("search.anchor"), "kz-line"),
+        grid,
+        line(tr.t("search.words", { found: tr.number(done), total: tr.number(data.words.length) })),
+        el("ul", { className: "kz-wordlist" }, data.words.map((w) => el("li", { className: w.by ? "done" : "", textContent: w.text })))));
+    } else if (type === "rule.clue-rounds") {
+      const block = el("section", { className: "kz-block kz-clues" });
+      const who = view.current ? name(view.current) : "";
+      if (view.status !== "playing") { /* fin de partie : seul le résumé reste */ } else if (data.phase === "ready") {
+        if (data.lastTurn) block.append(line(tr.t("clues.last", { player: name(data.lastTurn.player), found: tr.number(data.lastTurn.found) }), "kz-note"));
+        block.append(el("p", { className: "kz-question", textContent: tr.t(data.holder === "guesser" ? "clues.readyGuesser" : "clues.readyGiver", { player: who }) }));
+        block.append(button(tr.t("clues.start"), by("start"), { className: "kz-submit kz-wide" }));
+      } else if (data.card) {
+        block.append(line(tr.t("clues.theme", { theme: themeText(tr, data.card.theme) })));
+        block.append(el("p", { className: "kz-card-word", textContent: data.card.text }));
+        block.append(el("div", { className: "kz-row kz-clue-buttons" }, button(tr.t("clues.skip"), by("skip")), button(tr.t("clues.found"), by("found"), { className: "kz-submit" })));
+        block.append(line(tr.t("clues.count", { found: tr.number(data.found), skipped: tr.number(data.skipped) })));
+      }
+      block.append(line(tr.t("clues.remaining", { count: tr.number(data.remaining) }), "kz-note"));
+      nodes.push(block);
+    } else if (type === "rule.secret-role") {
+      const block = el("section", { className: "kz-block kz-role" });
+      if (data.result) {
+        const caught = view.result?.winners.length > 1 || (view.result?.winners.length === 1 && view.result.winners[0] !== data.result.intruder);
+        block.append(el("p", { className: "kz-question", textContent: tr.t(caught ? "role.caught" : "role.escaped", { player: name(data.result.intruder) }) }));
+        block.append(line(tr.t("role.wordWas", { word: data.result.word })));
+        const count = {};
+        Object.values(data.result.votes).forEach((t) => { count[t] = (count[t] || 0) + 1; });
+        block.append(line(Object.entries(count).map(([p, n]) => tr.t("role.voteLine", { player: name(p), count: tr.number(n) })).join(" · "), "kz-note"));
+      } else if (data.phase === "reveal") {
+        if (data.role) {
+          block.append(el("p", { className: "kz-question", textContent: data.role.intruder ? tr.t("role.intruder", { theme: themeText(tr, data.role.theme) }) : tr.t("role.word", { word: data.role.word }) }));
+          if (!data.role.intruder) block.append(line(tr.t("clues.theme", { theme: themeText(tr, data.role.theme) })));
+        }
+        block.append(button(tr.t("role.seen"), by("seen"), { className: "kz-submit kz-wide" }));
+      } else if (data.phase === "talk") {
+        block.append(el("p", { className: "kz-question", textContent: tr.t("role.talk") }));
+        block.append(button(tr.t("role.startVote"), find((a) => a.type.endsWith(".vote") && a.payload.target === undefined), { className: "kz-submit kz-wide" }));
+      } else if (data.phase === "vote") {
+        block.append(el("p", { className: "kz-question", textContent: tr.t("role.vote", { player: name(viewer) }) }));
+        block.append(el("div", { className: "kz-choices" }, view.players.filter((p) => p.id !== viewer).map((p) => button(name(p.id), by("vote", (pl) => pl.target === p.id)))));
+      }
+      nodes.push(block);
+    } else if (type === "rule.higher-lower") {
+      const block = el("section", { className: "kz-block" }, line(tr.t("number.range", { min: tr.number(data.min), max: tr.number(data.max) })));
+      if (data.maxTries) block.append(line(tr.t("number.tries", { n: tr.number(data.tries.length), max: tr.number(data.maxTries) })));
+      block.append(el("ol", { className: "kz-history", reversed: true }, [...data.tries].reverse().slice(0, 6).map((t) => el("li", { className: t.hint, textContent: tr.t(`number.${t.hint}`, { player: name(t.player), value: tr.number(t.value) }) }))));
+      if (data.secret !== null) block.append(line(tr.t("number.secret", { value: tr.number(data.secret) }), "kz-note"));
+      nodes.push(block);
+    } else if (type === "rule.code-breaker") {
+      const rows = data.tries.map((t) => el("div", { className: "kz-coderow" },
+        el("span", { className: "kz-code" }, t.code.map((c) => el("span", { className: "kz-peg", dataset: { color: c }, ariaLabel: tr.t(`color.${c}`) }))),
+        el("span", { className: "kz-feedback", textContent: tr.t("code.result", { exact: tr.number(t.exact), near: tr.number(t.near) }) })));
+      nodes.push(el("section", { className: "kz-block" },
+        line(tr.t("code.tries", { n: tr.number(data.tries.length), max: tr.number(data.maxTries), length: tr.number(data.length) })),
+        el("div", { className: "kz-codes" }, rows),
+        data.secret && el("p", { className: "kz-line" }, tr.t("code.secret"), " ", el("span", { className: "kz-code" }, data.secret.map((c) => el("span", { className: "kz-peg", dataset: { color: c }, ariaLabel: tr.t(`color.${c}`) }))))));
+    } else if (type === "rule.minesweeper") {
+      const grid = el("div", { className: "kz-grid kz-mines" });
+      grid.style.gridTemplateColumns = `repeat(${data.cols}, minmax(0, 1fr))`;
+      grid.style.setProperty("--cols", data.cols);
+      data.cells.forEach((c, i) => {
+        const row = Math.floor(i / data.cols), col = i % data.cols;
+        const action = find((a) => (a.type === `${id}.reveal` || a.type === `${id}.flag`) && a.payload.row === row && a.payload.col === col);
+        const label = c.open ? (c.count ? String(c.count) : "") : c.mine ? "✹" : c.flag ? "⚑" : "";
+        const spoken = c.open ? tr.t("mines.count", { count: tr.number(c.count) }) : c.mine ? tr.t("mines.mine") : c.flag ? tr.t("mines.flag") : tr.t("mines.hidden");
+        grid.append(button(label, action, { className: `kz-cell mine-cell${c.open ? " open" : ""}${c.mine ? " mine" : ""}${c.boom ? " boom" : ""}${c.flag ? " flag" : ""}`, dataset: c.open ? { n: String(c.count) } : {}, ariaLabel: `${tr.t("ui.cell", { row: row + 1, col: col + 1 })} : ${spoken}` }));
+      });
+      nodes.push(el("section", { className: "kz-block" },
+        el("div", { className: "kz-row kz-spread" },
+          line(tr.t("mines.left", { mines: tr.number(data.mines), flags: tr.number(data.flags) })),
+          button(tr.t(data.mode === "flag" ? "mines.modeFlag" : "mines.modeReveal"), by("mode"), { className: `kz-toggle${data.mode === "flag" ? " on" : ""}`, ariaPressed: String(data.mode === "flag") })),
+        grid));
+    } else if (type === "rule.sliding") {
+      const grid = el("div", { className: "kz-grid kz-sliding" });
+      grid.style.gridTemplateColumns = `repeat(${data.size}, minmax(0, 1fr))`;
+      grid.style.setProperty("--cols", data.size);
+      data.tiles.forEach((t, i) => grid.append(button(t ? String(t) : "", find((a) => a.type === `${id}.move` && a.payload.index === i), { className: `kz-cell tile${t ? "" : " blank"}${t === i + 1 ? " home" : ""}`, ariaLabel: t ? tr.t("sliding.tile", { n: t }) : tr.t("sliding.blank") })));
+      nodes.push(el("section", { className: "kz-block" }, line(tr.t("sliding.moves", { moves: tr.number(data.moves) })), grid));
     }
   }
+  nodes.push(...controls);
   // Toute action légale non dessinée ci-dessus devient un bouton (piocher, passer, lancer…).
   const rest = legal.filter((a) => !used.has(a));
   if (rest.length) nodes.push(el("div", { className: "kz-row kz-actions" }, rest.map((a) => button(describeAction(game, a, tr), a))));

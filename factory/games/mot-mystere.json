@@ -1,0 +1,100 @@
+{
+  "format": "kzavo-game/1",
+  "id": "mot-mystere",
+  "version": 1,
+  "category": [
+    "mots",
+    "reflexion"
+  ],
+  "players": {
+    "min": 1,
+    "max": 2
+  },
+  "modes": [
+    "solo",
+    "local"
+  ],
+  "components": [
+    {
+      "id": "turns",
+      "type": "turns"
+    },
+    {
+      "id": "words",
+      "type": "words",
+      "options": {
+        "bank": "$content:words-{lang}",
+        "source": "five",
+        "letters": true,
+        "minLength": 5,
+        "maxLength": 5
+      },
+      "settings": [
+        "custom"
+      ]
+    },
+    {
+      "id": "entry",
+      "type": "entry",
+      "options": {
+        "keys": "letters",
+        "length": 5
+      }
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "mystery"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "mystery",
+      "type": "rule.mystery-word",
+      "options": {
+        "maxTries": 6
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "rule",
+    "accuracy": 0.7
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "rules": {
+          "mystery": {
+            "options": {
+              "maxTries": 8
+            }
+          }
+        },
+        "ai": {
+          "accuracy": 0.4
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "rules": {
+          "mystery": {
+            "options": {
+              "maxTries": 5
+            }
+          }
+        },
+        "ai": {
+          "accuracy": 1
+        }
+      }
+    }
+  }
+}

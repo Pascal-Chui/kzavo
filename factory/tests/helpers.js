@@ -17,6 +17,9 @@ export function autoplay(game, { settings = {}, limit = 5000, stepMs = 1000 } = 
   let at = game.state.meta.clock;
   for (let i = 0; i < limit && game.status === "playing"; i++) {
     at += stepMs;
+    // Le temps avance d'abord : un chrono qui expire peut changer le joueur courant.
+    game.tick(at);
+    if (game.status !== "playing") break;
     const actors = game.current ? [game.current] : game.players;
     let moved = false;
     for (const player of actors) {

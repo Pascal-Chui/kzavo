@@ -1,0 +1,89 @@
+{
+  "format": "kzavo-game/1",
+  "id": "plus-moins",
+  "version": 1,
+  "category": [
+    "reflexion"
+  ],
+  "players": {
+    "min": 1,
+    "max": 2
+  },
+  "modes": [
+    "solo",
+    "local"
+  ],
+  "components": [
+    {
+      "id": "turns",
+      "type": "turns"
+    },
+    {
+      "id": "entry",
+      "type": "entry",
+      "options": {
+        "keys": "digits",
+        "maxLength": 3
+      }
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "number"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "number",
+      "type": "rule.higher-lower",
+      "options": {
+        "min": 1,
+        "max": 100,
+        "maxTries": 7
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "rule",
+    "accuracy": 0.6
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "rules": {
+          "number": {
+            "options": {
+              "max": 50,
+              "maxTries": 8
+            }
+          }
+        },
+        "ai": {
+          "accuracy": 0.3
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "rules": {
+          "number": {
+            "options": {
+              "max": 500,
+              "maxTries": 9
+            }
+          }
+        },
+        "ai": {
+          "accuracy": 1
+        }
+      }
+    }
+  }
+}

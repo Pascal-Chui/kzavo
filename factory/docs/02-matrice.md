@@ -20,13 +20,13 @@
 | `IN` | Saisie et vérification de réponse | Livré (v1) | 29 |
 | `HID` | Information cachée (vue par joueur) | Livré (v1) | 26 |
 | `DF` | Niveaux de difficulté | Livré (v1) | 22 |
-| `GEN` | Générateur de grilles et d'énigmes | Prévu | 20 |
+| `GEN` | Générateur de grilles et d'énigmes | Livré (v1) | 20 |
 | `Q` | Questions et contenus | Livré (v1) | 18 |
 | `PL` | Placement sur une case | Livré (v1) | 17 |
 | `MV` | Déplacements déclaratifs | Prévu | 16 |
 | `R` | Manches et phases | Prévu | 12 |
 | `PC` | Pièces et propriétaires | Prévu | 12 |
-| `W` | Dictionnaire et validation de mots | Prévu | 12 |
+| `W` | Dictionnaire et validation de mots | Livré (v1) | 12 |
 | `DI` | Dés | Livré (v1) | 11 |
 | `P` | Plateau-parcours (graphe de cases) | Prévu | 9 |
 | `PAT` | Détection d'alignements et de motifs | Livré (v1) | 9 |

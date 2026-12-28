@@ -1,0 +1,71 @@
+{
+  "format": "kzavo-game/1",
+  "id": "demineur",
+  "version": 1,
+  "category": [
+    "reflexion"
+  ],
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "modes": [
+    "solo"
+  ],
+  "components": [
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "mines"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "mines",
+      "type": "rule.minesweeper",
+      "options": {
+        "rows": 9,
+        "cols": 9,
+        "mines": 12
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "rule"
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "rules": {
+          "mines": {
+            "options": {
+              "rows": 8,
+              "cols": 8,
+              "mines": 8
+            }
+          }
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "rules": {
+          "mines": {
+            "options": {
+              "rows": 12,
+              "cols": 10,
+              "mines": 22
+            }
+          }
+        }
+      }
+    }
+  }
+}

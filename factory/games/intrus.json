@@ -1,0 +1,59 @@
+{
+  "format": "kzavo-game/1",
+  "id": "intrus",
+  "version": 1,
+  "category": [
+    "groupe",
+    "mots"
+  ],
+  "players": {
+    "min": 3,
+    "max": 10
+  },
+  "modes": [
+    "local"
+  ],
+  "components": [
+    {
+      "id": "turns",
+      "type": "turns"
+    },
+    {
+      "id": "words",
+      "type": "words",
+      "options": {
+        "bank": "$content:words-{lang}",
+        "themes": [
+          "animals",
+          "food",
+          "home",
+          "nature",
+          "transport",
+          "sport"
+        ]
+      },
+      "settings": [
+        "themes",
+        "custom"
+      ]
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "role"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "role",
+      "type": "rule.secret-role"
+    }
+  ]
+}

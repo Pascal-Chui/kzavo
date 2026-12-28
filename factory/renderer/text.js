@@ -15,8 +15,20 @@ export function cardLabel(card, tr) {
   return `${tr.has(key) ? tr.t(key) : card.rank}${SUIT_SYMBOLS[card.suit] ?? ""}`;
 }
 
-export const questionText = (tr, id) => tr.question(id).q;
-export const choiceText = (tr, id, original) => tr.question(id).choices[original] ?? String(original + 1);
+// Question d'une banque (texte dans les catalogues) ou générée (clé + paramètres, propositions numériques).
+export const questionText = (tr, q) => (typeof q === "string" ? tr.question(q).q : q.prompt ? tr.t(q.prompt.key, q.prompt.params) : tr.question(q.id).q);
+export function choiceText(tr, q, original) {
+  if (typeof q !== "string" && q.labels) return typeof q.labels[original] === "number" ? tr.number(q.labels[original]) : String(q.labels[original]);
+  return tr.question(typeof q === "string" ? q : q.id).choices[original] ?? String(original + 1);
+}
+// Thème d'un mot (theme.<id>) ; un mot proposé par les joueurs n'a pas de thème.
+export const themeText = (tr, theme) => tr.t(theme ? `theme.${theme}` : "theme.custom");
+// Libellé d'une touche du clavier de saisie (lettre, chiffre, tuile ou couleur).
+export function keyLabel(data, key, tr) {
+  const k = data.keys.find((x) => x.key === key);
+  if (k?.label) return k.label;
+  return tr.has(`color.${key}`) ? tr.t(`color.${key}`) : key;
+}
 export const suitText = (tr, suit) => `${SUIT_SYMBOLS[suit]} ${tr.t(`suit.${suit}`)}`;
 
 // Nom affiché : nom fourni par l'hôte, sinon « Joueur n » traduit ; équipe : team.<id>.
@@ -30,9 +42,11 @@ export function statusText(view, tr) {
   if (view.status === "ended") {
     const { winners, draw } = view.result;
     if (draw && !winners.length) return tr.t("result.draw");
+    if (!winners.length) return tr.t("result.lost");
     return tr.t(draw ? "result.tie" : "result.win", { players: tr.list(winners.map((w) => nameOf(view, w, tr))) });
   }
-  return view.current ? tr.t("status.turn", { player: nameOf(view, view.current, tr) }) : tr.t("status.simultaneous");
+  if (view.current) return tr.t("status.turn", { player: nameOf(view, view.current, tr) });
+  return view.players.length === 1 ? tr.t("status.solo") : tr.t("status.simultaneous");
 }
 
 const renderers = {
@@ -66,14 +80,60 @@ const renderers = {
   timer: (data, view, viewer, tr) => (data.deadline === null ? "" : tr.t("timer.left", { seconds: tr.number(Math.ceil(data.remaining / 1000)) })),
   questions(data, view, viewer, tr) {
     if (data.done) return tr.t("questions.done");
-    const { id, choices } = data.current;
-    const lines = [tr.t("questions.header", { n: data.index + 1, total: data.total, question: questionText(tr, id) })];
-    choices.forEach((original, i) => lines.push(`  ${i + 1}. ${choiceText(tr, id, original)}`));
+    const { choices } = data.current;
+    const lines = [tr.t("questions.header", { n: data.index + 1, total: data.total, question: questionText(tr, data.current) })];
+    if (data.current.clues) (tr.question(data.current.id).clues || []).slice(0, data.current.clues).forEach((clue, i) => lines.push(tr.t("questions.clue", { n: i + 1, clue })));
+    choices.forEach((original, i) => lines.push(`  ${i + 1}. ${choiceText(tr, data.current, original)}`));
     if (data.answered.length) lines.push(tr.t("questions.answered", { players: tr.list(data.answered.map((p) => nameOf(view, p, tr))) }));
     return lines.join("\n");
   },
   "rule.push-your-luck": (data, view, viewer, tr) => [data.lastBust && tr.t("luck.bust", { player: nameOf(view, data.lastBust.player, tr) }), tr.t("luck.total", { total: tr.number(data.turnTotal) })].filter(Boolean).join("\n"),
   "rule.shedding": (data, view, viewer, tr) => (data.declaredSuit ? tr.t("shedding.declared", { suit: suitText(tr, data.declaredSuit) }) : ""),
+  entry: (data, view, viewer, tr) => (data.autoSubmit ? "" : tr.t("entry.draft", { value: data.draft.map((k) => keyLabel(data, k, tr)).join(" ") || "-" })),
+  "rule.hangman": (data, view, viewer, tr) => [
+    data.pattern.length && tr.t("hangman.word", { round: tr.number(data.round), rounds: tr.number(data.rounds), theme: themeText(tr, data.theme) }),
+    data.pattern.length && data.pattern.map((l) => l ?? "_").join(" "),
+    tr.t("hangman.errors", { errors: tr.number(data.errors), max: tr.number(data.maxErrors) }),
+    data.last && (data.last.solved ? tr.t("hangman.solved", { word: data.last.text, player: nameOf(view, data.last.player, tr) }) : tr.t("hangman.failed", { word: data.last.text })),
+  ].filter(Boolean).join("\n"),
+  "rule.mystery-word": (data, view, viewer, tr) => [
+    tr.t("mystery.tries", { n: tr.number(Math.min(data.tries.length + 1, data.maxTries)), max: tr.number(data.maxTries) }),
+    ...data.tries.map((t) => t.word.map((l, i) => `${l}${{ correct: "+", present: "?", absent: "-" }[t.marks[i]]}`).join(" ")),
+    data.solution && tr.t("mystery.solution", { word: data.solution }),
+  ].filter(Boolean).join("\n"),
+  "rule.anagram": (data, view, viewer, tr) => [data.active && tr.t("anagram.word", { theme: themeText(tr, data.theme) }), data.last && (data.last.solved ? tr.t("anagram.solved", { word: data.last.text, player: nameOf(view, data.last.player, tr) }) : tr.t("anagram.failed", { word: data.last.text }))].filter(Boolean).join("\n"),
+  "rule.word-search": (data, view, viewer, tr) => [
+    ...Array.from({ length: data.rows }, (_, r) => data.letters.slice(r * data.cols, (r + 1) * data.cols).join(" ")),
+    tr.t("search.words", { found: tr.number(data.words.filter((w) => w.by).length), total: tr.number(data.words.length) }),
+    data.words.map((w) => (w.by ? `[${w.text}]` : w.text)).join(", "),
+  ].join("\n"),
+  "rule.clue-rounds": (data, view, viewer, tr) => [
+    data.card ? `${tr.t("clues.theme", { theme: themeText(tr, data.card.theme) })} : ${data.card.text}` : view.current && tr.t(data.holder === "guesser" ? "clues.readyGuesser" : "clues.readyGiver", { player: nameOf(view, view.current, tr) }),
+    tr.t("clues.count", { found: tr.number(data.found), skipped: tr.number(data.skipped) }),
+    tr.t("clues.remaining", { count: tr.number(data.remaining) }),
+  ].filter(Boolean).join("\n"),
+  "rule.secret-role": (data, view, viewer, tr) => {
+    if (data.result) return [tr.t("role.wordWas", { word: data.result.word }), tr.t("role.intruderWas", { player: nameOf(view, data.result.intruder, tr) })].join("\n");
+    if (data.role) return data.role.intruder ? tr.t("role.intruder", { theme: themeText(tr, data.role.theme) }) : tr.t("role.word", { word: data.role.word });
+    return data.phase === "talk" ? tr.t("role.talk") : data.phase === "vote" ? tr.t("role.vote", { player: nameOf(view, viewer, tr) }) : "";
+  },
+  "rule.higher-lower": (data, view, viewer, tr) => [
+    tr.t("number.range", { min: tr.number(data.min), max: tr.number(data.max) }),
+    ...data.tries.slice(-5).map((t) => tr.t(`number.${t.hint}`, { player: nameOf(view, t.player, tr), value: tr.number(t.value) })),
+    data.secret !== null && tr.t("number.secret", { value: tr.number(data.secret) }),
+  ].filter(Boolean).join("\n"),
+  "rule.code-breaker": (data, view, viewer, tr) => [
+    tr.t("code.tries", { n: tr.number(data.tries.length), max: tr.number(data.maxTries), length: tr.number(data.length) }),
+    ...data.tries.map((t) => `${t.code.map((c) => tr.t(`color.${c}`)).join(" ")} → ${tr.t("code.result", { exact: tr.number(t.exact), near: tr.number(t.near) })}`),
+  ].join("\n"),
+  "rule.minesweeper": (data, view, viewer, tr) => [
+    tr.t("mines.left", { mines: tr.number(data.mines), flags: tr.number(data.flags) }),
+    ...Array.from({ length: data.rows }, (_, r) => data.cells.slice(r * data.cols, (r + 1) * data.cols).map((c) => (c.open ? (c.count || ".") : c.mine ? "*" : c.flag ? "F" : "#")).join(" ")),
+  ].join("\n"),
+  "rule.sliding": (data, view, viewer, tr) => [
+    tr.t("sliding.moves", { moves: tr.number(data.moves) }),
+    ...Array.from({ length: data.size }, (_, r) => data.tiles.slice(r * data.size, (r + 1) * data.size).map((t) => String(t || "").padStart(2)).join(" ")),
+  ].join("\n"),
 };
 
 export function renderText(game, viewer, tr = translatorFor("fr")) {
@@ -101,8 +161,21 @@ export function describeAction(game, action, tr = translatorFor("fr")) {
     case "pass": return tr.t("action.pass");
     case "roll": return tr.t("action.roll");
     case "hold": return tr.t("action.hold");
+    case "flag": return tr.t("action.flag", { row: p.row + 1, col: p.col + 1 });
     case "flip": return tr.t("action.flip", { row: p.row + 1, col: p.col + 1 });
-    case "answer": return choiceText(tr, data.current.id, data.current.choices[p.choice]);
+    case "answer": return choiceText(tr, data.current, data.current.choices[p.choice]);
+    case "key": return tr.t("action.key", { key: keyLabel(data, p.key, tr) });
+    case "erase": return tr.t("entry.erase");
+    case "submit": return tr.t("entry.submit");
+    case "tap": return tr.t("action.placeCell", { row: p.row + 1, col: p.col + 1 });
+    case "reveal": return tr.t("action.reveal", { row: p.row + 1, col: p.col + 1 });
+    case "mode": return tr.t("mines.switch");
+    case "move": return tr.t("sliding.tile", { n: data.tiles[p.index] });
+    case "start": return tr.t("clues.start");
+    case "found": return tr.t("clues.found");
+    case "skip": return tr.t("clues.skip");
+    case "seen": return tr.t("role.seen");
+    case "vote": return p.target === undefined ? tr.t("role.startVote") : tr.t("action.vote", { player: nameOf(view, p.target, tr) });
     default: return tr.t("action.unknown", { type: action.type });
   }
 }

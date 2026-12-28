@@ -1,0 +1,120 @@
+{
+  "format": "kzavo-game/1",
+  "id": "pendu",
+  "version": 1,
+  "category": [
+    "mots",
+    "reflexion"
+  ],
+  "players": {
+    "min": 1,
+    "max": 4
+  },
+  "modes": [
+    "solo",
+    "local"
+  ],
+  "components": [
+    {
+      "id": "turns",
+      "type": "turns"
+    },
+    {
+      "id": "score",
+      "type": "score"
+    },
+    {
+      "id": "words",
+      "type": "words",
+      "options": {
+        "bank": "$content:words-{lang}",
+        "letters": true,
+        "minLength": 4,
+        "maxLength": 10
+      },
+      "settings": [
+        "themes",
+        "custom"
+      ]
+    },
+    {
+      "id": "entry",
+      "type": "entry",
+      "options": {
+        "keys": "letters",
+        "length": 1,
+        "autoSubmit": true
+      }
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "hangman"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "hangman",
+      "type": "rule.hangman",
+      "options": {
+        "maxErrors": 7,
+        "rounds": 3
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "rule",
+    "accuracy": 0.6
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "rules": {
+          "hangman": {
+            "options": {
+              "maxErrors": 9
+            }
+          }
+        },
+        "components": {
+          "words": {
+            "options": {
+              "maxLength": 7
+            }
+          }
+        },
+        "ai": {
+          "accuracy": 0.3
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "rules": {
+          "hangman": {
+            "options": {
+              "maxErrors": 5
+            }
+          }
+        },
+        "components": {
+          "words": {
+            "options": {
+              "minLength": 6
+            }
+          }
+        },
+        "ai": {
+          "accuracy": 0.9
+        }
+      }
+    }
+  }
+}

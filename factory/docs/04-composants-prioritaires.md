@@ -9,35 +9,41 @@ Méthode : on part des composants présents partout (`V`, `RNG`, `SV`, `NET`). �
 | Étape | Composant | Jeux débloqués | Jeux couverts (cumul) |
 |:-:|---|:-:|:-:|
 | 1 | `SC` Score | 0 | 0 |
-| 2 | `Q` Questions et contenus + `IN` Saisie et vérification de réponse | 1 | 1 |
-| 3 | `TM` Chronomètre | 2 | 3 |
-| 4 | `G` Grille et cases + `PL` Placement sur une case + `PAT` Détection d'alignements et de motifs | 2 | 5 |
-| 5 | `DF` Niveaux de difficulté | 2 | 7 |
-| 6 | `GEN` Générateur de grilles et d'énigmes | 8 | 15 |
-| 7 | `W` Dictionnaire et validation de mots | 6 | 21 |
-| 8 | `MED` Médias (images, sons) | 5 | 26 |
-| 9 | `RT` Temps réel et réflexes | 4 | 30 |
-| 10 | `MV` Déplacements déclaratifs | 4 | 34 |
-| 11 | `CD` Cartes : paquet, zones, mains + `SH` Mélange et distribution | 3 | 37 |
-| 12 | `T` Gestion des tours | 5 | 42 |
-| 13 | `AI` IA adverse | 9 | 51 |
-| 14 | `HID` Information cachée (vue par joueur) | 9 | 60 |
-| 15 | `PC` Pièces et propriétaires | 5 | 65 |
-| 16 | `MLD` Combinaisons (suites, brelans…) | 3 | 68 |
-| 17 | `VO` Vote | 3 | 71 |
-| 18 | `DI` Dés | 2 | 73 |
-| 19 | `P` Plateau-parcours (graphe de cases) | 8 | 81 |
-| 20 | `R` Manches et phases | 3 | 84 |
-| 21 | `BID` Enchères et mises | 3 | 87 |
-| 22 | `TE` Équipes | 2 | 89 |
-| 23 | `TR` Plis | 5 | 94 |
-| 24 | `RO` Rôles secrets | 4 | 98 |
-| 25 | `DR` Dessin libre | 2 | 100 |
+| 2 | `G` Grille et cases + `PL` Placement sur une case + `PAT` Détection d'alignements et de motifs | 1 | 1 |
+| 3 | `MV` Déplacements déclaratifs | 1 | 2 |
+| 4 | `TM` Chronomètre | 1 | 3 |
+| 5 | `RT` Temps réel et réflexes | 2 | 5 |
+| 6 | `CD` Cartes : paquet, zones, mains + `SH` Mélange et distribution | 2 | 7 |
+| 7 | `T` Gestion des tours | 3 | 10 |
+| 8 | `AI` IA adverse | 4 | 14 |
+| 9 | `HID` Information cachée (vue par joueur) | 7 | 21 |
+| 10 | `DF` Niveaux de difficulté | 3 | 24 |
+| 11 | `GEN` Générateur de grilles et d'énigmes | 7 | 31 |
+| 12 | `PC` Pièces et propriétaires | 5 | 36 |
+| 13 | `IN` Saisie et vérification de réponse | 4 | 40 |
+| 14 | `Q` Questions et contenus | 8 | 48 |
+| 15 | `MED` Médias (images, sons) | 9 | 57 |
+| 16 | `W` Dictionnaire et validation de mots | 8 | 65 |
+| 17 | `MLD` Combinaisons (suites, brelans…) | 3 | 68 |
+| 18 | `VO` Vote | 3 | 71 |
+| 19 | `DI` Dés | 2 | 73 |
+| 20 | `P` Plateau-parcours (graphe de cases) | 8 | 81 |
+| 21 | `R` Manches et phases | 3 | 84 |
+| 22 | `BID` Enchères et mises | 3 | 87 |
+| 23 | `TE` Équipes | 2 | 89 |
+| 24 | `TR` Plis | 5 | 94 |
+| 25 | `RO` Rôles secrets | 4 | 98 |
+| 26 | `DR` Dessin libre | 2 | 100 |
 
 ## Couverture de la bibliothèque v1
 
-Avec les composants livrés en v1, **23 jeux sur 100** ont tous leurs composants disponibles (règles spécifiques à écrire pour certains) :
+Avec les composants livrés en v1, **40 jeux sur 100** ont tous leurs composants disponibles (règles spécifiques à écrire pour certains) :
 
+- Sudoku
+- Démineur
+- Nonogramme
+- Code secret (type Mastermind)
+- Relier les couleurs
 - Puzzle de blocs (placement)
 - Énigmes de déduction
 - Paires (memory)
@@ -56,7 +62,19 @@ Avec les composants livrés en v1, **23 jeux sur 100** ont tous leurs composants
 - Capitales du monde
 - Quiz à paliers
 - Frise chronologique
+- Pendu
+- Mot mystère (cinq lettres)
+- Mots croisés
+- Mots mêlés
+- Mots sur plateau
+- Grille de lettres (type Boggle)
+- Anagrammes
 - Groupes de mots
+- Atteindre la cible (calcul)
+- Calcul mental chrono
+- Faire 24
+- Calcudoku (cages arithmétiques)
+- Plus ou moins
 - Action ou vérité
 - Devinettes et énigmes
 - Qui suis-je ?
@@ -68,20 +86,18 @@ Même calcul, en partant des composants déjà livrés :
 
 | Étape | Composant | Jeux débloqués | Jeux couverts (cumul) |
 |:-:|---|:-:|:-:|
-| 1 | `GEN` Générateur de grilles et d'énigmes | 10 | 33 |
-| 2 | `W` Dictionnaire et validation de mots | 7 | 40 |
-| 3 | `MV` Déplacements déclaratifs | 6 | 46 |
-| 4 | `RT` Temps réel et réflexes | 6 | 52 |
-| 5 | `MED` Médias (images, sons) | 9 | 61 |
-| 6 | `PC` Pièces et propriétaires | 5 | 66 |
-| 7 | `P` Plateau-parcours (graphe de cases) | 9 | 75 |
-| 8 | `MLD` Combinaisons (suites, brelans…) | 4 | 79 |
-| 9 | `R` Manches et phases | 4 | 83 |
-| 10 | `BID` Enchères et mises | 3 | 86 |
-| 11 | `TR` Plis | 5 | 91 |
-| 12 | `VO` Vote | 3 | 94 |
-| 13 | `RO` Rôles secrets | 4 | 98 |
-| 14 | `DR` Dessin libre | 2 | 100 |
+| 1 | `MV` Déplacements déclaratifs | 6 | 46 |
+| 2 | `RT` Temps réel et réflexes | 6 | 52 |
+| 3 | `MED` Médias (images, sons) | 9 | 61 |
+| 4 | `PC` Pièces et propriétaires | 5 | 66 |
+| 5 | `P` Plateau-parcours (graphe de cases) | 9 | 75 |
+| 6 | `MLD` Combinaisons (suites, brelans…) | 4 | 79 |
+| 7 | `R` Manches et phases | 4 | 83 |
+| 8 | `BID` Enchères et mises | 3 | 86 |
+| 9 | `TR` Plis | 5 | 91 |
+| 10 | `VO` Vote | 3 | 94 |
+| 11 | `RO` Rôles secrets | 4 | 98 |
+| 12 | `DR` Dessin libre | 2 | 100 |
 
 ## Fréquence des composants
 

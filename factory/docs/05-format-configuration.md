@@ -91,6 +91,14 @@ Ajouter une langue : copier `locales/fr.js`, traduire les valeurs en gardant cl�
 | `timer` | `ms`, `startOn`, `stopOn`, `onExpire` (`event`, `endTurn`) | — | `timer.expired` |
 | `questions` | `bank` (`{ id, theme, choices, answer }`), `count`, `shuffle`, `shuffleChoices`, `mode` (`all`, `turns`), `points`, `speedBonus`, `score`, `timer` | `answer { choice, q? }` | `questions.answered`, `questions.next`, `questions.exhausted` |
 | `victory` | `conditions: [...]` | — | — |
+| `words` | `bank` (`"$content:words-{lang}"`), `source` (`themes`, `five`), `themes`, `custom`, `letters`, `minLength`, `maxLength`, `count` | — | — |
+| `entry` | `keys` (`letters`, `digits` ou liste), `words`, `length`, `maxLength`, `autoSubmit` | `key { key }`, `erase`, `submit` | `entry.submitted` |
+
+`questions` accepte aussi `generator` (`{ "kind": "arith" | "sequence", … }`, avec `count`) et des questions à indices (`clues` dans le contenu, `clueMs`).
+
+### Réglages des joueurs
+
+Une entrée de `components` peut lister `"settings": ["themes", "custom"]` : seules ces options peuvent être changées par le joueur avant la partie (`registry.create(id, { overrides: { words: { themes: ["animals"] } } })`). Tout autre réglage est refusé. La langue de la partie se passe avec `lang`.
 
 ### Conditions de victoire
 
@@ -102,6 +110,7 @@ Ajouter une langue : copier `locales/fr.js`, traduire les valeurs en gardant cl�
 | `scoreAtLeast` | `score`, `value` | Premier à atteindre la valeur. |
 | `emptyHand` | `cards` | Premier à vider sa main. |
 | `exhausted` | `questions`, `result` | Plus de question. |
+| `finished` | `module`, `result` | La règle `module` annonce la fin (`api.finished()`) et peut donner le résultat (`api.outcome()`, défaite en solo comprise). |
 | `roundLimit` | `turns`, `rounds`, `result` | Limite de manches dépassée. |
 
 ### Règles v1
@@ -111,6 +120,16 @@ Ajouter une langue : copier `locales/fr.js`, traduire les valeurs en gardant cl�
 | `rule.shedding` | `cards`, `wildRank`, `suits` | `pass` | `cards.canPlay`, `cards.playVariants`, `ai.choose` |
 | `rule.push-your-luck` | `dice`, `score`, `bustOn`, `holdAt`, `target` | `hold` | `ai.choose` |
 | `rule.pairs` | `grid`, `score`, `matchBy` | `flip { row, col }` | — |
+| `rule.hangman` | `words`, `entry`, `score`, `maxErrors`, `rounds`, `bonus` | — | `entry.keys`, `ai.choose` |
+| `rule.mystery-word` | `words`, `entry`, `maxTries` | — | `entry.keys`, `ai.choose` |
+| `rule.anagram` | `words`, `entry`, `score`, `timer`, `points`, `speedBonus` | `pass` | `entry.keys`, `entry.check`, `ai.choose` |
+| `rule.word-search` | `words`, `score`, `rows`, `cols`, `count`, `directions` | `tap { row, col }` | `ai.choose` |
+| `rule.clue-rounds` | `words`, `score`, `skipPenalty`, `holder` (`giver`, `guesser`) | `start`, `found`, `skip` | — |
+| `rule.secret-role` | `words` | `seen`, `vote { target? }` | — |
+| `rule.higher-lower` | `entry`, `min`, `max`, `maxTries` | — | `entry.check`, `ai.choose` |
+| `rule.code-breaker` | `entry`, `colors`, `length`, `repeats`, `maxTries` | — | `entry.keys`, `ai.choose` |
+| `rule.minesweeper` | `rows`, `cols`, `mines` | `reveal { row, col }`, `flag { row, col }`, `mode` | `ai.choose` |
+| `rule.sliding` | `size`, `moves` | `move { index }` | `ai.choose` |
 
 ## Réglages de l'IA
 

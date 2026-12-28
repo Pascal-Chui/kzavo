@@ -59,7 +59,7 @@ function start() {
   clearInterval(clock);
   clearTimeout(aiTimer);
   aiTimer = null;
-  game = registry.create($("game").value, { players: Number($("players").value), difficulty: $("difficulty").value || undefined, seed: Date.now() % 1e6, now: Date.now() });
+  game = registry.create($("game").value, { players: Number($("players").value), difficulty: $("difficulty").value || undefined, seed: Date.now() % 1e6, now: Date.now(), lang: tr.lang });
   humans = new Set($("mode").value === "local" ? game.players : ["p1"]);
   game.subscribe(() => render());
   if (game.def.modules.some((m) => m.type === "timer")) clock = setInterval(() => { game.tick(Date.now()); render(); }, 250);

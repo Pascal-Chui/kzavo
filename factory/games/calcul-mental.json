@@ -1,0 +1,124 @@
+{
+  "format": "kzavo-game/1",
+  "id": "calcul-mental",
+  "version": 1,
+  "category": [
+    "reflexion",
+    "culture"
+  ],
+  "players": {
+    "min": 1,
+    "max": 8
+  },
+  "modes": [
+    "solo",
+    "local",
+    "online"
+  ],
+  "components": [
+    {
+      "id": "score",
+      "type": "score"
+    },
+    {
+      "id": "timer",
+      "type": "timer",
+      "options": {
+        "ms": 12000,
+        "startOn": [
+          "game.start",
+          "questions.next"
+        ],
+        "stopOn": [
+          "questions.exhausted"
+        ]
+      }
+    },
+    {
+      "id": "questions",
+      "type": "questions",
+      "options": {
+        "generator": {
+          "kind": "arith",
+          "ops": [
+            "+",
+            "-"
+          ],
+          "max": 50
+        },
+        "count": 10,
+        "mode": "all",
+        "points": 10,
+        "speedBonus": 5,
+        "timer": "timer"
+      }
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "exhausted",
+            "questions": "questions"
+          }
+        ]
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "skill",
+    "accuracy": 0.6
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "components": {
+          "questions": {
+            "options": {
+              "generator": {
+                "max": 10
+              }
+            }
+          },
+          "timer": {
+            "options": {
+              "ms": 15000
+            }
+          }
+        },
+        "ai": {
+          "accuracy": 0.4
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "components": {
+          "questions": {
+            "options": {
+              "generator": {
+                "ops": [
+                  "+",
+                  "-",
+                  "×",
+                  "÷"
+                ],
+                "max": 100,
+                "tableMax": 12
+              }
+            }
+          },
+          "timer": {
+            "options": {
+              "ms": 10000
+            }
+          }
+        },
+        "ai": {
+          "accuracy": 0.85
+        }
+      }
+    }
+  }
+}

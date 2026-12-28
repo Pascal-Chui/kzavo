@@ -27,6 +27,7 @@ export default {
   api: (ctx) => ({
     running: () => ctx.slice.deadline !== null,
     remaining: () => (ctx.slice.deadline === null ? 0 : Math.max(0, ctx.slice.deadline - ctx.now)),
+    duration: () => ctx.options.ms,
     fractionLeft: () => (ctx.slice.deadline === null ? 0 : Math.max(0, (ctx.slice.deadline - ctx.now) / ctx.options.ms)),
   }),
   view: (ctx) => ({ deadline: ctx.slice.deadline, ms: ctx.options.ms, remaining: ctx.slice.deadline === null ? 0 : Math.max(0, ctx.slice.deadline - ctx.now) }),

@@ -8,6 +8,20 @@
     {"game": "quiz-eclair", "categories": ["culture", "groupe"], "time": [3, 5], "icon": "stats"},
     {"game": "capitales-equipes", "categories": ["culture", "groupe"], "time": [5, 10], "icon": "group"},
     {"game": "cochon", "categories": ["societe", "groupe"], "time": [10, 20], "icon": "dice"},
-    {"game": "huit-americain", "categories": ["cartes", "societe"], "time": [10, 20], "icon": "dice"}
+    {"game": "huit-americain", "categories": ["cartes", "societe"], "time": [10, 20], "icon": "dice"},
+    {"game": "pendu", "categories": ["reflexion", "groupe"], "time": [3, 10], "icon": "create"},
+    {"game": "mot-mystere", "categories": ["reflexion"], "time": [3, 10], "icon": "layers"},
+    {"game": "anagrammes", "categories": ["reflexion", "groupe"], "time": [5, 10], "icon": "create"},
+    {"game": "mots-meles", "categories": ["reflexion"], "time": [5, 15], "icon": "search"},
+    {"game": "fais-deviner", "categories": ["groupe", "societe"], "time": [10, 30], "icon": "group"},
+    {"game": "qui-suis-je", "categories": ["groupe", "societe"], "time": [10, 20], "icon": "multiplayer"},
+    {"game": "intrus", "categories": ["groupe", "societe"], "time": [5, 15], "icon": "messages"},
+    {"game": "devinettes-indices", "categories": ["culture", "groupe"], "time": [4, 8], "icon": "history"},
+    {"game": "calcul-mental", "categories": ["reflexion", "culture"], "time": [2, 5], "icon": "stats"},
+    {"game": "suites-logiques", "categories": ["reflexion"], "time": [3, 6], "icon": "stats"},
+    {"game": "plus-moins", "categories": ["reflexion"], "time": [1, 5], "icon": "dice"},
+    {"game": "code-secret", "categories": ["reflexion", "strategie"], "time": [5, 10], "icon": "security"},
+    {"game": "demineur", "categories": ["reflexion"], "time": [3, 15], "icon": "layers"},
+    {"game": "taquin", "categories": ["reflexion"], "time": [2, 10], "icon": "games"}
   ]
 }
