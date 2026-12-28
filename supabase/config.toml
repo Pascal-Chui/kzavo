@@ -1,0 +1,8 @@
+# Configuration Supabase de KZAVO (CLI : https://supabase.com/docs/guides/cli).
+# Lier au projet : supabase link --project-ref <ref du projet>
+project_id = "kzavo"
+
+[functions.ai-gateway]
+# La plateforme exige un JWT valide ; la fonction vérifie en plus qu'il s'agit d'un vrai
+# compte inscrit sur la liste blanche (ai_allowlist).
+verify_jwt = true
