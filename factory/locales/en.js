@@ -919,7 +919,7 @@ export default {
     "series.score.other": "{team}: {count} points",
     "error.series.notNow": "Not now: follow the series.",
     "settings.rule.word-series.themes": "Word themes",
-    "settings.rule.word-series.seconds": "Seconds per word",
+    "settings.rule.word-series.seconds": "Seconds per series",
     "settings.rule.word-series.series": "Series per team",
     "theme.classic": "Classic series",
     "theme.places": "Places",
@@ -1253,7 +1253,7 @@ export default {
       "description": "One screen asks the questions and everyone answers on their phone: join the room by QR code, link or code. Speed earns a bonus."
     },
     "passe-mots": {
-      "name": "Word Relay",
+      "name": "Password",
       "description": "In teams: get your team to guess 5 words without saying them, one at a time, against a visible clock. Pick your themes and time."
     }
   },

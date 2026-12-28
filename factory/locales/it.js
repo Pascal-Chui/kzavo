@@ -919,7 +919,7 @@ export default {
     "series.score.other": "{team}: {count} punti",
     "error.series.notNow": "Non ora: seguite lo svolgimento della serie.",
     "settings.rule.word-series.themes": "Temi delle parole",
-    "settings.rule.word-series.seconds": "Secondi per parola",
+    "settings.rule.word-series.seconds": "Secondi per serie",
     "settings.rule.word-series.series": "Serie per squadra",
     "theme.classic": "Serie classica",
     "theme.places": "Luoghi",
@@ -1253,7 +1253,7 @@ export default {
       "description": "Uno schermo fa le domande e ognuno risponde dal proprio telefono: entra nella stanza con QR code, link o codice. La velocità dà un bonus."
     },
     "passe-mots": {
-      "name": "Staffetta di parole",
+      "name": "Password",
       "description": "A squadre: fate indovinare 5 parole senza dirle, una alla volta, con il cronometro in vista. Scegliete temi e tempo."
     }
   },

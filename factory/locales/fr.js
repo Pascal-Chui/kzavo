@@ -919,7 +919,7 @@ export default {
     "series.score.other": "{team} : {count} points",
     "error.series.notNow": "Pas maintenant : suivez le déroulé de la série.",
     "settings.rule.word-series.themes": "Thèmes des mots",
-    "settings.rule.word-series.seconds": "Secondes par mot",
+    "settings.rule.word-series.seconds": "Secondes par série",
     "settings.rule.word-series.series": "Séries par équipe",
     "theme.classic": "Série classique",
     "theme.places": "Lieux",
@@ -1253,8 +1253,8 @@ export default {
       "description": "Un écran pose les questions, chacun répond sur son téléphone : rejoins la salle par QR code, lien ou code. La rapidité rapporte un bonus."
     },
     "passe-mots": {
-      "name": "Passe-mots",
-      "description": "Par équipes : faites deviner 5 mots sans les dire, mot par mot, avec un chrono visible. Choisissez vos thèmes et votre temps."
+      "name": "Mot de passe",
+      "description": "Par équipes : faites deviner 5 mots sans les dire, dans le temps de la série. Un mot passé revient tant qu'il reste du temps. Choisissez vos thèmes et votre temps."
     }
   },
   "questions": {

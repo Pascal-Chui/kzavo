@@ -919,7 +919,7 @@ export default {
     "series.score.other": "{team}: {count} puntos",
     "error.series.notNow": "Ahora no: seguid el orden de la serie.",
     "settings.rule.word-series.themes": "Temas de las palabras",
-    "settings.rule.word-series.seconds": "Segundos por palabra",
+    "settings.rule.word-series.seconds": "Segundos por serie",
     "settings.rule.word-series.series": "Series por equipo",
     "theme.classic": "Serie clásica",
     "theme.places": "Lugares",
@@ -1253,7 +1253,7 @@ export default {
       "description": "Una pantalla hace las preguntas y cada uno responde en su móvil: únete a la sala con código QR, enlace o código. La rapidez da un extra."
     },
     "passe-mots": {
-      "name": "Relevo de palabras",
+      "name": "Contraseña",
       "description": "Por equipos: haced adivinar 5 palabras sin decirlas, una a una, con el cronómetro a la vista. Elegid temas y tiempo."
     }
   },

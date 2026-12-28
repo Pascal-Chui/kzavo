@@ -41,7 +41,7 @@
       "type": "rule.word-series",
       "options": {
         "bank": "$content:passe-mots-{lang}",
-        "seconds": 30,
+        "seconds": 90,
         "series": 2
       },
       "settings": [
@@ -65,7 +65,7 @@
                 "medium",
                 "medium"
               ],
-              "seconds": 45
+              "seconds": 120
             }
           }
         }
@@ -82,7 +82,7 @@
                 "hard",
                 "hard"
               ],
-              "seconds": 25
+              "seconds": 60
             }
           }
         }
