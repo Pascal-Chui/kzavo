@@ -44,3 +44,12 @@ h1,h2,h3,h4,.brand,.footer-brand,.main-nav a,.button,.chip,.category-card span,.
 .game-thumb.has-banner,.dialog-art.has-banner{background-image:none}
 .game-thumb .game-banner,.dialog-art .game-banner{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .dialog-art{position:relative;overflow:hidden}
+
+/* KZAVO — hiérarchie typographique mobile : écarts de tailles plus nets sur téléphone. */
+@media(max-width:720px){
+ h1{font-size:34px;line-height:1.05}
+ h2,.section-heading{font-size:23px;line-height:1.15}
+ .game-info h3{font-size:17px}
+ .category-card span{font-size:15px}
+ .bottom-promo h2{font-size:16px}
+}

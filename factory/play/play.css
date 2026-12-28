@@ -384,3 +384,9 @@
 .kz-slide-summary li.passed::before { content: "→ "; color: #a86a00; }
 .kz-slide-summary li.timeout::before { content: "⏱ "; color: #c81d36; }
 #game-area.kz-immersive .kz-slide { min-height: calc(100dvh - 120px); }
+
+/* KZAVO — écrans de jeu sur téléphone : le mot domine, les actions sont de grandes cibles tactiles. */
+@media (max-width: 720px) {
+  .kz-slide button { min-height: 56px; font-size: 18px; padding: 12px 20px; }
+  .kz-slide-word { font-size: clamp(40px, 13vw, 84px); }
+}
