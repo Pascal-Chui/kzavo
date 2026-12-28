@@ -1,0 +1,92 @@
+{
+  "format": "kzavo-game/1",
+  "id": "enigmes-logiques",
+  "version": 1,
+  "category": [
+    "reflexion"
+  ],
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "modes": [
+    "solo"
+  ],
+  "components": [
+    {
+      "id": "score",
+      "type": "score"
+    },
+    {
+      "id": "puzzle",
+      "type": "puzzle",
+      "options": {
+        "generator": {
+          "kind": "deduction",
+          "people": 4,
+          "categories": 3,
+          "direct": true
+        },
+        "mistakes": null,
+        "hints": 1,
+        "points": 100,
+        "content": "$content:logic-{lang}"
+      }
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "puzzle"
+          }
+        ]
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "rule"
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "components": {
+          "puzzle": {
+            "options": {
+              "generator": {
+                "kind": "deduction",
+                "people": 3,
+                "categories": 2,
+                "direct": true
+              },
+              "mistakes": null,
+              "hints": 1,
+              "points": 60
+            }
+          }
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "components": {
+          "puzzle": {
+            "options": {
+              "generator": {
+                "kind": "deduction",
+                "people": 4,
+                "categories": 3,
+                "direct": false
+              },
+              "mistakes": null,
+              "hints": 0,
+              "points": 150
+            }
+          }
+        }
+      }
+    }
+  }
+}

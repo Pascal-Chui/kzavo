@@ -1,0 +1,109 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.rule.sowing",
+  "type": "rule.sowing",
+  "kind": "rule",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.sowing",
+  "docs": "docs/05-format-configuration.md",
+  "source": "rules/sowing.js",
+  "features": [
+    "pawns",
+    "score"
+  ],
+  "inputs": {
+    "events": [
+      "turn.start"
+    ],
+    "modules": [
+      {
+        "option": "score",
+        "type": "score",
+        "required": false
+      }
+    ]
+  },
+  "outputs": {
+    "actions": [
+      "sow"
+    ],
+    "events": [
+      "sowing.sown"
+    ],
+    "api": [
+      "finished",
+      "outcome"
+    ],
+    "policies": []
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "pits": {
+        "type": "integer",
+        "minimum": 3,
+        "maximum": 8
+      },
+      "seeds": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8
+      },
+      "captureOn": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        }
+      },
+      "maxTurns": {
+        "type": "integer",
+        "minimum": 10,
+        "maximum": 2000
+      },
+      "score": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "type": "turns",
+      "range": "^1.0.0"
+    },
+    {
+      "type": "score",
+      "range": "^1.0.0",
+      "optional": true
+    }
+  ],
+  "tests": [
+    "tests/library.test.js",
+    "tests/vague3.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ],
+    "players": {
+      "min": 2,
+      "max": 2
+    },
+    "requiresTurns": true
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-28"
+}

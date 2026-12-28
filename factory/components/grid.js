@@ -8,16 +8,23 @@
 // - endTurnOnPlace    : termine le tour après une pose.
 // - fill              : { from: idDuComposantCartes, faceDown: true } remplit la grille
 //                       avec les cartes de la pioche, dans l'ordre.
+// - initial           : pions posés au départ [{ row, col, owner }] (Reversi).
+// - style             : "marks" (X, O…) ou "stones" (pierres noires et blanches) pour l'affichage.
+//
+// Une règle peut refuser une pose (prise obligatoire, suicide, ko…) en répondant à la
+// politique « grid.allow » (joueur, rangée, colonne) par une clé d'erreur.
 const DIRECTIONS = [[0, 1], [1, 0], [1, 1], [1, -1]];
 
 export default {
   type: "grid",
-  defaults: { rows: 3, cols: 3, gravity: null, allowPlace: true, endTurnOnPlace: true, fill: null },
+  defaults: { rows: 3, cols: 3, gravity: null, allowPlace: true, endTurnOnPlace: true, fill: null, initial: [], style: "marks" },
   validateOptions(o) {
     const errors = [];
     if (!Number.isInteger(o.rows) || o.rows < 1 || o.rows > 50) errors.push("rows doit être un entier entre 1 et 50");
     if (!Number.isInteger(o.cols) || o.cols < 1 || o.cols > 50) errors.push("cols doit être un entier entre 1 et 50");
     if (![null, "down"].includes(o.gravity)) errors.push("gravity doit valoir null ou down");
+    if (!["marks", "stones"].includes(o.style)) errors.push("style doit valoir marks ou stones");
+    for (const p of o.initial || []) if (!(p.row >= 0 && p.row < o.rows && p.col >= 0 && p.col < o.cols)) errors.push("initial : case hors de la grille");
     return errors;
   },
   setup(ctx) {
@@ -28,14 +35,16 @@ export default {
       if (cards.length > cells.length) throw new Error("Pas assez de cases pour toutes les cartes.");
       cards.forEach((card, i) => (cells[i] = { card, faceUp: !fill.faceDown }));
     }
+    for (const p of ctx.options.initial) cells[p.row * cols + p.col] = { owner: p.owner };
     return { rows, cols, cells, last: null };
   },
   actions: {
     place: {
-      validate(ctx, { payload }) {
+      validate(ctx, { player, payload }) {
         if (!ctx.options.allowPlace) return "error.grid.noPlace";
         const target = locate(ctx, payload);
-        return typeof target === "string" ? target : null; // clé d'erreur
+        if (typeof target === "string") return target; // clé d'erreur
+        return ctx.policy("grid.allow", player, target.row, target.col) ?? null;
       },
       apply(ctx, { player, payload }) {
         const { row, col } = locate(ctx, payload);
@@ -104,7 +113,7 @@ export default {
   },
   view(ctx) {
     const { rows, cols, cells, last } = ctx.slice;
-    return { rows, cols, last, cells: cells.map((x) => (x && "card" in x && !x.faceUp ? { hidden: true } : x)) };
+    return { rows, cols, last, style: ctx.options.style, cells: cells.map((x) => (x && "card" in x && !x.faceUp ? { hidden: true } : x)) };
   },
   // Heuristique d'alignement : utile aux jeux d'alignement, neutre ailleurs.
   evaluate(ctx, player) {

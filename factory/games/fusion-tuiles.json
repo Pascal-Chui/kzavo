@@ -1,0 +1,71 @@
+{
+  "format": "kzavo-game/1",
+  "id": "fusion-tuiles",
+  "version": 1,
+  "category": [
+    "reflexion"
+  ],
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "modes": [
+    "solo"
+  ],
+  "components": [
+    {
+      "id": "score",
+      "type": "score"
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "tilt"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "tilt",
+      "type": "rule.tilt",
+      "options": {
+        "size": 4,
+        "target": 2048,
+        "score": "score"
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "rule"
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "rules": {
+          "tilt": {
+            "options": {
+              "target": 512
+            }
+          }
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "rules": {
+          "tilt": {
+            "options": {
+              "target": 4096
+            }
+          }
+        }
+      }
+    }
+  }
+}

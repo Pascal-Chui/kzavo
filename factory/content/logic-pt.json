@@ -1,0 +1,169 @@
+{
+ "names": [
+  "Ana",
+  "João",
+  "Beatriz",
+  "Pedro",
+  "Mariana",
+  "Tiago",
+  "Inês",
+  "Rafael"
+ ],
+ "categories": [
+  {
+   "id": "pet",
+   "label": "Animal",
+   "items": [
+    {
+     "label": "gato",
+     "pos": "tem um gato",
+     "neg": "não tem gato"
+    },
+    {
+     "label": "coelho",
+     "pos": "tem um coelho",
+     "neg": "não tem coelho"
+    },
+    {
+     "label": "papagaio",
+     "pos": "tem um papagaio",
+     "neg": "não tem papagaio"
+    },
+    {
+     "label": "peixe",
+     "pos": "tem um peixe",
+     "neg": "não tem peixe"
+    },
+    {
+     "label": "tartaruga",
+     "pos": "tem uma tartaruga",
+     "neg": "não tem tartaruga"
+    }
+   ]
+  },
+  {
+   "id": "drink",
+   "label": "Bebida",
+   "items": [
+    {
+     "label": "chá",
+     "pos": "bebe chá",
+     "neg": "não bebe chá"
+    },
+    {
+     "label": "café",
+     "pos": "bebe café",
+     "neg": "não bebe café"
+    },
+    {
+     "label": "água de coco",
+     "pos": "bebe água de coco",
+     "neg": "não bebe água de coco"
+    },
+    {
+     "label": "chocolate quente",
+     "pos": "bebe chocolate quente",
+     "neg": "não bebe chocolate quente"
+    },
+    {
+     "label": "limonada",
+     "pos": "bebe limonada",
+     "neg": "não bebe limonada"
+    }
+   ]
+  },
+  {
+   "id": "sport",
+   "label": "Desporto",
+   "items": [
+    {
+     "label": "futebol",
+     "pos": "joga futebol",
+     "neg": "não joga futebol"
+    },
+    {
+     "label": "natação",
+     "pos": "faz natação",
+     "neg": "não faz natação"
+    },
+    {
+     "label": "bicicleta",
+     "pos": "anda de bicicleta",
+     "neg": "não anda de bicicleta"
+    },
+    {
+     "label": "vôlei",
+     "pos": "joga vôlei",
+     "neg": "não joga vôlei"
+    },
+    {
+     "label": "surfe",
+     "pos": "faz surfe",
+     "neg": "não faz surfe"
+    }
+   ]
+  },
+  {
+   "id": "music",
+   "label": "Instrumento",
+   "items": [
+    {
+     "label": "piano",
+     "pos": "toca piano",
+     "neg": "não toca piano"
+    },
+    {
+     "label": "guitarra",
+     "pos": "toca guitarra",
+     "neg": "não toca guitarra"
+    },
+    {
+     "label": "violino",
+     "pos": "toca violino",
+     "neg": "não toca violino"
+    },
+    {
+     "label": "bateria",
+     "pos": "toca bateria",
+     "neg": "não toca bateria"
+    },
+    {
+     "label": "cavaquinho",
+     "pos": "toca cavaquinho",
+     "neg": "não toca cavaquinho"
+    }
+   ]
+  },
+  {
+   "id": "city",
+   "label": "Cidade",
+   "items": [
+    {
+     "label": "Lisboa",
+     "pos": "mora em Lisboa",
+     "neg": "não mora em Lisboa"
+    },
+    {
+     "label": "Porto",
+     "pos": "mora no Porto",
+     "neg": "não mora no Porto"
+    },
+    {
+     "label": "Recife",
+     "pos": "mora no Recife",
+     "neg": "não mora no Recife"
+    },
+    {
+     "label": "Salvador",
+     "pos": "mora em Salvador",
+     "neg": "não mora em Salvador"
+    },
+    {
+     "label": "Curitiba",
+     "pos": "mora em Curitiba",
+     "neg": "não mora em Curitiba"
+    }
+   ]
+  }
+ ]
+}

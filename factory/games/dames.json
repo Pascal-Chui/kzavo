@@ -1,0 +1,134 @@
+{
+  "format": "kzavo-game/1",
+  "id": "dames",
+  "version": 1,
+  "category": [
+    "strategie"
+  ],
+  "players": {
+    "min": 2,
+    "max": 2
+  },
+  "modes": [
+    "solo",
+    "local"
+  ],
+  "components": [
+    {
+      "id": "turns",
+      "type": "turns"
+    },
+    {
+      "id": "board",
+      "type": "board",
+      "options": {
+        "rows": 10,
+        "cols": 10,
+        "layout": [
+          ".b.b.b.b.b",
+          "b.b.b.b.b.",
+          ".b.b.b.b.b",
+          "b.b.b.b.b.",
+          "..........",
+          "..........",
+          ".w.w.w.w.w",
+          "w.w.w.w.w.",
+          ".w.w.w.w.w",
+          "w.w.w.w.w."
+        ],
+        "legend": {
+          "w": {
+            "owner": "p1",
+            "kind": "checker"
+          },
+          "b": {
+            "owner": "p2",
+            "kind": "checker"
+          }
+        },
+        "pieces": {
+          "checker": {
+            "value": 1,
+            "promote": {
+              "to": "crowned"
+            },
+            "moves": [
+              {
+                "dirs": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    -1
+                  ]
+                ],
+                "mode": "move"
+              },
+              {
+                "dirs": "diagonal",
+                "mode": "jump"
+              }
+            ]
+          },
+          "crowned": {
+            "value": 3,
+            "moves": [
+              {
+                "dirs": "diagonal",
+                "range": 0,
+                "mode": "move"
+              },
+              {
+                "dirs": "diagonal",
+                "range": 0,
+                "mode": "jump"
+              }
+            ]
+          }
+        },
+        "mustCapture": true,
+        "chain": true,
+        "quietLimit": 50,
+        "resetQuiet": [
+          "checker"
+        ]
+      }
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "board"
+          }
+        ]
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "rule",
+    "depth": 4
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "ai": {
+          "strategy": "rule",
+          "depth": 1,
+          "noise": 0.3
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "ai": {
+          "depth": 6
+        }
+      }
+    }
+  }
+}

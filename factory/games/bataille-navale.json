@@ -1,0 +1,70 @@
+{
+  "format": "kzavo-game/1",
+  "id": "bataille-navale",
+  "version": 1,
+  "category": [
+    "strategie"
+  ],
+  "players": {
+    "min": 2,
+    "max": 2
+  },
+  "modes": [
+    "solo",
+    "local"
+  ],
+  "components": [
+    {
+      "id": "turns",
+      "type": "turns"
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "fleet"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "fleet",
+      "type": "rule.fleet",
+      "options": {
+        "size": 8,
+        "ships": [
+          4,
+          3,
+          3,
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "rule",
+    "noise": 0.1
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "ai": {
+          "noise": 0.7
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "ai": {
+          "noise": 0
+        }
+      }
+    }
+  }
+}

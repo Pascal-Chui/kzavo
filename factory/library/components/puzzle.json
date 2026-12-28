@@ -1,0 +1,111 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.puzzle",
+  "type": "puzzle",
+  "kind": "component",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.puzzle",
+  "docs": "docs/05-format-configuration.md",
+  "source": "components/puzzle.js",
+  "features": [
+    "generators",
+    "difficulty",
+    "score"
+  ],
+  "inputs": {
+    "events": [],
+    "modules": []
+  },
+  "outputs": {
+    "actions": [
+      "hint",
+      "set"
+    ],
+    "events": [
+      "puzzle.mistake",
+      "puzzle.solved"
+    ],
+    "api": [
+      "finished",
+      "outcome",
+      "won"
+    ],
+    "policies": [
+      "ai.choose"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "generator": {
+        "type": "object",
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "sudoku",
+              "cages",
+              "nonogram",
+              "deduction"
+            ]
+          }
+        }
+      },
+      "content": {
+        "type": [
+          "object",
+          "string",
+          "null"
+        ],
+        "description": "contenu en ligne ou référence $content:<id>"
+      },
+      "mistakes": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0
+      },
+      "hints": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9
+      },
+      "points": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 10000
+      },
+      "score": {
+        "type": "string"
+      }
+    }
+  },
+  "dependencies": [],
+  "tests": [
+    "tests/library.test.js",
+    "tests/vague4.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ],
+    "players": {
+      "min": 1,
+      "max": 1
+    }
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-28"
+}

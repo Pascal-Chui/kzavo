@@ -3,7 +3,7 @@
   "id": "kzavo.questions",
   "type": "questions",
   "kind": "component",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "stable",
   "summary": "lib.questions",
   "docs": "docs/05-format-configuration.md",
@@ -81,6 +81,16 @@
       "generator": {},
       "clueMs": {
         "type": "number"
+      },
+      "labels": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "items": {
+          "type": "string"
+        },
+        "description": "clés de traduction communes des propositions (Vrai / Faux)"
       }
     }
   },
@@ -100,7 +110,8 @@
     "tests/library.test.js",
     "tests/factory.test.js",
     "tests/games.test.js",
-    "tests/vague2.test.js"
+    "tests/vague2.test.js",
+    "tests/vague4.test.js"
   ],
   "compatibility": {
     "engine": "kzavo-engine/1",

@@ -484,7 +484,262 @@ export default {
     "lib.save": "Motore: salvataggio, replay e verifica dell'impronta.",
     "lib.difficulty": "Motore: livelli che ritoccano la configurazione.",
     "lib.ai-opponent": "Avversario: caso, greedy, minimax alfa-beta, Monte Carlo.",
-    "lib.generators": "Generatori con seme: calcoli, sequenze, codici, mine, puzzle."
+    "lib.generators": "Generatori con seme: calcoli, sequenze, codici, mine, puzzle.",
+    "error.board.illegal": "Questa mossa non è consentita.",
+    "error.board.noUndo": "Nessuna mossa da annullare.",
+    "board.floor.wall": "muro",
+    "board.floor.target": "bersaglio",
+    "piece.of": "{piece} di {player}",
+    "piece.pawn": "pedone",
+    "piece.knight": "cavallo",
+    "piece.bishop": "alfiere",
+    "piece.rook": "torre",
+    "piece.queen": "donna",
+    "piece.king": "re",
+    "piece.checker": "pedina",
+    "piece.crowned": "dama",
+    "piece.keeper": "guardiano",
+    "piece.crate": "cassa",
+    "board.goal": "Casse sul bersaglio: {done}/{total}",
+    "board.moves": "Mosse: {moves}",
+    "board.limit": "Limite: {max} mosse",
+    "board.check": "{player} è sotto scacco!",
+    "board.chain": "Presa in corso: continua a saltare con lo stesso pezzo.",
+    "board.captured.one": "{player} cattura {count} pezzo.",
+    "board.captured.other": "{player} cattura {count} pezzi.",
+    "board.move": "{piece}: {from} → {to}",
+    "board.promote": "promuovere a {piece}",
+    "board.undo": "Annulla l'ultima mossa",
+    "dir.up": "Su",
+    "dir.down": "Giù",
+    "dir.left": "Sinistra",
+    "dir.right": "Destra",
+    "side.0": "Neri",
+    "side.1": "Bianchi",
+    "flank.count": "{side} ({player}): {count}",
+    "flank.passed": "{player} non può muovere e passa.",
+    "error.flank.noFlip": "La tua pedina deve chiudere almeno una pedina avversaria.",
+    "surround.captures.one": "{side} ({player}): {count} prigioniero",
+    "surround.captures.other": "{side} ({player}): {count} prigionieri",
+    "surround.komi": "Komi: {komi}",
+    "surround.passed": "{player} ha passato.",
+    "surround.area": "Conteggio: {scores}",
+    "error.surround.suicide": "Quella pietra non avrebbe libertà: non è consentito.",
+    "error.surround.ko": "Ko: non puoi riprendere subito.",
+    "heaps.heap.one": "Mucchio {n}: {count} fiammifero",
+    "heaps.heap.other": "Mucchio {n}: {count} fiammiferi",
+    "heaps.take.one": "Prendere {count} fiammifero dal mucchio {n}",
+    "heaps.take.other": "Prendere {count} fiammiferi dal mucchio {n}",
+    "heaps.empty": "vuoto",
+    "heaps.misere": "Chi prende l'ultimo fiammifero perde.",
+    "heaps.normal": "Chi prende l'ultimo fiammifero vince.",
+    "heaps.max.one": "Al massimo {count} fiammifero per turno",
+    "heaps.max.other": "Al massimo {count} fiammiferi per turno",
+    "heaps.last.one": "{player} ha preso {count} fiammifero dal mucchio {n}.",
+    "heaps.last.other": "{player} ha preso {count} fiammiferi dal mucchio {n}.",
+    "error.heaps.noHeap": "Quel mucchio non esiste.",
+    "error.heaps.badCount": "Non ci sono abbastanza fiammiferi in quel mucchio.",
+    "error.heaps.tooMany": "Non puoi prenderne più di {max}.",
+    "sowing.pit.one": "Buca {n}: {count} seme",
+    "sowing.pit.other": "Buca {n}: {count} semi",
+    "sowing.store.one": "Granaio di {player}: {count} seme",
+    "sowing.store.other": "Granaio di {player}: {count} semi",
+    "sowing.sow": "Seminare dalla buca {n}",
+    "error.sowing.illegal": "Quella buca è vuota, oppure la mossa lascerebbe l'avversario senza semi.",
+    "fleet.targetTitle": "Acque nemiche",
+    "fleet.ownTitle": "La tua flotta",
+    "fleet.sunk": "affondata",
+    "fleet.hit": "colpita",
+    "fleet.miss": "acqua",
+    "fleet.unknown": "non ancora colpita",
+    "fleet.shipHit": "nave colpita",
+    "fleet.ship": "nave",
+    "fleet.water": "acqua",
+    "fleet.placeHelp": "La tua flotta è disposta a caso: cambia disposizione o dichiarati pronto.",
+    "fleet.left.one": "{player}: {count} nave a galla",
+    "fleet.left.other": "{player}: {count} navi a galla",
+    "fleet.result.hit": "{player} ha colpito una nave!",
+    "fleet.result.miss": "{player} ha mancato.",
+    "fleet.result.sunk": "{player} ha affondato una nave!",
+    "fleet.fire": "Sparare su {cell}",
+    "fleet.shuffle": "Altra disposizione",
+    "fleet.ready": "Sono pronto",
+    "error.fleet.notPlacing": "La tua flotta è già pronta.",
+    "error.fleet.notFiring": "Il fuoco non è ancora iniziato.",
+    "error.fleet.outside": "Quella casella è fuori dalla griglia.",
+    "error.fleet.already": "Hai già sparato qui.",
+    "dots.box": "Quadrato di {player}",
+    "dots.edgeH": "Linea orizzontale, riga {row}, colonna {col}",
+    "dots.edgeV": "Linea verticale, riga {row}, colonna {col}",
+    "dots.count.one": "{player}: {count} quadrato",
+    "dots.count.other": "{player}: {count} quadrati",
+    "dots.again": "{player} ha chiuso un quadrato e rigioca.",
+    "dots.trace": "Tracciare una linea",
+    "error.dots.noEdge": "Quella linea non esiste.",
+    "error.dots.taken": "Quella linea è già tracciata.",
+    "tilt.target": "Obiettivo: {target}",
+    "tilt.best": "Tessera migliore: {best}",
+    "error.tilt.blocked": "Niente si muove in quella direzione.",
+    "gem.0": "rombo",
+    "gem.1": "perla",
+    "gem.2": "triangolo",
+    "gem.3": "quadrato",
+    "gem.4": "stella",
+    "gem.5": "cuore",
+    "gem.6": "croce",
+    "match.target": "Punti: {points} / {target}",
+    "match.points": "Punti: {points}",
+    "match.left.one": "Resta {count} mossa",
+    "match.left.other": "Restano {count} mosse",
+    "match.combo": "Reazione a catena ×{combo}!",
+    "match.swap": "Scambiare {a} e {b}",
+    "error.match.outside": "Quelle caselle sono fuori dal tabellone.",
+    "error.match.noLine": "Questo scambio non allinea tre gemme.",
+    "blocks.filled": "occupata",
+    "blocks.shape.one": "Forma {n}: {count} casella",
+    "blocks.shape.other": "Forma {n}: {count} caselle",
+    "blocks.used": "Forma già posata",
+    "blocks.lines.one": "{count} linea cancellata",
+    "blocks.lines.other": "{count} linee cancellate",
+    "blocks.target": "Obiettivo: {target}",
+    "blocks.help": "Scegli una forma, poi la casella del suo angolo in alto a sinistra.",
+    "blocks.place": "Posare la forma {n} in {cell}",
+    "error.blocks.noShape": "Quella forma è già posata.",
+    "error.blocks.noRoom": "La forma non ci sta lì.",
+    "tiles.free": "{symbol}, libera, pila di {height}",
+    "tiles.blocked": "{symbol}, bloccata, pila di {height}",
+    "tiles.left.one": "Resta {count} tessera",
+    "tiles.left.other": "Restano {count} tessere",
+    "tiles.shuffles.one": "Resta {count} mescolata",
+    "tiles.shuffles.other": "Restano {count} mescolate",
+    "tiles.shuffle": "Mescolare le tessere rimaste",
+    "tiles.pair": "Togliere {a} e {b}",
+    "error.tiles.notFree": "Le due tessere devono essere libere.",
+    "error.tiles.different": "Quelle tessere non sono uguali.",
+    "error.tiles.noShuffle": "Ora non si può mescolare.",
+    "lib.board": "Pezzi tipizzati e mosse dichiarative: scivolare, saltare, catturare, spingere, promuovere, scacco.",
+    "lib.flank": "Regola: girare le pedine chiuse.",
+    "lib.surround": "Regola: circondare e catturare gruppi, conteggio del territorio.",
+    "lib.heaps": "Regola: togliere oggetti da un mucchio (Nim e varianti).",
+    "lib.sowing": "Regola: seminare di buca in buca e raccogliere (mancala).",
+    "lib.fleet": "Regola: flotta nascosta e colpi a turno.",
+    "lib.dots": "Regola: tracciare linee e chiudere quadrati.",
+    "lib.tilt": "Regola: far scorrere tutte le tessere e fondere quelle uguali.",
+    "lib.match": "Regola: scambiare due gemme per allinearne tre, reazioni a catena.",
+    "lib.blocks": "Regola: posare forme e cancellare le linee piene.",
+    "lib.tile-pairs": "Regola: togliere coppie di tessere libere dalle pile.",
+    "feature.tile-pairs": "Coppie di tessere libere",
+    "error.puzzle.over": "La partita è finita.",
+    "error.puzzle.cell": "Casella non valida.",
+    "error.puzzle.fixed": "Questa casella è data dall'enigma.",
+    "error.puzzle.value": "Questo valore non è possibile qui.",
+    "error.puzzle.same": "Questa casella ha già questo valore.",
+    "error.puzzle.noHint": "Non ci sono più aiuti.",
+    "error.flow.color": "Colore sconosciuto.",
+    "error.flow.otherDot": "Questo punto appartiene a un altro colore.",
+    "error.flow.start": "Inizia il percorso da un punto di questo colore.",
+    "error.flow.done": "Questo percorso è già collegato: tocca una sua casella per accorciarlo.",
+    "error.flow.far": "Il percorso avanza di una casella vicina alla volta.",
+    "error.combine.tile": "Questo numero non è disponibile.",
+    "error.combine.op": "Operazione sconosciuta.",
+    "error.combine.result": "Questo calcolo non dà un numero intero positivo.",
+    "error.combine.nothing": "Nessun calcolo da annullare.",
+    "error.combine.useAll": "Usa tutti i numeri prima di rispondere.",
+    "error.groups.word": "Questa parola non è più in gioco.",
+    "error.groups.full": "Hai già scelto quattro parole.",
+    "error.groups.count": "Scegli esattamente quattro parole.",
+    "error.ladder.joker": "Questo aiuto non è più disponibile.",
+    "error.timeline.slot": "Non puoi mettere l'evento qui.",
+    "puzzle.mistakes": "Errori: {count} / {max}",
+    "puzzle.hints.one": "{count} aiuto",
+    "puzzle.hints.other": "{count} aiuti",
+    "puzzle.hint": "Un aiuto",
+    "puzzle.erase": "Cancella",
+    "puzzle.won": "Enigma risolto!",
+    "puzzle.lost": "Troppi errori: ecco la soluzione.",
+    "puzzle.choose": "Scegli una casella, poi un valore.",
+    "puzzle.empty": "vuota",
+    "puzzle.given": "data",
+    "puzzle.fill": "Annerire",
+    "puzzle.cross": "Croce",
+    "puzzle.filled": "annerita",
+    "puzzle.crossed": "con croce",
+    "puzzle.tool": "Strumento",
+    "puzzle.cage": "Gabbia {target} {op}",
+    "puzzle.rowClue": "Riga {n}: {clue}",
+    "puzzle.colClue": "Colonna {n}: {clue}",
+    "puzzle.set": "{cell}: {value}",
+    "op.+": "più",
+    "op.-": "meno",
+    "op.×": "per",
+    "op.÷": "diviso",
+    "op.=": "uguale",
+    "logic.person": "{person} {what}.",
+    "logic.link": "La persona che {a} {b}.",
+    "logic.clues": "Indizi",
+    "logic.help": "Per ogni persona, scegli un elemento per colonna. Ogni elemento si usa una volta sola.",
+    "logic.person.label": "Persona",
+    "flow.linked": "Coppie collegate: {linked} / {total}",
+    "flow.filled": "Caselle riempite: {filled} / {total}",
+    "flow.color": "colore {n}",
+    "flow.dot": "punto del colore {n}",
+    "flow.help": "Parti da un punto e trascina (o tocca casella per casella) fino al punto dello stesso colore. Riempi tutta la griglia.",
+    "flow.won": "Tutti i colori sono collegati!",
+    "flow.step": "{color} verso {cell}",
+    "combine.target": "Obiettivo: {target}",
+    "combine.round": "Turno {round} / {rounds}",
+    "combine.pick": "Tocca un numero, un'operazione, poi un altro numero.",
+    "combine.useAll": "Usa tutti i numeri.",
+    "combine.undo": "Annulla il calcolo",
+    "combine.pass": "Passa",
+    "combine.submit": "Proponi {value}",
+    "combine.calc": "{a} {op} {b}",
+    "combine.last.one": "{player}: {value} per {target}, {count} punto",
+    "combine.last.other": "{player}: {value} per {target}, {count} punti",
+    "combine.passed": "{player} passa (obiettivo {target}).",
+    "combine.solution": "Una soluzione: {steps}",
+    "groups.mistakes": "Errori: {count} / {max}",
+    "groups.submit": "Conferma",
+    "groups.clear": "Deseleziona tutto",
+    "groups.shuffle": "Mescola",
+    "groups.help": "Trova quattro parole che stanno insieme, poi conferma.",
+    "groups.near": "Quasi: tre di queste parole stanno insieme.",
+    "groups.wrong": "Non è un gruppo.",
+    "groups.found": "Gruppo trovato: {label}",
+    "groups.missed": "Gruppi mancati",
+    "groups.won": "Bravo, hai trovato tutti i gruppi!",
+    "groups.lost": "Tentativi finiti.",
+    "groups.toggle": "Scegli «{word}»",
+    "ladder.step": "Domanda {step} / {steps}, per {prize} punti",
+    "ladder.banked": "Vincite assicurate: {prize}",
+    "ladder.joker.half": "Togli due risposte",
+    "ladder.joker.skip": "Cambia domanda",
+    "ladder.stop": "Fermarmi con {prize} punti",
+    "ladder.right": "Giusto!",
+    "ladder.wrong": "Sbagliato: era «{answer}».",
+    "ladder.end": "Vincite: {prize} punti",
+    "ladder.safe": "soglia",
+    "timeline.place": "Metti qui",
+    "timeline.first": "Prima di: {event}",
+    "timeline.last": "Dopo: {event}",
+    "timeline.between": "Tra {a} e {b}",
+    "timeline.bc": "{year} a.C.",
+    "timeline.current": "Da piazzare: {event}",
+    "timeline.right": "Giusto: {event} ({year})",
+    "timeline.wrong": "Sbagliato: {event} è del {year}",
+    "timeline.goal": "Obiettivo: {goal} eventi",
+    "timeline.lives": "Errori: {errors} / {lives}",
+    "timeline.line": "Linea di {player}",
+    "timeline.left.one": "Resta {count} evento",
+    "timeline.left.other": "Restano {count} eventi",
+    "answer.true": "Vero",
+    "answer.false": "Falso",
+    "lib.puzzle": "Griglie logiche da riempire: sudoku, calcudoku, nonogramma, deduzione; generate con soluzione unica.",
+    "lib.flow": "Collegare coppie di punti con percorsi che riempiono la griglia.",
+    "lib.combine": "Combinare numeri con + − × ÷ per avvicinarsi a un obiettivo.",
+    "lib.groups": "Trovare gruppi nascosti di parole, con errori limitati.",
+    "lib.ladder": "Domande di difficoltà crescente, aiuti, soglie e ritiro con le vincite.",
+    "lib.timeline": "Mettere in ordine eventi datati su una linea del tempo."
   },
   "games": {
     "quiz-eclair": {
@@ -582,6 +837,102 @@ export default {
     "moisson-etoiles": {
       "name": "Raccolta di stelle",
       "description": "Percorri un circuito di venti caselle per raccogliere stelle evitando le meteore che te ne fanno perdere. Vince chi arriva a dodici stelle o ne ha di più dopo dieci giri."
+    },
+    "dames": {
+      "name": "Dama",
+      "description": "Dama su una scacchiera da 100 caselle: la presa è obbligatoria, le prese si concatenano e le dame volano in diagonale."
+    },
+    "echecs": {
+      "name": "Scacchi",
+      "description": "Scacchi completi: arrocco, presa en passant, promozione, scacco matto o stallo."
+    },
+    "pousse-caisses": {
+      "name": "Spingi casse",
+      "description": "Spingi ogni cassa su un bersaglio, senza mai poterla tirare. Ogni livello è generato e sempre risolvibile."
+    },
+    "reversi": {
+      "name": "Reversi",
+      "description": "Chiudi le pedine avversarie tra le tue per girarle. Vince chi ne ha di più alla fine."
+    },
+    "go": {
+      "name": "Go",
+      "description": "Posa le pietre per circondare territorio e catturare i gruppi avversari su un goban 9 × 9."
+    },
+    "nim": {
+      "name": "Nim",
+      "description": "Togli quanti fiammiferi vuoi da un solo mucchio. Chi prende l'ultimo perde."
+    },
+    "awale": {
+      "name": "Awalé",
+      "description": "Semina i tuoi semi di buca in buca e raccogli quelli dell'avversario quando fai 2 o 3. Senza mai affamarlo."
+    },
+    "bataille-navale": {
+      "name": "Battaglia navale",
+      "description": "La tua flotta è nascosta, e anche quella dell'avversario. Sparate a turno e affonda per primo tutte le sue navi."
+    },
+    "pipopipette": {
+      "name": "Punti e quadrati",
+      "description": "Traccia una linea tra due punti. Chiudi un quadrato per conquistarlo e rigiocare. Vince chi ne ha di più."
+    },
+    "fusion-tuiles": {
+      "name": "Fusione di tessere",
+      "description": "Fai scorrere tutte le tessere: due tessere uguali si fondono. Raggiungi la tessera obiettivo prima di restare bloccato."
+    },
+    "gemmes": {
+      "name": "Gemme in fila",
+      "description": "Scambia due gemme vicine per allinearne tre o più. Concatena le reazioni per raggiungere l'obiettivo in poche mosse."
+    },
+    "blocs": {
+      "name": "Puzzle di blocchi",
+      "description": "Posa le forme proposte sulla griglia. Una riga o una colonna piena si cancella. Resisti il più a lungo possibile."
+    },
+    "mahjong-solitaire": {
+      "name": "Solitario di tessere",
+      "description": "Togli le tessere uguali a due a due, purché siano libere. Svuota tutto il tavoliere."
+    },
+    "sudoku": {
+      "name": "Sudoku",
+      "description": "Riempi la griglia: ogni riga, colonna e riquadro contiene ogni cifra una sola volta."
+    },
+    "calcudoku": {
+      "name": "Calcudoku",
+      "description": "Ogni riga e colonna contiene ogni cifra una volta, e ogni gabbia dà il suo risultato con la sua operazione."
+    },
+    "nonogramme": {
+      "name": "Nonogramma",
+      "description": "Annerisci le caselle seguendo i numeri di righe e colonne per scoprire un disegno."
+    },
+    "relier-couleurs": {
+      "name": "Unisci i colori",
+      "description": "Collega ogni coppia di punti dello stesso colore senza incrociare i percorsi, riempiendo tutta la griglia."
+    },
+    "enigmes-logiques": {
+      "name": "Chi fa cosa?",
+      "description": "Leggi gli indizi e scopri chi ha quale animale, bevanda, sport…"
+    },
+    "atteindre-cible": {
+      "name": "Caccia al numero",
+      "description": "Combina sei numeri con + − × ÷ per raggiungere l'obiettivo, o avvicinarti il più possibile."
+    },
+    "faire-24": {
+      "name": "Obiettivo 24",
+      "description": "Usa i quattro numeri una volta ciascuno, con + − × ÷, per ottenere 24."
+    },
+    "groupes-mots": {
+      "name": "Quattro per quattro",
+      "description": "Sedici parole, quattro gruppi nascosti. Trovali prima del quarto errore."
+    },
+    "vrai-faux": {
+      "name": "Vero o falso",
+      "description": "Un'affermazione, pochi secondi: vero o falso? Fino a otto giocatori."
+    },
+    "quiz-paliers": {
+      "name": "La grande scala",
+      "description": "Dodici domande sempre più difficili. Due aiuti, soglie sicure e puoi fermarti quando vuoi."
+    },
+    "frise": {
+      "name": "Filo del tempo",
+      "description": "Metti ogni evento al posto giusto sulla tua linea del tempo. Vince chi arriva per primo a sei."
     }
   },
   "questions": {
@@ -1042,6 +1393,486 @@ export default {
         "La carta da gioco",
         "Il bottone"
       ]
+    },
+    "vf-01": {
+      "q": "La Luna gira intorno alla Terra."
+    },
+    "vf-02": {
+      "q": "Il Sole gira intorno alla Terra."
+    },
+    "vf-03": {
+      "q": "Un ragno ha otto zampe."
+    },
+    "vf-04": {
+      "q": "I pinguini vivono al Polo Nord."
+    },
+    "vf-05": {
+      "q": "Al livello del mare, l'acqua bolle a 100 °C."
+    },
+    "vf-06": {
+      "q": "Il Monte Bianco è la montagna più alta del mondo."
+    },
+    "vf-07": {
+      "q": "Il cuore umano ha quattro cavità."
+    },
+    "vf-08": {
+      "q": "Per i botanici, il pomodoro è un ortaggio."
+    },
+    "vf-09": {
+      "q": "Il delfino è un mammifero."
+    },
+    "vf-10": {
+      "q": "La Grande Muraglia cinese si vede a occhio nudo dalla Luna."
+    },
+    "vf-11": {
+      "q": "Mercurio è il pianeta più vicino al Sole."
+    },
+    "vf-12": {
+      "q": "Un esagono ha otto lati."
+    },
+    "vf-13": {
+      "q": "Il Nilo sfocia nel mar Mediterraneo."
+    },
+    "vf-14": {
+      "q": "I pipistrelli sono ciechi."
+    },
+    "vf-15": {
+      "q": "Il diamante è una forma di carbonio."
+    },
+    "vf-16": {
+      "q": "Il suono viaggia più veloce della luce."
+    },
+    "vf-17": {
+      "q": "Un anno bisestile ha 366 giorni."
+    },
+    "vf-18": {
+      "q": "L'Australia è un paese europeo."
+    },
+    "vf-19": {
+      "q": "Le api producono la cera."
+    },
+    "vf-20": {
+      "q": "La balenottera azzurra è un pesce."
+    },
+    "vf-21": {
+      "q": "Il ferro è attratto da una calamita."
+    },
+    "vf-22": {
+      "q": "La Gioconda è stata dipinta da Van Gogh."
+    },
+    "vf-23": {
+      "q": "Il Rio delle Amazzoni attraversa il Brasile."
+    },
+    "vf-24": {
+      "q": "Il corpo umano adulto ha 100 ossa."
+    },
+    "vf-25": {
+      "q": "Un ottagono ha otto lati."
+    },
+    "vf-26": {
+      "q": "Il Giappone è formato da un'unica isola."
+    },
+    "vf-27": {
+      "q": "Il cammello conserva l'acqua nella gobba."
+    },
+    "vf-28": {
+      "q": "La Torre Eiffel si trova a Parigi."
+    },
+    "vf-29": {
+      "q": "I fenicotteri nascono rosa."
+    },
+    "vf-30": {
+      "q": "Il Pacifico è l'oceano più grande."
+    },
+    "pal-01": {
+      "q": "Quanti giorni ha una settimana?",
+      "choices": [
+        "7",
+        "5",
+        "6",
+        "8"
+      ]
+    },
+    "pal-02": {
+      "q": "Quale frutto è giallo e curvo?",
+      "choices": [
+        "La banana",
+        "La mela",
+        "La ciliegia",
+        "L'uva"
+      ]
+    },
+    "pal-03": {
+      "q": "Quante zampe ha un gatto?",
+      "choices": [
+        "4",
+        "2",
+        "6",
+        "8"
+      ]
+    },
+    "pal-04": {
+      "q": "Quanto fa 5 + 7?",
+      "choices": [
+        "12",
+        "11",
+        "13",
+        "10"
+      ]
+    },
+    "pal-05": {
+      "q": "Quale stagione viene dopo l'inverno?",
+      "choices": [
+        "La primavera",
+        "L'estate",
+        "L'autunno",
+        "La stagione delle piogge"
+      ]
+    },
+    "pal-06": {
+      "q": "Che cosa diventa l'acqua quando gela?",
+      "choices": [
+        "Ghiaccio",
+        "Vapore",
+        "Sabbia",
+        "Sale"
+      ]
+    },
+    "pal-07": {
+      "q": "Quanti minuti ha un'ora?",
+      "choices": [
+        "60",
+        "100",
+        "30",
+        "24"
+      ]
+    },
+    "pal-08": {
+      "q": "Quale animale ha la proboscide?",
+      "choices": [
+        "L'elefante",
+        "La giraffa",
+        "Il leone",
+        "La zebra"
+      ]
+    },
+    "pal-09": {
+      "q": "Con che cosa respirano i pesci?",
+      "choices": [
+        "Con le branchie",
+        "Con i polmoni",
+        "Con le pinne",
+        "Con le squame"
+      ]
+    },
+    "pal-10": {
+      "q": "Tradizionalmente, quanti colori ha l'arcobaleno?",
+      "choices": [
+        "7",
+        "5",
+        "6",
+        "9"
+      ]
+    },
+    "pal-11": {
+      "q": "Qual è l'oceano più grande del mondo?",
+      "choices": [
+        "Il Pacifico",
+        "L'Atlantico",
+        "L'Oceano Indiano",
+        "L'Artico"
+      ]
+    },
+    "pal-12": {
+      "q": "Qual è la capitale del Canada?",
+      "choices": [
+        "Ottawa",
+        "Toronto",
+        "Montréal",
+        "Vancouver"
+      ]
+    },
+    "pal-13": {
+      "q": "Quanti giocatori ha una squadra di calcio in campo?",
+      "choices": [
+        "11",
+        "10",
+        "9",
+        "12"
+      ]
+    },
+    "pal-14": {
+      "q": "Quale gas assorbono le piante per la fotosintesi?",
+      "choices": [
+        "L'anidride carbonica",
+        "L'ossigeno",
+        "L'azoto",
+        "L'elio"
+      ]
+    },
+    "pal-15": {
+      "q": "Chi ha dipinto «Notte stellata»?",
+      "choices": [
+        "Van Gogh",
+        "Picasso",
+        "Monet",
+        "Dalí"
+      ]
+    },
+    "pal-16": {
+      "q": "Quanti lati ha un pentagono?",
+      "choices": [
+        "5",
+        "6",
+        "4",
+        "8"
+      ]
+    },
+    "pal-17": {
+      "q": "Quale pianeta è detto il pianeta rosso?",
+      "choices": [
+        "Marte",
+        "Giove",
+        "Venere",
+        "Saturno"
+      ]
+    },
+    "pal-18": {
+      "q": "Qual è il fiume più lungo dell'Africa?",
+      "choices": [
+        "Il Nilo",
+        "Il Congo",
+        "Il Niger",
+        "Lo Zambesi"
+      ]
+    },
+    "pal-19": {
+      "q": "In quale paese si trova Machu Picchu?",
+      "choices": [
+        "Perù",
+        "Messico",
+        "Cile",
+        "Bolivia"
+      ]
+    },
+    "pal-20": {
+      "q": "Quanto fa 9 × 8?",
+      "choices": [
+        "72",
+        "64",
+        "81",
+        "63"
+      ]
+    },
+    "pal-21": {
+      "q": "Qual è il simbolo chimico dell'oro?",
+      "choices": [
+        "Au",
+        "Ag",
+        "Or",
+        "Fe"
+      ]
+    },
+    "pal-22": {
+      "q": "In che anno l'uomo ha camminato per la prima volta sulla Luna?",
+      "choices": [
+        "1969",
+        "1959",
+        "1972",
+        "1965"
+      ]
+    },
+    "pal-23": {
+      "q": "Qual è la capitale dell'Australia?",
+      "choices": [
+        "Canberra",
+        "Sydney",
+        "Melbourne",
+        "Perth"
+      ]
+    },
+    "pal-24": {
+      "q": "Quante ossa ha il corpo umano adulto?",
+      "choices": [
+        "206",
+        "186",
+        "226",
+        "256"
+      ]
+    },
+    "pal-25": {
+      "q": "Quale compositore continuò a comporre dopo essere diventato sordo?",
+      "choices": [
+        "Beethoven",
+        "Mozart",
+        "Bach",
+        "Vivaldi"
+      ]
+    },
+    "pal-26": {
+      "q": "Qual è il paese più piccolo del mondo?",
+      "choices": [
+        "Il Vaticano",
+        "Monaco",
+        "San Marino",
+        "Malta"
+      ]
+    },
+    "pal-27": {
+      "q": "Qual è, circa, la velocità della luce?",
+      "choices": [
+        "300.000 km/s",
+        "30.000 km/s",
+        "3.000 km/s",
+        "3.000.000 km/s"
+      ]
+    },
+    "pal-28": {
+      "q": "Chi ha scritto «Don Chisciotte»?",
+      "choices": [
+        "Cervantes",
+        "Shakespeare",
+        "Dante",
+        "Camões"
+      ]
+    },
+    "pal-29": {
+      "q": "Qual è la vetta più alta dell'Africa?",
+      "choices": [
+        "Il Kilimangiaro",
+        "Il monte Kenya",
+        "Il Toubkal",
+        "Il monte Stanley"
+      ]
+    },
+    "pal-30": {
+      "q": "Quante corde ha un violino?",
+      "choices": [
+        "4",
+        "5",
+        "6",
+        "3"
+      ]
+    },
+    "ev-01": {
+      "q": "Costruzione della grande piramide di Giza"
+    },
+    "ev-02": {
+      "q": "Primi Giochi olimpici antichi"
+    },
+    "ev-03": {
+      "q": "Assassinio di Giulio Cesare"
+    },
+    "ev-04": {
+      "q": "Il Vesuvio seppellisce Pompei"
+    },
+    "ev-05": {
+      "q": "Carlo Magno è incoronato imperatore"
+    },
+    "ev-06": {
+      "q": "Battaglia di Hastings"
+    },
+    "ev-07": {
+      "q": "Fondazione dell'Università di Bologna"
+    },
+    "ev-08": {
+      "q": "Firma della Magna Carta in Inghilterra"
+    },
+    "ev-09": {
+      "q": "Marco Polo parte per la Cina"
+    },
+    "ev-10": {
+      "q": "La peste nera arriva in Europa"
+    },
+    "ev-11": {
+      "q": "Gutenberg stampa la sua Bibbia"
+    },
+    "ev-12": {
+      "q": "Colombo raggiunge l'America"
+    },
+    "ev-13": {
+      "q": "Pedro Álvares Cabral raggiunge il Brasile"
+    },
+    "ev-14": {
+      "q": "Leonardo da Vinci inizia la Gioconda"
+    },
+    "ev-15": {
+      "q": "Parte il primo giro del mondo (Magellano)"
+    },
+    "ev-16": {
+      "q": "Galileo osserva le lune di Giove"
+    },
+    "ev-17": {
+      "q": "Newton pubblica la legge di gravitazione"
+    },
+    "ev-18": {
+      "q": "James Watt brevetta la sua macchina a vapore"
+    },
+    "ev-19": {
+      "q": "Presa della Bastiglia"
+    },
+    "ev-20": {
+      "q": "Napoleone diventa imperatore"
+    },
+    "ev-21": {
+      "q": "Prima ferrovia per passeggeri"
+    },
+    "ev-22": {
+      "q": "Bell brevetta il telefono"
+    },
+    "ev-23": {
+      "q": "Pasteur vaccina contro la rabbia"
+    },
+    "ev-24": {
+      "q": "Inaugurazione della Torre Eiffel"
+    },
+    "ev-25": {
+      "q": "Prima proiezione cinematografica dei fratelli Lumière"
+    },
+    "ev-26": {
+      "q": "Primi Giochi olimpici moderni ad Atene"
+    },
+    "ev-27": {
+      "q": "Primo volo a motore dei fratelli Wright"
+    },
+    "ev-28": {
+      "q": "Naufragio del Titanic"
+    },
+    "ev-29": {
+      "q": "Inizia la Prima guerra mondiale"
+    },
+    "ev-30": {
+      "q": "Scoperta della penicillina"
+    },
+    "ev-31": {
+      "q": "Primi Mondiali di calcio, in Uruguay"
+    },
+    "ev-32": {
+      "q": "Finisce la Seconda guerra mondiale"
+    },
+    "ev-33": {
+      "q": "Scoperta della struttura del DNA"
+    },
+    "ev-34": {
+      "q": "Lancio del primo satellite, lo Sputnik"
+    },
+    "ev-35": {
+      "q": "Gagarin, primo essere umano nello spazio"
+    },
+    "ev-36": {
+      "q": "Primi passi sulla Luna"
+    },
+    "ev-37": {
+      "q": "Primo volo dello Space Shuttle"
+    },
+    "ev-38": {
+      "q": "Caduta del muro di Berlino"
+    },
+    "ev-39": {
+      "q": "Il primo sito web va online"
+    },
+    "ev-40": {
+      "q": "Arrivano monete e banconote in euro"
     }
   }
 };

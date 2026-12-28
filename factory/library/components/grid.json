@@ -3,7 +3,7 @@
   "id": "kzavo.grid",
   "type": "grid",
   "kind": "component",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "stable",
   "summary": "lib.grid",
   "docs": "docs/05-format-configuration.md",
@@ -71,7 +71,19 @@
         "type": "boolean"
       },
       "fill": {},
-      "lineLength": {}
+      "lineLength": {},
+      "initial": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "style": {
+        "enum": [
+          "marks",
+          "stones"
+        ]
+      }
     }
   },
   "dependencies": [
@@ -82,11 +94,12 @@
     }
   ],
   "tests": [
-    "tests/library.test.js",
     "tests/catalogue.test.js",
     "tests/components.test.js",
     "tests/engine.test.js",
-    "tests/factory.test.js"
+    "tests/factory.test.js",
+    "tests/library.test.js",
+    "tests/vague3.test.js"
   ],
   "compatibility": {
     "engine": "kzavo-engine/1",

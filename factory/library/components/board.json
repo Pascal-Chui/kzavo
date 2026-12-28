@@ -1,0 +1,173 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.board",
+  "type": "board",
+  "kind": "component",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.board",
+  "docs": "docs/05-format-configuration.md",
+  "source": "components/board.js",
+  "features": [
+    "board.grid",
+    "pawns",
+    "movement.pieces",
+    "capture",
+    "random.layout",
+    "ai.opponent"
+  ],
+  "inputs": {
+    "events": [],
+    "modules": []
+  },
+  "outputs": {
+    "actions": [
+      "move",
+      "undo"
+    ],
+    "events": [
+      "board.moved"
+    ],
+    "api": [
+      "count",
+      "finished",
+      "hasMoves",
+      "inCheck",
+      "outcome",
+      "piece",
+      "size"
+    ],
+    "policies": [
+      "ai.choose"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "rows": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 20
+      },
+      "cols": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 20
+      },
+      "layout": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "legend": {
+        "type": "object"
+      },
+      "floor": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "floorLegend": {
+        "type": "object"
+      },
+      "generator": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "forward": {
+        "type": "object"
+      },
+      "pieces": {
+        "type": "object"
+      },
+      "mustCapture": {
+        "type": "boolean"
+      },
+      "chain": {
+        "type": "boolean"
+      },
+      "royalCheck": {
+        "type": "boolean"
+      },
+      "castling": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "enPassant": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "quietLimit": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000
+      },
+      "resetQuiet": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "drawIfOnly": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "blocked": {
+        "enum": [
+          "lose",
+          "draw"
+        ]
+      },
+      "goal": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "moveLimit": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 10000
+      },
+      "undo": {
+        "type": "boolean"
+      },
+      "endTurnOnMove": {
+        "type": "boolean"
+      }
+    }
+  },
+  "dependencies": [],
+  "tests": [
+    "tests/library.test.js",
+    "tests/vague3.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ]
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-28"
+}

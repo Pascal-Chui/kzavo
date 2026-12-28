@@ -11,6 +11,8 @@ const LANGS = ["fr", "en", "es", "pt", "it"];
 const root = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
 const filesIn = (dir, ext = ".js") => readdirSync(new URL(dir, root)).filter((f) => f.endsWith(ext)).map((f) => `${dir}/${f}`);
+// Contenus écrits séparément dans chaque langue (mots, groupes, déduction) : <id>-<langue>.
+const PER_LANG = /-(fr|en|es|pt|it)$/;
 const params = (text) => [...String(text).matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 
 test("les cinq langues sont présentes, avec exactement les mêmes clés et paramètres", () => {
@@ -33,16 +35,18 @@ test("chaque jeu et chaque question existent dans les cinq langues", () => {
   for (const { id } of registry.list()) {
     for (const lang of LANGS) assert.ok(locales[lang].games[id]?.name && locales[lang].games[id]?.description, `${lang} : games.${id}`);
   }
+  // Banques dont les propositions sont communes (option `labels` des questions : Vrai / Faux).
+  const shared = new Set(registry.list().flatMap(({ id }) => registry.get(id).components.filter((m) => m.type === "questions" && m.options?.labels).map((m) => String(m.options.bank).slice(9))));
   for (const [contentId, bank] of Object.entries(registry.content)) {
-    if (!Array.isArray(bank)) continue; // banques de mots : voir le test suivant
+    if (!Array.isArray(bank) || PER_LANG.test(contentId)) continue; // contenus écrits par langue : tests dédiés
     for (const item of bank) {
       for (const lang of LANGS) {
         const text = locales[lang].questions[item.id];
         assert.ok(text?.q, `${lang} : ${contentId}/${item.id}`);
-        assert.equal(text.choices.length, item.choices, `${lang} : propositions de ${item.id}`);
+        if (item.choices && !shared.has(contentId)) assert.equal(text.choices.length, item.choices, `${lang} : propositions de ${item.id}`);
         if (item.clues) assert.equal(text.clues?.length, item.clues, `${lang} : indices de ${item.id}`);
       }
-      assert.ok(locales.fr.strings[`theme.${item.theme}`], `thème ${item.theme}`);
+      if (item.theme !== undefined) assert.ok(locales.fr.strings[`theme.${item.theme}`], `thème ${item.theme}`);
     }
   }
   for (const config of registry.list()) for (const d of config.difficulties) assert.ok(locales.fr.strings[`difficulty.${d}`], `difficulty.${d}`);
@@ -53,11 +57,15 @@ test("les configurations et contenus ne contiennent aucun texte affiché", () =>
     const config = JSON.parse(read(file));
     assert.ok(!("name" in config) && !("description" in config), file);
   }
+  // Contenus communs à toutes les langues : seulement des identifiants, des nombres et des
+  // thèmes ; les textes sont dans les catalogues. Les contenus écrits par langue (mots,
+  // groupes, déduction) ont leurs propres tests.
+  const ALLOWED = new Set(["answer", "choices", "clues", "id", "level", "theme", "year"]);
   for (const file of filesIn("content", ".json")) {
-    if (/\/words-[a-z]+\.json$/.test(file)) continue; // banques de mots par langue : test suivant
+    if (PER_LANG.test(file.slice(8, -5))) continue;
     for (const item of JSON.parse(read(file))) {
-      const keys = Object.keys(item).filter((k) => k !== "clues").sort();
-      assert.deepEqual(keys, ["answer", "choices", "id", "theme"], `${file} ${item.id}`);
+      assert.ok(typeof item.id === "string", `${file} : id`);
+      for (const [k, v] of Object.entries(item)) assert.ok(ALLOWED.has(k) && (k === "id" || k === "theme" || Number.isInteger(v)), `${file} ${item.id} : ${k}`);
     }
   }
 });

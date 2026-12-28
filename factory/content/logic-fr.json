@@ -1,0 +1,169 @@
+{
+ "names": [
+  "Léa",
+  "Hugo",
+  "Chloé",
+  "Louis",
+  "Inès",
+  "Jules",
+  "Manon",
+  "Gabriel"
+ ],
+ "categories": [
+  {
+   "id": "pet",
+   "label": "Animal",
+   "items": [
+    {
+     "label": "chat",
+     "pos": "a un chat",
+     "neg": "n'a pas de chat"
+    },
+    {
+     "label": "chien",
+     "pos": "a un chien",
+     "neg": "n'a pas de chien"
+    },
+    {
+     "label": "lapin",
+     "pos": "a un lapin",
+     "neg": "n'a pas de lapin"
+    },
+    {
+     "label": "perroquet",
+     "pos": "a un perroquet",
+     "neg": "n'a pas de perroquet"
+    },
+    {
+     "label": "poisson rouge",
+     "pos": "a un poisson rouge",
+     "neg": "n'a pas de poisson rouge"
+    }
+   ]
+  },
+  {
+   "id": "drink",
+   "label": "Boisson",
+   "items": [
+    {
+     "label": "thé",
+     "pos": "boit du thé",
+     "neg": "ne boit pas de thé"
+    },
+    {
+     "label": "café",
+     "pos": "boit du café",
+     "neg": "ne boit pas de café"
+    },
+    {
+     "label": "jus d'orange",
+     "pos": "boit du jus d'orange",
+     "neg": "ne boit pas de jus d'orange"
+    },
+    {
+     "label": "chocolat chaud",
+     "pos": "boit du chocolat chaud",
+     "neg": "ne boit pas de chocolat chaud"
+    },
+    {
+     "label": "limonade",
+     "pos": "boit de la limonade",
+     "neg": "ne boit pas de limonade"
+    }
+   ]
+  },
+  {
+   "id": "sport",
+   "label": "Sport",
+   "items": [
+    {
+     "label": "vélo",
+     "pos": "fait du vélo",
+     "neg": "ne fait pas de vélo"
+    },
+    {
+     "label": "natation",
+     "pos": "fait de la natation",
+     "neg": "ne fait pas de natation"
+    },
+    {
+     "label": "football",
+     "pos": "joue au football",
+     "neg": "ne joue pas au football"
+    },
+    {
+     "label": "tennis",
+     "pos": "joue au tennis",
+     "neg": "ne joue pas au tennis"
+    },
+    {
+     "label": "judo",
+     "pos": "fait du judo",
+     "neg": "ne fait pas de judo"
+    }
+   ]
+  },
+  {
+   "id": "music",
+   "label": "Instrument",
+   "items": [
+    {
+     "label": "piano",
+     "pos": "joue du piano",
+     "neg": "ne joue pas du piano"
+    },
+    {
+     "label": "guitare",
+     "pos": "joue de la guitare",
+     "neg": "ne joue pas de la guitare"
+    },
+    {
+     "label": "violon",
+     "pos": "joue du violon",
+     "neg": "ne joue pas du violon"
+    },
+    {
+     "label": "batterie",
+     "pos": "joue de la batterie",
+     "neg": "ne joue pas de la batterie"
+    },
+    {
+     "label": "flûte",
+     "pos": "joue de la flûte",
+     "neg": "ne joue pas de la flûte"
+    }
+   ]
+  },
+  {
+   "id": "city",
+   "label": "Ville",
+   "items": [
+    {
+     "label": "Lyon",
+     "pos": "habite à Lyon",
+     "neg": "n'habite pas à Lyon"
+    },
+    {
+     "label": "Lille",
+     "pos": "habite à Lille",
+     "neg": "n'habite pas à Lille"
+    },
+    {
+     "label": "Nantes",
+     "pos": "habite à Nantes",
+     "neg": "n'habite pas à Nantes"
+    },
+    {
+     "label": "Marseille",
+     "pos": "habite à Marseille",
+     "neg": "n'habite pas à Marseille"
+    },
+    {
+     "label": "Bordeaux",
+     "pos": "habite à Bordeaux",
+     "neg": "n'habite pas à Bordeaux"
+    }
+   ]
+  }
+ ]
+}

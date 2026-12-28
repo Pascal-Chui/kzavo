@@ -1,0 +1,118 @@
+{
+  "format": "kzavo-game/1",
+  "id": "pousse-caisses",
+  "version": 1,
+  "category": [
+    "reflexion"
+  ],
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "modes": [
+    "solo"
+  ],
+  "components": [
+    {
+      "id": "board",
+      "type": "board",
+      "options": {
+        "generator": {
+          "type": "push",
+          "rows": 7,
+          "cols": 7,
+          "crates": 2,
+          "pulls": 40,
+          "walls": 4,
+          "candidates": 16
+        },
+        "legend": {
+          "@": {
+            "owner": "p1",
+            "kind": "keeper"
+          },
+          "$": {
+            "owner": "none",
+            "kind": "crate"
+          }
+        },
+        "pieces": {
+          "keeper": {
+            "moves": [
+              {
+                "dirs": "orthogonal",
+                "mode": "push",
+                "pushes": [
+                  "crate"
+                ]
+              }
+            ]
+          },
+          "crate": {
+            "moves": []
+          }
+        },
+        "goal": {
+          "kind": "crate",
+          "floor": "target"
+        },
+        "undo": true,
+        "moveLimit": 300
+      }
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "board"
+          }
+        ]
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "rule"
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "components": {
+          "board": {
+            "options": {
+              "generator": {
+                "rows": 6,
+                "cols": 6,
+                "crates": 1,
+                "pulls": 20,
+                "walls": 2,
+                "candidates": 8
+              }
+            }
+          }
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "components": {
+          "board": {
+            "options": {
+              "generator": {
+                "rows": 8,
+                "cols": 8,
+                "crates": 3,
+                "pulls": 60,
+                "walls": 6,
+                "candidates": 12
+              },
+              "moveLimit": 500
+            }
+          }
+        }
+      }
+    }
+  }
+}

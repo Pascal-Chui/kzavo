@@ -1,0 +1,74 @@
+{
+  "format": "kzavo-game/1",
+  "id": "mahjong-solitaire",
+  "version": 1,
+  "category": [
+    "reflexion"
+  ],
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "modes": [
+    "solo"
+  ],
+  "components": [
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "tiles"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "tiles",
+      "type": "rule.tile-pairs",
+      "options": {
+        "rows": 6,
+        "cols": 8,
+        "symbols": 18,
+        "shuffles": 2
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "random"
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "rules": {
+          "tiles": {
+            "options": {
+              "rows": 4,
+              "cols": 6,
+              "symbols": 10,
+              "shuffles": 3
+            }
+          }
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "rules": {
+          "tiles": {
+            "options": {
+              "rows": 6,
+              "cols": 10,
+              "symbols": 24,
+              "shuffles": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

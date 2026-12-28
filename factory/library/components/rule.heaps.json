@@ -1,0 +1,87 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.rule.heaps",
+  "type": "rule.heaps",
+  "kind": "rule",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.heaps",
+  "docs": "docs/05-format-configuration.md",
+  "source": "rules/heaps.js",
+  "features": [
+    "turns",
+    "pawns"
+  ],
+  "inputs": {
+    "events": [],
+    "modules": []
+  },
+  "outputs": {
+    "actions": [
+      "take"
+    ],
+    "events": [
+      "heaps.taken"
+    ],
+    "api": [
+      "finished",
+      "outcome"
+    ],
+    "policies": [
+      "ai.choose"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "heaps": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "minItems": 1,
+        "maxItems": 6
+      },
+      "maxTake": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 20
+      },
+      "misere": {
+        "type": "boolean"
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "type": "turns",
+      "range": "^1.0.0"
+    }
+  ],
+  "tests": [
+    "tests/library.test.js",
+    "tests/vague3.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ],
+    "players": {
+      "min": 2,
+      "max": 4
+    },
+    "requiresTurns": true
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-28"
+}

@@ -1,0 +1,124 @@
+{
+  "format": "kzavo-game/1",
+  "id": "atteindre-cible",
+  "version": 1,
+  "category": [
+    "reflexion",
+    "groupe"
+  ],
+  "players": {
+    "min": 1,
+    "max": 4
+  },
+  "modes": [
+    "solo",
+    "local"
+  ],
+  "components": [
+    {
+      "id": "turns",
+      "type": "turns"
+    },
+    {
+      "id": "score",
+      "type": "score"
+    },
+    {
+      "id": "timer",
+      "type": "timer",
+      "options": {
+        "ms": 60000,
+        "startOn": [
+          "game.start",
+          "turn.start"
+        ]
+      }
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "combine"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "combine",
+      "type": "rule.combine",
+      "options": {
+        "generator": {
+          "kind": "countdown",
+          "big": 1,
+          "small": 5
+        },
+        "rounds": 3,
+        "useAll": false,
+        "points": [
+          [
+            0,
+            10
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            10,
+            5
+          ]
+        ]
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "rule",
+    "skill": 0.5
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "components": {
+          "timer": {
+            "options": {
+              "ms": 90000
+            }
+          }
+        },
+        "ai": {
+          "skill": 0.25
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "components": {
+          "timer": {
+            "options": {
+              "ms": 45000
+            }
+          }
+        },
+        "rules": {
+          "combine": {
+            "options": {
+              "generator": {
+                "kind": "countdown",
+                "big": 2,
+                "small": 4
+              }
+            }
+          }
+        },
+        "ai": {
+          "skill": 0.8
+        }
+      }
+    }
+  }
+}

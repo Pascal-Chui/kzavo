@@ -15,13 +15,16 @@
 // - generator      : { kind, ...paramètres } : questions générées au lieu d'une banque
 //                    (calcul mental, suites logiques… voir generators/). L'énoncé est alors
 //                    une clé de traduction avec paramètres, les propositions des nombres.
+// - labels         : clés de traduction communes à toutes les questions pour les propositions
+//                    (ex. ["answer.true", "answer.false"] pour Vrai ou faux) ; le catalogue ne
+//                    contient alors que l'énoncé.
 // - clueMs         : pour une question à indices (champ `clues` du contenu), un indice de
 //                    plus s'affiche toutes les clueMs millisecondes (chrono requis).
 import { questionGenerators } from "../generators/index.js";
 
 export default {
   type: "questions",
-  defaults: { bank: [], count: null, shuffle: true, shuffleChoices: true, mode: "all", points: 1, speedBonus: 0, score: "score", timer: null, generator: null, clueMs: 8000 },
+  defaults: { bank: [], count: null, shuffle: true, shuffleChoices: true, mode: "all", points: 1, speedBonus: 0, score: "score", timer: null, generator: null, labels: null, clueMs: 8000 },
   validateOptions(o) {
     if (o.generator) {
       if (!questionGenerators[o.generator.kind]) return [`générateur inconnu : ${o.generator.kind}`]; // message développeur
@@ -30,6 +33,7 @@ export default {
     if (!Array.isArray(o.bank) || !o.bank.length) return ["bank doit contenir au moins une question"]; // message développeur
     const bad = o.bank.find((q) => typeof q.id !== "string" || !Number.isInteger(q.choices) || q.choices < 2 || !Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.choices);
     if (bad) return [`question mal formée : ${bad.id ?? JSON.stringify(bad)}`]; // message développeur
+    if (o.labels && (!Array.isArray(o.labels) || o.bank.some((q) => q.choices !== o.labels.length))) return ["labels : une clé par proposition"]; // message développeur
     return ["all", "turns"].includes(o.mode) ? [] : ["mode doit valoir all ou turns"];
   },
   setup(ctx) {
@@ -48,7 +52,7 @@ export default {
     const deck = bank.map((item) => {
       const original = [...Array(item.choices).keys()];
       const order = o.shuffleChoices ? ctx.rng.shuffle(original) : original;
-      return { id: item.id, theme: item.theme ?? null, choices: order, answer: order.indexOf(item.answer), clues: item.clues ?? null };
+      return { id: item.id, theme: item.theme ?? null, choices: order, answer: order.indexOf(item.answer), clues: item.clues ?? null, labelKeys: o.labels ?? null };
     });
     return { deck, index: 0, answers: {}, history: [], done: false };
   },
@@ -100,11 +104,11 @@ export default {
       index: s.index,
       total: s.deck.length,
       done: s.done,
-      current: s.done ? null : { id: item.id, theme: item.theme, choices: item.choices, prompt: item.prompt ?? null, labels: item.labels ?? null, clues: item.clues ? revealed(ctx, item) : null },
+      current: s.done ? null : { id: item.id, theme: item.theme, choices: item.choices, prompt: item.prompt ?? null, labels: item.labels ?? null, labelKeys: item.labelKeys ?? null, clues: item.clues ? revealed(ctx, item) : null },
       answered: Object.keys(s.answers),
       mine: s.answers[viewer] ? { choice: s.answers[viewer].choice } : null,
       // La bonne réponse n'est révélée qu'une fois la question passée.
-      previous: last && { id: last.id, choices: last.choices, answer: last.answer, results: last.results, labels: last.labels ?? null },
+      previous: last && { id: last.id, choices: last.choices, answer: last.answer, results: last.results, labels: last.labels ?? null, labelKeys: last.labelKeys ?? null },
     };
   },
 };
@@ -120,7 +124,7 @@ function revealed(ctx, item) {
 function next(ctx) {
   const s = ctx.slice;
   const item = s.deck[s.index];
-  s.history.push({ id: item.id, choices: item.choices, answer: item.answer, labels: item.labels ?? null, results: Object.fromEntries(Object.entries(s.answers).map(([p, a]) => [p, a.correct])) });
+  s.history.push({ id: item.id, choices: item.choices, answer: item.answer, labels: item.labels ?? null, labelKeys: item.labelKeys ?? null, results: Object.fromEntries(Object.entries(s.answers).map(([p, a]) => [p, a.correct])) });
   s.answers = {};
   s.index++;
   if (s.index >= s.deck.length) {

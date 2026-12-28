@@ -1,0 +1,92 @@
+{
+  "format": "kzavo-game/1",
+  "id": "calcudoku",
+  "version": 1,
+  "category": [
+    "reflexion"
+  ],
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "modes": [
+    "solo"
+  ],
+  "components": [
+    {
+      "id": "score",
+      "type": "score"
+    },
+    {
+      "id": "puzzle",
+      "type": "puzzle",
+      "options": {
+        "generator": {
+          "kind": "cages",
+          "size": 5,
+          "maxCage": 3
+        },
+        "mistakes": 3,
+        "hints": 1,
+        "points": 100
+      }
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "puzzle"
+          }
+        ]
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "rule"
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "components": {
+          "puzzle": {
+            "options": {
+              "generator": {
+                "kind": "cages",
+                "size": 4,
+                "maxCage": 2,
+                "ops": [
+                  "+",
+                  "-"
+                ]
+              },
+              "mistakes": 5,
+              "hints": 3,
+              "points": 60
+            }
+          }
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "components": {
+          "puzzle": {
+            "options": {
+              "generator": {
+                "kind": "cages",
+                "size": 6,
+                "maxCage": 4
+              },
+              "mistakes": null,
+              "hints": 0,
+              "points": 150
+            }
+          }
+        }
+      }
+    }
+  }
+}
