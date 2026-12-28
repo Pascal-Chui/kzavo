@@ -17,7 +17,7 @@ for el in doc.xpath("//button|//a"):
     assert el.get("aria-label") or "".join(el.itertext()).strip(),html.tostring(el)
 for el in doc.xpath("//input|//select|//textarea"):
     identifier=el.get("id")
-    assert doc.xpath(f'//label[@for="{identifier}"]') or el.xpath("ancestor::label"),identifier
+    assert doc.xpath(f'//label[@for="{identifier}"]') or el.xpath("ancestor::label") or el.get("aria-label"),identifier
 for el in doc.xpath("//link[@href]|//script[@src]"):
     path=el.get("href") or el.get("src")
     assert (root/urlsplit(path).path).is_file(),path

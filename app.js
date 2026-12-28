@@ -1,27 +1,30 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
+const t = (key,params) => I18n.t(key,params);
+const esc = value=>String(value).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const h = (key,params)=>esc(t(key,params));
 const categories = [
- {id:"reflexion",name:"Réflexion",icon:"layers",color:"linear-gradient(135deg,#4b2377,#221d50)"},
- {id:"societe",name:"Jeux de société",icon:"games",color:"linear-gradient(135deg,#9c4513,#6c260e)"},
- {id:"groupe",name:"Jeux de groupe",icon:"group",color:"linear-gradient(135deg,#ab3153,#7a1537)"},
- {id:"culture",name:"Culture générale",icon:"stats",color:"linear-gradient(135deg,#146958,#093f3e)"},
- {id:"strategie",name:"Stratégie",icon:"trophy",color:"linear-gradient(135deg,#254c86,#152c53)"},
- {id:"cartes",name:"Jeux de cartes",icon:"dice",color:"linear-gradient(135deg,#ac6808,#754700)"}
-];
+ {id:"reflexion",icon:"layers",color:"linear-gradient(135deg,#4b2377,#221d50)"},
+ {id:"societe",icon:"games",color:"linear-gradient(135deg,#9c4513,#6c260e)"},
+ {id:"groupe",icon:"group",color:"linear-gradient(135deg,#ab3153,#7a1537)"},
+ {id:"culture",icon:"stats",color:"linear-gradient(135deg,#146958,#093f3e)"},
+ {id:"strategie",icon:"trophy",color:"linear-gradient(135deg,#254c86,#152c53)"},
+ {id:"cartes",icon:"dice",color:"linear-gradient(135deg,#ac6808,#754700)"}
+].map(category=>({...category,get name(){return t("category."+category.id);}}));
 const games = [
- {id:"echecs",name:"Échecs",categories:["strategie","reflexion","societe"],min:1,max:2,time:[5,20],crop:[36,645,244,84],description:"Anticipe les coups, protège ton roi et mets l’adversaire échec et mat. Le classique des jeux de stratégie.",external:"https://pascal-chui.github.io/square-chess/"},
- {id:"dames",name:"Dames",categories:["strategie","societe"],min:1,max:2,time:[5,15],crop:[295,645,236,84],description:"Capture les pièces adverses et transforme tes pions en dames en atteignant l’autre côté du plateau."},
- {id:"alignement",name:"Puissance 4",categories:["strategie","reflexion","societe"],min:2,max:2,time:[5,10],crop:[545,645,236,84],description:"Aligne quatre jetons avant ton adversaire en surveillant toutes les diagonales."},
- {id:"quiz",name:"Quiz de culture générale",categories:["culture","groupe"],min:1,max:6,time:[3,15],crop:[795,645,234,84],description:"Défie tes connaissances avec des questions de science, histoire et géographie.",demo:"quiz"},
- {id:"devinettes",name:"Devinettes",categories:["reflexion","groupe"],min:2,max:10,time:[5,20],crop:[1044,645,234,84],description:"Résous des énigmes, déjoue les pièges et trouve la réponse avant les autres.",demo:"riddles"},
- {id:"drapeaux",name:"Drapeaux du monde",categories:["culture","reflexion"],min:1,max:4,time:[5,15],crop:[1293,645,231,84],description:"Reconnais les drapeaux des pays et découvre le monde.",demo:"flags"},
- {id:"memoire",name:"Défi mémoire",categories:["reflexion"],min:1,max:2,time:[5,10],icon:"layers",description:"Mémorise les éléments et retrouve les bonnes associations."},
- {id:"duelmots",name:"Duel des mots",categories:["groupe","culture"],min:2,max:6,time:[5,10],icon:"group",description:"Trouve le mot juste avant tes adversaires."},
- {id:"cartes",name:"Duel de cartes",categories:["cartes","strategie"],min:2,max:4,time:[10,20],icon:"dice",description:"Construis des combinaisons et prends des décisions tactiques."},
- {id:"enigmes",name:"Énigmes express",categories:["reflexion"],min:1,max:4,time:[3,10],icon:"create",description:"Des défis de logique courts pour les esprits curieux.",demo:"riddles"},
- {id:"capitales",name:"Tour des capitales",categories:["culture"],min:1,max:6,time:[5,15],icon:"stats",description:"Explore les capitales du monde, une question à la fois.",demo:"quiz"},
- {id:"association",name:"Association d’idées",categories:["groupe","societe"],min:3,max:10,time:[10,20],icon:"group",description:"Fais deviner des mots et crée des associations surprenantes."}
-];
+ {id:"echecs",categories:["strategie","reflexion","societe"],min:1,max:2,time:[5,20],crop:[36,645,244,84],external:"https://pascal-chui.github.io/square-chess/"},
+ {id:"dames",categories:["strategie","societe"],min:1,max:2,time:[5,15],crop:[295,645,236,84]},
+ {id:"alignement",categories:["strategie","reflexion","societe"],min:2,max:2,time:[5,10],crop:[545,645,236,84]},
+ {id:"quiz",categories:["culture","groupe"],min:1,max:6,time:[3,15],crop:[795,645,234,84],demo:"quiz"},
+ {id:"devinettes",categories:["reflexion","groupe"],min:2,max:10,time:[5,20],crop:[1044,645,234,84],demo:"riddles"},
+ {id:"drapeaux",categories:["culture","reflexion"],min:1,max:4,time:[5,15],crop:[1293,645,231,84],demo:"flags"},
+ {id:"memoire",categories:["reflexion"],min:1,max:2,time:[5,10],icon:"layers"},
+ {id:"duelmots",categories:["groupe","culture"],min:2,max:6,time:[5,10],icon:"group"},
+ {id:"cartes",categories:["cartes","strategie"],min:2,max:4,time:[10,20],icon:"dice"},
+ {id:"enigmes",categories:["reflexion"],min:1,max:4,time:[3,10],icon:"create",demo:"riddles"},
+ {id:"capitales",categories:["culture"],min:1,max:6,time:[5,15],icon:"stats",demo:"quiz"},
+ {id:"association",categories:["groupe","societe"],min:3,max:10,time:[10,20],icon:"group"}
+].map(game=>({...game,get name(){return I18n.game(game.id).name;},get description(){return I18n.game(game.id).description;}}));
 const icons = {
  home:[54,100,168,160],games:[248,100,159,160],layers:[428,100,160,160],trophy:[611,100,156,160],group:[792,100,158,160],create:[972,100,156,160],stats:[1152,100,156,160],calendar:[1332,100,156,160],
  profile:[54,335,165,153],settings:[246,335,161,153],bookmark:[428,335,160,153],history:[611,335,156,153],multiplayer:[792,335,158,153],solo:[972,335,156,153],dice:[1152,335,156,153],crown:[1332,335,156,153],
@@ -42,12 +45,12 @@ let category="all", query="", mode="all", duration="all", sort="popular";
 let currentRoute="accueil", toastTimer, currentGame=null, quizSession=null;
 const categoryById=(id)=>categories.find(c=>c.id===id);
 const normal=(value)=>String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
-const playerText=(game)=>game.min===game.max?`${game.min} joueurs`:`${game.min}–${game.max} joueurs`;
-const gameTime=(game)=>`${game.time[0]}–${game.time[1]} min`;
+const playerText=(game)=>game.min===game.max?I18n.translateCount("game.playersOne","game.playersMany",game.min):t("game.playersRange",{min:game.min,max:game.max});
+const gameTime=(game)=>t("game.time",{min:game.time[0],max:game.time[1]});
 function iconMarkup(id,extra=""){return `<span class="sprite ${extra}" data-icon="${id}" aria-hidden="true"></span>`;}
 function gameCard(game){
  const article=document.createElement("article");article.className="game-card";article.dataset.game=game.id;
- article.innerHTML=`<div class="game-thumb" aria-hidden="true"></div><button type="button" class="favorite" data-favorite="${game.id}" aria-label="${favorites.has(game.id)?"Retirer des favoris":"Ajouter aux favoris"} : ${game.name}" aria-pressed="${favorites.has(game.id)}" title="Favori"><span aria-hidden="true">${favorites.has(game.id)?"★":"☆"}</span></button><div class="game-info"><h3>${game.name}</h3><div class="game-meta"><div><p><span class="mini-icon" aria-hidden="true">♟</span>${playerText(game)}</p><p><span class="mini-icon" aria-hidden="true">◷</span>${gameTime(game)}</p></div><button type="button" class="play-button" data-play="${game.id}" aria-label="Découvrir ${game.name}"><span aria-hidden="true">▶</span></button></div></div>`;
+ article.innerHTML=`<div class="game-thumb" aria-hidden="true"></div><button type="button" class="favorite" data-favorite="${game.id}" aria-label="${h(favorites.has(game.id)?"fav.remove":"fav.add")} : ${esc(game.name)}" aria-pressed="${favorites.has(game.id)}" title="${h("fav.title")}"><span aria-hidden="true">${favorites.has(game.id)?"★":"☆"}</span></button><div class="game-info"><h3>${esc(game.name)}</h3><div class="game-meta"><div><p><span class="mini-icon" aria-hidden="true">♟</span>${esc(playerText(game))}</p><p><span class="mini-icon" aria-hidden="true">◷</span>${esc(gameTime(game))}</p></div><button type="button" class="play-button" data-play="${game.id}" aria-label="${h("game.discover",{game:game.name})}"><span aria-hidden="true">▶</span></button></div></div>`;
  setArtwork(article.querySelector(".game-thumb"),game);hydrateIcons(article);return article;
 }
 function setArtwork(el,game){
@@ -58,23 +61,25 @@ function setArtwork(el,game){
 function renderCards(target,items){target.replaceChildren(...items.map(gameCard));}
 function renderCategories(){
  const grid=$("category-grid");
- grid.replaceChildren(...categories.map(c=>{const a=document.createElement("a");a.className="category-card";a.href=`#jeux?cat=${c.id}`;a.style.setProperty("--category",c.color);a.innerHTML=iconMarkup(c.icon)+`<span>${c.name}</span>`;hydrateIcons(a);return a;}));
- const options=[{id:"all",name:"Tout"},...categories];
+ grid.replaceChildren(...categories.map(c=>{const a=document.createElement("a");a.className="category-card";a.href=`#jeux?cat=${c.id}`;a.style.setProperty("--category",c.color);a.innerHTML=iconMarkup(c.icon)+`<span>${esc(c.name)}</span>`;hydrateIcons(a);return a;}));
+ const options=[{id:"all",name:t("catalog.all")},...categories];
  $("filter-chips").replaceChildren(...options.map(c=>{const button=document.createElement("button");button.className="chip";button.type="button";button.dataset.category=c.id;button.textContent=c.name;return button;}));
- $("idea-category").replaceChildren(...categories.map(c=>{let o=document.createElement("option");o.value=c.id;o.textContent=c.name;return o;}));
+ const previous=$("idea-category").value; $("idea-category").replaceChildren(...categories.map(c=>{let o=document.createElement("option");o.value=c.id;o.textContent=c.name;return o;}));if(categoryById(previous))$("idea-category").value=previous;
 }
 function filtered(){
+ const exactQuery=normal(query);
+ const exactIds=exactQuery?games.filter(g=>I18n.nameAliases(g.id).some(name=>normal(name)===exactQuery)).map(g=>g.id):[];
  let result=games.filter(g=>{
-  const words=normal([g.name,g.description,...g.categories.map(id=>categoryById(id).name)].join(" "));
-  const match=normal(query).split(/\s+/).every(word=>words.includes(word));
+  const words=normal(I18n.searchTerms(g.id,g.categories));
+  const match=exactIds.length?exactIds.includes(g.id):normal(query).split(/\s+/).every(word=>words.includes(word));
   const matchMode=mode==="all"||(mode==="solo"&&g.min<=1)||(mode==="duo"&&g.min<=2&&g.max>=2)||(mode==="group"&&g.max>=3);
   const matchTime=duration==="all"||(duration==="short"&&g.time[1]<=10)||(duration==="medium"&&g.time[1]<=15)||(duration==="long"&&g.time[1]>15);
   return (category==="all"||g.categories.includes(category))&&match&&matchMode&&matchTime;
  });
- if(sort==="name")result.sort((a,b)=>a.name.localeCompare(b.name,"fr"));if(sort==="duration")result.sort((a,b)=>a.time[1]-b.time[1]||a.time[0]-b.time[0]);
+ if(sort==="name")result.sort((a,b)=>I18n.compare(a.name,b.name));if(sort==="duration")result.sort((a,b)=>a.time[1]-b.time[1]||a.time[0]-b.time[0]);
  return result;
 }
-function renderCatalog(){const result=filtered();renderCards($("catalog-grid"),result);$("catalog-empty").hidden=result.length>0;$("result-count").textContent=`${result.length} jeu${result.length===1?"":"x"} trouvé${result.length===1?"":"s"}`;$("filter-chips").querySelectorAll("button").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.category===category)));}
+function renderCatalog(){const result=filtered();renderCards($("catalog-grid"),result);$("catalog-empty").hidden=result.length>0;$("result-count").textContent=I18n.translateCount("catalog.resultOne","catalog.resultMany",result.length);$("filter-chips").querySelectorAll("button").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.category===category)));}
 function renderFavorites(){const items=games.filter(g=>favorites.has(g.id));renderCards($("favorites-grid"),items);$("favorites-empty").hidden=items.length>0;}
 function resetFilters(){category="all";query="";mode="all";duration="all";sort="popular";syncControls();renderCatalog();updateFilterHash();}
 function syncControls(){$("search-input").value=query;$("mode-filter").value=mode;$("duration-filter").value=duration;$("sort-filter").value=sort;}
@@ -88,60 +93,49 @@ function route(){
  document.querySelectorAll("[data-route]").forEach(el=>{if(el.dataset.route===name)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current");});
  if(name==="jeux"){const p=new URLSearchParams(params);category=categoryById(p.get("cat"))?p.get("cat"):"all";query=p.get("q")||"";mode=["solo","duo","group"].includes(p.get("mode"))?p.get("mode"):"all";duration=["short","medium","long"].includes(p.get("duration"))?p.get("duration"):"all";sort=["name","duration"].includes(p.get("sort"))?p.get("sort"):"popular";syncControls();renderCatalog();}
  if(name==="favoris")renderFavorites();if(name==="creer")renderIdeas();
- $("main-nav").classList.remove("open");$("menu-toggle").setAttribute("aria-expanded","false");$("menu-toggle").setAttribute("aria-label","Ouvrir le menu");
- document.title=`KZAVO — ${{accueil:"À toi de jouer.",jeux:"Catalogue",favoris:"Mes favoris",creer:"Atelier",classement:"Classement",communaute:"Communauté"}[name]}`;
+ $("main-nav").classList.remove("open");$("menu-toggle").setAttribute("aria-expanded","false");$("menu-toggle").setAttribute("aria-label",t("nav.openMenu"));
+ document.title=`KZAVO — ${I18n.title(name)}`;
  window.scrollTo({top:0,behavior:"instant"});
 }
 function toggleFavorite(id){
  const game=games.find(g=>g.id===id);if(!game)return;
- if(favorites.has(id)){favorites.delete(id);notify(`${game.name} retiré des favoris`);}else{favorites.add(id);notify(`${game.name} ajouté aux favoris`);}
+ if(favorites.has(id)){favorites.delete(id);notify(t("fav.removed",{game:game.name}));}else{favorites.add(id);notify(t("fav.added",{game:game.name}));}
  writeLocal("favorites",[...favorites]);
- document.querySelectorAll("[data-favorite]").forEach(btn=>{let g=games.find(g=>g.id===btn.dataset.favorite);if(g?.id===id){const on=favorites.has(id);btn.setAttribute("aria-pressed",String(on));btn.setAttribute("aria-label",`${on?"Retirer des favoris":"Ajouter aux favoris"} : ${g.name}`);const star=btn.querySelector("span");if(star)star.textContent=on?"★":"☆";if(btn.classList.contains("dialog-fav"))btn.textContent=on?"Retirer des favoris":"Ajouter aux favoris";}});
+ document.querySelectorAll("[data-favorite]").forEach(btn=>{let g=games.find(g=>g.id===btn.dataset.favorite);if(g?.id===id){const on=favorites.has(id);btn.setAttribute("aria-pressed",String(on));btn.setAttribute("aria-label",`${t(on?"fav.remove":"fav.add")} : ${g.name}`);const star=btn.querySelector("span");if(star)star.textContent=on?"★":"☆";if(btn.classList.contains("dialog-fav"))btn.textContent=t(on?"fav.remove":"fav.add");}});
  if(currentRoute==="favoris"){const focused=document.activeElement;renderFavorites();if(!document.contains(focused))$("favorites-grid").querySelector("button")?.focus();}
 }
 function openGame(id){
  const game=games.find(g=>g.id===id);if(!game)return;
  currentGame=game;quizSession=null;setArtwork($("dialog-art"),game);
- const body=$("dialog-body");body.innerHTML=`<h2 id="dialog-title">${game.name}</h2><div class="dialog-tags"><span>${playerText(game)}</span><span>${gameTime(game)}</span><span>${categoryById(game.categories[0]).name}</span></div><p>${game.description}</p>`;
- if(game.demo)body.insertAdjacentHTML("beforeend",`<p class="muted">Mini-jeu de démonstration disponible.</p><button class="button primary" data-start="${game.demo}">Jouer</button>`);
- else if(game.external)body.insertAdjacentHTML("beforeend",`<p>Ouvre le jeu Square Chess, un projet de Pascal-Chui.</p><a class="button primary" href="${game.external}" target="_blank" rel="noopener noreferrer">Ouvrir Square Chess ↗</a>`);
- else body.insertAdjacentHTML("beforeend",'<p class="muted">Jeu prévu au catalogue. Le moteur de jeu sera intégré dans une prochaine version.</p>');
- body.insertAdjacentHTML("beforeend",`<button class="button dark dialog-fav" data-favorite="${id}" aria-pressed="${favorites.has(id)}">${favorites.has(id)?"Retirer des favoris":"Ajouter aux favoris"}</button>`);
+ const body=$("dialog-body");body.innerHTML=`<h2 id="dialog-title">${esc(game.name)}</h2><div class="dialog-tags"><span>${esc(playerText(game))}</span><span>${esc(gameTime(game))}</span><span>${esc(categoryById(game.categories[0]).name)}</span></div><p>${esc(game.description)}</p>`;
+ if(game.demo)body.insertAdjacentHTML("beforeend",`<p class="muted">${h("game.demo")}</p><button class="button primary" data-start="${game.demo}">${h("game.play")}</button>`);
+ else if(game.external)body.insertAdjacentHTML("beforeend",`<p>${h("game.squareChess")}</p><a class="button primary" href="${game.external}" target="_blank" rel="noopener noreferrer">${h("game.squareLink")} ↗</a>`);
+ else body.insertAdjacentHTML("beforeend",`<p class="muted">${h("game.planned")}</p>`);
+ body.insertAdjacentHTML("beforeend",`<button class="button dark dialog-fav" data-favorite="${id}" aria-pressed="${favorites.has(id)}">${h(favorites.has(id)?"fav.remove":"fav.add")}</button>`);
  if(!$("game-dialog").open)$("game-dialog").showModal();
 }
-const questionSets={
- quiz:[
-  ["Quelle planète possède les anneaux les plus visibles ?",["Mars","Saturne","Mercure","Vénus"],1,"Saturne possède un système d’anneaux particulièrement étendu et lumineux."],
-  ["Quelle est la capitale du Canada ?",["Toronto","Montréal","Ottawa","Vancouver"],2,"Ottawa est la capitale fédérale."],
-  ["Quel élément chimique est représenté par Fe ?",["Fer","Fluor","Francium","Phosphore"],0,"Fe est le symbole chimique du fer."],
-  ["Quel océan est le plus vaste ?",["Atlantique","Indien","Arctique","Pacifique"],3,"Le Pacifique est le plus grand océan."]],
- riddles:[
-  ["Plus j’avance, plus je laisse de traces. Que suis-je ?",["Une horloge","Un pas","Un miroir","Une ombre"],1,"Chaque pas peut laisser une trace."],
-  ["Qu’est-ce qui a des dents mais ne mord pas ?",["Un peigne","Un chat","Un arbre","Une pierre"],0,"Les dents d’un peigne ne mordent pas."],
-  ["Je peux être rempli de mots, mais je ne parle jamais. Que suis-je ?",["Une cloche","Une chaussure","Un livre","Un verre"],2,"Un livre est rempli de mots."]],
- flags:[
-  ["Quel pays a un drapeau rouge et blanc avec une feuille d’érable ?",["Japon","Canada","Danemark","Pérou"],1,"La feuille d’érable est le symbole du Canada."],
-  ["Quel pays a un drapeau blanc avec un disque rouge ?",["Japon","Chine","Corée du Sud","Vietnam"],0,"Le disque rouge représente le soleil dans le drapeau japonais."],
-  ["Quel pays a un drapeau vert, jaune et bleu avec un globe ?",["Colombie","Sénégal","Brésil","Argentine"],2,"Le drapeau du Brésil comprend un losange jaune et un globe bleu."]]
-};
+// Answer indexes are game rules, independent of translated question text.
+const QUIZ_ANSWERS={quiz:[1,2,0,3],riddles:[1,0,2],flags:[1,0,2]};
+function localizedQuestionSets(){const localized=I18n.getQuizzes();return Object.fromEntries(Object.entries(QUIZ_ANSWERS).map(([id,answers])=>[id,answers.map((correct,i)=>{const [question,options,explanation]=localized[id][i];return [question,options,correct,explanation];})]));}
+let questionSets=localizedQuestionSets();
 function startDemo(key){if(!questionSets[key])return;quizSession={key,index:0,score:0,answered:false};renderQuestion();}
 function renderQuestion(){
  const s=quizSession,questions=questionSets[s.key],body=$("dialog-body");
- if(s.index>=questions.length){body.innerHTML=`<h2 id="dialog-title">Résultat</h2><p><strong>${s.score} / ${questions.length}</strong> bonnes réponses.</p><button class="button primary" data-start="${s.key}">Rejouer</button><button class="button dark" data-close>Terminer</button>`;body.querySelector("button").focus();return;}
+ if(s.index>=questions.length){body.innerHTML=`<h2 id="dialog-title">${h("quiz.result")}</h2><p><strong>${h("quiz.score",{score:s.score,total:questions.length})}</strong></p><button class="button primary" data-start="${s.key}">${h("quiz.replay")}</button><button class="button dark" data-close>${h("quiz.finish")}</button>`;body.querySelector("button").focus();return;}
  const [question,options]=questions[s.index];s.answered=false;
- body.innerHTML=`<h2 id="dialog-title">Question ${s.index+1} / ${questions.length}</h2><p>${question}</p><div class="quiz-options">${options.map((o,i)=>`<button class="quiz-option" data-answer="${i}">${o}</button>`).join("")}</div><p id="quiz-feedback" class="quiz-feedback" role="status"></p><button class="button primary" id="quiz-next" data-next hidden>Question suivante</button>`;body.querySelector(".quiz-option")?.focus();
+ body.innerHTML=`<h2 id="dialog-title">${h("quiz.question",{current:s.index+1,total:questions.length})}</h2><p>${esc(question)}</p><div class="quiz-options">${options.map((o,i)=>`<button class="quiz-option" data-answer="${i}">${esc(o)}</button>`).join("")}</div><p id="quiz-feedback" class="quiz-feedback" role="status"></p><button class="button primary" id="quiz-next" data-next hidden>${h("quiz.next")}</button>`;body.querySelector(".quiz-option")?.focus();
 }
 function answerQuestion(index){
  const s=quizSession;if(!s||s.answered)return;
  s.answered=true;const [, ,correct,explanation]=questionSets[s.key][s.index];if(index===correct)s.score++;
  document.querySelectorAll(".quiz-option").forEach(btn=>{let i=Number(btn.dataset.answer);btn.disabled=true;if(i===correct)btn.classList.add("correct");else if(i===index)btn.classList.add("wrong");});
- $("quiz-feedback").textContent=(index===correct?"Bonne réponse ! ":"Pas tout à fait. ")+explanation;$("quiz-next").hidden=false;if(s.index===questionSets[s.key].length-1)$("quiz-next").textContent="Voir le résultat";$("quiz-next").focus();
+ $("quiz-feedback").textContent=t(index===correct?"quiz.correct":"quiz.incorrect")+" "+explanation;$("quiz-next").hidden=false;if(s.index===questionSets[s.key].length-1)$("quiz-next").textContent=t("quiz.viewResult");$("quiz-next").focus();
 }
-function randomGame(items=games){if(!items.length){notify("Aucun jeu ne correspond aux filtres.");return;}openGame(items[Math.floor(Math.random()*items.length)].id);}
+function randomGame(items=games){if(!items.length){notify(t("game.noMatch"));return;}openGame(items[Math.floor(Math.random()*items.length)].id);}
 function renderIdeas(){
  const list=$("idea-list");list.replaceChildren();
- if(!ideas.length){const p=document.createElement("p");p.className="muted";p.textContent="Tes concepts apparaîtront ici.";list.append(p);return;}
- ideas.forEach((idea)=>{const article=document.createElement("article");article.className="idea-item";const title=document.createElement("h3");title.textContent=idea.name;const cat=document.createElement("p");cat.className="muted";cat.textContent=categoryById(idea.category)?.name||"Autre";const p=document.createElement("p");p.textContent=idea.description;article.append(title,cat,p);list.append(article);});
+ if(!ideas.length){const p=document.createElement("p");p.className="muted";p.textContent=t("create.empty");list.append(p);return;}
+ ideas.forEach((idea)=>{const article=document.createElement("article");article.className="idea-item";const title=document.createElement("h3");title.textContent=idea.name;const cat=document.createElement("p");cat.className="muted";cat.textContent=categoryById(idea.category)?.name||t("create.other");const p=document.createElement("p");p.textContent=idea.description;article.append(title,cat,p);list.append(article);});
 }
 document.addEventListener("click",(event)=>{
  const el=event.target.closest("button,[data-close-link]");if(!el)return;
@@ -159,9 +153,21 @@ $("clear-filters").addEventListener("click",resetFilters);$("empty-reset").addEv
 $("random-game").addEventListener("click",()=>randomGame());$("catalog-random").addEventListener("click",()=>randomGame(filtered()));
 $("open-search").addEventListener("click",()=>{if(currentRoute!=="jeux"){location.hash="#jeux";route();}$("search-input").focus();});
 $("open-profile").addEventListener("click",()=>$("profile-dialog").showModal());
-$("menu-toggle").addEventListener("click",()=>{const open=$("main-nav").classList.toggle("open");$("menu-toggle").setAttribute("aria-expanded",String(open));$("menu-toggle").setAttribute("aria-label",open?"Fermer le menu":"Ouvrir le menu");});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("main-nav").classList.contains("open")){$("main-nav").classList.remove("open");$("menu-toggle").setAttribute("aria-expanded","false");$("menu-toggle").setAttribute("aria-label","Ouvrir le menu");$("menu-toggle").focus();}});
-$("idea-form").addEventListener("submit",event=>{event.preventDefault();const idea={name:$("idea-name").value.trim(),category:$("idea-category").value,description:$("idea-description").value.trim()};if(!idea.name||!idea.description){notify("Complète le nom et la description.");return;}ideas.unshift(idea);const saved=writeLocal("ideas",ideas);event.target.reset();renderIdeas();notify(saved?"Concept enregistré sur cet appareil.":"Concept ajouté, stockage local indisponible.");});
+$("menu-toggle").addEventListener("click",()=>{const open=$("main-nav").classList.toggle("open");$("menu-toggle").setAttribute("aria-expanded",String(open));$("menu-toggle").setAttribute("aria-label",t(open?"nav.closeMenu":"nav.openMenu"));});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("main-nav").classList.contains("open")){$("main-nav").classList.remove("open");$("menu-toggle").setAttribute("aria-expanded","false");$("menu-toggle").setAttribute("aria-label",t("nav.openMenu"));$("menu-toggle").focus();}});
+$("idea-form").addEventListener("submit",event=>{event.preventDefault();const idea={name:$("idea-name").value.trim(),category:$("idea-category").value,description:$("idea-description").value.trim()};if(!idea.name||!idea.description){notify(t("create.missing"));return;}ideas.unshift(idea);const saved=writeLocal("ideas",ideas);event.target.reset();renderIdeas();notify(t(saved?"create.saved":"create.unsaved"));});
 document.querySelector(".skip-link").addEventListener("click",e=>{e.preventDefault();$("main").focus();$("main").scrollIntoView({block:"start"});});
 window.addEventListener("hashchange",route);
-hydrateIcons();renderCategories();renderCards($("popular-grid"),games.slice(0,6));route();
+function applyLocale(){
+ I18n.apply();
+ $("language-code").textContent=I18n.locale.toUpperCase();
+ $("language-select").value=I18n.locale;
+ $("menu-toggle").setAttribute("aria-label",t($("main-nav").classList.contains("open")?"nav.closeMenu":"nav.openMenu"));
+ questionSets=localizedQuestionSets();
+ renderCategories();renderCards($("popular-grid"),games.slice(0,6));renderCatalog();renderFavorites();renderIdeas();syncControls();
+ document.title=`KZAVO — ${I18n.title(currentRoute)}`;
+ $("toast").hidden=true;
+}
+$("language-select").replaceChildren(...I18n.languages.map(({code,name})=>{const option=document.createElement("option");option.value=code;option.lang=code;option.textContent=name;return option;}));
+$("language-select").addEventListener("change",e=>{if(I18n.setLocale(e.target.value))applyLocale();});
+hydrateIcons();applyLocale();route();
