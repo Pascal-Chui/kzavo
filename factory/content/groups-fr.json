@@ -1,0 +1,205 @@
+[
+ {
+  "id": "fruits",
+  "level": 1,
+  "label": "Fruits",
+  "words": [
+   "Pomme",
+   "Poire",
+   "Cerise",
+   "Prune",
+   "Abricot",
+   "Fraise"
+  ]
+ },
+ {
+  "id": "couleurs",
+  "level": 1,
+  "label": "Couleurs",
+  "words": [
+   "Rouge",
+   "Bleu",
+   "Jaune",
+   "Violet",
+   "Gris",
+   "Beige"
+  ]
+ },
+ {
+  "id": "corps",
+  "level": 1,
+  "label": "Parties du corps",
+  "words": [
+   "Bras",
+   "Genou",
+   "Coude",
+   "Épaule",
+   "Cheville",
+   "Poignet"
+  ]
+ },
+ {
+  "id": "meubles",
+  "level": 1,
+  "label": "Meubles",
+  "words": [
+   "Table",
+   "Chaise",
+   "Armoire",
+   "Commode",
+   "Canapé",
+   "Buffet"
+  ]
+ },
+ {
+  "id": "meteo",
+  "level": 1,
+  "label": "Météo",
+  "words": [
+   "Pluie",
+   "Neige",
+   "Grêle",
+   "Brouillard",
+   "Orage",
+   "Vent"
+  ]
+ },
+ {
+  "id": "metiers",
+  "level": 1,
+  "label": "Métiers",
+  "words": [
+   "Boulanger",
+   "Plombier",
+   "Facteur",
+   "Pompier",
+   "Infirmier",
+   "Dentiste"
+  ]
+ },
+ {
+  "id": "ronds",
+  "level": 2,
+  "label": "Objets ronds",
+  "words": [
+   "Ballon",
+   "Assiette",
+   "Roue",
+   "Bague",
+   "Horloge",
+   "Bouton"
+  ]
+ },
+ {
+  "id": "trousse",
+  "level": 2,
+  "label": "Dans une trousse",
+  "words": [
+   "Stylo",
+   "Gomme",
+   "Règle",
+   "Crayon",
+   "Taille-crayon",
+   "Compas"
+  ]
+ },
+ {
+  "id": "fromages",
+  "level": 2,
+  "label": "Fromages",
+  "words": [
+   "Brie",
+   "Comté",
+   "Camembert",
+   "Roquefort",
+   "Cantal",
+   "Reblochon"
+  ]
+ },
+ {
+  "id": "fleuves",
+  "level": 2,
+  "label": "Fleuves de France",
+  "words": [
+   "Loire",
+   "Seine",
+   "Rhône",
+   "Garonne",
+   "Dordogne",
+   "Meuse"
+  ]
+ },
+ {
+  "id": "plage",
+  "level": 2,
+  "label": "À la plage",
+  "words": [
+   "Parasol",
+   "Serviette",
+   "Seau",
+   "Pelle",
+   "Crème solaire",
+   "Tongs"
+  ]
+ },
+ {
+  "id": "cartes",
+  "level": 2,
+  "label": "Jeu de cartes",
+  "words": [
+   "Roi",
+   "Dame",
+   "Valet",
+   "As",
+   "Trèfle",
+   "Pique"
+  ]
+ },
+ {
+  "id": "coup",
+  "level": 3,
+  "label": "Après « coup de »",
+  "words": [
+   "Foudre",
+   "Soleil",
+   "Fil",
+   "Pouce",
+   "Main",
+   "Cœur"
+  ]
+ },
+ {
+  "id": "terre",
+  "level": 3,
+  "label": "Avant « de terre »",
+  "words": [
+   "Pomme",
+   "Ver",
+   "Tremblement",
+   "Chemin",
+   "Pot"
+  ]
+ },
+ {
+  "id": "ver",
+  "level": 3,
+  "label": "Se prononcent « vèr »",
+  "words": [
+   "Ver",
+   "Vert",
+   "Verre",
+   "Vers"
+  ]
+ },
+ {
+  "id": "sang",
+  "level": 3,
+  "label": "Se prononcent « san »",
+  "words": [
+   "Sang",
+   "Cent",
+   "Sans",
+   "Sent"
+  ]
+ }
+]

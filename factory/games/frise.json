@@ -1,0 +1,86 @@
+{
+  "format": "kzavo-game/1",
+  "id": "frise",
+  "version": 1,
+  "category": [
+    "culture",
+    "groupe"
+  ],
+  "players": {
+    "min": 1,
+    "max": 8
+  },
+  "modes": [
+    "solo",
+    "local"
+  ],
+  "components": [
+    {
+      "id": "turns",
+      "type": "turns"
+    },
+    {
+      "id": "score",
+      "type": "score"
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "timeline"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "timeline",
+      "type": "rule.timeline",
+      "options": {
+        "bank": "$content:frise",
+        "goal": 6,
+        "lives": 2
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "rule",
+    "skill": 0.6
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "rules": {
+          "timeline": {
+            "options": {
+              "goal": 5,
+              "lives": 3
+            }
+          }
+        },
+        "ai": {
+          "skill": 0.4
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "rules": {
+          "timeline": {
+            "options": {
+              "goal": 8,
+              "lives": 1
+            }
+          }
+        },
+        "ai": {
+          "skill": 0.8
+        }
+      }
+    }
+  }
+}

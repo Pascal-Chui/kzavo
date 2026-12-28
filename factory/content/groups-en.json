@@ -1,0 +1,207 @@
+[
+ {
+  "id": "fruit",
+  "level": 1,
+  "label": "Fruit",
+  "words": [
+   "Apple",
+   "Pear",
+   "Cherry",
+   "Plum",
+   "Peach",
+   "Grape"
+  ]
+ },
+ {
+  "id": "colours",
+  "level": 1,
+  "label": "Colours",
+  "words": [
+   "Red",
+   "Blue",
+   "Yellow",
+   "Purple",
+   "Grey",
+   "Brown"
+  ]
+ },
+ {
+  "id": "body",
+  "level": 1,
+  "label": "Body parts",
+  "words": [
+   "Elbow",
+   "Knee",
+   "Shoulder",
+   "Ankle",
+   "Wrist",
+   "Chin"
+  ]
+ },
+ {
+  "id": "furniture",
+  "level": 1,
+  "label": "Furniture",
+  "words": [
+   "Table",
+   "Chair",
+   "Wardrobe",
+   "Sofa",
+   "Bookcase",
+   "Dresser"
+  ]
+ },
+ {
+  "id": "weather",
+  "level": 1,
+  "label": "Weather",
+  "words": [
+   "Rain",
+   "Snow",
+   "Hail",
+   "Fog",
+   "Thunder",
+   "Drizzle"
+  ]
+ },
+ {
+  "id": "jobs",
+  "level": 1,
+  "label": "Jobs",
+  "words": [
+   "Baker",
+   "Plumber",
+   "Nurse",
+   "Firefighter",
+   "Dentist",
+   "Pilot"
+  ]
+ },
+ {
+  "id": "round",
+  "level": 2,
+  "label": "Round things",
+  "words": [
+   "Ball",
+   "Plate",
+   "Wheel",
+   "Coin",
+   "Clock",
+   "Button"
+  ]
+ },
+ {
+  "id": "pencilcase",
+  "level": 2,
+  "label": "In a pencil case",
+  "words": [
+   "Pen",
+   "Rubber",
+   "Ruler",
+   "Pencil",
+   "Sharpener",
+   "Compass"
+  ]
+ },
+ {
+  "id": "cheese",
+  "level": 2,
+  "label": "British cheeses",
+  "words": [
+   "Cheddar",
+   "Stilton",
+   "Wensleydale",
+   "Cheshire",
+   "Lancashire"
+  ]
+ },
+ {
+  "id": "rivers",
+  "level": 2,
+  "label": "British rivers",
+  "words": [
+   "Thames",
+   "Severn",
+   "Trent",
+   "Tyne",
+   "Mersey",
+   "Clyde"
+  ]
+ },
+ {
+  "id": "beach",
+  "level": 2,
+  "label": "At the beach",
+  "words": [
+   "Bucket",
+   "Spade",
+   "Towel",
+   "Sunscreen",
+   "Deckchair",
+   "Flip-flops"
+  ]
+ },
+ {
+  "id": "cards",
+  "level": 2,
+  "label": "Playing cards",
+  "words": [
+   "King",
+   "Queen",
+   "Jack",
+   "Ace",
+   "Joker",
+   "Diamond"
+  ]
+ },
+ {
+  "id": "fly",
+  "level": 3,
+  "label": "Before “fly”",
+  "words": [
+   "Butter",
+   "Dragon",
+   "Fire",
+   "House",
+   "Horse"
+  ]
+ },
+ {
+  "id": "ball",
+  "level": 3,
+  "label": "Before “ball”",
+  "words": [
+   "Foot",
+   "Snow",
+   "Basket",
+   "Eye",
+   "Meat",
+   "Hand"
+  ]
+ },
+ {
+  "id": "letters",
+  "level": 3,
+  "label": "Sound like a letter",
+  "words": [
+   "Sea",
+   "Bee",
+   "Tea",
+   "Why",
+   "Queue",
+   "Pea"
+  ]
+ },
+ {
+  "id": "hidden",
+  "level": 3,
+  "label": "Hide a number",
+  "words": [
+   "Often",
+   "Weight",
+   "Canine",
+   "Stone",
+   "Bitten"
+  ]
+ }
+]

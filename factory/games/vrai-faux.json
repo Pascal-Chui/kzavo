@@ -1,0 +1,101 @@
+{
+  "format": "kzavo-game/1",
+  "id": "vrai-faux",
+  "version": 1,
+  "category": [
+    "culture",
+    "groupe"
+  ],
+  "players": {
+    "min": 1,
+    "max": 8
+  },
+  "modes": [
+    "solo",
+    "local",
+    "online"
+  ],
+  "components": [
+    {
+      "id": "score",
+      "type": "score"
+    },
+    {
+      "id": "timer",
+      "type": "timer",
+      "options": {
+        "ms": 10000,
+        "startOn": [
+          "game.start",
+          "questions.next"
+        ],
+        "stopOn": [
+          "questions.exhausted"
+        ]
+      }
+    },
+    {
+      "id": "questions",
+      "type": "questions",
+      "options": {
+        "bank": "$content:vrai-faux",
+        "count": 12,
+        "mode": "all",
+        "points": 10,
+        "speedBonus": 5,
+        "timer": "timer",
+        "shuffleChoices": false,
+        "labels": [
+          "answer.true",
+          "answer.false"
+        ]
+      }
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "exhausted",
+            "questions": "questions"
+          }
+        ]
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "skill",
+    "accuracy": 0.7
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "components": {
+          "timer": {
+            "options": {
+              "ms": 15000
+            }
+          }
+        },
+        "ai": {
+          "accuracy": 0.5
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "components": {
+          "timer": {
+            "options": {
+              "ms": 6000
+            }
+          }
+        },
+        "ai": {
+          "accuracy": 0.9
+        }
+      }
+    }
+  }
+}

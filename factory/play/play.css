@@ -210,3 +210,61 @@
 .kz-tiles .kz-cell.gone { background: transparent; border-style: dashed; }
 .kz-tiles .kz-cell:not(.free):not(.gone) { color: #9a958a; }
 .kz-height { position: absolute; top: 2px; right: 4px; font-size: 10px; font-weight: 800; color: var(--muted); }
+
+/* ── Vague 4 : grilles logiques, chemins de couleurs, calculs, groupes, paliers, frise ── */
+.kz-board .kz-fill .kz-cell, .kz-board .kz-nonogram .kz-cell { position: relative; border-radius: 0; background: #fff; border: 1px solid #c9c6d2; font-size: clamp(13px, 4.6vw, 24px); }
+.kz-fill { gap: 0; max-width: min(100%, calc(var(--cols) * 52px)); }
+.kz-fill .kz-cell.given { background: #eceaf0; color: var(--ink); }
+.kz-fill .kz-cell.selected { background: #fff3c4; border-color: #1b1d26; }
+.kz-fill .kz-cell.wrong { background: #f5d7dc; }
+.kz-fill .kz-cell.revealed { color: var(--red); }
+.kz-fill .kz-cell.edge-r { border-right: 3px solid #1b1d26; }
+.kz-fill .kz-cell.edge-b { border-bottom: 3px solid #1b1d26; }
+.kz-fill .kz-cell.cage0 { background: #fdf7ea; } .kz-fill .kz-cell.cage1 { background: #eef5ff; } .kz-fill .kz-cell.cage2 { background: #eefaf3; }
+.kz-fill .kz-cell.cage3 { background: #fbeff2; } .kz-fill .kz-cell.cage4 { background: #f3effc; } .kz-fill .kz-cell.cage5 { background: #fff; }
+.kz-fill .kz-cell.selected.selected { background: #fff3c4; }
+.kz-cage { position: absolute; top: 2px; left: 3px; font-size: 10px; font-weight: 800; color: var(--muted); }
+.kz-fill.kind-deduction { gap: 4px; max-width: 100%; }
+.kz-fill.kind-deduction .kz-cell { aspect-ratio: auto; min-height: 44px; border-radius: 8px; font-size: 14px; }
+.kz-clue { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: var(--muted); white-space: pre-line; text-align: center; line-height: 1.15; }
+.kz-clue.row { justify-content: flex-end; padding-right: 4px; }
+.kz-clue.col { align-items: flex-end; padding-bottom: 2px; }
+.kz-nonogram { gap: 0; max-width: min(100%, calc(var(--cols) * 44px)); }
+.kz-nonogram .kz-cell.v1 { background: #1b1d26; }
+.kz-nonogram .kz-cell.v2 { color: var(--muted); }
+.kz-clues { margin: 0 0 10px; padding-left: 22px; line-height: 1.45; }
+.kz-numpad { justify-content: center; margin-top: 10px; }
+.kz-board .kz-key { min-width: 44px; }
+.kz-tools { justify-content: center; margin-top: 10px; }
+.kz-board .kz-tool.active { background: #1b1d26; color: #fff; }
+.kz-flow-grid { touch-action: none; gap: 2px; }
+.kz-board .kz-cell.flow { border-radius: 4px; background: #f4f2f7; border-color: #e0dde6; font-size: clamp(18px, 7vw, 34px); }
+.kz-cell.flow[data-color="0"] { --c: #d6453c; } .kz-cell.flow[data-color="1"] { --c: #2e7bd6; } .kz-cell.flow[data-color="2"] { --c: #2e9e6b; }
+.kz-cell.flow[data-color="3"] { --c: #e0a800; } .kz-cell.flow[data-color="4"] { --c: #7a3cd6; } .kz-cell.flow[data-color="5"] { --c: #ec7350; }
+.kz-cell.flow[data-color="6"] { --c: #14a3b8; } .kz-cell.flow[data-color="7"] { --c: #8a5a2b; } .kz-cell.flow[data-color="8"] { --c: #d63c9a; }
+.kz-cell.flow[data-color="9"] { --c: #5c6b2e; } .kz-cell.flow[data-color="10"] { --c: #1b1d26; } .kz-cell.flow[data-color="11"] { --c: #9aa0ad; }
+.kz-board .kz-cell.flow.painted { background: color-mix(in srgb, var(--c) 35%, #fff); }
+.kz-board .kz-cell.flow.dot { color: var(--c); }
+.kz-board .kz-cell.flow.active { outline: 2px solid var(--c); outline-offset: -2px; }
+.kz-target { font-size: clamp(28px, 9vw, 44px); font-weight: 950; text-align: center; }
+.kz-numbers, .kz-ops { justify-content: center; margin: 8px 0; }
+.kz-board .kz-tile { min-width: 56px; font-size: 20px; }
+.kz-board .kz-tile.made { background: #eef5ff; }
+.kz-board .kz-tile.selected, .kz-board .kz-op.selected { background: #f5b800; color: #1b1d26; }
+.kz-board .kz-op { min-width: 52px; font-size: 20px; }
+.kz-words { max-width: 100%; gap: 6px; }
+.kz-board .kz-word { padding: 6px 4px; font-size: clamp(11px, 3.4vw, 15px); overflow-wrap: anywhere; min-height: 56px; }
+.kz-board .kz-word.selected { background: #1b1d26; color: #fff; }
+.kz-band { display: grid; gap: 2px; text-align: center; padding: 8px; border-radius: 10px; margin-bottom: 6px; }
+.kz-band.level1 { background: #f9e2a8; } .kz-band.level2 { background: #ccead9; } .kz-band.level3 { background: #d6e2fb; }
+.kz-band.missed { opacity: .7; }
+.kz-steps { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 2px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.kz-steps li { padding: 2px 8px; border-radius: 6px; }
+.kz-steps li.safe { color: var(--ink); }
+.kz-steps li.done { color: #2e9e6b; }
+.kz-steps li.current { background: #f5b800; color: #1b1d26; }
+.kz-choice.removed { visibility: hidden; }
+.kz-line-events { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.kz-line-events .kz-event { display: grid; grid-template-columns: 90px 1fr; gap: 8px; padding: 8px 10px; background: #f4f2f7; border-radius: 10px; }
+.kz-event.current { background: #fff3c4; padding: 10px; border-radius: 10px; font-weight: 760; }
+.kz-board .kz-place { width: 100%; min-height: 36px; padding: 4px; border-style: dashed; }

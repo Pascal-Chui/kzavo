@@ -37,6 +37,17 @@
     {"game": "pousse-caisses", "categories": ["reflexion"], "time": [3, 15], "icon": "games"},
     {"game": "gemmes", "categories": ["reflexion"], "time": [3, 8], "icon": "trophy"},
     {"game": "blocs", "categories": ["reflexion"], "time": [5, 15], "icon": "layers"},
-    {"game": "mahjong-solitaire", "categories": ["reflexion"], "time": [5, 15], "icon": "search"}
+    {"game": "mahjong-solitaire", "categories": ["reflexion"], "time": [5, 15], "icon": "search"},
+    {"game": "sudoku", "categories": ["reflexion"], "time": [5, 20], "icon": "layers"},
+    {"game": "calcudoku", "categories": ["reflexion"], "time": [5, 20], "icon": "stats"},
+    {"game": "nonogramme", "categories": ["reflexion"], "time": [5, 20], "icon": "layers"},
+    {"game": "relier-couleurs", "categories": ["reflexion"], "time": [2, 10], "icon": "games"},
+    {"game": "enigmes-logiques", "site": "enigmes"},
+    {"game": "atteindre-cible", "categories": ["reflexion", "groupe"], "time": [5, 15], "icon": "stats"},
+    {"game": "faire-24", "categories": ["reflexion", "groupe"], "time": [5, 10], "icon": "stats"},
+    {"game": "groupes-mots", "categories": ["reflexion"], "time": [5, 10], "icon": "search"},
+    {"game": "vrai-faux", "categories": ["culture", "groupe"], "time": [3, 6], "icon": "stats"},
+    {"game": "quiz-paliers", "categories": ["culture"], "time": [5, 15], "icon": "trophy"},
+    {"game": "frise", "categories": ["culture", "groupe"], "time": [10, 20], "icon": "history"}
   ]
 }

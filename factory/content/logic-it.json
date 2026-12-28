@@ -1,0 +1,169 @@
+{
+ "names": [
+  "Giulia",
+  "Marco",
+  "Sofia",
+  "Luca",
+  "Chiara",
+  "Matteo",
+  "Elena",
+  "Davide"
+ ],
+ "categories": [
+  {
+   "id": "pet",
+   "label": "Animale",
+   "items": [
+    {
+     "label": "gatto",
+     "pos": "ha un gatto",
+     "neg": "non ha un gatto"
+    },
+    {
+     "label": "cane",
+     "pos": "ha un cane",
+     "neg": "non ha un cane"
+    },
+    {
+     "label": "coniglio",
+     "pos": "ha un coniglio",
+     "neg": "non ha un coniglio"
+    },
+    {
+     "label": "pappagallo",
+     "pos": "ha un pappagallo",
+     "neg": "non ha un pappagallo"
+    },
+    {
+     "label": "pesce rosso",
+     "pos": "ha un pesce rosso",
+     "neg": "non ha un pesce rosso"
+    }
+   ]
+  },
+  {
+   "id": "drink",
+   "label": "Bevanda",
+   "items": [
+    {
+     "label": "tè",
+     "pos": "beve il tè",
+     "neg": "non beve il tè"
+    },
+    {
+     "label": "caffè",
+     "pos": "beve il caffè",
+     "neg": "non beve il caffè"
+    },
+    {
+     "label": "spremuta",
+     "pos": "beve la spremuta",
+     "neg": "non beve la spremuta"
+    },
+    {
+     "label": "cioccolata calda",
+     "pos": "beve la cioccolata calda",
+     "neg": "non beve la cioccolata calda"
+    },
+    {
+     "label": "limonata",
+     "pos": "beve la limonata",
+     "neg": "non beve la limonata"
+    }
+   ]
+  },
+  {
+   "id": "sport",
+   "label": "Sport",
+   "items": [
+    {
+     "label": "calcio",
+     "pos": "gioca a calcio",
+     "neg": "non gioca a calcio"
+    },
+    {
+     "label": "nuoto",
+     "pos": "fa nuoto",
+     "neg": "non fa nuoto"
+    },
+    {
+     "label": "bici",
+     "pos": "va in bici",
+     "neg": "non va in bici"
+    },
+    {
+     "label": "pallavolo",
+     "pos": "gioca a pallavolo",
+     "neg": "non gioca a pallavolo"
+    },
+    {
+     "label": "sci",
+     "pos": "scia",
+     "neg": "non scia"
+    }
+   ]
+  },
+  {
+   "id": "music",
+   "label": "Strumento",
+   "items": [
+    {
+     "label": "pianoforte",
+     "pos": "suona il pianoforte",
+     "neg": "non suona il pianoforte"
+    },
+    {
+     "label": "chitarra",
+     "pos": "suona la chitarra",
+     "neg": "non suona la chitarra"
+    },
+    {
+     "label": "violino",
+     "pos": "suona il violino",
+     "neg": "non suona il violino"
+    },
+    {
+     "label": "batteria",
+     "pos": "suona la batteria",
+     "neg": "non suona la batteria"
+    },
+    {
+     "label": "flauto",
+     "pos": "suona il flauto",
+     "neg": "non suona il flauto"
+    }
+   ]
+  },
+  {
+   "id": "city",
+   "label": "Città",
+   "items": [
+    {
+     "label": "Torino",
+     "pos": "abita a Torino",
+     "neg": "non abita a Torino"
+    },
+    {
+     "label": "Napoli",
+     "pos": "abita a Napoli",
+     "neg": "non abita a Napoli"
+    },
+    {
+     "label": "Bologna",
+     "pos": "abita a Bologna",
+     "neg": "non abita a Bologna"
+    },
+    {
+     "label": "Palermo",
+     "pos": "abita a Palermo",
+     "neg": "non abita a Palermo"
+    },
+    {
+     "label": "Firenze",
+     "pos": "abita a Firenze",
+     "neg": "non abita a Firenze"
+    }
+   ]
+  }
+ ]
+}

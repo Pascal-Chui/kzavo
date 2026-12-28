@@ -1,0 +1,195 @@
+[
+ {
+  "id": "frutas",
+  "level": 1,
+  "label": "Frutas",
+  "words": [
+   "Maçã",
+   "Pera",
+   "Cereja",
+   "Ameixa",
+   "Pêssego",
+   "Uva"
+  ]
+ },
+ {
+  "id": "cores",
+  "level": 1,
+  "label": "Cores",
+  "words": [
+   "Vermelho",
+   "Azul",
+   "Amarelo",
+   "Roxo",
+   "Branco",
+   "Preto"
+  ]
+ },
+ {
+  "id": "corpo",
+  "level": 1,
+  "label": "Partes do corpo",
+  "words": [
+   "Cotovelo",
+   "Joelho",
+   "Ombro",
+   "Tornozelo",
+   "Pulso",
+   "Queixo"
+  ]
+ },
+ {
+  "id": "moveis",
+  "level": 1,
+  "label": "Móveis",
+  "words": [
+   "Mesa",
+   "Cadeira",
+   "Armário",
+   "Sofá",
+   "Estante",
+   "Cómoda"
+  ]
+ },
+ {
+  "id": "tempo",
+  "level": 1,
+  "label": "Tempo",
+  "words": [
+   "Chuva",
+   "Neve",
+   "Granizo",
+   "Nevoeiro",
+   "Trovoada",
+   "Vento"
+  ]
+ },
+ {
+  "id": "profissoes",
+  "level": 1,
+  "label": "Profissões",
+  "words": [
+   "Padeiro",
+   "Carteiro",
+   "Bombeiro",
+   "Enfermeiro",
+   "Dentista",
+   "Pescador"
+  ]
+ },
+ {
+  "id": "redondo",
+  "level": 2,
+  "label": "Coisas redondas",
+  "words": [
+   "Bola",
+   "Prato",
+   "Roda",
+   "Moeda",
+   "Relógio",
+   "Botão"
+  ]
+ },
+ {
+  "id": "estojo",
+  "level": 2,
+  "label": "No estojo",
+  "words": [
+   "Caneta",
+   "Borracha",
+   "Régua",
+   "Lápis",
+   "Compasso",
+   "Marcador"
+  ]
+ },
+ {
+  "id": "doces",
+  "level": 2,
+  "label": "Doces tradicionais",
+  "words": [
+   "Pastel de nata",
+   "Brigadeiro",
+   "Quindim",
+   "Pão de ló",
+   "Arroz-doce",
+   "Beijinho"
+  ]
+ },
+ {
+  "id": "rios",
+  "level": 2,
+  "label": "Rios de Portugal e do Brasil",
+  "words": [
+   "Tejo",
+   "Douro",
+   "Mondego",
+   "Amazonas",
+   "São Francisco",
+   "Minho"
+  ]
+ },
+ {
+  "id": "praia",
+  "level": 2,
+  "label": "Na praia",
+  "words": [
+   "Guarda-sol",
+   "Toalha",
+   "Balde",
+   "Pá",
+   "Protetor solar",
+   "Chinelos"
+  ]
+ },
+ {
+  "id": "samba",
+  "level": 2,
+  "label": "Instrumentos de samba",
+  "words": [
+   "Pandeiro",
+   "Cuíca",
+   "Surdo",
+   "Tamborim",
+   "Agogô"
+  ]
+ },
+ {
+  "id": "notas",
+  "level": 3,
+  "label": "Começam por uma nota musical",
+  "words": [
+   "Dominó",
+   "Remo",
+   "Mímica",
+   "Farol",
+   "Soldado",
+   "Lagarto"
+  ]
+ },
+ {
+  "id": "mar",
+  "level": 3,
+  "label": "Juntam-se a «do mar»",
+  "words": [
+   "Estrela",
+   "Ouriço",
+   "Lobo",
+   "Brisa",
+   "Fruto"
+  ]
+ },
+ {
+  "id": "nomes",
+  "level": 3,
+  "label": "Também são nomes próprios",
+  "words": [
+   "Rosa",
+   "Glória",
+   "Luz",
+   "Graça",
+   "Vitória",
+   "Dores"
+  ]
+ }
+]
