@@ -4,7 +4,7 @@ import sys
 url=sys.argv[1] if len(sys.argv)>1 else "http://127.0.0.1:8000/"
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path="/usr/bin/chromium",args=["--no-sandbox"])
-    page=browser.new_page(viewport={"width":1440,"height":1000})
+    page=browser.new_page(viewport={"width":1440,"height":1000},locale="fr-CA")
     errors=[]
     requests=[]
     page.on("pageerror",lambda error:errors.append(str(error)))
@@ -82,4 +82,16 @@ with sync_playwright() as p:
     assert not errors,errors
     assert not requests,requests
     print("PASS: navigation, search, filters, sorting, favorites, persistence, quizzes, concepts, route links, mobile menu, keyboard focus, 36 viewport checks, no JS errors or failed HTTP responses.")
+    # Language switch recovers the same IDs and updates interface and native accessibility labels.
+    for lang, title, game_name in [("en","All games","Chess"),("es","Todos los juegos","Ajedrez"),("pt","Todos os jogos","Xadrez"),("it","Tutti i giochi","Scacchi"),("fr","Tous les jeux","Échecs")]:
+        page.locator("#language-select").select_option(lang)
+        expect(page.locator("html")).to_have_attribute("lang",lang)
+        page.goto(url+"?lang="+lang+"#jeux")
+        expect(page.locator("#catalog-title")).to_have_text(title)
+        expect(page.locator("#catalog-grid [data-game=echecs] h3")).to_have_text(game_name)
+        page.locator("#search-input").fill(game_name)
+        expect(page.locator("#catalog-grid .game-card")).to_have_count(1)
+        page.reload()
+        expect(page.locator("html")).to_have_attribute("lang",lang)
+    print("PASS: five languages, localized game results and preference retained after reload.")
     browser.close()
