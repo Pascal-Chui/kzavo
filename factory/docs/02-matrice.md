@@ -23,9 +23,9 @@
 | `GEN` | Générateur de grilles et d'énigmes | Livré (v1) | 20 |
 | `Q` | Questions et contenus | Livré (v1) | 18 |
 | `PL` | Placement sur une case | Livré (v1) | 17 |
-| `MV` | Déplacements déclaratifs | Prévu | 16 |
+| `MV` | Déplacements déclaratifs | Livré (v1) | 16 |
 | `R` | Manches et phases | Prévu | 12 |
-| `PC` | Pièces et propriétaires | Prévu | 12 |
+| `PC` | Pièces et propriétaires | Livré (v1) | 12 |
 | `W` | Dictionnaire et validation de mots | Livré (v1) | 12 |
 | `DI` | Dés | Livré (v1) | 11 |
 | `P` | Plateau-parcours (graphe de cases) | Prévu | 9 |

@@ -3,6 +3,7 @@
 // Aucun texte n'est écrit ici : tout passe par un traducteur (factory/i18n/translator.js).
 import { createTranslator } from "../i18n/translator.js";
 import { locales } from "../locales/index.js";
+import { textRenderers, describeBoardAction, STONES } from "./boards-text.js";
 
 const SUIT_SYMBOLS = { S: "♠", H: "♥", D: "♦", C: "♣" };
 const MARKS = ["X", "O", "△", "□", "◇", "☆"];
@@ -70,7 +71,7 @@ const renderers = {
       const cells = [];
       for (let c = 0; c < data.cols; c++) {
         const cell = data.cells[r * data.cols + c];
-        cells.push(cell === null ? "·" : cell.hidden ? "▒" : cell.card ? cell.card.symbol ?? "?" : MARKS[players.indexOf(cell.owner)] ?? "?");
+        cells.push(cell === null ? "·" : cell.hidden ? "▒" : cell.card ? cell.card.symbol ?? "?" : (data.style === "stones" ? STONES : MARKS)[players.indexOf(cell.owner)] ?? "?");
       }
       rows.push(`${String(r + 1).padStart(2)} ${cells.join(" ")}`);
     }
@@ -153,6 +154,8 @@ const renderers = {
   ].join("\n"),
 };
 
+Object.assign(renderers, textRenderers);
+
 export function renderText(game, viewer, tr = translatorFor("fr")) {
   const view = game.view(viewer);
   const parts = [`== ${tr.game(view.game).name} ==`, statusText(view, tr)];
@@ -168,6 +171,8 @@ export function describeAction(game, action, tr = translatorFor("fr")) {
   const [module, verb] = action.type.split(".");
   const p = action.payload;
   const data = view.modules[module]?.data;
+  const special = describeBoardAction(view, action, tr);
+  if (special) return special;
   switch (verb) {
     case "place": return p.row === undefined ? tr.t("action.placeColumn", { col: p.col + 1 }) : tr.t("action.placeCell", { row: p.row + 1, col: p.col + 1 });
     case "play": {

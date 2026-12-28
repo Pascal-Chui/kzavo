@@ -1,0 +1,101 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.rule.flank",
+  "type": "rule.flank",
+  "kind": "rule",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.flank",
+  "docs": "docs/05-format-configuration.md",
+  "source": "rules/flank.js",
+  "features": [
+    "capture",
+    "board.grid",
+    "pawns",
+    "score"
+  ],
+  "inputs": {
+    "events": [
+      "grid.placed",
+      "turn.start"
+    ],
+    "modules": [
+      {
+        "option": "grid",
+        "type": "grid",
+        "required": true
+      },
+      {
+        "option": "score",
+        "type": "score",
+        "required": false
+      }
+    ]
+  },
+  "outputs": {
+    "actions": [],
+    "events": [
+      "flank.flipped"
+    ],
+    "api": [
+      "finished",
+      "outcome"
+    ],
+    "policies": [
+      "grid.allow"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "grid": {
+        "type": "string"
+      },
+      "score": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "type": "grid",
+      "range": "^1.1.0"
+    },
+    {
+      "type": "turns",
+      "range": "^1.0.0"
+    },
+    {
+      "type": "score",
+      "range": "^1.0.0",
+      "optional": true
+    }
+  ],
+  "tests": [
+    "tests/library.test.js",
+    "tests/vague3.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ],
+    "players": {
+      "min": 2,
+      "max": 2
+    },
+    "requiresTurns": true
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-28"
+}

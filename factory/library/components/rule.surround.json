@@ -1,0 +1,113 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.rule.surround",
+  "type": "rule.surround",
+  "kind": "rule",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.surround",
+  "docs": "docs/05-format-configuration.md",
+  "source": "rules/surround.js",
+  "features": [
+    "capture",
+    "board.grid",
+    "pawns",
+    "score"
+  ],
+  "inputs": {
+    "events": [
+      "grid.placed"
+    ],
+    "modules": [
+      {
+        "option": "grid",
+        "type": "grid",
+        "required": true
+      },
+      {
+        "option": "score",
+        "type": "score",
+        "required": false
+      }
+    ]
+  },
+  "outputs": {
+    "actions": [
+      "pass"
+    ],
+    "events": [
+      "surround.passed"
+    ],
+    "api": [
+      "finished",
+      "outcome"
+    ],
+    "policies": [
+      "ai.choose",
+      "grid.allow"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "grid": {
+        "type": "string"
+      },
+      "komi": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 20
+      },
+      "maxMoves": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2000
+      },
+      "score": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "type": "grid",
+      "range": "^1.1.0"
+    },
+    {
+      "type": "turns",
+      "range": "^1.0.0"
+    },
+    {
+      "type": "score",
+      "range": "^1.0.0",
+      "optional": true
+    }
+  ],
+  "tests": [
+    "tests/library.test.js",
+    "tests/vague3.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ],
+    "players": {
+      "min": 2,
+      "max": 2
+    },
+    "requiresTurns": true
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-28"
+}

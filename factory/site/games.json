@@ -24,6 +24,19 @@
     {"game": "demineur", "categories": ["reflexion"], "time": [3, 15], "icon": "layers"},
     {"game": "taquin", "categories": ["reflexion"], "time": [2, 10], "icon": "games"},
     {"game": "course-cometes", "categories": ["societe", "groupe"], "time": [5, 15], "icon": "dice"},
-    {"game": "moisson-etoiles", "categories": ["strategie", "societe"], "time": [10, 20], "icon": "trophy"}
+    {"game": "moisson-etoiles", "categories": ["strategie", "societe"], "time": [10, 20], "icon": "trophy"},
+    {"game": "dames", "site": "dames"},
+    {"game": "echecs", "site": "echecs"},
+    {"game": "reversi", "categories": ["strategie", "reflexion"], "time": [10, 20], "icon": "games"},
+    {"game": "go", "categories": ["strategie", "reflexion"], "time": [15, 40], "icon": "layers"},
+    {"game": "nim", "categories": ["strategie", "reflexion"], "time": [2, 5], "icon": "stats"},
+    {"game": "awale", "categories": ["strategie", "societe"], "time": [10, 25], "icon": "dice"},
+    {"game": "bataille-navale", "categories": ["strategie", "societe"], "time": [10, 20], "icon": "search"},
+    {"game": "pipopipette", "categories": ["strategie", "groupe"], "time": [5, 15], "icon": "layers"},
+    {"game": "fusion-tuiles", "categories": ["reflexion"], "time": [5, 20], "icon": "stats"},
+    {"game": "pousse-caisses", "categories": ["reflexion"], "time": [3, 15], "icon": "games"},
+    {"game": "gemmes", "categories": ["reflexion"], "time": [3, 8], "icon": "trophy"},
+    {"game": "blocs", "categories": ["reflexion"], "time": [5, 15], "icon": "layers"},
+    {"game": "mahjong-solitaire", "categories": ["reflexion"], "time": [5, 15], "icon": "search"}
   ]
 }

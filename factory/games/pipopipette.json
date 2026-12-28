@@ -1,0 +1,87 @@
+{
+  "format": "kzavo-game/1",
+  "id": "pipopipette",
+  "version": 1,
+  "category": [
+    "strategie",
+    "reflexion"
+  ],
+  "players": {
+    "min": 2,
+    "max": 4
+  },
+  "modes": [
+    "solo",
+    "local"
+  ],
+  "components": [
+    {
+      "id": "turns",
+      "type": "turns"
+    },
+    {
+      "id": "score",
+      "type": "score"
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "dots"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "dots",
+      "type": "rule.dots",
+      "options": {
+        "rows": 3,
+        "cols": 3,
+        "score": "score"
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "rule",
+    "noise": 0.1
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "ai": {
+          "noise": 0.5
+        }
+      },
+      "normal": {
+        "rules": {
+          "dots": {
+            "options": {
+              "rows": 4,
+              "cols": 4
+            }
+          }
+        }
+      },
+      "difficile": {
+        "ai": {
+          "noise": 0
+        },
+        "rules": {
+          "dots": {
+            "options": {
+              "rows": 5,
+              "cols": 5
+            }
+          }
+        }
+      }
+    }
+  }
+}

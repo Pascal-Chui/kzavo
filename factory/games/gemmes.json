@@ -1,0 +1,78 @@
+{
+  "format": "kzavo-game/1",
+  "id": "gemmes",
+  "version": 1,
+  "category": [
+    "reflexion"
+  ],
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "modes": [
+    "solo"
+  ],
+  "components": [
+    {
+      "id": "score",
+      "type": "score"
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "match"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "match",
+      "type": "rule.match",
+      "options": {
+        "rows": 8,
+        "cols": 8,
+        "kinds": 6,
+        "moves": 25,
+        "target": 1800,
+        "score": "score"
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "rule"
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "rules": {
+          "match": {
+            "options": {
+              "kinds": 5,
+              "moves": 30,
+              "target": 2500
+            }
+          }
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "rules": {
+          "match": {
+            "options": {
+              "kinds": 7,
+              "moves": 20,
+              "target": 1400
+            }
+          }
+        }
+      }
+    }
+  }
+}

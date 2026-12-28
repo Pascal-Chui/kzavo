@@ -9,7 +9,8 @@ Un jeu « couvert » a toutes ses **briques** disponibles. Pour certains, il res
 | Phase | Contenu | Jeux couverts (cumul) | Durée (estimation) |
 |---|---|:-:|:-:|
 | 1 — fait | Moteur, 9 composants, IA, sauvegarde, synchro, 8 jeux en 5 langues, 51 tests | 23 / 100 | — |
-| 2 — en grande partie fait (vague 2) | Générateur de mots, saisie, générateurs d'énigmes, 14 jeux de plus ([08-vague-2.md](08-vague-2.md)). Reste : déplacements (`MV`), dictionnaire complet, sudoku et nonogramme | 40 / 100 | Reste : 1 à 2 semaines |
+| 2 — en grande partie fait (vague 2) | Générateur de mots, saisie, générateurs d'énigmes, 14 jeux de plus ([08-vague-2.md](08-vague-2.md)). Reste : dictionnaire complet (vague 9), sudoku et nonogramme (vague 4) | 40 / 100 | — |
+| Vague 3 — fait | Pièces et déplacements (`PC`, `MV`) : brique `board`, 10 règles, 13 jeux de plateau et de réflexion ([15-vague-3.md](15-vague-3.md)) | 51 / 100 | — |
 | 3 | Temps réel, médias, pièces | 66 / 100 | 3 à 4 semaines |
 | 4 | Plateaux-parcours, combinaisons, manches | 83 / 100 | 3 à 4 semaines |
 | 5 | Enchères, plis, vote, rôles secrets, dessin | 100 / 100 | 4 à 6 semaines |
@@ -18,7 +19,7 @@ Un jeu « couvert » a toutes ses **briques** disponibles. Pour certains, il res
 
 1. **`GEN` Générateurs** (+10 jeux) : un cadre commun « générer une grille, vérifier qu'elle a une solution unique, la noter en difficulté », puis des générateurs pour Sudoku, Démineur, Taquin, Nonogramme, Mots mêlés, Calcul mental. Attention : chaque générateur reste un algorithme propre ; le cadre évite de réécrire la difficulté, la graine et la vérification.
 2. **`W` Dictionnaire** (+7 jeux) : liste de mots français et anglais, validation, tirage de mots. À vérifier avant tout : **la licence de la liste de mots** (privilégier une liste sous licence libre, éviter les dictionnaires commerciaux).
-3. **`MV` Déplacements déclaratifs** (+6 jeux) : glisser, sauter, pousser, décrits en JSON (`{ "step": [[0,1]], "slide": true }`), base des dames, du taquin, de la fusion de tuiles et du serpent.
+3. **`MV` Déplacements déclaratifs** (+6 jeux, **livré en vague 3**) : glisser, sauter, pousser, décrits en JSON (`{ "step": [[0,1]], "slide": true }`), base des dames, du taquin, de la fusion de tuiles et du serpent.
 
 Règles à écrire en parallèle, par ordre de popularité : Mot mystère, Sudoku, Solitaire (Klondike), Dames.
 
@@ -26,7 +27,7 @@ Règles à écrire en parallèle, par ordre de popularité : Mot mystère, Sudok
 
 4. **`RT` Temps réel** (+6 jeux) : actions simultanées horodatées, arbitrage « premier arrivé », latence réseau. Base du quiz en direct et des jeux de réflexes.
 5. **`MED` Médias** (+9 jeux) : images et sons référencés dans les contenus, préchargement, poids adapté au mobile. **Point de vigilance juridique** : ne pas utiliser de musique ou d'images sans licence (blind test notamment).
-6. **`PC` Pièces** (+5 jeux) : pièces typées avec propriétaire et rang (échecs, dames, mahjong, pousse-caisses).
+6. **`PC` Pièces** (+5 jeux, **livré en vague 3** dans `components/board.js`) : pièces typées avec propriétaire et rang (échecs, dames, mahjong, pousse-caisses).
 
 ## Phase 4 — plateaux et combinaisons
 
@@ -39,13 +40,24 @@ Règles à écrire en parallèle, par ordre de popularité : Mot mystère, Sudok
 10. **`BID` Enchères** et **`TR` Plis** (+8 jeux) : belote, tarot, dame de pique, pique, bridge, poker. Le poker et le vingt-et-un restent **sans argent réel**.
 11. **`VO` Vote**, **`RO` Rôles secrets**, **`DR` Dessin** (+9 jeux) : loup-garou, l'intrus, dessine et devine, téléphone dessiné. Ces jeux demandent une **modération des contenus** adaptée aux adolescents.
 
+## Vagues suivantes (plan validé)
+
+| Vague | Briques | Jeux |
+|---|---|---|
+| 4 | générateurs de grilles logiques | Sudoku, Calcudoku, Nonogramme, Relier les couleurs, Énigmes logiques, Atteindre la cible, Faire 24, Groupes de mots, Vrai ou faux, Quiz à paliers, Frise |
+| 5 | temps réel, réflexes ; protocole multi-téléphones préparé (sans serveur) | Serpent, Réflexes, Séquence, Course de frappe, Speed, Bataille corse, Attrape-totem, Symbole commun, Bataille, Quiz en direct |
+| 6 | plateau-parcours, dés avancés | Petits chevaux, Serpents et échelles, Backgammon, Quiz sur plateau, Propriétés, Conquête, Colons, Enquête, Pose de tuiles, Loto, Devine qui |
+| 7 | combinaisons, manches | Solitaire, Cellules libres, Araignée, Président, Rami, Pouilleux, Pêche, Menteur, Yams, Dix mille, Dés menteurs, Pierre-feuille-ciseaux, Vingt-et-un |
+| 8 | vote, rôles, dessin, cartes et drapeaux (provisoires) | Loup-garou, Célébrités, Indices en équipes, Tu préfères, Action ou vérité, Réponses drôles, Petit bac, Dessine et devine, Téléphone dessiné, Drapeaux, Carte |
+| 9 | plis, enchères, dictionnaire complet | Belote, Tarot, Dame de pique, Pique, Bridge, Poker, Mots sur plateau, Grille de lettres, Mots croisés, Blind test |
+
 ## Chantiers transversaux
 
 | Chantier | Pourquoi | Quand |
 |---|---|---|
 | **Intégration à l'interface KZAVO** | Brancher le catalogue sur `registry.list()`, créer un renderer DOM tactile et réunir les catalogues de traduction de la factory avec ceux de `locales/`. À coordonner avec l'agent qui travaille sur l'interface. | Dès la validation de cette branche |
 | **Serveur faisant autorité** | Indispensable pour les jeux de cartes en ligne entre inconnus (sinon chaque appareil connaît les cartes cachées). Implique un hébergement : choix et éventuels coûts à décider par toi. | Avant tout jeu de cartes en ligne |
-| **Performance de l'IA** | Éviter la copie complète de l'état à chaque coup simulé (annulation de coups, heuristiques). Requis pour échecs, go, grandes grilles. | Phase 3 |
+| **Performance de l'IA** | Éviter la copie complète de l'état à chaque coup simulé. Fait en vague 3 pour les plateaux : `board` cherche en interne (alpha-bêta sans copie du moteur, prise du roi), moins de 0,5 s par coup au niveau difficile. Reste : go au-delà de 9×9. | En partie fait |
 | **Contenus** | Banques de questions originales dans les cinq langues, relecture des traductions par des locuteurs natifs, contrôle qualité des faits. | Continu |
 | **Intégration continue** | Lancer `npm test` à chaque push (GitHub Actions est gratuit pour un dépôt public ; à confirmer selon la visibilité du dépôt). | Après validation |
 | **Versionnage des sauvegardes** | Migrer une sauvegarde quand la version d'un jeu change, plutôt que la refuser. | Phase 3 |

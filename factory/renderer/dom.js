@@ -1,6 +1,7 @@
 // Renderer DOM générique, partagé par le banc d'essai (playground/) et la page de jeu du
 // site (play/). Il ne connaît que les types de modules et les actions légales du moteur.
 // Aucun texte n'est écrit ici : tout vient de factory/locales via le traducteur.
+import { renderBoards, STONES } from "./boards.js";
 import { cardLabel, describeAction, nameOf, statusText, questionText, choiceText, suitText, themeText, keyLabel, TRACK_SYMBOLS, trackLines, inventoryLine } from "./text.js";
 
 const MARKS = ["X", "O", "△", "□", "◇", "☆"];
@@ -35,7 +36,7 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
 
   for (const [id, { type, data }] of Object.entries(view.modules)) {
     if (type === "grid") {
-      const grid = el("div", { className: "kz-grid" });
+      const grid = el("div", { className: `kz-grid${data.style === "stones" ? " kz-stones" : ""}` });
       grid.style.gridTemplateColumns = `repeat(${data.cols}, minmax(0, 1fr))`;
       grid.style.setProperty("--cols", data.cols);
       data.cells.forEach((cell, i) => {
@@ -43,7 +44,7 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
         const action = find((a) => a.type.startsWith(`${id}.`) && a.payload.col === col && (a.payload.row === undefined || a.payload.row === row))
           || find((a) => a.type.endsWith(".flip") && a.payload.row === row && a.payload.col === col);
         const owner = cell && !cell.hidden && !cell.card ? view.players.findIndex((p) => p.id === cell.owner) : -1;
-        const label = cell === null || cell.hidden ? "" : cell.card ? cardLabel(cell.card, tr) : MARKS[owner];
+        const label = cell === null || cell.hidden ? "" : cell.card ? cardLabel(cell.card, tr) : (data.style === "stones" ? STONES : MARKS)[owner];
         const spoken = cell?.hidden ? tr.t("ui.hiddenCard") : label || tr.t("ui.emptyCell");
         const state = cell === null ? "empty" : cell.hidden ? "hidden" : cell.card ? "card" : "mark";
         grid.append(button(label, action, { className: `kz-cell ${state}`, dataset: { owner: String(owner) }, ariaLabel: `${tr.t("ui.cell", { row: row + 1, col: col + 1 })} : ${spoken}` }));
@@ -229,6 +230,10 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
       grid.style.setProperty("--cols", data.size);
       data.tiles.forEach((t, i) => grid.append(button(t ? String(t) : "", find((a) => a.type === `${id}.move` && a.payload.index === i), { className: `kz-cell tile${t ? "" : " blank"}${t === i + 1 ? " home" : ""}`, ariaLabel: t ? tr.t("sliding.tile", { n: t }) : tr.t("sliding.blank") })));
       nodes.push(el("section", { className: "kz-block" }, line(tr.t("sliding.moves", { moves: tr.number(data.moves) })), grid));
+    } else {
+      // Plateaux de la vague 3 (pièces, pierres, tas, trous, flottes, tuiles…) : renderer/boards.js.
+      const extra = renderBoards(type, id, data, { view, tr, legal, used, button, line, onAct, name, describe: (a) => describeAction(game, a, tr) });
+      if (extra) nodes.push(...extra);
     }
   }
   nodes.push(...controls);

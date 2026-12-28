@@ -1,0 +1,69 @@
+{
+  "format": "kzavo-game/1",
+  "id": "awale",
+  "version": 1,
+  "category": [
+    "strategie"
+  ],
+  "players": {
+    "min": 2,
+    "max": 2
+  },
+  "modes": [
+    "solo",
+    "local"
+  ],
+  "components": [
+    {
+      "id": "turns",
+      "type": "turns"
+    },
+    {
+      "id": "score",
+      "type": "score"
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "sowing"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "sowing",
+      "type": "rule.sowing",
+      "options": {
+        "pits": 6,
+        "seeds": 4,
+        "score": "score"
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "minimax",
+    "depth": 3
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "ai": {
+          "strategy": "greedy"
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "ai": {
+          "depth": 5
+        }
+      }
+    }
+  }
+}
