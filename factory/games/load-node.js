@@ -7,7 +7,7 @@ import { GameRegistry } from "../factory/registry.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
-const jsonFiles = (dir) => readdirSync(join(root, dir)).filter((f) => f.endsWith(".json")).sort();
+const jsonFiles = (dir) => readdirSync(join(root, dir)).filter((f) => f.endsWith(".json") && f !== "manifest.json").sort();
 
 export function loadRegistry(options = {}) {
   const registry = new GameRegistry(options);
@@ -15,5 +15,8 @@ export function loadRegistry(options = {}) {
   for (const file of jsonFiles("games")) registry.register(readJson(join(root, "games", file)));
   return registry;
 }
+
+// games/manifest.json liste les fichiers pour le navigateur, qui ne peut pas lire un dossier.
+export const manifest = () => ({ games: jsonFiles("games").map((f) => f.slice(0, -5)), content: jsonFiles("content").map((f) => f.slice(0, -5)) });
 
 export const readGameConfig = (id) => readJson(join(root, "games", `${id}.json`));

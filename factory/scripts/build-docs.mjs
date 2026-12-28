@@ -30,38 +30,42 @@ export function analyse() {
     g.reuse = own.length ? own.reduce((s, c) => s + freq[c], 0) / own.length / games.length : 0;
     g.reuseLabel = g.reuse >= 0.3 ? "Élevé" : g.reuse >= 0.18 ? "Moyen" : "Faible";
   }
-  // Ordre de construction glouton : à chaque étape, le composant qui débloque le plus de jeux.
-  const base = codes.filter((c) => components[c].auto);
-  const have = new Set(base);
-  const covered = (g) => g.all.every((c) => have.has(c));
-  // Les codes livrés par un même module (ex. grille + placement + motifs) sont construits ensemble.
-  const groups = {};
-  for (const c of codes.filter((c) => !have.has(c))) (groups[components[c].module || c] ||= []).push(c);
-  const order = [];
-  while (have.size < codes.length) {
-    let best = null;
-    for (const group of Object.values(groups).filter((gr) => !have.has(gr[0]))) {
-      let unlocked = 0, partial = 0;
-      for (const g of games) {
-        if (covered(g) || !group.some((c) => g.all.includes(c))) continue;
-        const missing = g.all.filter((x) => !have.has(x));
-        const left = missing.filter((x) => !group.includes(x)).length;
-        if (left === 0) unlocked++;
-        partial += 1 / (left + 1);
+  const greedyFrom = (start) => {
+    // Ordre de construction glouton : à chaque étape, le module qui débloque le plus de jeux.
+    // Les codes livrés par un même module (ex. grille + placement + motifs) sont construits ensemble.
+    const have = new Set(start);
+    const covered = (g) => g.all.every((c) => have.has(c));
+    const groups = {};
+    for (const c of codes.filter((c) => !have.has(c))) (groups[components[c].module || c] ||= []).push(c);
+    const order = [];
+    while (have.size < codes.length) {
+      let best = null;
+      for (const group of Object.values(groups).filter((gr) => !have.has(gr[0]))) {
+        let unlocked = 0, partial = 0;
+        for (const g of games) {
+          if (covered(g) || !group.some((c) => g.all.includes(c))) continue;
+          const left = g.all.filter((x) => !have.has(x) && !group.includes(x)).length;
+          if (left === 0) unlocked++;
+          partial += 1 / (left + 1);
+        }
+        const score = unlocked * 1000 + partial;
+        if (!best || score > best.score) best = { group, unlocked, score };
       }
-      const score = unlocked * 1000 + partial;
-      if (!best || score > best.score) best = { group, unlocked, score };
+      best.group.forEach((c) => have.add(c));
+      order.push({ codes: best.group, unlocked: best.unlocked, total: games.filter(covered).length });
     }
-    best.group.forEach((c) => have.add(c));
-    order.push({ codes: best.group, unlocked: best.unlocked, total: games.filter(covered).length });
-  }
+    return order;
+  };
+  const base = codes.filter((c) => components[c].auto);
+  const order = greedyFrom(base);
   const v1 = new Set(codes.filter((c) => components[c].statut === "v1"));
   const v1Games = games.filter((g) => g.all.every((c) => v1.has(c)));
-  return { games, freq, order, base, v1Games, codes };
+  const afterV1 = greedyFrom([...v1]);
+  return { games, freq, order, base, v1Games, afterV1, codes };
 }
 
 function build() {
-  const { games, freq, order, base, v1Games, codes } = analyse();
+  const { games, freq, order, base, v1Games, afterV1, codes } = analyse();
   if (games.length !== 100) throw new Error(`Le catalogue doit contenir 100 jeux, il en contient ${games.length}`);
   for (const g of games) for (const c of g.comps) if (!components[c]) throw new Error(`${g.id} : composant inconnu ${c}`);
   for (const g of games) for (const p of g.pop.preuves) if (!sources[p.source]) throw new Error(`${g.id} : source inconnue ${p.source}`);
@@ -105,12 +109,14 @@ function build() {
   out("docs/matrice.csv", ["jeu," + cols.join(","), ...games.map((g) => `${g.id},${cols.map((c) => (g.all.includes(c) ? 1 : 0)).join(",")}`)].join("\n") + "\n");
 
   // 04 — priorités
-  let pr = `# Composants prioritaires\n\n> Section « Calcul » générée par \`npm run docs\` ; le reste est commenté dans \`docs/03-architecture.md\`.\n\n`;
+  let pr = `# Composants prioritaires\n\n> Section « Calcul » générée par \`npm run docs\` ; l'interprétation est dans \`docs/07-feuille-de-route.md\`.\n\n`;
   pr += `## Calcul\n\nMéthode : on part des composants présents partout (${base.map((c) => `\`${c}\``).join(", ")}). À chaque étape, on ajoute le composant qui rend jouable le plus grand nombre de jeux supplémentaires (un jeu est « jouable » quand tous ses composants existent ; ses règles spécifiques restent à écrire). Les codes fournis par un même module sont construits ensemble. À égalité, on prend celui qui fait le plus avancer les jeux encore incomplets.\n\n`;
   pr += `| Étape | Composant | Jeux débloqués | Jeux couverts (cumul) |\n|:-:|---|:-:|:-:|\n`;
   order.forEach((o, i) => (pr += `| ${i + 1} | ${o.codes.map((c) => `\`${c}\` ${components[c].nom}`).join(" + ")} | ${o.unlocked} | ${o.total} |\n`));
   pr += `\n## Couverture de la bibliothèque v1\n\nAvec les composants livrés en v1, **${v1Games.length} jeux sur 100** ont tous leurs composants disponibles (règles spécifiques à écrire pour certains) :\n\n`;
   pr += v1Games.map((g) => `- ${g.nom}`).join("\n") + "\n";
+  pr += `\n## Ordre conseillé après la v1\n\nMême calcul, en partant des composants déjà livrés :\n\n| Étape | Composant | Jeux débloqués | Jeux couverts (cumul) |\n|:-:|---|:-:|:-:|\n`;
+  afterV1.forEach((o, i) => (pr += `| ${i + 1} | ${o.codes.map((c) => `\`${c}\` ${components[c].nom}`).join(" + ")} | ${o.unlocked} | ${o.total} |\n`));
   pr += `\n## Fréquence des composants\n\n| Composant | Jeux |\n|---|:-:|\n`;
   for (const c of [...codes].filter((c) => !components[c].auto).sort((a, b) => freq[b] - freq[a])) pr += `| \`${c}\` ${components[c].nom} | ${freq[c]} |\n`;
   out("docs/04-composants-prioritaires.md", pr);

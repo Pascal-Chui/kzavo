@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { registry, play, autoplay } from "./helpers.js";
 import { validateConfig, createGame, resolveConfig } from "../factory/factory.js";
 import { GameRegistry } from "../factory/registry.js";
-import { readGameConfig } from "../games/load-node.js";
+import { readGameConfig, manifest } from "../games/load-node.js";
+import { readFileSync } from "node:fs";
 import { chooseAction } from "../components/ai.js";
 
 const minimal = () => ({
@@ -118,4 +119,9 @@ test("ajouter un jeu avec une nouvelle règle ne demande aucune modification du 
   play(game, [{ type: "nim.take", player: "p1", payload: { n: 2 } }]);
   autoplay(game);
   assert.deepEqual(game.result.winners, ["p1"]);
+});
+
+test("le manifeste utilisé par le navigateur liste exactement les fichiers présents", () => {
+  const file = JSON.parse(readFileSync(new URL("../games/manifest.json", import.meta.url), "utf8"));
+  assert.deepEqual(file, manifest());
 });

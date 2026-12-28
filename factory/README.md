@@ -1,0 +1,70 @@
+# KZAVO — Game Engine & Game Factory
+
+Infrastructure de production de jeux pour KZAVO : un moteur générique, une bibliothèque de composants réutilisables et une fabrique qui assemble un jeu à partir d'un fichier JSON.
+
+Ce dossier est **indépendant de l'interface actuelle** de KZAVO : il ne modifie aucun fichier existant et n'ajoute aucune dépendance ni service payant.
+
+## Démarrer
+
+Node 20 ou plus récent, rien à installer :
+
+```sh
+cd factory
+npm test                 # 44 tests déterministes
+npm run play -- morpion  # jouer dans le terminal contre l'IA
+npm run docs             # régénérer catalogue, matrice et priorités
+npm run measure          # régénérer les mesures de la preuve de concept
+```
+
+Banc d'essai dans le navigateur (page de test distincte de l'interface KZAVO) : depuis la racine du dépôt, lancer `python3 -m http.server 8000` puis ouvrir http://localhost:8000/factory/playground/. Les huit jeux y sont dessinés par un même renderer générique.
+
+Dans du code :
+
+```js
+import { loadRegistry } from "./games/load-node.js";
+import { chooseAction } from "./components/ai.js";
+
+const registry = loadRegistry();
+const game = registry.create("alignement-4", { players: 2, difficulty: "facile" });
+game.dispatch({ type: "board.place", player: "p1", payload: { col: 3 } });
+game.dispatch(chooseAction(game, "p2"));
+console.log(game.view("p1"), game.status, game.result);
+```
+
+## Livrables
+
+| Demande | Où |
+|---|---|
+| Catalogue des 100 jeux | [docs/01-catalogue.md](docs/01-catalogue.md), données dans [research/catalogue.json](research/catalogue.json) |
+| Matrice jeux / composants | [docs/02-matrice.md](docs/02-matrice.md), [docs/matrice.csv](docs/matrice.csv) |
+| Architecture technique | [docs/03-architecture.md](docs/03-architecture.md) |
+| Composants prioritaires | [docs/04-composants-prioritaires.md](docs/04-composants-prioritaires.md) |
+| Format de configuration | [docs/05-format-configuration.md](docs/05-format-configuration.md) |
+| Bibliothèque de composants | [components/](components/), [rules/](rules/), [engine/](engine/) |
+| Cinq prototypes (+ trois jeux en JSON seul) | [games/](games/) |
+| Mesures et limites | [docs/06-preuve-de-concept.md](docs/06-preuve-de-concept.md) |
+| Tests automatisés | [tests/](tests/) |
+| Feuille de route | [docs/07-feuille-de-route.md](docs/07-feuille-de-route.md) |
+
+## Organisation
+
+```
+factory/
+├── engine/       moteur pur : état, actions, événements, aléatoire, sauvegarde, synchro
+├── components/   briques génériques : turns, grid, cards, dice, score, teams, timer, questions, victory, ai
+├── rules/        règles spécialisées : shedding, push-your-luck, pairs
+├── factory/      fabrique (config → partie) et registre (catalogue)
+├── games/        configurations JSON des jeux
+├── content/      contenus (banques de questions)
+├── renderer/     rendu texte (exemple de renderer indépendant)
+├── playground/   banc d'essai navigateur (second renderer générique, DOM)
+├── research/     données du recensement (source des documents générés)
+├── scripts/      génération des documents, mesures, jeu en terminal
+├── docs/         documentation
+└── tests/        tests node:test
+```
+
+## Avertissements
+
+- Les niveaux de popularité, complexités et durées du catalogue sont des **estimations**, signalées comme telles ; seuls les faits accompagnés d'une source sont mesurés.
+- Les remarques de propriété intellectuelle sont des repères pratiques, pas un avis juridique. Les jeux livrés utilisent des mécaniques génériques sous des noms originaux.

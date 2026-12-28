@@ -1,0 +1,55 @@
+# Feuille de route
+
+> Les durées sont des **estimations** pour un développeur à temps plein qui connaît la factory. Les nombres de jeux viennent du calcul de [04-composants-prioritaires.md](04-composants-prioritaires.md).
+
+## Lecture rapide
+
+Un jeu « couvert » a toutes ses **briques** disponibles. Pour certains, il reste une **règle spécifique** à écrire (la capture aux échecs, le comptage au go, les annonces à la belote). La feuille de route maximise d'abord le nombre de jeux couverts, puis s'attaque aux règles les plus demandées.
+
+| Phase | Contenu | Jeux couverts (cumul) | Durée (estimation) |
+|---|---|:-:|:-:|
+| 1 — fait | Moteur, 9 composants, IA, sauvegarde, synchro, 8 jeux, 44 tests | 23 / 100 | — |
+| 2 | Générateurs, dictionnaire, déplacements | 46 / 100 | 3 à 4 semaines |
+| 3 | Temps réel, médias, pièces | 66 / 100 | 3 à 4 semaines |
+| 4 | Plateaux-parcours, combinaisons, manches | 83 / 100 | 3 à 4 semaines |
+| 5 | Enchères, plis, vote, rôles secrets, dessin | 100 / 100 | 4 à 6 semaines |
+
+## Phase 2 — les briques les plus rentables
+
+1. **`GEN` Générateurs** (+10 jeux) : un cadre commun « générer une grille, vérifier qu'elle a une solution unique, la noter en difficulté », puis des générateurs pour Sudoku, Démineur, Taquin, Nonogramme, Mots mêlés, Calcul mental. Attention : chaque générateur reste un algorithme propre ; le cadre évite de réécrire la difficulté, la graine et la vérification.
+2. **`W` Dictionnaire** (+7 jeux) : liste de mots français et anglais, validation, tirage de mots. À vérifier avant tout : **la licence de la liste de mots** (privilégier une liste sous licence libre, éviter les dictionnaires commerciaux).
+3. **`MV` Déplacements déclaratifs** (+6 jeux) : glisser, sauter, pousser, décrits en JSON (`{ "step": [[0,1]], "slide": true }`), base des dames, du taquin, de la fusion de tuiles et du serpent.
+
+Règles à écrire en parallèle, par ordre de popularité : Mot mystère, Sudoku, Solitaire (Klondike), Dames.
+
+## Phase 3 — vitesse et contenus
+
+4. **`RT` Temps réel** (+6 jeux) : actions simultanées horodatées, arbitrage « premier arrivé », latence réseau. Base du quiz en direct et des jeux de réflexes.
+5. **`MED` Médias** (+9 jeux) : images et sons référencés dans les contenus, préchargement, poids adapté au mobile. **Point de vigilance juridique** : ne pas utiliser de musique ou d'images sans licence (blind test notamment).
+6. **`PC` Pièces** (+5 jeux) : pièces typées avec propriétaire et rang (échecs, dames, mahjong, pousse-caisses).
+
+## Phase 4 — plateaux et combinaisons
+
+7. **`P` Plateaux-parcours** (+9 jeux) : graphe de cases (parcours circulaire, raccourcis, cases spéciales) pour Petits chevaux, Serpents et échelles, Backgammon, jeu de propriétés, quiz sur plateau.
+8. **`MLD` Combinaisons** (+4 jeux) : reconnaître suites, brelans, carrés (Rami, Yams, Président, poker).
+9. **`R` Manches et phases** (+4 jeux) : enchaîner des phases (enchères, jeu, décompte) et des manches.
+
+## Phase 5 — jeux de table et d'ambiance
+
+10. **`BID` Enchères** et **`TR` Plis** (+8 jeux) : belote, tarot, dame de pique, pique, bridge, poker. Le poker et le vingt-et-un restent **sans argent réel**.
+11. **`VO` Vote**, **`RO` Rôles secrets**, **`DR` Dessin** (+9 jeux) : loup-garou, l'intrus, dessine et devine, téléphone dessiné. Ces jeux demandent une **modération des contenus** adaptée aux adolescents.
+
+## Chantiers transversaux
+
+| Chantier | Pourquoi | Quand |
+|---|---|---|
+| **Intégration à l'interface KZAVO** | Brancher le catalogue sur `registry.list()` et créer un renderer DOM tactile. À coordonner avec l'agent qui travaille sur l'interface. | Dès la validation de cette branche |
+| **Serveur faisant autorité** | Indispensable pour les jeux de cartes en ligne entre inconnus (sinon chaque appareil connaît les cartes cachées). Implique un hébergement : choix et éventuels coûts à décider par toi. | Avant tout jeu de cartes en ligne |
+| **Performance de l'IA** | Éviter la copie complète de l'état à chaque coup simulé (annulation de coups, heuristiques). Requis pour échecs, go, grandes grilles. | Phase 3 |
+| **Contenus** | Banques de questions originales, traduction anglaise, contrôle qualité des faits. | Continu |
+| **Intégration continue** | Lancer `npm test` à chaque push (GitHub Actions est gratuit pour un dépôt public ; à confirmer selon la visibilité du dépôt). | Après validation |
+| **Versionnage des sauvegardes** | Migrer une sauvegarde quand la version d'un jeu change, plutôt que la refuser. | Phase 3 |
+
+## Règle de travail
+
+Avant de coder un nouveau jeu, se demander : **quelle brique manque, et combien d'autres jeux en profiteraient ?** Si la réponse est « aucun », la logique va dans une règle (`rules/`) ; sinon, elle mérite un composant.

@@ -1,6 +1,6 @@
 # Composants prioritaires
 
-> Section « Calcul » générée par `npm run docs` ; le reste est commenté dans `docs/03-architecture.md`.
+> Section « Calcul » générée par `npm run docs` ; l'interprétation est dans `docs/07-feuille-de-route.md`.
 
 ## Calcul
 
@@ -61,6 +61,27 @@ Avec les composants livrés en v1, **23 jeux sur 100** ont tous leurs composants
 - Devinettes et énigmes
 - Qui suis-je ?
 - Cochon (stop ou encore)
+
+## Ordre conseillé après la v1
+
+Même calcul, en partant des composants déjà livrés :
+
+| Étape | Composant | Jeux débloqués | Jeux couverts (cumul) |
+|:-:|---|:-:|:-:|
+| 1 | `GEN` Générateur de grilles et d'énigmes | 10 | 33 |
+| 2 | `W` Dictionnaire et validation de mots | 7 | 40 |
+| 3 | `MV` Déplacements déclaratifs | 6 | 46 |
+| 4 | `RT` Temps réel et réflexes | 6 | 52 |
+| 5 | `MED` Médias (images, sons) | 9 | 61 |
+| 6 | `PC` Pièces et propriétaires | 5 | 66 |
+| 7 | `P` Plateau-parcours (graphe de cases) | 9 | 75 |
+| 8 | `MLD` Combinaisons (suites, brelans…) | 4 | 79 |
+| 9 | `R` Manches et phases | 4 | 83 |
+| 10 | `BID` Enchères et mises | 3 | 86 |
+| 11 | `TR` Plis | 5 | 91 |
+| 12 | `VO` Vote | 3 | 94 |
+| 13 | `RO` Rôles secrets | 4 | 98 |
+| 14 | `DR` Dessin libre | 2 | 100 |
 
 ## Fréquence des composants
 
