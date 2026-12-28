@@ -28,7 +28,11 @@ Sans compte, tout continue de fonctionner comme avant, sur l'appareil.
 
 L'adresse e-mail reste dans `auth.users` ; elle n'est ni recopiée ni affichée.
 
-## Mise en route (à faire par le propriétaire)
+## Mise en route
+
+**État (27/12/2026)** : étapes 1 à 6 faites pour le projet `ionglsluvsozvqclcmax` (région Canada, plan gratuit). Il reste à publier le site (fusion de la pull request).
+
+### Étapes
 
 1. **Projet Supabase KZAVO.** Le compte Supabase connecté ne contient aujourd'hui que `VibeState-prod`, sans rapport avec KZAVO : créer un projet dédié (le plan gratuit suffit pour commencer), puis `supabase link --project-ref <ref>`.
 2. **Google Cloud Console** → APIs & Services :
