@@ -56,7 +56,7 @@ La stratégie d'un jeu se choisit dans sa configuration (`"ai": {"strategy": "mc
 `ai/core/openai-client.js` est le **seul** endroit qui parle à OpenAI. Il n'est utilisé que par le serveur de développement (`server/`) et par l'Edge Function (`supabase/functions/ai-gateway/`).
 
 - API Responses (`POST /v1/responses`), sorties structurées `json_schema` **strictes**, `store: false`.
-- Modèles configurables par niveau (`default`, `complex`) ; grille de prix configurable ; un modèle sans prix connu est refusé (le coût ne peut pas être ignoré).
+- Modèles choisis par un **orchestrateur** (voir ci-dessous) ; grille de prix configurable ; un modèle sans prix connu est écarté (le coût ne peut pas être ignoré).
 - Validation de la sortie : schéma, chaînes non sûres (HTML, URL, code), contrôles propres à la tâche.
 - Erreurs typées (`AIError` : code stable, statut HTTP, clé de traduction `ai.*`), nouvelles tentatives avec attente exponentielle sur 408/409/429/5xx, délai maximal.
 - Le corps d'une réponse d'erreur d'OpenAI n'est jamais relu (il peut citer une partie de la clé).
@@ -64,6 +64,18 @@ La stratégie d'un jeu se choisit dans sa configuration (`"ai": {"strategy": "mc
 - **Cache** (`ai/core/cache.js`) : LRU avec expiration, clé = empreinte stable de la requête. Une demande identique ne coûte rien.
 - **Modes** : `mock` (par défaut : faux transport, réponses simulées valides, coût estimé mais aucun appel), `live` (vrais appels, clé obligatoire), `off`.
 - Statistiques : appels, mises en cache, échecs, jetons, coût cumulé.
+
+## Orchestrateur de modèles
+
+`ai/core/models.js` répartit chaque tâche distante sur le modèle le moins cher capable de la faire, puis monte d'un cran si besoin.
+
+- **Classes** : `fast` (famille Luna, repli `gpt-4.1-mini`), `balanced` (Terra, repli `gpt-4.1`), `complex` (Sol), `flagship` (Astra). La classe la plus haute autorisée est `KZAVO_AI_MAX_CLASS` (`complex` par défaut : Astra n'est jamais utilisé sans décision explicite).
+- **Besoins par tâche** (`ai/core/tasks.js`) : `game.analyze` → `fast` à `balanced` ; `content.questions` → `balanced` à `complex`.
+- **Découverte** : au premier appel réel, `GET /v1/models` (gratuit) liste les modèles du compte ; l'orchestrateur garde la version la plus récente de chaque famille et ignore les variantes spécialisées (audio, temps réel, santé…). Sans découverte (mode `mock`, erreur), il utilise les identifiants par défaut.
+- **Plan** : un modèle principal par classe, du moins cher au plus cher, puis les replis ; les modèles sans prix connu ou trop chers pour le budget restant sont retirés.
+- **Escalade** : sortie invalide, réponse tronquée, modèle indisponible (404), erreur amont, délai ou limite de débit → modèle suivant, au plus `maxAttempts` (2) essais. La réservation budgétaire couvre le pire cas des deux essais ; les deux sont facturés et comptés.
+- **Épingles** : `OPENAI_MODEL_FAST`, `OPENAI_MODEL_BALANCED`, `OPENAI_MODEL_COMPLEX` (, `OPENAI_MODEL_FLAGSHIP`) imposent un identifiant pour une classe ; `OPENAI_PRICING` (JSON `{"id":[entrée, sortie]}` en $ par million de jetons) complète ou corrige les prix indicatifs.
+- `npm run ai:check` affiche la liste retenue et le plan de chaque tâche (découverte réelle si une clé est présente, sans appel facturé).
 
 ## Garde-fous contre les abus
 

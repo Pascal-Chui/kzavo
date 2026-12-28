@@ -23,7 +23,7 @@ En mode `mock` (par défaut), la passerelle locale répond avec des sorties simu
 
 1. Copier `.env.example` en `.env.local` à la racine du dépôt. `.env.local` est ignoré par Git (vérifié par `tests/security.test.js`).
 2. Y mettre `OPENAI_API_KEY=…` **en l'éditant soi-même**, ou définir la variable dans l'environnement du terminal. La clé n'est lue que par `factory/server/` ; elle n'est jamais envoyée au navigateur, jamais écrite dans un journal, et `npm run ai:check` n'affiche que sa présence et sa source.
-3. Régler les plafonds dans `.env.local` : `KZAVO_AI_DAILY_BUDGET_USD` (0,50 $ par défaut), `KZAVO_AI_MAX_REQUESTS_PER_MINUTE`, `KZAVO_AI_MAX_OUTPUT_TOKENS`. Vérifier `OPENAI_MODEL_*` et `OPENAI_PRICING` sur la grille tarifaire actuelle d'OpenAI : les coûts suivis en dépendent.
+3. Régler les plafonds dans `.env.local` : `KZAVO_AI_DAILY_BUDGET_USD` (0,50 $ par défaut), `KZAVO_AI_MAX_REQUESTS_PER_MINUTE`, `KZAVO_AI_MAX_OUTPUT_TOKENS`. Les modèles sont choisis par l'orchestrateur (voir [09-ia-hybride.md](09-ia-hybride.md)) : `KZAVO_AI_MAX_CLASS` (`complex` par défaut), épingles facultatives `OPENAI_MODEL_FAST|BALANCED|COMPLEX`. Vérifier les prix indicatifs (ou les fixer dans `OPENAI_PRICING`) sur la grille tarifaire d'OpenAI : les coûts suivis en dépendent.
 4. Passer `KZAVO_AI_MODE=live`, puis :
 
 ```sh
@@ -70,8 +70,10 @@ read -s OPENAI_API_KEY && supabase secrets set OPENAI_API_KEY="$OPENAI_API_KEY" 
 
 supabase secrets set KZAVO_AI_MODE=mock                      # commencer en mode simulé
 supabase secrets set KZAVO_ALLOWED_ORIGINS=https://pascal-chui.github.io
-supabase secrets set OPENAI_MODEL_DEFAULT=gpt-4.1-mini OPENAI_MODEL_COMPLEX=gpt-4.1
-supabase secrets set 'OPENAI_PRICING={"gpt-4.1-mini":[0.4,1.6],"gpt-4.1":[2,8]}'
+supabase secrets set KZAVO_AI_MAX_CLASS=complex                # Astra exclu
+# Facultatif : épingler un modèle par classe, corriger un prix ($ / million de jetons)
+# supabase secrets set OPENAI_MODEL_FAST=gpt-6-luna
+# supabase secrets set 'OPENAI_PRICING={"gpt-6-luna":[0.1,0.5]}'
 supabase secrets list                                        # affiche les noms, pas les valeurs
 ```
 
@@ -89,7 +91,9 @@ Tant que `KZAVO_AI_GATEWAY_ENABLED` n'est pas `true`, la fonction répond « dé
 ### 3.4 Ouvrir l'accès, progressivement
 
 ```sql
--- 1. Autoriser un compte précis (UUID de auth.users) :
+-- 1. Autoriser un compte : rôle créateur (quotas communs)…
+update public.profiles set role = 'creator' where id = '<uuid>';
+--    …ou liste blanche (quotas individuels) :
 insert into public.ai_allowlist (user_id, granted_by) values ('<uuid>', 'pascal');
 -- 2. Ajuster les plafonds si besoin :
 update public.ai_settings set daily_budget_usd = 0.50, user_daily_requests = 10 where id;
@@ -102,7 +106,7 @@ supabase secrets set KZAVO_AI_GATEWAY_ENABLED=true      # 4. interrupteur de la 
 supabase secrets set KZAVO_AI_MODE=live                 # 5. vrais appels (après essais en mock)
 ```
 
-Puis déclarer l'URL de la fonction dans `factory/studio/index.html` : `<meta name="kzavo-ai-gateway" content="https://<ref>.supabase.co/functions/v1/ai-gateway">`. L'atelier envoie alors le jeton de session exposé par la page (`window.kzavoSession.accessToken`) ; le site n'a pas encore de connexion Supabase (voir [13-rapport.md](13-rapport.md)).
+Puis renseigner `aiGatewayUrl: "https://<ref>.supabase.co/functions/v1/ai-gateway"` dans `config.js` (racine du site). L'atelier envoie le jeton de la session Google (`window.kzavoSession.accessToken`). La connexion Google se configure d'abord : voir [14-comptes.md](14-comptes.md).
 
 ### 3.5 Surveiller, couper, réactiver
 

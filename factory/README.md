@@ -57,6 +57,7 @@ console.log(game.view("p1"), game.status, game.result);
 | Architecture des agents | [docs/10-agents.md](docs/10-agents.md) |
 | Registre des briques et création intelligente | [docs/11-game-builder.md](docs/11-game-builder.md), [library/](library/), [builder/](builder/), [studio/](studio/) |
 | Configuration locale et déploiement (secrets Supabase) | [docs/12-deploiement.md](docs/12-deploiement.md), [server/](server/), [../supabase/](../supabase/) |
+| Comptes Google (points, jeux créés, rôle créateur) | [docs/14-comptes.md](docs/14-comptes.md), [../auth.js](../auth.js), [../config.js](../config.js) |
 | Rapport : réalisé et limites | [docs/13-rapport.md](docs/13-rapport.md) |
 
 ## Organisation

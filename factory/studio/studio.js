@@ -49,13 +49,46 @@ function applyStatic() {
   $("remote-note").hidden = remoteReady;
   if (result) showResult();
   renderSaved();
+  renderAccount();
   renderPreview();
+}
+
+// ── Compte Google : jeux créés gardés en ligne (revalidés à la lecture) ──────────
+const auth = globalThis.KZAVO_AUTH;
+let accountDrafts = [];
+async function refreshAccount() {
+  accountDrafts = auth?.user ? await auth.listDrafts().catch(() => []) : [];
+  renderAccount();
+}
+function renderAccount() {
+  const signedIn = Boolean(auth?.user);
+  $("save-account").hidden = !signedIn;
+  $("account-signin-box").hidden = !auth?.configured || signedIn;
+  $("account-box").hidden = !signedIn;
+  const valid = accountDrafts.filter((row) => checkDraft(row.draft).length === 0);
+  $("account-saved").replaceChildren(...(valid.length ? valid.map((row) => el("li", { className: "st-saved-item" },
+    el("span", { textContent: tr.t("studio.savedAt", { name: row.draft.texts[tr.lang]?.name ?? row.draft.texts[row.draft.sourceLang].name, date: new Date(row.updated_at).toLocaleString(tr.lang) }) }),
+    el("button", { type: "button", className: "chip", textContent: tr.t("studio.load"), onclick: () => openDraft(row.draft) }),
+    el("button", { type: "button", className: "chip", textContent: tr.t("studio.delete"), onclick: () => auth.deleteDraft(row.id).then(refreshAccount, () => {}) }),
+  )) : [li(tr.t("studio.savedEmpty"))]));
+}
+async function saveToAccount() {
+  if (!draft || !auth?.user) return;
+  draft = updateDraft(draft, { texts: editedTexts() });
+  try {
+    await auth.saveDraft(draft);
+    $("save-note").textContent = tr.t("studio.savedAccount");
+    refreshAccount();
+  } catch {
+    $("save-note").textContent = tr.t("auth.saveError");
+  }
+  $("save-note").hidden = false;
 }
 
 // ── IA : analyse locale, passerelle distante seulement si configurée et active ──
 function gatewayUrl() {
-  const meta = document.querySelector('meta[name="kzavo-ai-gateway"]')?.content?.trim();
-  if (meta) return meta;
+  const configured = globalThis.KZAVO_CONFIG?.aiGatewayUrl?.trim();
+  if (configured) return configured;
   // Serveur de développement local (npm run dev) : il sert /api/ai sur la même origine.
   return ["localhost", "127.0.0.1"].includes(location.hostname) ? "/api/ai" : null;
 }
@@ -312,6 +345,10 @@ async function boot() {
   $("export").onclick = () => draft && download(`${draft.config.id}.draft.json`, updateDraft(draft, { texts: editedTexts() }));
   $("export-proposals").onclick = () => result?.proposals?.length && download(`${draft?.config.id ?? "propositions"}.proposals.json`, result.proposals);
   $("restart").onclick = startPreview;
+  $("save-account").onclick = saveToAccount;
+  $("account-signin").onclick = () => auth?.signInWithGoogle().catch(() => {});
+  auth?.onChange(() => refreshAccount());
+  auth?.init().then(refreshAccount);
   $("import").onchange = (e) => importFile(e.target.files?.[0]);
   applyStatic();
   try {

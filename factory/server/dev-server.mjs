@@ -40,7 +40,7 @@ export function startDevServer({ port = Number(process.env.PORT) || 8787, host =
       for await (const chunk of req) { size += chunk.length; if (size > MAX_BODY) return send(413, { ok: false, error: { code: "invalid_input", key: "ai.invalid" } }); chunks.push(chunk); }
       let body = null;
       try { body = JSON.parse(Buffer.concat(chunks).toString("utf8")); } catch { /* corps illisible */ }
-      const result = await handleAIRequest(body, { enabled: config.mode !== "off", user: { id: "local", allowed: true }, client, logger: log, pricing: config.pricing });
+      const result = await handleAIRequest(body, { enabled: config.mode !== "off", user: { id: "local", allowed: true }, client, logger: log });
       return send(result.status, result.body);
     }
     // Fichiers statiques du dépôt, sans sortir de la racine ni servir de fichier caché.

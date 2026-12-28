@@ -7,8 +7,9 @@
 import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { createOpenAIClient, DEFAULT_MODELS } from "../ai/core/openai-client.js";
-import { createBudget, DEFAULT_PRICING } from "../ai/core/budget.js";
+import { createOpenAIClient } from "../ai/core/openai-client.js";
+import { createBudget } from "../ai/core/budget.js";
+import { MODEL_CLASSES } from "../ai/core/models.js";
 import { createCache } from "../ai/core/cache.js";
 import { taskMockResponder } from "../ai/core/gateway.js";
 
@@ -29,8 +30,10 @@ export function loadServerConfig({ env = process.env, envFile = join(repoRoot, "
   const file = envFile && existsSync(envFile) ? parseEnvFile(readFileSync(envFile, "utf8")) : {};
   const get = (name, fallback) => (env[name] !== undefined && env[name] !== "" ? env[name] : file[name] !== undefined && file[name] !== "" ? file[name] : fallback);
   const number = (name, fallback) => { const v = Number(get(name, fallback)); return Number.isFinite(v) && v >= 0 ? v : fallback; };
-  let pricing = DEFAULT_PRICING;
-  try { pricing = { ...DEFAULT_PRICING, ...JSON.parse(get("OPENAI_PRICING", "{}")) }; } catch { /* grille par défaut */ }
+  // Tarifs par identifiant exact : complètent et remplacent ceux de l'orchestrateur.
+  let pricing = {};
+  try { pricing = JSON.parse(get("OPENAI_PRICING", "{}")); } catch { /* grille de l'orchestrateur */ }
+  const maxClass = get("KZAVO_AI_MAX_CLASS", "complex");
   const apiKey = get("OPENAI_API_KEY", null);
   const mode = get("KZAVO_AI_MODE", "mock");
   return {
@@ -39,7 +42,9 @@ export function loadServerConfig({ env = process.env, envFile = join(repoRoot, "
     apiKey,
     hasKey: Boolean(apiKey),
     keySource: env.OPENAI_API_KEY ? "environment" : file.OPENAI_API_KEY ? ".env.local" : null,
-    models: { default: get("OPENAI_MODEL_DEFAULT", DEFAULT_MODELS.default), complex: get("OPENAI_MODEL_COMPLEX", DEFAULT_MODELS.complex) },
+    // Modèles imposés par classe (vide = choix automatique de l'orchestrateur).
+    pins: Object.fromEntries(MODEL_CLASSES.map((c) => [c, get(`OPENAI_MODEL_${c.toUpperCase()}`, null)]).filter(([, v]) => v)),
+    maxClass: MODEL_CLASSES.includes(maxClass) ? maxClass : "complex",
     pricing,
     limits: {
       maxRequestsPerMinute: number("KZAVO_AI_MAX_REQUESTS_PER_MINUTE", 10),
@@ -60,8 +65,9 @@ export function createServerClient(config, { logger = null, fetch } = {}) {
   return createOpenAIClient({
     apiKey: config.mode === "live" ? config.apiKey : null,
     mode: config.mode,
-    models: config.models,
+    pins: config.pins,
     pricing: config.pricing,
+    maxClass: config.maxClass,
     budget: createBudget(config.limits),
     cache: createCache(),
     maxOutputTokensCap: config.limits.maxOutputTokens,

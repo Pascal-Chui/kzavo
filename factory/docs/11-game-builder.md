@@ -75,7 +75,7 @@ Page du site (lien « Essayer l'atelier Game Factory » dans la section Créer) 
 - prévisualisation jouable (le joueur 1 est humain, l'ordinateur joue les autres) ;
 - brouillons enregistrés sur l'appareil, export et import JSON.
 
-Tout tourne dans le navigateur, gratuitement. La case « Demander aussi à l'IA distante » n'est active que si une passerelle est configurée (`<meta name="kzavo-ai-gateway">`, ou `/api/ai` du serveur de développement) **et** active.
+Tout tourne dans le navigateur, gratuitement. La case « Demander aussi à l'IA distante » n'est active que si une passerelle est configurée (`aiGatewayUrl` dans `config.js` à la racine, ou `/api/ai` du serveur de développement) **et** active. Un compte Google permet aussi d'« Enregistrer dans mon compte » (voir [14-comptes.md](14-comptes.md)).
 
 ## 4. Enrichir la bibliothèque (validation humaine)
 

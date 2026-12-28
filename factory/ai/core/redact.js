@@ -19,7 +19,7 @@ export function redact(value) {
   return text;
 }
 
-export const LOG_FIELDS = ["event", "task", "provider", "tier", "model", "status", "code", "inputTokens", "outputTokens", "costUsd", "latencyMs", "cached", "flagged", "user", "attempt"];
+export const LOG_FIELDS = ["event", "task", "provider", "tier", "model", "status", "code", "inputTokens", "outputTokens", "costUsd", "latencyMs", "cached", "flagged", "user", "attempt", "models"];
 
 // `user` doit déjà être un identifiant pseudonyme (empreinte), jamais une adresse.
 export function safeLog(logger, event, fields = {}) {

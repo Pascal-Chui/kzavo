@@ -2,18 +2,18 @@
 //
 // Le site (GitHub Pages, statique) n'a jamais la clé OpenAI : il appelle cette fonction avec
 // le jeton de session de l'utilisateur. La fonction vérifie, dans l'ordre :
-//   origine autorisée → passerelle activée → utilisateur authentifié → compte sur liste
-//   blanche → requête valide → quota et plafond réservés en base → appel → sortie validée →
+//   origine autorisée → passerelle activée → utilisateur authentifié (Google) → liste
+//   blanche ou rôle créateur → requête valide → quota et plafond réservés en base → appel → sortie validée →
 //   usage enregistré.
 // Toute la logique est dans ../_shared/kzavo (copie générée de factory/, testée sous Node).
 //
 // Secrets (supabase secrets set …) : OPENAI_API_KEY, KZAVO_AI_MODE, KZAVO_AI_GATEWAY_ENABLED,
-// KZAVO_ALLOWED_ORIGINS, OPENAI_MODEL_DEFAULT, OPENAI_MODEL_COMPLEX, OPENAI_PRICING.
+// KZAVO_ALLOWED_ORIGINS, KZAVO_AI_MAX_CLASS, OPENAI_MODEL_FAST|BALANCED|COMPLEX (facultatifs),
+// OPENAI_PRICING.
 // SUPABASE_URL et SUPABASE_SERVICE_ROLE_KEY sont fournis automatiquement par Supabase.
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { handleAIRequest, taskMockResponder } from "../_shared/kzavo/ai/core/gateway.js";
-import { createOpenAIClient, DEFAULT_MODELS } from "../_shared/kzavo/ai/core/openai-client.js";
-import { DEFAULT_PRICING } from "../_shared/kzavo/ai/core/budget.js";
+import { createOpenAIClient } from "../_shared/kzavo/ai/core/openai-client.js";
 import { createCache } from "../_shared/kzavo/ai/core/cache.js";
 import { pseudonym } from "../_shared/kzavo/ai/core/redact.js";
 
@@ -23,16 +23,21 @@ const origins = env("KZAVO_ALLOWED_ORIGINS", "https://pascal-chui.github.io").sp
 const mode = ["mock", "live", "off"].includes(env("KZAVO_AI_MODE", "mock")) ? env("KZAVO_AI_MODE", "mock") : "mock";
 // Interrupteur général, en plus de ai_settings.enabled en base : les deux doivent être ouverts.
 const gatewayEnabled = env("KZAVO_AI_GATEWAY_ENABLED", "false") === "true";
-let pricing = DEFAULT_PRICING;
-try { pricing = { ...DEFAULT_PRICING, ...JSON.parse(env("OPENAI_PRICING", "{}")) }; } catch { /* grille par défaut */ }
+// Tarifs par identifiant exact (complètent ceux de l'orchestrateur) ; classe maximale autorisée.
+let pricing = {};
+try { pricing = JSON.parse(env("OPENAI_PRICING", "{}")); } catch { /* grille de l'orchestrateur */ }
+const maxClass = env("KZAVO_AI_MAX_CLASS", "complex");
+// Modèles imposés par classe (vide = choix automatique après découverte des modèles accessibles).
+const pins = Object.fromEntries(["fast", "balanced", "complex", "flagship"].map((c) => [c, env(`OPENAI_MODEL_${c.toUpperCase()}`)]).filter(([, v]) => v));
 
 const log = (entry: Record<string, unknown>) => console.log(JSON.stringify(entry));
 const admin = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false, autoRefreshToken: false } });
 const client = createOpenAIClient({
   apiKey: mode === "live" ? env("OPENAI_API_KEY") || null : null,
   mode,
-  models: { default: env("OPENAI_MODEL_DEFAULT", DEFAULT_MODELS.default), complex: env("OPENAI_MODEL_COMPLEX", DEFAULT_MODELS.complex) },
+  pins,
   pricing,
+  maxClass: ["fast", "balanced", "complex", "flagship"].includes(maxClass) ? maxClass : "complex",
   budget: null, // les quotas font foi en base (ai_reserve / ai_commit)
   cache: createCache({ maxEntries: 100 }),
   logger: log,
@@ -80,11 +85,13 @@ Deno.serve(async (req) => {
   if (token) {
     const { data } = await admin.auth.getUser(token);
     if (data?.user && !data.user.is_anonymous) {
+      // Autorisé : inscrit sur la liste blanche, ou créateur de jeux (rôle attribué par le service).
       const { data: row } = await admin.from("ai_allowlist").select("user_id").eq("user_id", data.user.id).maybeSingle();
-      user = { id: data.user.id, allowed: Boolean(row), logId: await pseudonym(data.user.id) };
+      const { data: profile } = row ? { data: null } : await admin.from("profiles").select("role").eq("id", data.user.id).maybeSingle();
+      user = { id: data.user.id, allowed: Boolean(row) || ["creator", "admin"].includes(profile?.role), logId: await pseudonym(data.user.id) };
     }
   }
 
-  const result = await handleAIRequest(body, { enabled: gatewayEnabled && mode !== "off", user, client, quota, logger: log, pricing });
+  const result = await handleAIRequest(body, { enabled: gatewayEnabled && mode !== "off", user, client, quota, logger: log });
   return json(result.status, result.body);
 });

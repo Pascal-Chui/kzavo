@@ -9,6 +9,7 @@ import { createGatewayProvider, createServerProvider } from "../ai/providers/rem
 import { createOllamaProvider } from "../ai/providers/ollama.js";
 import { createTransformersProvider } from "../ai/providers/transformers.js";
 import { createOpenAIClient } from "../ai/core/openai-client.js";
+import { createModelOrchestrator, resolveFamilies } from "../ai/core/models.js";
 import { createBudget, costOf } from "../ai/core/budget.js";
 import { createCache, fingerprint, stableStringify } from "../ai/core/cache.js";
 import { AIError } from "../ai/core/errors.js";
@@ -135,7 +136,7 @@ test("client en mode test : réponses structurées validées, aucun appel résea
   const task = TASKS["content.questions"];
   const input = { theme: "sciences", count: 3, difficulty: "normal" };
   const { system, user } = task.prompt(input);
-  const req = { task: "content.questions", tier: task.tier, system, user, schema: task.schema, schemaName: task.schemaName, maxOutputTokens: task.maxOutputTokens, check: task.check };
+  const req = { task: "content.questions", needs: task.needs, system, user, schema: task.schema, schemaName: task.schemaName, maxOutputTokens: task.maxOutputTokens, check: task.check };
   const first = await client.generate(req);
   assert.equal(first.simulated, true);
   assert.equal(first.cached, false);
@@ -324,4 +325,73 @@ test("UCI (Stockfish) : dialogue par transport, positions FEN validées", async 
   assert.equal(await engine.bestMove("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"), "e2e4");
   await assert.rejects(engine.bestMove("8/8/8/8/8/8/8/8 w - - 0 1\nquit"), /FEN/);
   assert.ok(!sent.some((l) => l.includes("\n")));
+});
+
+// ── Orchestrateur de modèles ─────────────────────────────────────────────────
+const LIVE_IDS = ["gpt-4.1", "gpt-4.1-mini", "gpt-5.6-luna", "gpt-5.6-terra", "gpt-5.6-sol", "gpt-6-luna", "gpt-6-luna-healthcare", "gpt-6.1-terra", "gpt-6.1-sol", "gpt-6.2-sol", "gpt-6.2-sol-healthcare", "gpt-6.3-astra", "gpt-5.5-pro", "gpt-realtime-2"];
+
+test("orchestrateur : version la plus récente de chaque famille, variantes spécialisées ignorées", () => {
+  assert.deepEqual(resolveFamilies(LIVE_IDS), { luna: "gpt-6-luna", terra: "gpt-6.1-terra", sol: "gpt-6.2-sol", astra: "gpt-6.3-astra", "gpt-4.1-mini": "gpt-4.1-mini", "gpt-4.1": "gpt-4.1" });
+  const o = createModelOrchestrator();
+  o.setAvailable(LIVE_IDS);
+  assert.ok(o.roster().every((e) => !/healthcare|pro|realtime/.test(e.id)));
+  assert.ok(!o.roster().some((e) => e.class === "flagship"), "haut de gamme exclu par défaut");
+});
+
+test("orchestrateur : le moins cher qui suffit d'abord, escalade d'une classe, secours ensuite", () => {
+  const o = createModelOrchestrator();
+  o.setAvailable(LIVE_IDS);
+  assert.deepEqual(o.plan(TASKS["game.analyze"].needs).slice(0, 2), ["gpt-6-luna", "gpt-6.1-terra"]);
+  assert.deepEqual(o.plan(TASKS["content.questions"].needs).slice(0, 2), ["gpt-6.1-terra", "gpt-6.2-sol"]);
+  // Famille principale absente : le secours de la classe devient principal.
+  const old = createModelOrchestrator();
+  old.setAvailable(["gpt-4.1", "gpt-4.1-mini"]);
+  assert.deepEqual(old.plan({ minClass: "fast", maxClass: "complex" }), ["gpt-4.1-mini", "gpt-4.1"]);
+  // Modèle imposé, haut de gamme seulement sur autorisation explicite.
+  assert.equal(createModelOrchestrator({ pins: { fast: "mon-modele" }, pricing: { "mon-modele": [0.1, 0.1] } }).plan({ minClass: "fast" })[0], "mon-modele");
+  assert.equal(createModelOrchestrator({ maxClass: "flagship" }).plan({ minClass: "flagship", maxClass: "flagship" })[0], "gpt-6.3-astra");
+  // Un modèle sans tarif connu n'est jamais choisi ; un budget trop court écarte les plus chers.
+  assert.ok(!createModelOrchestrator({ pins: { fast: "sans-tarif" } }).plan({ minClass: "fast" }).includes("sans-tarif"));
+  const cost = (id, prices) => prices[id][1] / 1000;
+  assert.deepEqual(o.plan({ minClass: "fast", maxClass: "complex" }, { estimate: cost, budgetLeftUsd: 0.002 }), ["gpt-6-luna", "gpt-4.1-mini"]);
+});
+
+test("client : découverte des modèles, escalade quand la réponse du petit modèle est refusée", async () => {
+  const posts = [];
+  const fetch = async (url, init = {}) => {
+    if (url.endsWith("/models")) return { ok: true, json: async () => ({ data: LIVE_IDS.map((id) => ({ id })) }) };
+    const body = JSON.parse(init.body);
+    posts.push(body.model);
+    const text = body.model === "gpt-6-luna" ? '{"t":1}' : '{"t":"ok"}';
+    return { ok: true, status: 200, json: async () => ({ output_text: text, usage: { input_tokens: 100, output_tokens: 20 } }) };
+  };
+  const budget = createBudget();
+  const lines = [];
+  const client = createOpenAIClient({ mode: "live", apiKey: FAKE_KEY, fetch, sleep: async () => {}, budget, logger: (e) => lines.push(JSON.stringify(e)) });
+  const schema = { type: "object", additionalProperties: false, required: ["t"], properties: { t: { type: "string" } } };
+  const res = await client.generate({ task: "x", needs: { minClass: "fast", maxClass: "balanced" }, system: "s", user: "u", schema, schemaName: "x" });
+  assert.equal(res.model, "gpt-6.1-terra");
+  assert.equal(res.attempts, 2);
+  assert.deepEqual(posts, ["gpt-6-luna", "gpt-6.1-terra"]);
+  assert.equal(client.stats().escalations, 1);
+  assert.equal(budget.snapshot().requests, 2, "le premier essai refusé est aussi compté");
+  assert.ok(lines.some((l) => l.includes("ai.escalate")));
+  assert.ok(!lines.join("").includes(FAKE_KEY));
+  // Deux refus : on s'arrête (maxAttempts), pas d'escalade sans fin.
+  const always = createOpenAIClient({ mode: "live", apiKey: FAKE_KEY, sleep: async () => {}, cache: null, fetch: async (url) => (url.endsWith("/models") ? { ok: false, status: 500 } : { ok: true, json: async () => ({ output_text: "{}" }) }) });
+  await assert.rejects(always.generate({ needs: { minClass: "fast", maxClass: "complex" }, system: "s", user: "u", schema, schemaName: "x" }), (e) => e.code === "invalid_output");
+  // Modèle inconnu (404) : on passe au suivant, sans relire le corps d'erreur.
+  const gone = createOpenAIClient({ mode: "live", apiKey: FAKE_KEY, sleep: async () => {}, fetch: async (url, init = {}) => (url.endsWith("/models") ? { ok: false, status: 500 } : JSON.parse(init.body).model === "gpt-6-luna" ? { ok: false, status: 404 } : { ok: true, json: async () => ({ output_text: '{"t":"ok"}' }) }) });
+  assert.equal((await gone.generate({ needs: { minClass: "fast", maxClass: "balanced" }, system: "s", user: "u", schema, schemaName: "x" })).model, "gpt-6.1-terra");
+});
+
+test("passerelle : le quota réservé couvre tous les modèles que l'orchestrateur peut essayer", async () => {
+  let reserved = null;
+  const quota = { reserve: async (r) => { reserved = r.estimatedCostUsd; return { ok: true, requestId: 1 }; }, commit: async () => {} };
+  const client = mockClient();
+  await handleAIRequest({ task: "game.analyze", input: { description: describe } }, { enabled: true, user: { id: "u", allowed: true }, client, quota });
+  const task = TASKS["game.analyze"];
+  const { system, user } = task.prompt({ description: describe });
+  const single = await createOpenAIClient({ mode: "mock", orchestrator: createModelOrchestrator({ maxAttempts: 1 }) }).estimateCost({ needs: task.needs, system, user, schema: task.schema, maxOutputTokens: task.maxOutputTokens });
+  assert.ok(reserved > single, "réservation pour deux essais au pire");
 });

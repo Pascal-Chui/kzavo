@@ -46,7 +46,8 @@ export const TASKS = {
   // Comprendre une description de jeu. Seule tâche qui reçoit du texte libre : la sortie est
   // un brief fermé (fonctionnalités en liste blanche, nombres bornés).
   "game.analyze": {
-    tier: "default",
+    // Extraction courte et très contrainte : un petit modèle suffit, un moyen en secours.
+    needs: { minClass: "fast", maxClass: "balanced" },
     schemaName: "kzavo_brief",
     schema: briefSchema,
     maxOutputTokens: 600,
@@ -76,7 +77,8 @@ export const TASKS = {
   // Proposer des questions de quiz originales dans les cinq langues. Aucune entrée libre :
   // seulement un thème, un nombre et une difficulté. Le résultat part en relecture humaine.
   "content.questions": {
-    tier: "complex",
+    // Rédaction en cinq langues, faits exacts : modèle moyen, puis complexe si refusé.
+    needs: { minClass: "balanced", maxClass: "complex" },
     schemaName: "kzavo_questions",
     schema: questionsSchema,
     maxOutputTokens: 3500,

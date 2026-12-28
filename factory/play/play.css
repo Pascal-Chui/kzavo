@@ -127,3 +127,4 @@
 .kz-pawn[data-owner="1"] { background: #d6453c; }
 .kz-pawn[data-owner="2"] { background: #2e7bd6; }
 .kz-pawn[data-owner="3"] { background: #2e9e6b; }
+.kz-account { display: grid; gap: 8px; justify-items: start; margin-top: 14px; }

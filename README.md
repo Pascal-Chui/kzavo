@@ -32,7 +32,8 @@ Pas de compte serveur, matchmaking, génération IA, scores en ligne ou moteur i
 Le dossier [factory/](factory/) contient le moteur de jeux, la bibliothèque de briques réutilisables et la fabrique : voir [factory/README.md](factory/README.md).
 
 - **Atelier** (`factory/studio/`, lien depuis la section Créer) : décrire un jeu en français, anglais, espagnol, portugais ou italien ; la fabrique reconnaît les règles, assemble des briques testées, vérifie le jeu en simulant des parties et le rend jouable. Gratuit, dans le navigateur.
-- **IA hybride** (`factory/ai/`) : algorithmes (minimax, Monte-Carlo, arbres de décision) d'abord, modèles locaux (Ollama, Transformers.js) ensuite, OpenAI seulement sur autorisation, derrière un serveur et sous plafond. Le site ne reçoit jamais de clé.
+- **IA hybride** (`factory/ai/`) : algorithmes (minimax, Monte-Carlo, arbres de décision) d'abord, modèles locaux (Ollama, Transformers.js) ensuite, OpenAI seulement sur autorisation, derrière un serveur et sous plafond, avec un orchestrateur qui choisit le modèle le moins cher adapté à chaque tâche. Le site ne reçoit jamais de clé.
+- **Comptes** : connexion Google (Supabase Auth) pour garder ses points et ses jeux créés ; inactive tant que [config.js](config.js) est vide — voir [factory/docs/14-comptes.md](factory/docs/14-comptes.md).
 - **Production** : passerelle Supabase Edge Function préparée dans [supabase/](supabase/), **non déployée et désactivée par défaut** — guide dans [factory/docs/12-deploiement.md](factory/docs/12-deploiement.md).
 
 En local : `cd factory && npm test && npm run dev` (Node 20+, aucune dépendance). Les secrets vont dans `.env.local` (ignoré par Git), à partir de [.env.example](.env.example).

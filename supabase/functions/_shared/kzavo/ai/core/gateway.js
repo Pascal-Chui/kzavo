@@ -12,7 +12,6 @@ import { AIError } from "./errors.js";
 import { validate } from "../../schema/validate.js";
 import { sanitizeText, detectInjection } from "./guard.js";
 import { safeLog } from "./redact.js";
-import { costOf, estimateTokens } from "./budget.js";
 
 const requestSchema = {
   type: "object",
@@ -26,11 +25,11 @@ const fail = (error) => {
   return { status: e.status, body: { ok: false, error: e.toJSON() } };
 };
 
-// deps : { enabled, user: { id, allowed, logId? } | null, client, quota?, logger?, pricing? }
+// deps : { enabled, user: { id, allowed, logId? } | null, client, quota?, logger? }
 // user.logId : pseudonyme écrit dans les journaux à la place de l'identifiant réel.
 // quota (production) : { reserve({ user, task, estimatedCostUsd }) → { ok, reason, requestId },
 //                        commit({ requestId, costUsd, inputTokens, outputTokens, status }) }
-export async function handleAIRequest(body, { enabled, user, client, quota = null, logger = null, pricing } = {}) {
+export async function handleAIRequest(body, { enabled, user, client, quota = null, logger = null } = {}) {
   const started = Date.now();
   let task = null, reservation = null;
   try {
@@ -49,14 +48,14 @@ export async function handleAIRequest(body, { enabled, user, client, quota = nul
     }
     const { system, user: prompt } = task.prompt(input);
     if (quota) {
-      const model = client.models[task.tier] ?? client.models.default;
-      const estimatedCostUsd = costOf(model, { inputTokens: estimateTokens(system + prompt + JSON.stringify(task.schema)), outputTokens: task.maxOutputTokens }, pricing);
+      // Pire cas : tous les modèles que l'orchestrateur pourrait essayer pour cette tâche.
+      const estimatedCostUsd = await client.estimateCost({ needs: task.needs, system, user: prompt, schema: task.schema, maxOutputTokens: task.maxOutputTokens });
       reservation = await quota.reserve({ user: user.id, task: body.task, estimatedCostUsd });
       if (!reservation?.ok) throw new AIError(reservation?.reason === "disabled" ? "disabled" : reservation?.reason === "budget" ? "budget_exceeded" : "rate_limited");
     }
     const result = await client.generate({
       task: body.task,
-      tier: task.tier,
+      needs: task.needs,
       system,
       user: prompt,
       schema: task.schema,

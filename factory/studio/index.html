@@ -4,9 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10121b">
-<!-- Passerelle IA distante (Supabase Edge Function). Vide = analyse locale seulement.
-     En développement, le serveur local (npm run dev) sert /api/ai et l'atelier le détecte. -->
-<meta name="kzavo-ai-gateway" content="">
 <title>KZAVO</title>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../styles.css?v=i18n1">
@@ -71,6 +68,7 @@
     <button type="button" class="button dark" id="apply" data-i18n="studio.apply"></button>
     <button type="button" class="button dark" id="save" data-i18n="studio.save"></button>
     <button type="button" class="button dark" id="export" data-i18n="studio.export"></button>
+    <button type="button" class="button dark" id="save-account" data-i18n="studio.saveAccount" hidden></button>
    </div>
    <p id="save-note" class="kz-note" role="status" hidden></p>
   </section>
@@ -88,11 +86,21 @@
  <section class="kz-block st-saved">
   <h2 data-i18n="studio.saved"></h2>
   <ul id="saved" class="st-list"></ul>
+  <div id="account-box" hidden>
+   <h3 data-i18n="studio.accountGames"></h3>
+   <ul id="account-saved" class="st-list"></ul>
+  </div>
+  <div id="account-signin-box" hidden>
+   <p class="kz-note" data-i18n="studio.signInToSave"></p>
+   <button type="button" class="button dark" id="account-signin"><span data-i18n="auth.google"></span></button>
+  </div>
   <label class="button dark st-import"><span data-i18n="studio.import"></span><input type="file" id="import" accept="application/json,.json" class="sr-only"></label>
   <p id="import-error" class="kz-error" role="alert" hidden></p>
   <p class="kz-note" data-i18n="studio.privacy"></p>
  </section>
 </main>
-<script type="module" src="./studio.js?v=1"></script>
+<script src="../../config.js?v=1"></script>
+<script src="../../auth.js?v=1"></script>
+<script type="module" src="./studio.js?v=2"></script>
 </body>
 </html>
