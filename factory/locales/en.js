@@ -10,7 +10,6 @@ export default {
     "theme.cinema": "Film and TV",
     "theme.party": "Festivals and traditions",
     "theme.emotions": "Feelings and actions",
-    "theme.expressions": "Sayings",
     "theme.clothes": "Clothes",
     "error.series.paused": "The game is paused: resume first.",
     "action.pause": "Pause",
