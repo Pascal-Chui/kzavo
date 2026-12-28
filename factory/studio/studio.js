@@ -30,7 +30,7 @@ const label = (item) => {
   const p = Object.fromEntries(Object.entries(item.params ?? {}).map(([k, v]) => {
     const key = `decision.value.${k}.${v}`;
     if (k === "game") return [k, tr.game(v).name]; // gabarit : nom du jeu dans la langue choisie
-    return [k, tr.has(key) || base.locales.fr.strings[key] ? tr.t(key) : typeof v === "number" ? tr.number(v) : v];
+    return [k, tr.has(key) || base.locales.fr.strings[key] ? tr.t(key) : typeof v === "number" && k !== "count" ? tr.number(v) : v]; // count : nombre brut, pour le pluriel
   }));
   return tr.t(item.key, p);
 };

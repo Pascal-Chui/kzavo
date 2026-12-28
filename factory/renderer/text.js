@@ -38,7 +38,7 @@ export function trackLines(data, view, tr) {
   return lines;
 }
 export function inventoryLine(data, view, tr) {
-  const entries = Object.entries(data.bags).map(([p, bag]) => (typeof bag === "number" ? tr.t("inventory.hidden", { player: nameOf(view, p, tr), count: tr.number(bag) }) : data.items.map((item) => tr.t("inventory.entry", { player: nameOf(view, p, tr), count: tr.number(bag[item]), item: tr.t(`item.${item}`) })).join(" ")));
+  const entries = Object.entries(data.bags).map(([p, bag]) => (typeof bag === "number" ? tr.t("inventory.hidden", { player: nameOf(view, p, tr), count: bag }) : data.items.map((item) => tr.t("inventory.entry", { player: nameOf(view, p, tr), count: tr.number(bag[item]), item: tr.t(`item.${item}`) })).join(" ")));
   return tr.t("inventory.line", { entries: entries.join(" · ") });
 }
 export const suitText = (tr, suit) => `${SUIT_SYMBOLS[suit]} ${tr.t(`suit.${suit}`)}`;
@@ -82,7 +82,7 @@ const renderers = {
     for (const [p, hand] of Object.entries(data.hands)) {
       const cards = Array.isArray(hand)
         ? hand.map((c) => cardLabel(c, tr)).join(" ") || tr.t("cards.handEmpty")
-        : tr.t(hand === 1 ? "cards.count.one" : "cards.count.many", { count: tr.number(hand) });
+        : tr.t("cards.count", { count: hand });
       lines.push(tr.t("cards.hand", { player: nameOf(view, p, tr), cards }));
     }
     return lines.join("\n");

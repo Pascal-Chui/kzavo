@@ -59,7 +59,7 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
           if (options.length > 1) return el("span", { className: "kz-row" }, options.map((a) => button(describeAction(game, a, tr), a, { className: "kz-card" })));
           return button(cardLabel(card, tr), options[0], { className: `kz-card suit-${card.suit ?? ""}` });
         })),
-        el("p", { className: "kz-note", textContent: Object.entries(data.hands).filter(([p]) => p !== viewer).map(([p, n]) => tr.t("cards.hand", { player: name(p), cards: tr.t(n === 1 ? "cards.count.one" : "cards.count.many", { count: tr.number(n) }) })).join(" · ") }),
+        el("p", { className: "kz-note", textContent: Object.entries(data.hands).filter(([p]) => p !== viewer).map(([p, n]) => tr.t("cards.hand", { player: name(p), cards: tr.t("cards.count", { count: n }) })).join(" · ") }),
       ));
     } else if (type === "dice") {
       nodes.push(el("section", { className: "kz-block" }, el("p", { className: "kz-big", textContent: tr.t("dice.values", { values: data.values.join(" ") || tr.t("dice.none") }) })));
@@ -200,7 +200,7 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
         const row = Math.floor(i / data.cols), col = i % data.cols;
         const action = find((a) => (a.type === `${id}.reveal` || a.type === `${id}.flag`) && a.payload.row === row && a.payload.col === col);
         const label = c.open ? (c.count ? String(c.count) : "") : c.mine ? "✹" : c.flag ? "⚑" : "";
-        const spoken = c.open ? tr.t("mines.count", { count: tr.number(c.count) }) : c.mine ? tr.t("mines.mine") : c.flag ? tr.t("mines.flag") : tr.t("mines.hidden");
+        const spoken = c.open ? tr.t("mines.count", { count: c.count }) : c.mine ? tr.t("mines.mine") : c.flag ? tr.t("mines.flag") : tr.t("mines.hidden");
         grid.append(button(label, action, { className: `kz-cell mine-cell${c.open ? " open" : ""}${c.mine ? " mine" : ""}${c.boom ? " boom" : ""}${c.flag ? " flag" : ""}`, dataset: c.open ? { n: String(c.count) } : {}, ariaLabel: `${tr.t("ui.cell", { row: row + 1, col: col + 1 })} : ${spoken}` }));
       });
       nodes.push(el("section", { className: "kz-block" },
