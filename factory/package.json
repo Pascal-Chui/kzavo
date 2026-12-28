@@ -4,11 +4,14 @@
   "private": true,
   "description": "Moteur générique et fabrique de jeux de KZAVO (sans dépendance).",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "test": "node --test \"tests/*.test.js\"",
     "docs": "node scripts/build-docs.mjs",
     "measure": "node scripts/measure.mjs",
-    "play": "node scripts/play.mjs"
+    "play": "node scripts/play.mjs",
+    "site": "node scripts/build-site.mjs"
   }
 }

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10121b">
+<title>KZAVO</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css?v=i18n1">
+<link rel="stylesheet" href="./play.css?v=1">
+</head>
+<body class="kz-play">
+<!-- Aucun texte d'interface ici : les éléments data-i18n sont remplis depuis factory/locales. -->
+<header class="topbar">
+ <div class="header-inner kz-head">
+  <a class="brand" id="home-link" href="../../" data-i18n-aria-label="play.home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span aria-hidden="true">KZ<span class="brand-accent">A</span>VO<span class="brand-dot">.</span></span></a>
+  <a class="kz-back" id="back-link" href="../../#jeux"><span aria-hidden="true">←</span> <span data-i18n="play.back"></span></a>
+  <label class="kz-lang"><span class="sr-only" data-i18n="ui.language"></span><select id="lang"></select></label>
+ </div>
+</header>
+<main id="main" class="kz-main">
+ <h1 id="game-title"></h1>
+ <p id="game-desc" class="kz-desc"></p>
+ <p id="load-error" class="kz-error" role="alert" hidden></p>
+ <details id="settings" class="kz-settings" hidden>
+  <summary data-i18n="play.settings"></summary>
+  <div class="kz-fields">
+   <label><span data-i18n="ui.mode"></span><select id="mode"><option value="ai" data-i18n="ui.modeAi"></option><option value="local" data-i18n="ui.modeLocal"></option></select></label>
+   <label><span data-i18n="ui.players"></span><select id="players"></select></label>
+   <label id="difficulty-field"><span data-i18n="ui.difficulty"></span><select id="difficulty"></select></label>
+  </div>
+ </details>
+ <div id="game-area" hidden>
+  <p id="status" class="kz-status" role="status" aria-live="polite"></p>
+  <p id="error" class="kz-error" role="alert" hidden></p>
+  <div id="board" class="kz-board"></div>
+  <button type="button" class="button primary kz-new" id="start" data-i18n="ui.newGame"></button>
+ </div>
+</main>
+<script type="module" src="./play.js?v=1"></script>
+</body>
+</html>

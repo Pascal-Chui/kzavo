@@ -1,0 +1,48 @@
+/* Page de jeu : reprend styles.css du site (couleurs, en-tête, boutons) et n'ajoute
+   que la mise en page du plateau. Sobre, sans animation. */
+.kz-head { justify-content: space-between; }
+.kz-back { margin-right: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 12px; border-radius: 11px; color: #dedde2; font-size: 14px; font-weight: 680; }
+.kz-lang select { min-height: 40px; padding: 6px 10px; background: #20222b; color: #f6f5f7; border: 1px solid #42444f; border-radius: 9px; font-size: 14px; font-weight: 700; }
+.kz-main { max-width: 760px; }
+.kz-main h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.05; font-weight: 950; letter-spacing: -.05em; margin: 8px 0 8px; }
+.kz-desc { color: var(--muted); line-height: 1.5; margin: 0 0 16px; }
+.kz-settings { background: #fff; border: 1px solid var(--line); border-radius: 15px; padding: 12px 16px; margin-bottom: 16px; }
+.kz-settings summary { cursor: pointer; font-weight: 760; min-height: 32px; display: flex; align-items: center; }
+.kz-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 10px; }
+.kz-fields label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.kz-fields select { min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+.kz-status { font-size: 18px; font-weight: 800; margin: 0 0 12px; }
+.kz-status.ended { color: var(--red); }
+.kz-error { color: var(--red); font-weight: 700; margin: 0 0 12px; }
+.kz-board { display: grid; gap: 12px; }
+.kz-block { background: #fff; border: 1px solid var(--line); border-radius: 15px; padding: 14px; box-shadow: var(--shadow); }
+.kz-block p { margin: 0 0 10px; line-height: 1.45; }
+.kz-block p:last-child { margin-bottom: 0; }
+.kz-line, .kz-note { margin: 0; color: var(--muted); font-weight: 600; }
+.kz-big { font-size: 22px; font-weight: 800; }
+.kz-row, .kz-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.kz-board button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font-weight: 700; }
+.kz-board button:disabled { opacity: 1; color: var(--muted); }
+.kz-board button:not(:disabled) { border-color: #1b1d26; }
+.kz-actions button:not(:disabled), .kz-choices button:not(:disabled) { background: #1b1d26; color: #fff; }
+.kz-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+.kz-question { font-weight: 760; }
+/* Plateaux : jamais plus large que l'écran, cases carrées. */
+.kz-grid { display: grid; gap: 4px; width: 100%; max-width: min(100%, calc(var(--cols) * 64px)); margin: 0 auto; }
+.kz-grid .kz-cell { aspect-ratio: 1; min-height: 0; min-width: 0; padding: 0; border-radius: 8px; font-size: clamp(12px, 4.5vw, 26px); font-weight: 900; line-height: 1; }
+.kz-grid .kz-cell.mark[data-owner="0"] { color: var(--red); }
+.kz-grid .kz-cell.mark[data-owner="1"] { color: #a86a00; }
+.kz-grid .kz-cell.hidden { background: repeating-linear-gradient(45deg, #1b1d26 0 6px, #2b2e3a 6px 12px); border-color: #1b1d26; }
+.kz-grid .kz-cell.card { background: #fff8e8; }
+.kz-card { min-width: 52px; font-size: 18px; }
+.kz-card.suit-H, .kz-card.suit-D { color: var(--red); }
+.kz-handoff { display: grid; gap: 12px; justify-items: start; }
+.kz-new { margin-top: 16px; }
+@media (max-width: 720px) {
+  .kz-back { padding: 8px 6px; font-size: 13px; }
+  .kz-grid { gap: 3px; }
+  .kz-grid .kz-cell { border-radius: 6px; }
+}
+@media (max-width: 480px) {
+  .kz-head .brand > span:last-child { display: none; }
+}
