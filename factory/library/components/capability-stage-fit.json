@@ -1,0 +1,51 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.stage-fit",
+  "type": "@stage-fit",
+  "kind": "capability",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.stage-fit",
+  "docs": "docs/18-ecran-et-mot-de-passe.md",
+  "source": "ui/fit.js",
+  "features": [
+    "realtime"
+  ],
+  "inputs": {
+    "events": [],
+    "modules": []
+  },
+  "outputs": {
+    "actions": [],
+    "events": [],
+    "api": [
+      "fitBoard",
+      "shrinkWidths",
+      "stageHeight",
+      "viewportHeight",
+      "watchResize"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  },
+  "dependencies": [],
+  "tests": [
+    "tests/library.test.js",
+    "tests/ecran.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser"
+    ]
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-28"
+}

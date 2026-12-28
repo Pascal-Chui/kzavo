@@ -7,9 +7,9 @@
 import { el } from "./dom.js";
 import { SYMBOL_ART, DIR_ARROWS } from "./symbols.js";
 import {
-  playerName, cardText, cardSpoken, shapeText, shapeArt, symbolName, padName, teamName,
+  playerName, cardText, cardSpoken, shapeText, shapeArt, symbolName, padName,
   reflexLine, reflexResult, snakeLine, sequenceLine, sequenceLast, warLine, warLast, slapLast, slapChallenge,
-  totemLast, spotLast, seriesHeader, seriesResult,
+  totemLast, spotLast, seriesHeader, seriesResult, seriesRanking,
 } from "./realtime-text.js";
 import { fold } from "../rules/typing.js";
 
@@ -22,15 +22,15 @@ const memo = (key, init) => {
 // Décomptes affichés : un seul minuteur met à jour tous les éléments [data-until] (heure de
 // la partie, en ms), sans redessiner le plateau (la saisie et le focus restent en place).
 let ticking = false;
-function countdown(until, tr, { className = "kz-countdown" } = {}) {
-  const node = el("span", { className, dataset: { until: String(until) }, textContent: tr.number(Math.max(0, Math.ceil((until - Date.now()) / 1000))) });
+function countdown(until, tr, { className = "kz-countdown", low = 5 } = {}) {
+  const node = el("span", { className, dataset: { until: String(until), low: String(low) }, textContent: tr.number(Math.max(0, Math.ceil((until - Date.now()) / 1000))) });
   if (!ticking && typeof setInterval === "function" && typeof document !== "undefined" && document.querySelectorAll) {
     ticking = true;
     setInterval(() => {
       for (const n of document.querySelectorAll("[data-until]")) {
         const left = Math.max(0, Math.ceil((Number(n.dataset.until) - Date.now()) / 1000));
         if (n.textContent !== String(left)) n.textContent = String(left);
-        n.classList.toggle("low", left <= 5);
+        n.classList.toggle("low", left <= Number(n.dataset.low || 5));
       }
     }, 200);
   }
@@ -237,32 +237,65 @@ export function renderRealtime(type, id, data, h) {
 
   if (type === "rule.word-series") {
     const scores = view.modules.score?.data.scores ?? {};
-    const board = line(view.players.map((p) => tr.t("series.score", { team: teamName(data.colors[p.id], tr), count: scores[p.id] ?? 0 })).join(" · "), "kz-note");
+    const team = (id) => playerName(view, id, tr);
+    const ranking = seriesRanking(view, scores);
+    const board = line(view.players.map((p) => tr.t("series.score", { team: team(p.id), count: scores[p.id] ?? 0 })).join(" · "), ["kz-note", "kz-slide-scores"].join(" "));
+    const keys = (key) => line(tr.t(key), "kz-slide-keys");
+    const pauseAction = of(legal, "pause") ?? of(legal, "resume");
+    const rankList = () => el("ol", { className: "kz-slide-ranking" }, ranking.map((r) => el("li", { className: r.rank === 1 ? "first" : "" }, tr.t("series.rank", { rank: tr.number(r.rank), team: team(r.id), count: r.score }))));
     if (data.phase === "ready") {
-      return [el("section", { className: "kz-block kz-slide ready" },
-        el("h2", { textContent: tr.t("series.areYouReady") }),
-        el("p", { className: `kz-slide-team ${data.color}`, textContent: tr.t("series.turnOf", { team: teamName(data.color, tr) }) }),
-        el("p", { textContent: tr.t("series.number", { series: tr.number(data.series), total: tr.number(data.totalSeries) }) }),
-        line(tr.t("series.rules"), "kz-note"),
-        button(tr.t("series.start"), of(legal, "start"), { className: "button dark kz-big" }), board)];
+      const giver = data.giver.name || tr.t("series.defaultPlayer", { mark: data.giver.mark });
+      return [el("section", { className: `kz-block kz-slide ready ${data.color}` },
+        el("p", { className: "kz-slide-head", textContent: tr.t("series.number", { series: tr.number(data.series), total: tr.number(data.totalSeries) }) }),
+        el("h2", { className: `kz-slide-team ${data.color}`, textContent: tr.t("series.teamReady", { team: team(data.team) }) }),
+        el("p", { className: "kz-slide-giver", textContent: tr.t("series.giver", { player: giver }) }),
+        line(tr.t("series.rules"), ["kz-note", "kz-slide-rules"].join(" ")),
+        button(tr.t("series.start"), of(legal, "start"), { className: "button dark kz-big kz-go" }),
+        keys("series.keysReady"), board)];
+    }
+    if (data.phase === "word" && data.paused) {
+      return [el("section", { className: `kz-block kz-slide word paused ${data.color}` },
+        el("p", { className: "kz-slide-head", textContent: `${team(data.team)} · ${tr.t("series.number", { series: tr.number(data.series), total: tr.number(data.totalSeries) })}` }),
+        el("h2", { className: "kz-slide-word", textContent: tr.t("series.paused") }),
+        el("p", { className: "kz-slide-clock" }, el("span", { className: "kz-countdown big", textContent: tr.number(Math.ceil((data.left ?? 0) / 1000)) })),
+        line(tr.t("series.pausedNote"), "kz-note"),
+        el("div", { className: "kz-row kz-slide-actions" },
+          button(tr.t("series.resume"), pauseAction?.type.endsWith(".resume") ? pauseAction : null, { className: "button kz-big ok kz-resume" })),
+        keys("series.keysPaused"))];
     }
     if (data.phase === "word") {
       return [el("section", { className: `kz-block kz-slide word ${data.color}` },
-        el("p", { className: "kz-slide-head", textContent: seriesHeader(data, tr) }),
+        el("p", { className: "kz-slide-head", textContent: seriesHeader(data, tr, view) }),
         el("p", { className: "kz-slide-word", lang: tr.lang, textContent: data.word.word }),
-        el("p", { className: "kz-slide-clock" }, countdown(data.deadline, tr, { className: "kz-countdown big" })),
+        el("p", { className: "kz-slide-clock" }, countdown(data.deadline, tr, { className: "kz-countdown big", low: 10 })),
         el("div", { className: "kz-row kz-slide-actions" },
-          button(tr.t("series.found"), of(legal, "found"), { className: "button kz-big ok" }),
-          button(tr.t("series.pass"), of(legal, "pass"), { className: "button kz-big" })))];
+          button(tr.t("series.pass"), of(legal, "pass"), { className: "button kz-big kz-pass" }),
+          button(tr.t("series.pause"), pauseAction?.type.endsWith(".pause") ? pauseAction : null, { className: "button kz-big kz-pause" }),
+          button(tr.t("series.found"), of(legal, "found"), { className: "button kz-big ok kz-found" })),
+        keys("series.keysWord"))];
     }
     if (data.phase === "end") {
       return [el("section", { className: "kz-block kz-slide end" },
         el("h2", { textContent: tr.t("series.end") }),
+        el("p", { className: `kz-slide-team ${data.color}`, textContent: team(data.team) }),
         el("ul", { className: "kz-slide-summary" }, data.summary.map((w) => el("li", { className: w.result, textContent: seriesResult(w, tr) }))),
-        board,
-        button(tr.t("series.next"), of(legal, "next"), { className: "button kz-big next" }))];
+        el("p", { className: "kz-slide-gained", textContent: tr.t("series.gained", { count: data.gained }) }),
+        button(tr.t("series.continue"), of(legal, "next"), { className: "button kz-big next" }),
+        keys("series.keysNext"))];
     }
-    return [el("section", { className: "kz-block kz-slide end" }, el("h2", { textContent: tr.t("series.over") }), board)];
+    if (data.phase === "scores") {
+      return [el("section", { className: "kz-block kz-slide scores" },
+        el("h2", { textContent: tr.t("series.scores", { series: tr.number(data.round) }) }),
+        rankList(),
+        el("p", { className: "kz-slide-next", textContent: tr.t("series.nextUp", { team: team(data.nextTeam) }) }),
+        button(tr.t("series.continue"), of(legal, "next"), { className: "button kz-big next" }),
+        keys("series.keysNext"))];
+    }
+    const top = ranking.filter((r) => r.rank === 1);
+    return [el("section", { className: "kz-block kz-slide final" },
+      el("h2", { textContent: tr.t("series.final") }),
+      el("p", { className: "kz-slide-winner", textContent: top.length > 1 ? tr.t("series.tie") : tr.t("series.winner", { team: team(top[0].id) }) }),
+      rankList())];
   }
   return undefined;
 }

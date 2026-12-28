@@ -3,7 +3,7 @@
   "id": "kzavo.timer",
   "type": "timer",
   "kind": "component",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "stable",
   "summary": "lib.timer",
   "docs": "docs/05-format-configuration.md",
@@ -13,7 +13,8 @@
   ],
   "inputs": {
     "events": [
-      "clock"
+      "clock",
+      "pause.end"
     ],
     "modules": []
   },

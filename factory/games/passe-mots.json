@@ -1,7 +1,7 @@
 {
   "format": "kzavo-game/1",
   "id": "passe-mots",
-  "version": 1,
+  "version": 2,
   "category": [
     "groupe",
     "mots"
@@ -23,6 +23,10 @@
       "type": "score"
     },
     {
+      "id": "pause",
+      "type": "pause"
+    },
+    {
       "id": "victory",
       "type": "victory",
       "options": {
@@ -41,13 +45,14 @@
       "type": "rule.word-series",
       "options": {
         "bank": "$content:passe-mots-{lang}",
-        "seconds": 90,
-        "series": 2
+        "seconds": 50,
+        "series": 5
       },
       "settings": [
-        "themes",
+        "roster",
         "seconds",
-        "series"
+        "series",
+        "themes"
       ]
     }
   ],
@@ -62,15 +67,29 @@
                 "easy",
                 "easy",
                 "easy",
-                "medium",
+                "easy",
                 "medium"
-              ],
-              "seconds": 120
+              ]
             }
           }
         }
       },
       "normal": {},
+      "moyen": {
+        "rules": {
+          "series": {
+            "options": {
+              "mix": [
+                "easy",
+                "medium",
+                "medium",
+                "medium",
+                "hard"
+              ]
+            }
+          }
+        }
+      },
       "difficile": {
         "rules": {
           "series": {
@@ -81,8 +100,23 @@
                 "hard",
                 "hard",
                 "hard"
+              ]
+            }
+          }
+        }
+      },
+      "expert": {
+        "rules": {
+          "series": {
+            "options": {
+              "mix": [
+                "medium",
+                "hard",
+                "hard",
+                "hard",
+                "hard"
               ],
-              "seconds": 60
+              "rare": true
             }
           }
         }
