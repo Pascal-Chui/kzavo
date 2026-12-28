@@ -1,6 +1,6 @@
 const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict"),path=require("node:path");
 const source=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8").split('document.addEventListener("click"')[0];
-const storage=new Map(),context=vm.createContext({localStorage:{getItem:key=>storage.get(key)||null,setItem:(key,value)=>storage.set(key,value)}});
+const storage=new Map(),session=new Map(),context=vm.createContext({localStorage:{getItem:key=>storage.get(key)||null,setItem:(key,value)=>storage.set(key,value)},sessionStorage:{getItem:key=>session.get(key)??null,setItem:(key,value)=>session.set(key,value),removeItem:key=>session.delete(key)},location:{hash:"#jeux?cat=mots"},window:{scrollY:1800}});
 for(const locale of ["fr","en","es","pt","it"])vm.runInContext(fs.readFileSync(path.join(__dirname,"..","locales",locale+".js"),"utf8"),context);
 vm.runInContext(fs.readFileSync(path.join(__dirname,"..","i18n.js"),"utf8"),context);
 vm.runInContext(source,context);
@@ -28,6 +28,12 @@ assert.equal(filter({sort:"duration"})[0],"enigmes");
 assert.equal(exec('normal(" ÉCHÉANÇES ")'),"echeances");
 equal(exec('writeLocal("test",["a","b"]);readLocal("test",[])'),["a","b"]);
 equal(exec('readLocal("unknown",["fallback"])'),["fallback"]);
+// Position de défilement : gardée en quittant la page, reprise une seule fois sur la même vue.
+exec('currentRoute="jeux";rememberPosition()');
+assert.equal(exec('takePosition("accueil")'),null);
+exec('rememberPosition()');
+equal(exec('(({hash,y})=>({hash,y}))(takePosition("jeux"))'),{hash:"#jeux?cat=mots",y:1800});
+assert.equal(exec('takePosition("jeux")'),null);
 assert.equal(exec("new Set(games.map(g=>g.id)).size"),12);
 assert.equal(exec("games.every(g=>g.categories.every(id=>categoryById(id)))"),true);
 assert.equal(exec("games.every(g=>g.min<=g.max&&g.time[0]<=g.time[1])"),true);
