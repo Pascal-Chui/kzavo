@@ -178,7 +178,7 @@ export default {
       colors: Object.fromEntries(ctx.players.map((p, i) => [p, SERIES_COLORS[i % SERIES_COLORS.length]])),
       series: Math.floor(s.played / ctx.players.length) + 1,
       totalSeries: o.series,
-      index: s.phase === "word" ? foundCount + 1 : foundCount,
+      index: foundCount,
       count: o.mix.length,
       word: current ? { word: current.word, level: current.level, theme: current.theme } : null,
       deadline: s.deadline,
