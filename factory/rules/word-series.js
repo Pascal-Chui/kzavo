@@ -178,7 +178,9 @@ export default {
       colors: Object.fromEntries(ctx.players.map((p, i) => [p, SERIES_COLORS[i % SERIES_COLORS.length]])),
       series: Math.floor(s.played / ctx.players.length) + 1,
       totalSeries: o.series,
-      index: foundCount,
+      // Numéro du mot affiché dans la série (0 = premier) : un mot passé qui revient garde
+      // son numéro (« Mot 2/5 »), au lieu d'un compteur de mots trouvés.
+      index: current ? s.queue[0] : foundCount,
       count: o.mix.length,
       word: current ? { word: current.word, level: current.level, theme: current.theme } : null,
       deadline: s.deadline,
