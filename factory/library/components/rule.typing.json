@@ -1,0 +1,119 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.rule.typing",
+  "type": "rule.typing",
+  "kind": "rule",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.typing",
+  "docs": "docs/05-format-configuration.md",
+  "source": "rules/typing.js",
+  "features": [
+    "realtime",
+    "turns",
+    "score",
+    "words",
+    "difficulty"
+  ],
+  "inputs": {
+    "events": [
+      "clock",
+      "turn.start"
+    ],
+    "modules": []
+  },
+  "outputs": {
+    "actions": [
+      "go",
+      "skip",
+      "type"
+    ],
+    "events": [
+      "typing.word"
+    ],
+    "api": [
+      "finished"
+    ],
+    "policies": [
+      "ai.choose"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "bank": {
+        "type": [
+          "object",
+          "string"
+        ]
+      },
+      "minLen": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 30
+      },
+      "maxLen": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 30
+      },
+      "ms": {
+        "type": "number",
+        "minimum": 5000,
+        "maximum": 600000
+      },
+      "rounds": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10
+      },
+      "score": {
+        "type": "string"
+      },
+      "realtime": {
+        "type": "string"
+      },
+      "turns": {
+        "type": "string"
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "type": "turns",
+      "range": "^1.0.0"
+    },
+    {
+      "type": "realtime",
+      "range": "^1.0.0"
+    },
+    {
+      "type": "score",
+      "range": "^1.0.0",
+      "optional": true
+    }
+  ],
+  "tests": [
+    "tests/library.test.js",
+    "tests/vague5.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ],
+    "players": {
+      "min": 1,
+      "max": 8
+    }
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-28"
+}

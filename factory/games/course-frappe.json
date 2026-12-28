@@ -1,0 +1,101 @@
+{
+  "format": "kzavo-game/1",
+  "id": "course-frappe",
+  "version": 1,
+  "category": [
+    "rapidite",
+    "mots"
+  ],
+  "players": {
+    "min": 1,
+    "max": 8
+  },
+  "modes": [
+    "solo",
+    "local"
+  ],
+  "components": [
+    {
+      "id": "turns",
+      "type": "turns"
+    },
+    {
+      "id": "realtime",
+      "type": "realtime",
+      "options": {
+        "tick": 100,
+        "reaction": [
+          500,
+          900
+        ],
+        "miss": 0
+      }
+    },
+    {
+      "id": "score",
+      "type": "score"
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "typing"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "typing",
+      "type": "rule.typing",
+      "options": {
+        "bank": "$content:words-{lang}",
+        "ms": 30000
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "rule",
+    "cpm": 170,
+    "accuracy": 0.9
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "rules": {
+          "typing": {
+            "options": {
+              "maxLen": 6,
+              "ms": 40000
+            }
+          }
+        },
+        "ai": {
+          "cpm": 110,
+          "accuracy": 0.8
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "rules": {
+          "typing": {
+            "options": {
+              "minLen": 6,
+              "maxLen": 14,
+              "ms": 30000
+            }
+          }
+        },
+        "ai": {
+          "cpm": 260,
+          "accuracy": 0.95
+        }
+      }
+    }
+  }
+}

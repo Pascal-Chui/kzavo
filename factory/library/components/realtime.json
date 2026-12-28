@@ -1,0 +1,81 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.realtime",
+  "type": "realtime",
+  "kind": "component",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.realtime",
+  "docs": "docs/05-format-configuration.md",
+  "source": "components/realtime.js",
+  "features": [
+    "realtime",
+    "difficulty",
+    "players"
+  ],
+  "inputs": {
+    "events": [],
+    "modules": []
+  },
+  "outputs": {
+    "actions": [],
+    "events": [],
+    "api": [
+      "chance",
+      "delay",
+      "misses",
+      "ready",
+      "tick"
+    ],
+    "policies": []
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "tick": {
+        "type": "number",
+        "minimum": 16,
+        "maximum": 1000
+      },
+      "reaction": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 60000
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "miss": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    }
+  },
+  "dependencies": [],
+  "tests": [
+    "tests/library.test.js",
+    "tests/vague5.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ],
+    "players": {
+      "min": 1,
+      "max": 100
+    }
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-28"
+}

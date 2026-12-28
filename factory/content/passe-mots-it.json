@@ -1,0 +1,186 @@
+{
+ "themes": {
+  "home": {
+   "easy": [
+    "divano",
+    "forchetta",
+    "cuscino",
+    "frigorifero",
+    "lampada",
+    "finestra",
+    "vasca",
+    "letto"
+   ],
+   "medium": [
+    "tostapane",
+    "scala",
+    "tenda",
+    "aspirapolvere",
+    "moka",
+    "camino"
+   ],
+   "hard": [
+    "lavastoviglie",
+    "soffitta",
+    "interruttore",
+    "citofono"
+   ]
+  },
+  "food": {
+   "easy": [
+    "pizza",
+    "pasta",
+    "gelato",
+    "mela",
+    "pane",
+    "formaggio",
+    "biscotto",
+    "minestra"
+   ],
+   "medium": [
+    "lasagna",
+    "risotto",
+    "tiramisù",
+    "bruschetta",
+    "cannolo",
+    "polenta"
+   ],
+   "hard": [
+    "ossobuco",
+    "arancino",
+    "panettone",
+    "bagna cauda"
+   ]
+  },
+  "jobs": {
+   "easy": [
+    "maestro",
+    "medico",
+    "pompiere",
+    "postino",
+    "parrucchiere",
+    "pilota",
+    "cuoco",
+    "poliziotto"
+   ],
+   "medium": [
+    "veterinario",
+    "architetto",
+    "idraulico",
+    "giornalista",
+    "cameriere",
+    "gondoliere"
+   ],
+   "hard": [
+    "notaio",
+    "farmacista",
+    "bagnino",
+    "muratore"
+   ]
+  },
+  "animals": {
+   "easy": [
+    "cane",
+    "gatto",
+    "mucca",
+    "cavallo",
+    "anatra",
+    "coniglio",
+    "leone",
+    "scimmia"
+   ],
+   "medium": [
+    "riccio",
+    "gufo",
+    "polpo",
+    "pinguino",
+    "giraffa",
+    "pappagallo"
+   ],
+   "hard": [
+    "ornitorinco",
+    "camaleonte",
+    "bradipo",
+    "stambecco"
+   ]
+  },
+  "sport": {
+   "easy": [
+    "calcio",
+    "basket",
+    "tennis",
+    "nuoto",
+    "ciclismo",
+    "pallone",
+    "gol",
+    "corsa"
+   ],
+   "medium": [
+    "pallavolo",
+    "sci",
+    "portiere",
+    "maratona",
+    "arbitro",
+    "bocce"
+   ],
+   "hard": [
+    "fuorigioco",
+    "triathlon",
+    "giavellotto",
+    "scherma"
+   ]
+  },
+  "transport": {
+   "easy": [
+    "macchina",
+    "autobus",
+    "treno",
+    "aereo",
+    "barca",
+    "moto",
+    "taxi",
+    "bicicletta"
+   ],
+   "medium": [
+    "metropolitana",
+    "monopattino",
+    "elicottero",
+    "funivia",
+    "tram",
+    "camion"
+   ],
+   "hard": [
+    "aliscafo",
+    "funicolare",
+    "sottomarino",
+    "mongolfiera"
+   ]
+  },
+  "places": {
+   "easy": [
+    "spiaggia",
+    "scuola",
+    "ospedale",
+    "parco",
+    "zoo",
+    "biblioteca",
+    "mercato",
+    "montagna"
+   ],
+   "medium": [
+    "castello",
+    "faro",
+    "stadio",
+    "museo",
+    "aeroporto",
+    "piazza"
+   ],
+   "hard": [
+    "municipio",
+    "osservatorio",
+    "ambasciata",
+    "tabaccheria"
+   ]
+  }
+ }
+}

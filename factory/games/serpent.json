@@ -1,0 +1,96 @@
+{
+  "format": "kzavo-game/1",
+  "id": "serpent",
+  "version": 1,
+  "category": [
+    "rapidite"
+  ],
+  "players": {
+    "min": 1,
+    "max": 4
+  },
+  "modes": [
+    "solo",
+    "local"
+  ],
+  "components": [
+    {
+      "id": "realtime",
+      "type": "realtime",
+      "options": {
+        "tick": 40,
+        "reaction": [
+          0,
+          0
+        ],
+        "miss": 0
+      }
+    },
+    {
+      "id": "score",
+      "type": "score"
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "snake"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "snake",
+      "type": "rule.snake",
+      "options": {
+        "size": 15,
+        "speed": 210
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "rule",
+    "skill": 0.85
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "rules": {
+          "snake": {
+            "options": {
+              "walls": "wrap",
+              "speed": 260,
+              "minSpeed": 140,
+              "fruits": 2
+            }
+          }
+        },
+        "ai": {
+          "skill": 0.6
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "rules": {
+          "snake": {
+            "options": {
+              "speed": 160,
+              "minSpeed": 70,
+              "speedUp": 8,
+              "size": 17
+            }
+          }
+        },
+        "ai": {
+          "skill": 0.97
+        }
+      }
+    }
+  }
+}

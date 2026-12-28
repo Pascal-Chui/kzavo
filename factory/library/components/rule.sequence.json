@@ -1,0 +1,122 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.rule.sequence",
+  "type": "rule.sequence",
+  "kind": "rule",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.sequence",
+  "docs": "docs/05-format-configuration.md",
+  "source": "rules/sequence.js",
+  "features": [
+    "realtime",
+    "turns",
+    "score",
+    "generators",
+    "difficulty"
+  ],
+  "inputs": {
+    "events": [
+      "clock",
+      "turn.start"
+    ],
+    "modules": []
+  },
+  "outputs": {
+    "actions": [
+      "press"
+    ],
+    "events": [
+      "sequence.pressed"
+    ],
+    "api": [
+      "finished",
+      "outcome"
+    ],
+    "policies": [
+      "ai.choose"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "pads": {
+        "type": "integer",
+        "minimum": 3,
+        "maximum": 6
+      },
+      "start": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 20
+      },
+      "show": {
+        "type": "number",
+        "minimum": 100,
+        "maximum": 5000
+      },
+      "gap": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 5000
+      },
+      "lives": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10
+      },
+      "points": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000
+      },
+      "score": {
+        "type": "string"
+      },
+      "realtime": {
+        "type": "string"
+      },
+      "turns": {
+        "type": "string"
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "type": "turns",
+      "range": "^1.0.0"
+    },
+    {
+      "type": "realtime",
+      "range": "^1.0.0"
+    },
+    {
+      "type": "score",
+      "range": "^1.0.0",
+      "optional": true
+    }
+  ],
+  "tests": [
+    "tests/library.test.js",
+    "tests/vague5.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ],
+    "players": {
+      "min": 1,
+      "max": 4
+    }
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-28"
+}

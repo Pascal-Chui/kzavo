@@ -1,0 +1,186 @@
+{
+ "themes": {
+  "home": {
+   "easy": [
+    "sofá",
+    "garfo",
+    "travesseiro",
+    "geladeira",
+    "lâmpada",
+    "janela",
+    "cama",
+    "tapete"
+   ],
+   "medium": [
+    "torradeira",
+    "escada",
+    "cortina",
+    "aspirador",
+    "chuveiro",
+    "varanda"
+   ],
+   "hard": [
+    "lava-louças",
+    "sótão",
+    "interruptor",
+    "rede de dormir"
+   ]
+  },
+  "food": {
+   "easy": [
+    "pão de queijo",
+    "brigadeiro",
+    "feijão",
+    "banana",
+    "sorvete",
+    "pastel",
+    "arroz",
+    "bolo"
+   ],
+   "medium": [
+    "feijoada",
+    "coxinha",
+    "açaí",
+    "pastel de nata",
+    "farofa",
+    "bacalhau"
+   ],
+   "hard": [
+    "moqueca",
+    "acarajé",
+    "caldo verde",
+    "quindim"
+   ]
+  },
+  "jobs": {
+   "easy": [
+    "professor",
+    "médico",
+    "bombeiro",
+    "carteiro",
+    "cabeleireiro",
+    "piloto",
+    "cozinheiro",
+    "policial"
+   ],
+   "medium": [
+    "veterinário",
+    "arquiteto",
+    "encanador",
+    "jornalista",
+    "garçom",
+    "motorista"
+   ],
+   "hard": [
+    "tabelião",
+    "farmacêutico",
+    "salva-vidas",
+    "pedreiro"
+   ]
+  },
+  "animals": {
+   "easy": [
+    "cachorro",
+    "gato",
+    "vaca",
+    "cavalo",
+    "pato",
+    "coelho",
+    "leão",
+    "macaco"
+   ],
+   "medium": [
+    "ouriço",
+    "coruja",
+    "polvo",
+    "pinguim",
+    "girafa",
+    "papagaio"
+   ],
+   "hard": [
+    "ornitorrinco",
+    "camaleão",
+    "bicho-preguiça",
+    "tamanduá"
+   ]
+  },
+  "sport": {
+   "easy": [
+    "futebol",
+    "basquete",
+    "tênis",
+    "natação",
+    "vôlei",
+    "bola",
+    "gol",
+    "corrida"
+   ],
+   "medium": [
+    "capoeira",
+    "handebol",
+    "goleiro",
+    "maratona",
+    "árbitro",
+    "surfe"
+   ],
+   "hard": [
+    "impedimento",
+    "triatlo",
+    "futevôlei",
+    "dardo"
+   ]
+  },
+  "transport": {
+   "easy": [
+    "carro",
+    "ônibus",
+    "trem",
+    "avião",
+    "barco",
+    "moto",
+    "táxi",
+    "bicicleta"
+   ],
+   "medium": [
+    "metrô",
+    "patinete",
+    "helicóptero",
+    "bondinho",
+    "bonde",
+    "caminhão"
+   ],
+   "hard": [
+    "aerobarco",
+    "funicular",
+    "submarino",
+    "balão"
+   ]
+  },
+  "places": {
+   "easy": [
+    "praia",
+    "escola",
+    "hospital",
+    "parque",
+    "zoológico",
+    "biblioteca",
+    "feira",
+    "padaria"
+   ],
+   "medium": [
+    "castelo",
+    "farol",
+    "estádio",
+    "museu",
+    "aeroporto",
+    "favela"
+   ],
+   "hard": [
+    "prefeitura",
+    "observatório",
+    "embaixada",
+    "cartório"
+   ]
+  }
+ }
+}

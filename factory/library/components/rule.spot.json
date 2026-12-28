@@ -1,0 +1,111 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.rule.spot",
+  "type": "rule.spot",
+  "kind": "rule",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.spot",
+  "docs": "docs/05-format-configuration.md",
+  "source": "rules/spot.js",
+  "features": [
+    "realtime",
+    "simultaneous",
+    "score",
+    "generators",
+    "difficulty"
+  ],
+  "inputs": {
+    "events": [],
+    "modules": []
+  },
+  "outputs": {
+    "actions": [
+      "spot"
+    ],
+    "events": [
+      "spot.found",
+      "spot.missed"
+    ],
+    "api": [
+      "finished"
+    ],
+    "policies": [
+      "ai.choose"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "order": {
+        "enum": [
+          2,
+          3,
+          5,
+          7
+        ]
+      },
+      "cards": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 1,
+        "maximum": 57
+      },
+      "lockMs": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10000
+      },
+      "symbols": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 7,
+        "maxItems": 100
+      },
+      "score": {
+        "type": "string"
+      },
+      "realtime": {
+        "type": "string"
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "type": "realtime",
+      "range": "^1.0.0"
+    },
+    {
+      "type": "score",
+      "range": "^1.0.0",
+      "optional": true
+    }
+  ],
+  "tests": [
+    "tests/library.test.js",
+    "tests/vague5.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ],
+    "players": {
+      "min": 2,
+      "max": 8
+    }
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-28"
+}

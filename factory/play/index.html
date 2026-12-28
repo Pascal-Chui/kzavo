@@ -7,7 +7,7 @@
 <title>KZAVO</title>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../styles.css?v=i18n1">
-<link rel="stylesheet" href="./play.css?v=4">
+<link rel="stylesheet" href="./play.css?v=6">
 </head>
 <body class="kz-play">
 <!-- Aucun texte d'interface ici : les éléments data-i18n sont remplis depuis factory/locales. -->
@@ -30,10 +30,23 @@
    <label id="difficulty-field"><span data-i18n="ui.difficulty"></span><select id="difficulty"></select></label>
    <label id="theme-field" hidden><span data-i18n="play.theme"></span><select id="theme"></select></label>
    <label id="custom-field" class="kz-custom" hidden><span data-i18n="play.customWords"></span><textarea id="custom" rows="2" maxlength="2000" autocomplete="off"></textarea><small data-i18n="play.customHint"></small></label>
+   <div id="extra-settings" class="kz-extra" hidden></div>
   </div>
  </details>
+ <section id="room-entry" class="kz-room-entry" hidden>
+  <p class="kz-note" data-i18n="room.intro"></p>
+  <div class="kz-row">
+   <button type="button" class="button dark" id="room-create" data-i18n="room.create"></button>
+   <label class="kz-join"><span class="sr-only" data-i18n="room.codeLabel"></span><input id="room-code" maxlength="8" autocomplete="off" autocapitalize="characters" data-i18n-placeholder="room.codePlaceholder"></label>
+   <button type="button" class="button" id="room-join" data-i18n="room.join"></button>
+  </div>
+ </section>
+ <section id="room" class="kz-room" hidden></section>
  <div id="game-area" hidden>
-  <p id="status" class="kz-status" role="status" aria-live="polite"></p>
+  <div class="kz-statusbar">
+   <p id="status" class="kz-status" role="status" aria-live="polite"></p>
+   <button type="button" class="button kz-fullscreen" id="fullscreen" hidden><span data-i18n="play.fullscreen"></span></button>
+  </div>
   <p id="error" class="kz-error" role="alert" hidden></p>
   <div id="board" class="kz-board"></div>
   <button type="button" class="button primary kz-new" id="start" data-i18n="ui.newGame"></button>
@@ -45,6 +58,6 @@
 </main>
 <script src="../../config.js?v=1"></script>
 <script src="../../auth.js?v=1"></script>
-<script type="module" src="./play.js?v=3"></script>
+<script type="module" src="./play.js?v=5"></script>
 </body>
 </html>

@@ -1,0 +1,92 @@
+{
+  "format": "kzavo-game/1",
+  "id": "bataille-corse",
+  "version": 1,
+  "category": [
+    "cartes",
+    "rapidite"
+  ],
+  "players": {
+    "min": 2,
+    "max": 6
+  },
+  "modes": [
+    "solo",
+    "local"
+  ],
+  "components": [
+    {
+      "id": "realtime",
+      "type": "realtime",
+      "options": {
+        "tick": 50,
+        "reaction": [
+          500,
+          1000
+        ],
+        "miss": 0.2
+      }
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "slap"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "slap",
+      "type": "rule.slap",
+      "options": {}
+    }
+  ],
+  "ai": {
+    "strategy": "rule"
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "components": {
+          "realtime": {
+            "options": {
+              "reaction": [
+                800,
+                1500
+              ],
+              "miss": 0.35
+            }
+          }
+        },
+        "rules": {
+          "slap": {
+            "options": {
+              "sandwich": false
+            }
+          }
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "components": {
+          "realtime": {
+            "options": {
+              "reaction": [
+                300,
+                600
+              ],
+              "miss": 0.08
+            }
+          }
+        }
+      }
+    }
+  }
+}

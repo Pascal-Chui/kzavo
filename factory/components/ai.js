@@ -7,7 +7,8 @@
 // - minimax : recherche alpha-bêta à profondeur fixe (jeux à tour de rôle, information complète).
 // - skill   : greedy avec une probabilité `accuracy`, sinon random (quiz, jeux d'adresse).
 // - mcts    : Monte-Carlo (fins de partie simulées), pour les jeux de hasard.
-// - rule    : délègue à la règle du jeu (policy "ai.choose"), sinon greedy.
+// - rule    : délègue à la règle du jeu (policy "ai.choose"), sinon greedy ; la règle peut
+//             répondre false pour attendre (jeux en temps réel).
 import { legalActions, step, evaluate, askPolicy } from "../engine/engine.js";
 import { rngApi } from "../engine/rng.js";
 import { monteCarloChoose } from "../ai/engines/montecarlo.js";
@@ -25,6 +26,8 @@ export function chooseAction(game, player, settings = {}) {
     // La règle reçoit les réglages du jeu et un hasard local : elle ne doit jamais tirer
     // dans le générateur de la partie (l'état ne bouge pas pendant la réflexion de l'IA).
     const chosen = askPolicy(def, game.state, "ai.choose", player, actions, { ...game.def.ai, ...settings, random });
+    // `false` : la règle demande d’attendre (IA d’un jeu en temps réel qui n’a pas encore réagi).
+    if (chosen === false) return null;
     if (chosen) return chosen;
   }
   if (strategy === "random" || actions.length === 1) return random.pick(actions);

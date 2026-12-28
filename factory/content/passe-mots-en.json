@@ -1,0 +1,186 @@
+{
+ "themes": {
+  "home": {
+   "easy": [
+    "sofa",
+    "fork",
+    "pillow",
+    "fridge",
+    "lamp",
+    "window",
+    "bathtub",
+    "doorbell"
+   ],
+   "medium": [
+    "toaster",
+    "staircase",
+    "curtain",
+    "vacuum",
+    "kettle",
+    "fireplace"
+   ],
+   "hard": [
+    "dishwasher",
+    "attic",
+    "thermostat",
+    "chimney sweep"
+   ]
+  },
+  "food": {
+   "easy": [
+    "pizza",
+    "burger",
+    "pancake",
+    "apple",
+    "cookie",
+    "sandwich",
+    "popcorn",
+    "cereal"
+   ],
+   "medium": [
+    "fish and chips",
+    "pie",
+    "bagel",
+    "marshmallow",
+    "peanut butter",
+    "scone"
+   ],
+   "hard": [
+    "shepherd's pie",
+    "haggis",
+    "crumpet",
+    "gravy"
+   ]
+  },
+  "jobs": {
+   "easy": [
+    "teacher",
+    "doctor",
+    "firefighter",
+    "farmer",
+    "pilot",
+    "chef",
+    "nurse",
+    "police officer"
+   ],
+   "medium": [
+    "plumber",
+    "lawyer",
+    "astronaut",
+    "mechanic",
+    "librarian",
+    "dentist"
+   ],
+   "hard": [
+    "accountant",
+    "locksmith",
+    "referee",
+    "surveyor"
+   ]
+  },
+  "animals": {
+   "easy": [
+    "dog",
+    "cat",
+    "cow",
+    "horse",
+    "duck",
+    "rabbit",
+    "lion",
+    "monkey"
+   ],
+   "medium": [
+    "squirrel",
+    "owl",
+    "hedgehog",
+    "octopus",
+    "penguin",
+    "raccoon"
+   ],
+   "hard": [
+    "platypus",
+    "chameleon",
+    "sloth",
+    "armadillo"
+   ]
+  },
+  "sport": {
+   "easy": [
+    "soccer",
+    "basketball",
+    "tennis",
+    "swimming",
+    "golf",
+    "boxing",
+    "running",
+    "skateboard"
+   ],
+   "medium": [
+    "cricket",
+    "rugby",
+    "baseball",
+    "surfing",
+    "bowling",
+    "referee"
+   ],
+   "hard": [
+    "offside",
+    "triathlon",
+    "javelin",
+    "curling"
+   ]
+  },
+  "transport": {
+   "easy": [
+    "car",
+    "bus",
+    "train",
+    "plane",
+    "boat",
+    "bike",
+    "taxi",
+    "truck"
+   ],
+   "medium": [
+    "subway",
+    "ferry",
+    "scooter",
+    "helicopter",
+    "double-decker",
+    "tractor"
+   ],
+   "hard": [
+    "hovercraft",
+    "cable car",
+    "submarine",
+    "rickshaw"
+   ]
+  },
+  "places": {
+   "easy": [
+    "beach",
+    "school",
+    "hospital",
+    "park",
+    "zoo",
+    "library",
+    "bakery",
+    "farm"
+   ],
+   "medium": [
+    "castle",
+    "lighthouse",
+    "stadium",
+    "museum",
+    "airport",
+    "pub"
+   ],
+   "hard": [
+    "courthouse",
+    "observatory",
+    "embassy",
+    "post office"
+   ]
+  }
+ }
+}
