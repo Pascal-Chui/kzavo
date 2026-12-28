@@ -116,7 +116,16 @@ export default {
     "ui.yourChoice": "Ton choix : ",
     "ui.invalidChoice": "Choix invalide.",
     "ui.interrupted": "Partie interrompue.",
-    "ui.aiMove": "→ {player} : {action}"
+    "ui.aiMove": "→ {player} : {action}",
+    "play.home": "KZAVO, accueil",
+    "play.back": "Retour au catalogue",
+    "play.settings": "Réglages de la partie",
+    "play.unknown": "Ce jeu n'existe pas ou n'est plus disponible.",
+    "play.loadError": "Impossible de charger le jeu. Vérifie ta connexion puis recharge la page.",
+    "play.handoff": "Passe l'appareil à {player}.",
+    "play.handoffNote": "Sa main reste cachée tant que personne n'a touché le bouton.",
+    "play.ready": "Afficher ma main",
+    "site.playable": "Jouable maintenant : contre l'ordinateur ou à plusieurs sur le même appareil."
   },
   "games": {
     "quiz-eclair": {

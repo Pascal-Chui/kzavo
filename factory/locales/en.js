@@ -116,7 +116,16 @@ export default {
     "ui.yourChoice": "Your choice: ",
     "ui.invalidChoice": "Invalid choice.",
     "ui.interrupted": "Game interrupted.",
-    "ui.aiMove": "→ {player}: {action}"
+    "ui.aiMove": "→ {player}: {action}",
+    "play.home": "KZAVO, home",
+    "play.back": "Back to the catalogue",
+    "play.settings": "Game settings",
+    "play.unknown": "This game doesn't exist or is no longer available.",
+    "play.loadError": "The game couldn't load. Check your connection and reload the page.",
+    "play.handoff": "Pass the device to {player}.",
+    "play.handoffNote": "Their hand stays hidden until they tap the button.",
+    "play.ready": "Show my hand",
+    "site.playable": "Playable now: against the computer or with friends on the same device."
   },
   "games": {
     "quiz-eclair": {

@@ -11,7 +11,8 @@ const categories = [
  {id:"strategie",icon:"trophy",color:"linear-gradient(135deg,#254c86,#152c53)"},
  {id:"cartes",icon:"dice",color:"linear-gradient(135deg,#ac6808,#754700)"}
 ].map(category=>({...category,get name(){return t("category."+category.id);}}));
-const games = [
+// Les jeux de la Game Factory s'ajoutent via factory/site/catalog.js (si chargé).
+const games = (globalThis.KZAVO_FACTORY?.merge??(list=>list))([
  {id:"echecs",categories:["strategie","reflexion","societe"],min:1,max:2,time:[5,20],crop:[36,645,244,84],external:"https://pascal-chui.github.io/square-chess/"},
  {id:"dames",categories:["strategie","societe"],min:1,max:2,time:[5,15],crop:[295,645,236,84]},
  {id:"alignement",categories:["strategie","reflexion","societe"],min:2,max:2,time:[5,10],crop:[545,645,236,84]},
@@ -24,7 +25,7 @@ const games = [
  {id:"enigmes",categories:["reflexion"],min:1,max:4,time:[3,10],icon:"create",demo:"riddles"},
  {id:"capitales",categories:["culture"],min:1,max:6,time:[5,15],icon:"stats",demo:"quiz"},
  {id:"association",categories:["groupe","societe"],min:3,max:10,time:[10,20],icon:"group"}
-].map(game=>({...game,get name(){return I18n.game(game.id).name;},get description(){return I18n.game(game.id).description;}}));
+]).map(game=>({...game,get name(){return I18n.game(game.id).name;},get description(){return I18n.game(game.id).description;}}));
 const icons = {
  home:[54,100,168,160],games:[248,100,159,160],layers:[428,100,160,160],trophy:[611,100,156,160],group:[792,100,158,160],create:[972,100,156,160],stats:[1152,100,156,160],calendar:[1332,100,156,160],
  profile:[54,335,165,153],settings:[246,335,161,153],bookmark:[428,335,160,153],history:[611,335,156,153],multiplayer:[792,335,158,153],solo:[972,335,156,153],dice:[1152,335,156,153],crown:[1332,335,156,153],
@@ -109,6 +110,7 @@ function openGame(id){
  currentGame=game;quizSession=null;setArtwork($("dialog-art"),game);
  const body=$("dialog-body");body.innerHTML=`<h2 id="dialog-title">${esc(game.name)}</h2><div class="dialog-tags"><span>${esc(playerText(game))}</span><span>${esc(gameTime(game))}</span><span>${esc(categoryById(game.categories[0]).name)}</span></div><p>${esc(game.description)}</p>`;
  if(game.demo)body.insertAdjacentHTML("beforeend",`<p class="muted">${h("game.demo")}</p><button class="button primary" data-start="${game.demo}">${h("game.play")}</button>`);
+ else if(game.factory)body.insertAdjacentHTML("beforeend",`<p class="muted">${h("factory.playable")}</p><a class="button primary" href="${esc(KZAVO_FACTORY.playUrl(game.factory,I18n.locale))}">${h("game.play")}</a>`);
  else if(game.external)body.insertAdjacentHTML("beforeend",`<p>${h("game.squareChess")}</p><a class="button primary" href="${game.external}" target="_blank" rel="noopener noreferrer">${h("game.squareLink")} ↗</a>`);
  else body.insertAdjacentHTML("beforeend",`<p class="muted">${h("game.planned")}</p>`);
  body.insertAdjacentHTML("beforeend",`<button class="button dark dialog-fav" data-favorite="${id}" aria-pressed="${favorites.has(id)}">${h(favorites.has(id)?"fav.remove":"fav.add")}</button>`);

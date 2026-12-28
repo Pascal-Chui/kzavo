@@ -57,13 +57,13 @@ test("les configurations et contenus ne contiennent aucun texte affiché", () =>
 });
 
 test("toute clé utilisée dans le code existe dans les catalogues", () => {
-  const sources = [...filesIn("engine"), ...filesIn("components"), ...filesIn("rules"), ...filesIn("renderer"), ...filesIn("playground"), "scripts/play.mjs", "playground/index.html"];
+  const sources = [...filesIn("engine"), ...filesIn("components"), ...filesIn("rules"), ...filesIn("renderer"), ...filesIn("playground"), ...filesIn("play"), "scripts/play.mjs", "scripts/build-site.mjs", "playground/index.html", "play/index.html"];
   const keys = new Set();
   for (const file of sources) {
     const text = read(file);
     for (const m of text.matchAll(/["'`](error\.[A-Za-z_.]+)["'`]/g)) keys.add(m[1]);
     for (const m of text.matchAll(/\bt\("([A-Za-z_.]+)"/g)) keys.add(m[1]);
-    for (const m of text.matchAll(/data-i18n="([A-Za-z_.]+)"/g)) keys.add(m[1]);
+    for (const m of text.matchAll(/data-i18n(?:-aria-label)?="([A-Za-z_.]+)"/g)) keys.add(m[1]);
     for (const m of text.matchAll(/fail\("([A-Z_]+)"(?:\)|, undefined)/g)) keys.add(`error.${m[1]}`);
   }
   assert.ok(keys.size > 50, `${keys.size} clés trouvées`);
@@ -72,7 +72,7 @@ test("toute clé utilisée dans le code existe dans les catalogues", () => {
 });
 
 test("aucun texte d'interface codé en dur dans le moteur, les composants, les règles et les renderers", () => {
-  const sources = [...filesIn("engine"), ...filesIn("components"), ...filesIn("rules"), ...filesIn("renderer"), ...filesIn("playground"), ...filesIn("i18n"), "scripts/play.mjs"];
+  const sources = [...filesIn("engine"), ...filesIn("components"), ...filesIn("rules"), ...filesIn("renderer"), ...filesIn("playground"), ...filesIn("play"), ...filesIn("i18n"), "scripts/play.mjs", "scripts/build-site.mjs"];
   // Exceptions : messages destinés aux développeurs (configuration invalide, erreurs internes),
   // reconnus par leur contexte ou par le commentaire « message développeur ».
   const developerOnly = /throw new Error|errors\.push|validateOptions|ConfigError|^\s*return \[/;
@@ -82,6 +82,7 @@ test("aucun texte d'interface codé en dur dans le moteur, les composants, les r
       const code = line.replace(/\/\/.*$/, "");
       if (developerOnly.test(code) || line.includes("// message développeur")) return;
       for (const m of code.matchAll(/(["'`])((?:(?!\1).)*)\1/g)) {
+        if (/className: $/.test(code.slice(0, m.index))) continue; // classes CSS, pas du texte
         if (/[A-Za-zÀ-ÿœ]{3,} [A-Za-zÀ-ÿœ]{2,}/.test(m[2]) && !/^[\w.\-/ ]*\$\{/.test(m[2]) && !/^(use strict|kzavo-)/.test(m[2])) offenders.push(`${file}:${i + 1} ${m[2]}`);
       }
     });
@@ -90,6 +91,9 @@ test("aucun texte d'interface codé en dur dans le moteur, les composants, les r
   // La page de banc d'essai n'a aucun texte en dur : seulement des éléments data-i18n vides.
   const body = read("playground/index.html").split("<body>")[1].replace(/<script[\s\S]*?<\/script>/g, "").replace(/<!--[\s\S]*?-->/g, "");
   assert.deepEqual(body.replace(/<[^>]+>/g, "").trim(), "");
+  // Page de jeu du site : seuls la marque KZAVO et une flèche sont écrits dans le HTML.
+  const play = read("play/index.html").split("<body")[1].replace(/<script[\s\S]*?<\/script>/g, "").replace(/<!--[\s\S]*?-->/g, "");
+  assert.match(play.replace(/^[^>]*>/, "").replace(/<[^>]+>/g, "").replace(/\s+/g, ""), /^(KZAVO\.)?←?$/);
 });
 
 test("chaque jeu s'affiche dans les cinq langues sans clé non traduite", () => {
