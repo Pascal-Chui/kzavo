@@ -1,0 +1,106 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.rule.ladder",
+  "type": "rule.ladder",
+  "kind": "rule",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.ladder",
+  "docs": "docs/05-format-configuration.md",
+  "source": "rules/ladder.js",
+  "features": [
+    "score",
+    "difficulty"
+  ],
+  "inputs": {
+    "events": [],
+    "modules": []
+  },
+  "outputs": {
+    "actions": [
+      "answer",
+      "joker",
+      "stop"
+    ],
+    "events": [
+      "ladder.over"
+    ],
+    "api": [
+      "finished",
+      "outcome"
+    ],
+    "policies": [
+      "ai.choose"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "bank": {
+        "type": [
+          "array",
+          "string"
+        ],
+        "description": "contenu en ligne ou référence $content:<id>"
+      },
+      "steps": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        }
+      },
+      "prizes": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "safe": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "jokers": {
+        "type": "array",
+        "items": {
+          "enum": [
+            "half",
+            "skip"
+          ]
+        }
+      },
+      "score": {
+        "type": "string"
+      }
+    }
+  },
+  "dependencies": [],
+  "tests": [
+    "tests/library.test.js",
+    "tests/vague4.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ],
+    "players": {
+      "min": 1,
+      "max": 1
+    }
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-28"
+}

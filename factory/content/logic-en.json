@@ -1,0 +1,169 @@
+{
+ "names": [
+  "Emma",
+  "Jack",
+  "Olivia",
+  "Harry",
+  "Sophie",
+  "Oliver",
+  "Grace",
+  "Noah"
+ ],
+ "categories": [
+  {
+   "id": "pet",
+   "label": "Pet",
+   "items": [
+    {
+     "label": "cat",
+     "pos": "has a cat",
+     "neg": "doesn't have a cat"
+    },
+    {
+     "label": "dog",
+     "pos": "has a dog",
+     "neg": "doesn't have a dog"
+    },
+    {
+     "label": "rabbit",
+     "pos": "has a rabbit",
+     "neg": "doesn't have a rabbit"
+    },
+    {
+     "label": "parrot",
+     "pos": "has a parrot",
+     "neg": "doesn't have a parrot"
+    },
+    {
+     "label": "goldfish",
+     "pos": "has a goldfish",
+     "neg": "doesn't have a goldfish"
+    }
+   ]
+  },
+  {
+   "id": "drink",
+   "label": "Drink",
+   "items": [
+    {
+     "label": "tea",
+     "pos": "drinks tea",
+     "neg": "doesn't drink tea"
+    },
+    {
+     "label": "coffee",
+     "pos": "drinks coffee",
+     "neg": "doesn't drink coffee"
+    },
+    {
+     "label": "orange juice",
+     "pos": "drinks orange juice",
+     "neg": "doesn't drink orange juice"
+    },
+    {
+     "label": "hot chocolate",
+     "pos": "drinks hot chocolate",
+     "neg": "doesn't drink hot chocolate"
+    },
+    {
+     "label": "lemonade",
+     "pos": "drinks lemonade",
+     "neg": "doesn't drink lemonade"
+    }
+   ]
+  },
+  {
+   "id": "sport",
+   "label": "Sport",
+   "items": [
+    {
+     "label": "cricket",
+     "pos": "plays cricket",
+     "neg": "doesn't play cricket"
+    },
+    {
+     "label": "swimming",
+     "pos": "goes swimming",
+     "neg": "doesn't go swimming"
+    },
+    {
+     "label": "football",
+     "pos": "plays football",
+     "neg": "doesn't play football"
+    },
+    {
+     "label": "tennis",
+     "pos": "plays tennis",
+     "neg": "doesn't play tennis"
+    },
+    {
+     "label": "cycling",
+     "pos": "goes cycling",
+     "neg": "doesn't go cycling"
+    }
+   ]
+  },
+  {
+   "id": "music",
+   "label": "Instrument",
+   "items": [
+    {
+     "label": "piano",
+     "pos": "plays the piano",
+     "neg": "doesn't play the piano"
+    },
+    {
+     "label": "guitar",
+     "pos": "plays the guitar",
+     "neg": "doesn't play the guitar"
+    },
+    {
+     "label": "violin",
+     "pos": "plays the violin",
+     "neg": "doesn't play the violin"
+    },
+    {
+     "label": "drums",
+     "pos": "plays the drums",
+     "neg": "doesn't play the drums"
+    },
+    {
+     "label": "flute",
+     "pos": "plays the flute",
+     "neg": "doesn't play the flute"
+    }
+   ]
+  },
+  {
+   "id": "city",
+   "label": "Town",
+   "items": [
+    {
+     "label": "Leeds",
+     "pos": "lives in Leeds",
+     "neg": "doesn't live in Leeds"
+    },
+    {
+     "label": "Bristol",
+     "pos": "lives in Bristol",
+     "neg": "doesn't live in Bristol"
+    },
+    {
+     "label": "York",
+     "pos": "lives in York",
+     "neg": "doesn't live in York"
+    },
+    {
+     "label": "Glasgow",
+     "pos": "lives in Glasgow",
+     "neg": "doesn't live in Glasgow"
+    },
+    {
+     "label": "Cardiff",
+     "pos": "lives in Cardiff",
+     "neg": "doesn't live in Cardiff"
+    }
+   ]
+  }
+ ]
+}

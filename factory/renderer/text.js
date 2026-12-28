@@ -4,6 +4,7 @@
 import { createTranslator } from "../i18n/translator.js";
 import { locales } from "../locales/index.js";
 import { textRenderers, describeBoardAction, STONES } from "./boards-text.js";
+import { puzzleTextRenderers, describePuzzleAction } from "./puzzles-text.js";
 
 const SUIT_SYMBOLS = { S: "♠", H: "♥", D: "♦", C: "♣" };
 const MARKS = ["X", "O", "△", "□", "◇", "☆"];
@@ -19,6 +20,7 @@ export function cardLabel(card, tr) {
 // Question d'une banque (texte dans les catalogues) ou générée (clé + paramètres, propositions numériques).
 export const questionText = (tr, q) => (typeof q === "string" ? tr.question(q).q : q.prompt ? tr.t(q.prompt.key, q.prompt.params) : tr.question(q.id).q);
 export function choiceText(tr, q, original) {
+  if (typeof q !== "string" && q.labelKeys) return tr.t(q.labelKeys[original]);
   if (typeof q !== "string" && q.labels) return typeof q.labels[original] === "number" ? tr.number(q.labels[original]) : String(q.labels[original]);
   return tr.question(typeof q === "string" ? q : q.id).choices[original] ?? String(original + 1);
 }
@@ -154,7 +156,7 @@ const renderers = {
   ].join("\n"),
 };
 
-Object.assign(renderers, textRenderers);
+Object.assign(renderers, textRenderers, puzzleTextRenderers);
 
 export function renderText(game, viewer, tr = translatorFor("fr")) {
   const view = game.view(viewer);
@@ -171,7 +173,7 @@ export function describeAction(game, action, tr = translatorFor("fr")) {
   const [module, verb] = action.type.split(".");
   const p = action.payload;
   const data = view.modules[module]?.data;
-  const special = describeBoardAction(view, action, tr);
+  const special = describeBoardAction(view, action, tr) ?? describePuzzleAction(view, action, tr);
   if (special) return special;
   switch (verb) {
     case "place": return p.row === undefined ? tr.t("action.placeColumn", { col: p.col + 1 }) : tr.t("action.placeCell", { row: p.row + 1, col: p.col + 1 });

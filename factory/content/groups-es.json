@@ -1,0 +1,196 @@
+[
+ {
+  "id": "frutas",
+  "level": 1,
+  "label": "Frutas",
+  "words": [
+   "Manzana",
+   "Pera",
+   "Cereza",
+   "Ciruela",
+   "Melocotón",
+   "Uva"
+  ]
+ },
+ {
+  "id": "colores",
+  "level": 1,
+  "label": "Colores",
+  "words": [
+   "Rojo",
+   "Azul",
+   "Amarillo",
+   "Morado",
+   "Gris",
+   "Marrón"
+  ]
+ },
+ {
+  "id": "cuerpo",
+  "level": 1,
+  "label": "Partes del cuerpo",
+  "words": [
+   "Codo",
+   "Rodilla",
+   "Hombro",
+   "Tobillo",
+   "Barbilla",
+   "Cadera"
+  ]
+ },
+ {
+  "id": "muebles",
+  "level": 1,
+  "label": "Muebles",
+  "words": [
+   "Mesa",
+   "Silla",
+   "Armario",
+   "Sofá",
+   "Estantería",
+   "Cómoda"
+  ]
+ },
+ {
+  "id": "tiempo",
+  "level": 1,
+  "label": "El tiempo",
+  "words": [
+   "Lluvia",
+   "Nieve",
+   "Granizo",
+   "Niebla",
+   "Tormenta",
+   "Viento"
+  ]
+ },
+ {
+  "id": "oficios",
+  "level": 1,
+  "label": "Oficios",
+  "words": [
+   "Panadero",
+   "Fontanero",
+   "Cartero",
+   "Bombero",
+   "Enfermero",
+   "Dentista"
+  ]
+ },
+ {
+  "id": "redondo",
+  "level": 2,
+  "label": "Cosas redondas",
+  "words": [
+   "Pelota",
+   "Plato",
+   "Rueda",
+   "Moneda",
+   "Reloj",
+   "Botón"
+  ]
+ },
+ {
+  "id": "estuche",
+  "level": 2,
+  "label": "En el estuche",
+  "words": [
+   "Bolígrafo",
+   "Goma",
+   "Regla",
+   "Lápiz",
+   "Sacapuntas",
+   "Compás"
+  ]
+ },
+ {
+  "id": "tapas",
+  "level": 2,
+  "label": "Tapas",
+  "words": [
+   "Croquetas",
+   "Tortilla",
+   "Calamares",
+   "Patatas bravas",
+   "Boquerones",
+   "Jamón"
+  ]
+ },
+ {
+  "id": "rios",
+  "level": 2,
+  "label": "Ríos de España",
+  "words": [
+   "Ebro",
+   "Tajo",
+   "Duero",
+   "Guadalquivir",
+   "Guadiana",
+   "Miño"
+  ]
+ },
+ {
+  "id": "playa",
+  "level": 2,
+  "label": "En la playa",
+  "words": [
+   "Sombrilla",
+   "Toalla",
+   "Cubo",
+   "Pala",
+   "Crema solar",
+   "Chanclas"
+  ]
+ },
+ {
+  "id": "baraja",
+  "level": 2,
+  "label": "Baraja española",
+  "words": [
+   "Oros",
+   "Copas",
+   "Espadas",
+   "Bastos",
+   "Sota",
+   "Caballo"
+  ]
+ },
+ {
+  "id": "nombres",
+  "level": 3,
+  "label": "También son nombres de pila",
+  "words": [
+   "Rosa",
+   "Pilar",
+   "Dolores",
+   "Consuelo",
+   "Amparo",
+   "Soledad"
+  ]
+ },
+ {
+  "id": "notas",
+  "level": 3,
+  "label": "Empiezan por una nota musical",
+  "words": [
+   "Dorado",
+   "Remo",
+   "Misa",
+   "Faro",
+   "Solapa",
+   "Lagarto"
+  ]
+ },
+ {
+  "id": "mar",
+  "level": 3,
+  "label": "Van con «de mar»",
+  "words": [
+   "Estrella",
+   "Caballito",
+   "Erizo",
+   "Lobo",
+   "Brisa"
+  ]
+ }
+]

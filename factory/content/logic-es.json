@@ -1,0 +1,169 @@
+{
+ "names": [
+  "Lucía",
+  "Mateo",
+  "Sofía",
+  "Hugo",
+  "Martina",
+  "Pablo",
+  "Valeria",
+  "Diego"
+ ],
+ "categories": [
+  {
+   "id": "pet",
+   "label": "Mascota",
+   "items": [
+    {
+     "label": "gato",
+     "pos": "tiene un gato",
+     "neg": "no tiene gato"
+    },
+    {
+     "label": "perro",
+     "pos": "tiene un perro",
+     "neg": "no tiene perro"
+    },
+    {
+     "label": "conejo",
+     "pos": "tiene un conejo",
+     "neg": "no tiene conejo"
+    },
+    {
+     "label": "loro",
+     "pos": "tiene un loro",
+     "neg": "no tiene loro"
+    },
+    {
+     "label": "pez",
+     "pos": "tiene un pez",
+     "neg": "no tiene pez"
+    }
+   ]
+  },
+  {
+   "id": "drink",
+   "label": "Bebida",
+   "items": [
+    {
+     "label": "té",
+     "pos": "bebe té",
+     "neg": "no bebe té"
+    },
+    {
+     "label": "café",
+     "pos": "bebe café",
+     "neg": "no bebe café"
+    },
+    {
+     "label": "zumo de naranja",
+     "pos": "bebe zumo de naranja",
+     "neg": "no bebe zumo de naranja"
+    },
+    {
+     "label": "chocolate caliente",
+     "pos": "bebe chocolate caliente",
+     "neg": "no bebe chocolate caliente"
+    },
+    {
+     "label": "horchata",
+     "pos": "bebe horchata",
+     "neg": "no bebe horchata"
+    }
+   ]
+  },
+  {
+   "id": "sport",
+   "label": "Deporte",
+   "items": [
+    {
+     "label": "fútbol",
+     "pos": "juega al fútbol",
+     "neg": "no juega al fútbol"
+    },
+    {
+     "label": "pádel",
+     "pos": "juega al pádel",
+     "neg": "no juega al pádel"
+    },
+    {
+     "label": "natación",
+     "pos": "practica natación",
+     "neg": "no practica natación"
+    },
+    {
+     "label": "ciclismo",
+     "pos": "monta en bici",
+     "neg": "no monta en bici"
+    },
+    {
+     "label": "baloncesto",
+     "pos": "juega al baloncesto",
+     "neg": "no juega al baloncesto"
+    }
+   ]
+  },
+  {
+   "id": "music",
+   "label": "Instrumento",
+   "items": [
+    {
+     "label": "piano",
+     "pos": "toca el piano",
+     "neg": "no toca el piano"
+    },
+    {
+     "label": "guitarra",
+     "pos": "toca la guitarra",
+     "neg": "no toca la guitarra"
+    },
+    {
+     "label": "violín",
+     "pos": "toca el violín",
+     "neg": "no toca el violín"
+    },
+    {
+     "label": "batería",
+     "pos": "toca la batería",
+     "neg": "no toca la batería"
+    },
+    {
+     "label": "flauta",
+     "pos": "toca la flauta",
+     "neg": "no toca la flauta"
+    }
+   ]
+  },
+  {
+   "id": "city",
+   "label": "Ciudad",
+   "items": [
+    {
+     "label": "Sevilla",
+     "pos": "vive en Sevilla",
+     "neg": "no vive en Sevilla"
+    },
+    {
+     "label": "Valencia",
+     "pos": "vive en Valencia",
+     "neg": "no vive en Valencia"
+    },
+    {
+     "label": "Bilbao",
+     "pos": "vive en Bilbao",
+     "neg": "no vive en Bilbao"
+    },
+    {
+     "label": "Zaragoza",
+     "pos": "vive en Zaragoza",
+     "neg": "no vive en Zaragoza"
+    },
+    {
+     "label": "Málaga",
+     "pos": "vive en Málaga",
+     "neg": "no vive en Málaga"
+    }
+   ]
+  }
+ ]
+}

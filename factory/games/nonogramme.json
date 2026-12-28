@@ -1,0 +1,91 @@
+{
+  "format": "kzavo-game/1",
+  "id": "nonogramme",
+  "version": 1,
+  "category": [
+    "reflexion"
+  ],
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "modes": [
+    "solo"
+  ],
+  "components": [
+    {
+      "id": "score",
+      "type": "score"
+    },
+    {
+      "id": "puzzle",
+      "type": "puzzle",
+      "options": {
+        "generator": {
+          "kind": "nonogram",
+          "rows": 8,
+          "cols": 8,
+          "density": 0.55
+        },
+        "mistakes": 3,
+        "hints": 1,
+        "points": 100
+      }
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "puzzle"
+          }
+        ]
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "rule"
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "components": {
+          "puzzle": {
+            "options": {
+              "generator": {
+                "kind": "nonogram",
+                "rows": 5,
+                "cols": 5,
+                "density": 0.6
+              },
+              "mistakes": 5,
+              "hints": 2,
+              "points": 60
+            }
+          }
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "components": {
+          "puzzle": {
+            "options": {
+              "generator": {
+                "kind": "nonogram",
+                "rows": 10,
+                "cols": 10,
+                "density": 0.55
+              },
+              "mistakes": null,
+              "hints": 0,
+              "points": 150
+            }
+          }
+        }
+      }
+    }
+  }
+}

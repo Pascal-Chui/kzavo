@@ -2,6 +2,7 @@
 // site (play/). Il ne connaît que les types de modules et les actions légales du moteur.
 // Aucun texte n'est écrit ici : tout vient de factory/locales via le traducteur.
 import { renderBoards, STONES } from "./boards.js";
+import { renderPuzzles } from "./puzzles.js";
 import { cardLabel, describeAction, nameOf, statusText, questionText, choiceText, suitText, themeText, keyLabel, TRACK_SYMBOLS, trackLines, inventoryLine } from "./text.js";
 
 const MARKS = ["X", "O", "△", "□", "◇", "☆"];
@@ -232,7 +233,9 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
       nodes.push(el("section", { className: "kz-block" }, line(tr.t("sliding.moves", { moves: tr.number(data.moves) })), grid));
     } else {
       // Plateaux de la vague 3 (pièces, pierres, tas, trous, flottes, tuiles…) : renderer/boards.js.
-      const extra = renderBoards(type, id, data, { view, tr, legal, used, button, line, onAct, name, describe: (a) => describeAction(game, a, tr) });
+      const helpers = { view, viewer, tr, legal, used, button, line, onAct, name, describe: (a) => describeAction(game, a, tr) };
+      // Jeux de la vague 4 (grilles logiques, calculs, mots, quiz, frise) : renderer/puzzles.js.
+      const extra = renderBoards(type, id, data, helpers) ?? renderPuzzles(type, id, data, helpers);
       if (extra) nodes.push(...extra);
     }
   }

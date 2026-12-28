@@ -628,7 +628,118 @@ export default {
     "lib.match": "Rule: swap two gems to line up three, chain reactions.",
     "lib.blocks": "Rule: place shapes and clear full lines.",
     "lib.tile-pairs": "Rule: remove pairs of free tiles from stacks.",
-    "feature.tile-pairs": "Pairs of free tiles"
+    "feature.tile-pairs": "Pairs of free tiles",
+    "error.puzzle.over": "The game is over.",
+    "error.puzzle.cell": "Invalid cell.",
+    "error.puzzle.fixed": "This cell is part of the puzzle.",
+    "error.puzzle.value": "That value isn't allowed here.",
+    "error.puzzle.same": "This cell already has that value.",
+    "error.puzzle.noHint": "No hints left.",
+    "error.flow.color": "Unknown colour.",
+    "error.flow.otherDot": "This dot belongs to another colour.",
+    "error.flow.start": "Start the path on a dot of this colour.",
+    "error.flow.done": "This path is already linked: tap one of its cells to shorten it.",
+    "error.flow.far": "The path moves one neighbouring cell at a time.",
+    "error.combine.tile": "That number isn't available.",
+    "error.combine.op": "Unknown operation.",
+    "error.combine.result": "That calculation doesn't give a positive whole number.",
+    "error.combine.nothing": "Nothing to undo.",
+    "error.combine.useAll": "Use every number before you answer.",
+    "error.groups.word": "That word is no longer in play.",
+    "error.groups.full": "Four words are already selected.",
+    "error.groups.count": "Select exactly four words.",
+    "error.ladder.joker": "That lifeline has been used.",
+    "error.timeline.slot": "The event can't go there.",
+    "puzzle.mistakes": "Mistakes: {count} / {max}",
+    "puzzle.hints.one": "{count} hint",
+    "puzzle.hints.other": "{count} hints",
+    "puzzle.hint": "Hint",
+    "puzzle.erase": "Clear",
+    "puzzle.won": "Puzzle solved!",
+    "puzzle.lost": "Too many mistakes: here is the solution.",
+    "puzzle.choose": "Pick a cell, then a value.",
+    "puzzle.empty": "empty",
+    "puzzle.given": "given",
+    "puzzle.fill": "Fill",
+    "puzzle.cross": "Cross",
+    "puzzle.filled": "filled",
+    "puzzle.crossed": "crossed",
+    "puzzle.tool": "Tool",
+    "puzzle.cage": "Cage {target} {op}",
+    "puzzle.rowClue": "Row {n}: {clue}",
+    "puzzle.colClue": "Column {n}: {clue}",
+    "puzzle.set": "{cell}: {value}",
+    "op.+": "plus",
+    "op.-": "minus",
+    "op.×": "times",
+    "op.÷": "divided by",
+    "op.=": "equals",
+    "logic.person": "{person} {what}.",
+    "logic.link": "The person who {a} {b}.",
+    "logic.clues": "Clues",
+    "logic.help": "For each person, pick one item in each column. Each item is used only once.",
+    "logic.person.label": "Person",
+    "flow.linked": "Pairs linked: {linked} / {total}",
+    "flow.filled": "Cells filled: {filled} / {total}",
+    "flow.color": "colour {n}",
+    "flow.dot": "dot of colour {n}",
+    "flow.help": "Start on a dot and drag (or tap cell by cell) to the dot of the same colour. Fill the whole grid.",
+    "flow.won": "All colours are linked!",
+    "flow.step": "{color} to {cell}",
+    "combine.target": "Target: {target}",
+    "combine.round": "Round {round} / {rounds}",
+    "combine.pick": "Tap a number, an operation, then another number.",
+    "combine.useAll": "Use every number.",
+    "combine.undo": "Undo",
+    "combine.pass": "Pass",
+    "combine.submit": "Answer {value}",
+    "combine.calc": "{a} {op} {b}",
+    "combine.last.one": "{player}: {value} for {target}, {count} point",
+    "combine.last.other": "{player}: {value} for {target}, {count} points",
+    "combine.passed": "{player} passes (target {target}).",
+    "combine.solution": "One solution: {steps}",
+    "groups.mistakes": "Mistakes: {count} / {max}",
+    "groups.submit": "Submit",
+    "groups.clear": "Deselect all",
+    "groups.shuffle": "Shuffle",
+    "groups.help": "Find four words that belong together, then submit.",
+    "groups.near": "So close: three of these belong together.",
+    "groups.wrong": "That's not a group.",
+    "groups.found": "Group found: {label}",
+    "groups.missed": "Groups you missed",
+    "groups.won": "Well done, every group found!",
+    "groups.lost": "No tries left.",
+    "groups.toggle": "Select “{word}”",
+    "ladder.step": "Question {step} / {steps}, for {prize} points",
+    "ladder.banked": "Banked: {prize}",
+    "ladder.joker.half": "Remove two answers",
+    "ladder.joker.skip": "Swap the question",
+    "ladder.stop": "Stop with {prize} points",
+    "ladder.right": "Correct!",
+    "ladder.wrong": "Wrong: it was “{answer}”.",
+    "ladder.end": "Winnings: {prize} points",
+    "ladder.safe": "safe level",
+    "timeline.place": "Place here",
+    "timeline.first": "Before {event}",
+    "timeline.last": "After {event}",
+    "timeline.between": "Between {a} and {b}",
+    "timeline.bc": "{year} BC",
+    "timeline.current": "To place: {event}",
+    "timeline.right": "Well placed: {event} ({year})",
+    "timeline.wrong": "Missed: {event} was in {year}",
+    "timeline.goal": "Goal: {goal} events",
+    "timeline.lives": "Mistakes: {errors} / {lives}",
+    "timeline.line": "{player}'s timeline",
+    "timeline.left.one": "{count} event left",
+    "timeline.left.other": "{count} events left",
+    "answer.true": "True",
+    "answer.false": "False",
+    "lib.puzzle": "Logic grids to fill in: sudoku, calcudoku, nonogram, deduction; generated with a unique solution.",
+    "lib.flow": "Link pairs of dots with paths that fill the grid.",
+    "lib.combine": "Combine numbers with + − × ÷ to get close to a target.",
+    "lib.groups": "Find hidden groups of words, with limited mistakes.",
+    "lib.ladder": "Questions of rising difficulty, lifelines, safe levels and cashing out.",
+    "lib.timeline": "Place dated events in order on a timeline."
   },
   "games": {
     "quiz-eclair": {
@@ -778,6 +889,50 @@ export default {
     "mahjong-solitaire": {
       "name": "Tile Solitaire",
       "description": "Remove matching tiles two at a time, as long as both are free. Clear the whole board."
+    },
+    "sudoku": {
+      "name": "Sudoku",
+      "description": "Fill the grid so that every row, column and box contains each digit exactly once."
+    },
+    "calcudoku": {
+      "name": "Calcudoku",
+      "description": "Every row and column holds each digit once, and each cage must reach its total with its operation."
+    },
+    "nonogramme": {
+      "name": "Nonogram",
+      "description": "Fill in cells using the row and column numbers to reveal a pattern."
+    },
+    "relier-couleurs": {
+      "name": "Colour Links",
+      "description": "Link each pair of same-coloured dots without crossing paths, filling the whole grid."
+    },
+    "enigmes-logiques": {
+      "name": "Who Does What?",
+      "description": "Read the clues and work out who has which pet, drink, sport…"
+    },
+    "atteindre-cible": {
+      "name": "Number Chase",
+      "description": "Combine six numbers with + − × ÷ to hit the target, or get as close as you can."
+    },
+    "faire-24": {
+      "name": "Target 24",
+      "description": "Use all four numbers once each, with + − × ÷, to make 24."
+    },
+    "groupes-mots": {
+      "name": "Four by Four",
+      "description": "Sixteen words, four hidden groups. Find them before your fourth mistake."
+    },
+    "vrai-faux": {
+      "name": "True or False",
+      "description": "One statement, a few seconds: true or false? Up to eight players."
+    },
+    "quiz-paliers": {
+      "name": "The Big Ladder",
+      "description": "Twelve ever-harder questions. Two lifelines, safe levels, and you can stop whenever you like."
+    },
+    "frise": {
+      "name": "Thread of Time",
+      "description": "Put each event in the right place on your timeline. First to six events wins."
     }
   },
   "questions": {
@@ -1238,6 +1393,486 @@ export default {
         "The playing card",
         "The button"
       ]
+    },
+    "vf-01": {
+      "q": "The Moon orbits the Earth."
+    },
+    "vf-02": {
+      "q": "The Sun orbits the Earth."
+    },
+    "vf-03": {
+      "q": "A spider has eight legs."
+    },
+    "vf-04": {
+      "q": "Penguins live at the North Pole."
+    },
+    "vf-05": {
+      "q": "At sea level, water boils at 100 °C."
+    },
+    "vf-06": {
+      "q": "Mont Blanc is the highest mountain in the world."
+    },
+    "vf-07": {
+      "q": "The human heart has four chambers."
+    },
+    "vf-08": {
+      "q": "To botanists, a tomato is a vegetable."
+    },
+    "vf-09": {
+      "q": "The dolphin is a mammal."
+    },
+    "vf-10": {
+      "q": "You can see the Great Wall of China from the Moon with the naked eye."
+    },
+    "vf-11": {
+      "q": "Mercury is the planet closest to the Sun."
+    },
+    "vf-12": {
+      "q": "A hexagon has eight sides."
+    },
+    "vf-13": {
+      "q": "The Nile flows into the Mediterranean Sea."
+    },
+    "vf-14": {
+      "q": "Bats are blind."
+    },
+    "vf-15": {
+      "q": "Diamond is a form of carbon."
+    },
+    "vf-16": {
+      "q": "Sound travels faster than light."
+    },
+    "vf-17": {
+      "q": "A leap year has 366 days."
+    },
+    "vf-18": {
+      "q": "Australia is a European country."
+    },
+    "vf-19": {
+      "q": "Bees make wax."
+    },
+    "vf-20": {
+      "q": "The blue whale is a fish."
+    },
+    "vf-21": {
+      "q": "Iron is attracted by a magnet."
+    },
+    "vf-22": {
+      "q": "The Mona Lisa was painted by Van Gogh."
+    },
+    "vf-23": {
+      "q": "The Amazon flows through Brazil."
+    },
+    "vf-24": {
+      "q": "The adult human body has 100 bones."
+    },
+    "vf-25": {
+      "q": "An octagon has eight sides."
+    },
+    "vf-26": {
+      "q": "Japan is made up of a single island."
+    },
+    "vf-27": {
+      "q": "A camel stores water in its hump."
+    },
+    "vf-28": {
+      "q": "The Eiffel Tower is in Paris."
+    },
+    "vf-29": {
+      "q": "Flamingos are born pink."
+    },
+    "vf-30": {
+      "q": "The Pacific is the largest ocean."
+    },
+    "pal-01": {
+      "q": "How many days are there in a week?",
+      "choices": [
+        "7",
+        "5",
+        "6",
+        "8"
+      ]
+    },
+    "pal-02": {
+      "q": "Which fruit is yellow and curved?",
+      "choices": [
+        "Banana",
+        "Apple",
+        "Cherry",
+        "Grape"
+      ]
+    },
+    "pal-03": {
+      "q": "How many legs does a cat have?",
+      "choices": [
+        "4",
+        "2",
+        "6",
+        "8"
+      ]
+    },
+    "pal-04": {
+      "q": "What is 5 + 7?",
+      "choices": [
+        "12",
+        "11",
+        "13",
+        "10"
+      ]
+    },
+    "pal-05": {
+      "q": "Which season comes after winter?",
+      "choices": [
+        "Spring",
+        "Summer",
+        "Autumn",
+        "The rainy season"
+      ]
+    },
+    "pal-06": {
+      "q": "What does water become when it freezes?",
+      "choices": [
+        "Ice",
+        "Steam",
+        "Sand",
+        "Salt"
+      ]
+    },
+    "pal-07": {
+      "q": "How many minutes are there in an hour?",
+      "choices": [
+        "60",
+        "100",
+        "30",
+        "24"
+      ]
+    },
+    "pal-08": {
+      "q": "Which animal has a trunk?",
+      "choices": [
+        "The elephant",
+        "The giraffe",
+        "The lion",
+        "The zebra"
+      ]
+    },
+    "pal-09": {
+      "q": "What do fish breathe with?",
+      "choices": [
+        "Gills",
+        "Lungs",
+        "Fins",
+        "Scales"
+      ]
+    },
+    "pal-10": {
+      "q": "Traditionally, how many colours are in a rainbow?",
+      "choices": [
+        "7",
+        "5",
+        "6",
+        "9"
+      ]
+    },
+    "pal-11": {
+      "q": "What is the largest ocean in the world?",
+      "choices": [
+        "The Pacific",
+        "The Atlantic",
+        "The Indian Ocean",
+        "The Arctic"
+      ]
+    },
+    "pal-12": {
+      "q": "What is the capital of Canada?",
+      "choices": [
+        "Ottawa",
+        "Toronto",
+        "Montreal",
+        "Vancouver"
+      ]
+    },
+    "pal-13": {
+      "q": "How many players does a football team have on the pitch?",
+      "choices": [
+        "11",
+        "10",
+        "9",
+        "12"
+      ]
+    },
+    "pal-14": {
+      "q": "Which gas do plants absorb for photosynthesis?",
+      "choices": [
+        "Carbon dioxide",
+        "Oxygen",
+        "Nitrogen",
+        "Helium"
+      ]
+    },
+    "pal-15": {
+      "q": "Who painted “The Starry Night”?",
+      "choices": [
+        "Van Gogh",
+        "Picasso",
+        "Monet",
+        "Dalí"
+      ]
+    },
+    "pal-16": {
+      "q": "How many sides does a pentagon have?",
+      "choices": [
+        "5",
+        "6",
+        "4",
+        "8"
+      ]
+    },
+    "pal-17": {
+      "q": "Which planet is nicknamed the Red Planet?",
+      "choices": [
+        "Mars",
+        "Jupiter",
+        "Venus",
+        "Saturn"
+      ]
+    },
+    "pal-18": {
+      "q": "What is the longest river in Africa?",
+      "choices": [
+        "The Nile",
+        "The Congo",
+        "The Niger",
+        "The Zambezi"
+      ]
+    },
+    "pal-19": {
+      "q": "In which country is Machu Picchu?",
+      "choices": [
+        "Peru",
+        "Mexico",
+        "Chile",
+        "Bolivia"
+      ]
+    },
+    "pal-20": {
+      "q": "What is 9 × 8?",
+      "choices": [
+        "72",
+        "64",
+        "81",
+        "63"
+      ]
+    },
+    "pal-21": {
+      "q": "What is the chemical symbol for gold?",
+      "choices": [
+        "Au",
+        "Ag",
+        "Go",
+        "Fe"
+      ]
+    },
+    "pal-22": {
+      "q": "In which year did humans first walk on the Moon?",
+      "choices": [
+        "1969",
+        "1959",
+        "1972",
+        "1965"
+      ]
+    },
+    "pal-23": {
+      "q": "What is the capital of Australia?",
+      "choices": [
+        "Canberra",
+        "Sydney",
+        "Melbourne",
+        "Perth"
+      ]
+    },
+    "pal-24": {
+      "q": "How many bones are there in the adult human body?",
+      "choices": [
+        "206",
+        "186",
+        "226",
+        "256"
+      ]
+    },
+    "pal-25": {
+      "q": "Which composer kept composing after going deaf?",
+      "choices": [
+        "Beethoven",
+        "Mozart",
+        "Bach",
+        "Vivaldi"
+      ]
+    },
+    "pal-26": {
+      "q": "What is the smallest country in the world?",
+      "choices": [
+        "Vatican City",
+        "Monaco",
+        "San Marino",
+        "Malta"
+      ]
+    },
+    "pal-27": {
+      "q": "Roughly how fast does light travel?",
+      "choices": [
+        "300,000 km/s",
+        "30,000 km/s",
+        "3,000 km/s",
+        "3,000,000 km/s"
+      ]
+    },
+    "pal-28": {
+      "q": "Who wrote “Don Quixote”?",
+      "choices": [
+        "Cervantes",
+        "Shakespeare",
+        "Dante",
+        "Camões"
+      ]
+    },
+    "pal-29": {
+      "q": "What is the highest peak in Africa?",
+      "choices": [
+        "Kilimanjaro",
+        "Mount Kenya",
+        "Toubkal",
+        "Mount Stanley"
+      ]
+    },
+    "pal-30": {
+      "q": "How many strings does a violin have?",
+      "choices": [
+        "4",
+        "5",
+        "6",
+        "3"
+      ]
+    },
+    "ev-01": {
+      "q": "The Great Pyramid of Giza is built"
+    },
+    "ev-02": {
+      "q": "First ancient Olympic Games"
+    },
+    "ev-03": {
+      "q": "Julius Caesar is assassinated"
+    },
+    "ev-04": {
+      "q": "Vesuvius buries Pompeii"
+    },
+    "ev-05": {
+      "q": "Charlemagne is crowned emperor"
+    },
+    "ev-06": {
+      "q": "Battle of Hastings"
+    },
+    "ev-07": {
+      "q": "The University of Bologna is founded"
+    },
+    "ev-08": {
+      "q": "Magna Carta is signed in England"
+    },
+    "ev-09": {
+      "q": "Marco Polo sets off for China"
+    },
+    "ev-10": {
+      "q": "The Black Death reaches Europe"
+    },
+    "ev-11": {
+      "q": "Gutenberg prints his Bible"
+    },
+    "ev-12": {
+      "q": "Columbus reaches the Americas"
+    },
+    "ev-13": {
+      "q": "Pedro Álvares Cabral reaches Brazil"
+    },
+    "ev-14": {
+      "q": "Leonardo da Vinci begins the Mona Lisa"
+    },
+    "ev-15": {
+      "q": "The first voyage around the world sets sail (Magellan)"
+    },
+    "ev-16": {
+      "q": "Galileo observes Jupiter's moons"
+    },
+    "ev-17": {
+      "q": "Newton publishes his law of gravitation"
+    },
+    "ev-18": {
+      "q": "James Watt patents his steam engine"
+    },
+    "ev-19": {
+      "q": "Storming of the Bastille"
+    },
+    "ev-20": {
+      "q": "Napoleon becomes emperor"
+    },
+    "ev-21": {
+      "q": "First passenger railway line opens"
+    },
+    "ev-22": {
+      "q": "Bell patents the telephone"
+    },
+    "ev-23": {
+      "q": "Pasteur's first rabies vaccination"
+    },
+    "ev-24": {
+      "q": "The Eiffel Tower opens"
+    },
+    "ev-25": {
+      "q": "The Lumière brothers' first film screening"
+    },
+    "ev-26": {
+      "q": "First modern Olympic Games in Athens"
+    },
+    "ev-27": {
+      "q": "The Wright brothers' first powered flight"
+    },
+    "ev-28": {
+      "q": "The Titanic sinks"
+    },
+    "ev-29": {
+      "q": "The First World War begins"
+    },
+    "ev-30": {
+      "q": "Penicillin is discovered"
+    },
+    "ev-31": {
+      "q": "First football World Cup, in Uruguay"
+    },
+    "ev-32": {
+      "q": "The Second World War ends"
+    },
+    "ev-33": {
+      "q": "The structure of DNA is discovered"
+    },
+    "ev-34": {
+      "q": "Sputnik, the first satellite, is launched"
+    },
+    "ev-35": {
+      "q": "Gagarin becomes the first human in space"
+    },
+    "ev-36": {
+      "q": "First steps on the Moon"
+    },
+    "ev-37": {
+      "q": "The space shuttle's first flight"
+    },
+    "ev-38": {
+      "q": "The Berlin Wall falls"
+    },
+    "ev-39": {
+      "q": "The first website goes online"
+    },
+    "ev-40": {
+      "q": "Euro coins and notes come into circulation"
     }
   }
 };

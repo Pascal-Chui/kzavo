@@ -1,0 +1,77 @@
+{
+  "format": "kzavo-game/1",
+  "id": "relier-couleurs",
+  "version": 1,
+  "category": [
+    "reflexion"
+  ],
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "modes": [
+    "solo"
+  ],
+  "components": [
+    {
+      "id": "score",
+      "type": "score"
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "flow"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "flow",
+      "type": "rule.flow",
+      "options": {
+        "size": 6,
+        "maxLen": 8,
+        "minPaths": 5
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "rule"
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "rules": {
+          "flow": {
+            "options": {
+              "size": 5,
+              "maxLen": 6,
+              "minPaths": 4,
+              "points": 60
+            }
+          }
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "rules": {
+          "flow": {
+            "options": {
+              "size": 7,
+              "maxLen": 10,
+              "minPaths": 6,
+              "points": 150
+            }
+          }
+        }
+      }
+    }
+  }
+}

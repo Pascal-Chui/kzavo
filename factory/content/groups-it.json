@@ -1,0 +1,196 @@
+[
+ {
+  "id": "frutta",
+  "level": 1,
+  "label": "Frutta",
+  "words": [
+   "Mela",
+   "Pera",
+   "Ciliegia",
+   "Prugna",
+   "Pesca",
+   "Uva"
+  ]
+ },
+ {
+  "id": "colori",
+  "level": 1,
+  "label": "Colori",
+  "words": [
+   "Rosso",
+   "Blu",
+   "Giallo",
+   "Viola",
+   "Grigio",
+   "Marrone"
+  ]
+ },
+ {
+  "id": "corpo",
+  "level": 1,
+  "label": "Parti del corpo",
+  "words": [
+   "Gomito",
+   "Ginocchio",
+   "Spalla",
+   "Caviglia",
+   "Polso",
+   "Mento"
+  ]
+ },
+ {
+  "id": "mobili",
+  "level": 1,
+  "label": "Mobili",
+  "words": [
+   "Tavolo",
+   "Sedia",
+   "Armadio",
+   "Divano",
+   "Libreria",
+   "Comò"
+  ]
+ },
+ {
+  "id": "meteo",
+  "level": 1,
+  "label": "Meteo",
+  "words": [
+   "Pioggia",
+   "Neve",
+   "Grandine",
+   "Nebbia",
+   "Temporale",
+   "Vento"
+  ]
+ },
+ {
+  "id": "mestieri",
+  "level": 1,
+  "label": "Mestieri",
+  "words": [
+   "Panettiere",
+   "Idraulico",
+   "Postino",
+   "Pompiere",
+   "Infermiere",
+   "Dentista"
+  ]
+ },
+ {
+  "id": "tondo",
+  "level": 2,
+  "label": "Oggetti rotondi",
+  "words": [
+   "Palla",
+   "Piatto",
+   "Ruota",
+   "Moneta",
+   "Orologio",
+   "Bottone"
+  ]
+ },
+ {
+  "id": "astuccio",
+  "level": 2,
+  "label": "Nell'astuccio",
+  "words": [
+   "Penna",
+   "Gomma",
+   "Righello",
+   "Matita",
+   "Temperino",
+   "Compasso"
+  ]
+ },
+ {
+  "id": "pasta",
+  "level": 2,
+  "label": "Formati di pasta",
+  "words": [
+   "Fusilli",
+   "Penne",
+   "Farfalle",
+   "Rigatoni",
+   "Orecchiette",
+   "Tagliatelle"
+  ]
+ },
+ {
+  "id": "fiumi",
+  "level": 2,
+  "label": "Fiumi italiani",
+  "words": [
+   "Po",
+   "Tevere",
+   "Arno",
+   "Adige",
+   "Piave",
+   "Brenta"
+  ]
+ },
+ {
+  "id": "spiaggia",
+  "level": 2,
+  "label": "In spiaggia",
+  "words": [
+   "Ombrellone",
+   "Asciugamano",
+   "Secchiello",
+   "Paletta",
+   "Crema solare",
+   "Infradito"
+  ]
+ },
+ {
+  "id": "carte",
+  "level": 2,
+  "label": "Carte napoletane",
+  "words": [
+   "Denari",
+   "Coppe",
+   "Spade",
+   "Bastoni",
+   "Fante",
+   "Cavallo"
+  ]
+ },
+ {
+  "id": "note",
+  "level": 3,
+  "label": "Iniziano con una nota musicale",
+  "words": [
+   "Domino",
+   "Remo",
+   "Mimo",
+   "Faro",
+   "Soldato",
+   "Lavagna"
+  ]
+ },
+ {
+  "id": "mare",
+  "level": 3,
+  "label": "Vanno con «di mare»",
+  "words": [
+   "Frutti",
+   "Stella",
+   "Riccio",
+   "Lupo",
+   "Acqua"
+  ]
+ },
+ {
+  "id": "nomi",
+  "level": 3,
+  "label": "Sono anche nomi propri",
+  "words": [
+   "Rosa",
+   "Gioia",
+   "Serena",
+   "Speranza",
+   "Bianca",
+   "Fortunata"
+  ]
+ }
+]

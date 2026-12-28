@@ -628,7 +628,118 @@ export default {
     "lib.match": "Regla: intercambiar dos gemas para alinear tres, reacciones en cadena.",
     "lib.blocks": "Regla: colocar formas y borrar las líneas llenas.",
     "lib.tile-pairs": "Regla: retirar parejas de fichas libres de las pilas.",
-    "feature.tile-pairs": "Parejas de fichas libres"
+    "feature.tile-pairs": "Parejas de fichas libres",
+    "error.puzzle.over": "La partida ha terminado.",
+    "error.puzzle.cell": "Casilla no válida.",
+    "error.puzzle.fixed": "Esta casilla viene dada por el enigma.",
+    "error.puzzle.value": "Ese valor no es posible aquí.",
+    "error.puzzle.same": "Esta casilla ya tiene ese valor.",
+    "error.puzzle.noHint": "No quedan pistas.",
+    "error.flow.color": "Color desconocido.",
+    "error.flow.otherDot": "Este punto es de otro color.",
+    "error.flow.start": "Empieza el camino en un punto de este color.",
+    "error.flow.done": "Este camino ya está unido: toca una de sus casillas para acortarlo.",
+    "error.flow.far": "El camino avanza de una casilla vecina en una.",
+    "error.combine.tile": "Ese número no está disponible.",
+    "error.combine.op": "Operación desconocida.",
+    "error.combine.result": "Ese cálculo no da un número entero positivo.",
+    "error.combine.nothing": "No hay ningún cálculo que deshacer.",
+    "error.combine.useAll": "Usa todos los números antes de responder.",
+    "error.groups.word": "Esa palabra ya no está en juego.",
+    "error.groups.full": "Ya hay cuatro palabras elegidas.",
+    "error.groups.count": "Elige exactamente cuatro palabras.",
+    "error.ladder.joker": "Ese comodín ya no está disponible.",
+    "error.timeline.slot": "No se puede colocar el acontecimiento ahí.",
+    "puzzle.mistakes": "Errores: {count} / {max}",
+    "puzzle.hints.one": "{count} pista",
+    "puzzle.hints.other": "{count} pistas",
+    "puzzle.hint": "Una pista",
+    "puzzle.erase": "Borrar",
+    "puzzle.won": "¡Enigma resuelto!",
+    "puzzle.lost": "Demasiados errores: esta es la solución.",
+    "puzzle.choose": "Elige una casilla y luego un valor.",
+    "puzzle.empty": "vacía",
+    "puzzle.given": "dada",
+    "puzzle.fill": "Rellenar",
+    "puzzle.cross": "Cruz",
+    "puzzle.filled": "rellena",
+    "puzzle.crossed": "con cruz",
+    "puzzle.tool": "Herramienta",
+    "puzzle.cage": "Jaula {target} {op}",
+    "puzzle.rowClue": "Fila {n}: {clue}",
+    "puzzle.colClue": "Columna {n}: {clue}",
+    "puzzle.set": "{cell}: {value}",
+    "op.+": "más",
+    "op.-": "menos",
+    "op.×": "por",
+    "op.÷": "entre",
+    "op.=": "igual",
+    "logic.person": "{person} {what}.",
+    "logic.link": "La persona que {a} {b}.",
+    "logic.clues": "Pistas",
+    "logic.help": "Para cada persona, elige un elemento de cada columna. Cada elemento se usa una sola vez.",
+    "logic.person.label": "Persona",
+    "flow.linked": "Parejas unidas: {linked} / {total}",
+    "flow.filled": "Casillas llenas: {filled} / {total}",
+    "flow.color": "color {n}",
+    "flow.dot": "punto del color {n}",
+    "flow.help": "Sal de un punto y desliza (o toca casilla a casilla) hasta el punto del mismo color. Llena toda la cuadrícula.",
+    "flow.won": "¡Todos los colores están unidos!",
+    "flow.step": "{color} hacia {cell}",
+    "combine.target": "Objetivo: {target}",
+    "combine.round": "Ronda {round} / {rounds}",
+    "combine.pick": "Toca un número, una operación y otro número.",
+    "combine.useAll": "Usa todos los números.",
+    "combine.undo": "Deshacer el cálculo",
+    "combine.pass": "Pasar",
+    "combine.submit": "Proponer {value}",
+    "combine.calc": "{a} {op} {b}",
+    "combine.last.one": "{player}: {value} para {target}, {count} punto",
+    "combine.last.other": "{player}: {value} para {target}, {count} puntos",
+    "combine.passed": "{player} pasa (objetivo {target}).",
+    "combine.solution": "Una solución: {steps}",
+    "groups.mistakes": "Errores: {count} / {max}",
+    "groups.submit": "Comprobar",
+    "groups.clear": "Quitar selección",
+    "groups.shuffle": "Mezclar",
+    "groups.help": "Encuentra cuatro palabras que vayan juntas y comprueba.",
+    "groups.near": "Casi: tres de estas palabras van juntas.",
+    "groups.wrong": "No es un grupo.",
+    "groups.found": "Grupo encontrado: {label}",
+    "groups.missed": "Grupos que faltaban",
+    "groups.won": "¡Bravo, has encontrado todos los grupos!",
+    "groups.lost": "No quedan intentos.",
+    "groups.toggle": "Elegir «{word}»",
+    "ladder.step": "Pregunta {step} / {steps}, por {prize} puntos",
+    "ladder.banked": "Ganancias aseguradas: {prize}",
+    "ladder.joker.half": "Quitar dos respuestas",
+    "ladder.joker.skip": "Cambiar de pregunta",
+    "ladder.stop": "Plantarme con {prize} puntos",
+    "ladder.right": "¡Correcto!",
+    "ladder.wrong": "Incorrecto: era «{answer}».",
+    "ladder.end": "Ganancias: {prize} puntos",
+    "ladder.safe": "escalón seguro",
+    "timeline.place": "Colocar aquí",
+    "timeline.first": "Antes de: {event}",
+    "timeline.last": "Después de: {event}",
+    "timeline.between": "Entre {a} y {b}",
+    "timeline.bc": "{year} a. C.",
+    "timeline.current": "Por colocar: {event}",
+    "timeline.right": "Bien colocado: {event} ({year})",
+    "timeline.wrong": "Fallo: {event} fue en {year}",
+    "timeline.goal": "Objetivo: {goal} acontecimientos",
+    "timeline.lives": "Errores: {errors} / {lives}",
+    "timeline.line": "Línea de {player}",
+    "timeline.left.one": "Queda {count} acontecimiento",
+    "timeline.left.other": "Quedan {count} acontecimientos",
+    "answer.true": "Verdadero",
+    "answer.false": "Falso",
+    "lib.puzzle": "Cuadrículas lógicas para rellenar: sudoku, calcudoku, nonograma, deducción; generadas con solución única.",
+    "lib.flow": "Unir parejas de puntos con caminos que llenan la cuadrícula.",
+    "lib.combine": "Combinar números con + − × ÷ para acercarse a un objetivo.",
+    "lib.groups": "Encontrar grupos ocultos de palabras, con errores limitados.",
+    "lib.ladder": "Preguntas de dificultad creciente, comodines, escalones seguros y plantarse.",
+    "lib.timeline": "Colocar acontecimientos con fecha en orden en una línea del tiempo."
   },
   "games": {
     "quiz-eclair": {
@@ -778,6 +889,50 @@ export default {
     "mahjong-solitaire": {
       "name": "Solitario de fichas",
       "description": "Retira las fichas iguales de dos en dos, siempre que estén libres. Vacía todo el tablero."
+    },
+    "sudoku": {
+      "name": "Sudoku",
+      "description": "Rellena la cuadrícula: cada fila, columna y bloque contiene cada cifra una sola vez."
+    },
+    "calcudoku": {
+      "name": "Calcudoku",
+      "description": "Cada fila y columna tiene cada cifra una vez, y cada jaula da su resultado con su operación."
+    },
+    "nonogramme": {
+      "name": "Nonograma",
+      "description": "Rellena casillas según los números de filas y columnas para descubrir un dibujo."
+    },
+    "relier-couleurs": {
+      "name": "Une los colores",
+      "description": "Une cada pareja de puntos del mismo color sin cruzar caminos y llenando toda la cuadrícula."
+    },
+    "enigmes-logiques": {
+      "name": "¿Quién hace qué?",
+      "description": "Lee las pistas y descubre quién tiene qué mascota, bebida, deporte…"
+    },
+    "atteindre-cible": {
+      "name": "Caza del número",
+      "description": "Combina seis números con + − × ÷ para llegar al objetivo o acercarte lo más posible."
+    },
+    "faire-24": {
+      "name": "Objetivo 24",
+      "description": "Usa los cuatro números una vez cada uno, con + − × ÷, para conseguir 24."
+    },
+    "groupes-mots": {
+      "name": "Cuatro por cuatro",
+      "description": "Dieciséis palabras, cuatro grupos ocultos. Encuéntralos antes del cuarto error."
+    },
+    "vrai-faux": {
+      "name": "Verdadero o falso",
+      "description": "Una afirmación, unos segundos: ¿verdadero o falso? Hasta ocho jugadores."
+    },
+    "quiz-paliers": {
+      "name": "La gran escalera",
+      "description": "Doce preguntas cada vez más difíciles. Dos comodines, escalones seguros y puedes plantarte cuando quieras."
+    },
+    "frise": {
+      "name": "Hilo del tiempo",
+      "description": "Coloca cada acontecimiento en su sitio en tu línea del tiempo. Gana el primero que reúna seis."
     }
   },
   "questions": {
@@ -1238,6 +1393,486 @@ export default {
         "La carta",
         "El botón"
       ]
+    },
+    "vf-01": {
+      "q": "La Luna gira alrededor de la Tierra."
+    },
+    "vf-02": {
+      "q": "El Sol gira alrededor de la Tierra."
+    },
+    "vf-03": {
+      "q": "Una araña tiene ocho patas."
+    },
+    "vf-04": {
+      "q": "Los pingüinos viven en el Polo Norte."
+    },
+    "vf-05": {
+      "q": "Al nivel del mar, el agua hierve a 100 °C."
+    },
+    "vf-06": {
+      "q": "El Mont Blanc es la montaña más alta del mundo."
+    },
+    "vf-07": {
+      "q": "El corazón humano tiene cuatro cavidades."
+    },
+    "vf-08": {
+      "q": "Para los botánicos, el tomate es una verdura."
+    },
+    "vf-09": {
+      "q": "El delfín es un mamífero."
+    },
+    "vf-10": {
+      "q": "La Gran Muralla China se ve a simple vista desde la Luna."
+    },
+    "vf-11": {
+      "q": "Mercurio es el planeta más cercano al Sol."
+    },
+    "vf-12": {
+      "q": "Un hexágono tiene ocho lados."
+    },
+    "vf-13": {
+      "q": "El Nilo desemboca en el mar Mediterráneo."
+    },
+    "vf-14": {
+      "q": "Los murciélagos son ciegos."
+    },
+    "vf-15": {
+      "q": "El diamante es una forma de carbono."
+    },
+    "vf-16": {
+      "q": "El sonido viaja más rápido que la luz."
+    },
+    "vf-17": {
+      "q": "Un año bisiesto tiene 366 días."
+    },
+    "vf-18": {
+      "q": "Australia es un país de Europa."
+    },
+    "vf-19": {
+      "q": "Las abejas fabrican cera."
+    },
+    "vf-20": {
+      "q": "La ballena azul es un pez."
+    },
+    "vf-21": {
+      "q": "El hierro es atraído por un imán."
+    },
+    "vf-22": {
+      "q": "La Gioconda fue pintada por Van Gogh."
+    },
+    "vf-23": {
+      "q": "El Amazonas atraviesa Brasil."
+    },
+    "vf-24": {
+      "q": "El cuerpo humano adulto tiene 100 huesos."
+    },
+    "vf-25": {
+      "q": "Un octógono tiene ocho lados."
+    },
+    "vf-26": {
+      "q": "Japón está formado por una sola isla."
+    },
+    "vf-27": {
+      "q": "El camello guarda agua en su joroba."
+    },
+    "vf-28": {
+      "q": "La torre Eiffel está en París."
+    },
+    "vf-29": {
+      "q": "Los flamencos nacen rosados."
+    },
+    "vf-30": {
+      "q": "El Pacífico es el océano más grande."
+    },
+    "pal-01": {
+      "q": "¿Cuántos días tiene una semana?",
+      "choices": [
+        "7",
+        "5",
+        "6",
+        "8"
+      ]
+    },
+    "pal-02": {
+      "q": "¿Qué fruta es amarilla y curva?",
+      "choices": [
+        "El plátano",
+        "La manzana",
+        "La cereza",
+        "La uva"
+      ]
+    },
+    "pal-03": {
+      "q": "¿Cuántas patas tiene un gato?",
+      "choices": [
+        "4",
+        "2",
+        "6",
+        "8"
+      ]
+    },
+    "pal-04": {
+      "q": "¿Cuánto es 5 + 7?",
+      "choices": [
+        "12",
+        "11",
+        "13",
+        "10"
+      ]
+    },
+    "pal-05": {
+      "q": "¿Qué estación viene después del invierno?",
+      "choices": [
+        "La primavera",
+        "El verano",
+        "El otoño",
+        "La estación de lluvias"
+      ]
+    },
+    "pal-06": {
+      "q": "¿En qué se convierte el agua cuando se congela?",
+      "choices": [
+        "En hielo",
+        "En vapor",
+        "En arena",
+        "En sal"
+      ]
+    },
+    "pal-07": {
+      "q": "¿Cuántos minutos tiene una hora?",
+      "choices": [
+        "60",
+        "100",
+        "30",
+        "24"
+      ]
+    },
+    "pal-08": {
+      "q": "¿Qué animal tiene trompa?",
+      "choices": [
+        "El elefante",
+        "La jirafa",
+        "El león",
+        "La cebra"
+      ]
+    },
+    "pal-09": {
+      "q": "¿Con qué respiran los peces?",
+      "choices": [
+        "Con branquias",
+        "Con pulmones",
+        "Con aletas",
+        "Con escamas"
+      ]
+    },
+    "pal-10": {
+      "q": "Tradicionalmente, ¿cuántos colores tiene el arcoíris?",
+      "choices": [
+        "7",
+        "5",
+        "6",
+        "9"
+      ]
+    },
+    "pal-11": {
+      "q": "¿Cuál es el océano más grande del mundo?",
+      "choices": [
+        "El Pacífico",
+        "El Atlántico",
+        "El Índico",
+        "El Ártico"
+      ]
+    },
+    "pal-12": {
+      "q": "¿Cuál es la capital de Canadá?",
+      "choices": [
+        "Ottawa",
+        "Toronto",
+        "Montreal",
+        "Vancouver"
+      ]
+    },
+    "pal-13": {
+      "q": "¿Cuántos jugadores tiene un equipo de fútbol en el campo?",
+      "choices": [
+        "11",
+        "10",
+        "9",
+        "12"
+      ]
+    },
+    "pal-14": {
+      "q": "¿Qué gas absorben las plantas para la fotosíntesis?",
+      "choices": [
+        "El dióxido de carbono",
+        "El oxígeno",
+        "El nitrógeno",
+        "El helio"
+      ]
+    },
+    "pal-15": {
+      "q": "¿Quién pintó «La noche estrellada»?",
+      "choices": [
+        "Van Gogh",
+        "Picasso",
+        "Monet",
+        "Dalí"
+      ]
+    },
+    "pal-16": {
+      "q": "¿Cuántos lados tiene un pentágono?",
+      "choices": [
+        "5",
+        "6",
+        "4",
+        "8"
+      ]
+    },
+    "pal-17": {
+      "q": "¿Qué planeta se conoce como el planeta rojo?",
+      "choices": [
+        "Marte",
+        "Júpiter",
+        "Venus",
+        "Saturno"
+      ]
+    },
+    "pal-18": {
+      "q": "¿Cuál es el río más largo de África?",
+      "choices": [
+        "El Nilo",
+        "El Congo",
+        "El Níger",
+        "El Zambeze"
+      ]
+    },
+    "pal-19": {
+      "q": "¿En qué país está Machu Picchu?",
+      "choices": [
+        "Perú",
+        "México",
+        "Chile",
+        "Bolivia"
+      ]
+    },
+    "pal-20": {
+      "q": "¿Cuánto es 9 × 8?",
+      "choices": [
+        "72",
+        "64",
+        "81",
+        "63"
+      ]
+    },
+    "pal-21": {
+      "q": "¿Cuál es el símbolo químico del oro?",
+      "choices": [
+        "Au",
+        "Ag",
+        "Or",
+        "Fe"
+      ]
+    },
+    "pal-22": {
+      "q": "¿En qué año pisó el ser humano la Luna por primera vez?",
+      "choices": [
+        "1969",
+        "1959",
+        "1972",
+        "1965"
+      ]
+    },
+    "pal-23": {
+      "q": "¿Cuál es la capital de Australia?",
+      "choices": [
+        "Canberra",
+        "Sídney",
+        "Melbourne",
+        "Perth"
+      ]
+    },
+    "pal-24": {
+      "q": "¿Cuántos huesos tiene el cuerpo humano adulto?",
+      "choices": [
+        "206",
+        "186",
+        "226",
+        "256"
+      ]
+    },
+    "pal-25": {
+      "q": "¿Qué compositor siguió componiendo tras quedarse sordo?",
+      "choices": [
+        "Beethoven",
+        "Mozart",
+        "Bach",
+        "Vivaldi"
+      ]
+    },
+    "pal-26": {
+      "q": "¿Cuál es el país más pequeño del mundo?",
+      "choices": [
+        "El Vaticano",
+        "Mónaco",
+        "San Marino",
+        "Malta"
+      ]
+    },
+    "pal-27": {
+      "q": "¿Cuál es, aproximadamente, la velocidad de la luz?",
+      "choices": [
+        "300 000 km/s",
+        "30 000 km/s",
+        "3000 km/s",
+        "3 000 000 km/s"
+      ]
+    },
+    "pal-28": {
+      "q": "¿Quién escribió «Don Quijote»?",
+      "choices": [
+        "Cervantes",
+        "Shakespeare",
+        "Dante",
+        "Camões"
+      ]
+    },
+    "pal-29": {
+      "q": "¿Cuál es la cumbre más alta de África?",
+      "choices": [
+        "El Kilimanjaro",
+        "El monte Kenia",
+        "El Toubkal",
+        "El monte Stanley"
+      ]
+    },
+    "pal-30": {
+      "q": "¿Cuántas cuerdas tiene un violín?",
+      "choices": [
+        "4",
+        "5",
+        "6",
+        "3"
+      ]
+    },
+    "ev-01": {
+      "q": "Se construye la gran pirámide de Guiza"
+    },
+    "ev-02": {
+      "q": "Primeros Juegos Olímpicos de la Antigüedad"
+    },
+    "ev-03": {
+      "q": "Asesinato de Julio César"
+    },
+    "ev-04": {
+      "q": "El Vesubio sepulta Pompeya"
+    },
+    "ev-05": {
+      "q": "Carlomagno es coronado emperador"
+    },
+    "ev-06": {
+      "q": "Batalla de Hastings"
+    },
+    "ev-07": {
+      "q": "Se funda la Universidad de Bolonia"
+    },
+    "ev-08": {
+      "q": "Se firma la Carta Magna en Inglaterra"
+    },
+    "ev-09": {
+      "q": "Marco Polo parte hacia China"
+    },
+    "ev-10": {
+      "q": "La peste negra llega a Europa"
+    },
+    "ev-11": {
+      "q": "Gutenberg imprime su Biblia"
+    },
+    "ev-12": {
+      "q": "Colón llega a América"
+    },
+    "ev-13": {
+      "q": "Pedro Álvares Cabral llega a Brasil"
+    },
+    "ev-14": {
+      "q": "Leonardo da Vinci empieza la Gioconda"
+    },
+    "ev-15": {
+      "q": "Parte la primera vuelta al mundo (Magallanes)"
+    },
+    "ev-16": {
+      "q": "Galileo observa las lunas de Júpiter"
+    },
+    "ev-17": {
+      "q": "Newton publica su ley de la gravitación"
+    },
+    "ev-18": {
+      "q": "James Watt patenta su máquina de vapor"
+    },
+    "ev-19": {
+      "q": "Toma de la Bastilla"
+    },
+    "ev-20": {
+      "q": "Napoleón se convierte en emperador"
+    },
+    "ev-21": {
+      "q": "Primera línea de ferrocarril de pasajeros"
+    },
+    "ev-22": {
+      "q": "Bell patenta el teléfono"
+    },
+    "ev-23": {
+      "q": "Pasteur vacuna contra la rabia"
+    },
+    "ev-24": {
+      "q": "Inauguración de la torre Eiffel"
+    },
+    "ev-25": {
+      "q": "Primera sesión de cine de los hermanos Lumière"
+    },
+    "ev-26": {
+      "q": "Primeros Juegos Olímpicos modernos en Atenas"
+    },
+    "ev-27": {
+      "q": "Primer vuelo a motor de los hermanos Wright"
+    },
+    "ev-28": {
+      "q": "Hundimiento del Titanic"
+    },
+    "ev-29": {
+      "q": "Comienza la Primera Guerra Mundial"
+    },
+    "ev-30": {
+      "q": "Descubrimiento de la penicilina"
+    },
+    "ev-31": {
+      "q": "Primer Mundial de fútbol, en Uruguay"
+    },
+    "ev-32": {
+      "q": "Termina la Segunda Guerra Mundial"
+    },
+    "ev-33": {
+      "q": "Se descubre la estructura del ADN"
+    },
+    "ev-34": {
+      "q": "Lanzamiento del primer satélite, el Sputnik"
+    },
+    "ev-35": {
+      "q": "Gagarin, primer ser humano en el espacio"
+    },
+    "ev-36": {
+      "q": "Primeros pasos en la Luna"
+    },
+    "ev-37": {
+      "q": "Primer vuelo del transbordador espacial"
+    },
+    "ev-38": {
+      "q": "Caída del muro de Berlín"
+    },
+    "ev-39": {
+      "q": "Se publica el primer sitio web"
+    },
+    "ev-40": {
+      "q": "Llegan las monedas y billetes de euro"
     }
   }
 };

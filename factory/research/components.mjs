@@ -30,7 +30,7 @@ export const components = {
   VO:  { nom: "Vote", statut: "prevu" },
   RO:  { nom: "Rôles secrets", statut: "prevu" },
   DR:  { nom: "Dessin libre", statut: "prevu" },
-  GEN: { nom: "Générateur de grilles et d'énigmes", statut: "v1", module: "generators/index.js", note: "vague 2 : calculs, suites, nombre et code secrets, champ de mines, taquin, mots mêlés, mélange de lettres ; sudoku et nonogramme à venir" },
+  GEN: { nom: "Générateur de grilles et d'énigmes", statut: "v1", module: "generators/index.js, boards.js, logic.js, numbers.js", note: "vague 2 : calculs, suites, codes, mines, taquin, mots mêlés ; vague 3 : plateaux ; vague 4 : sudoku, calcudoku, nonogramme, chemins, déduction, tirages de nombres" },
   RT:  { nom: "Temps réel et réflexes", statut: "prevu" },
   BID: { nom: "Enchères et mises", statut: "prevu" },
   TR:  { nom: "Plis", statut: "prevu" },
