@@ -88,7 +88,9 @@ La page envoie un top d'horloge régulier (`tick`, réglable). À chaque top, le
   - une erreur bloque le joueur un court instant.
 - **`word-series`** (Passe-mots) :
   - réglages avant la partie : les thèmes, les secondes par série et le nombre de séries ;
-  - une série de 5 mots, présentée en diapositives : écran jaune « Êtes-vous prêts ? », puis un mot par écran à la couleur de l'équipe avec le chrono en grand, puis un écran orange de fin qui récapitule les mots trouvés, passés ou non trouvés à temps ;
+  - une série de 5 mots, présentée en diapositives : écran jaune « Êtes-vous prêts ? », puis un mot par écran à la couleur de l'équipe avec le chrono en grand, puis un écran orange de fin qui récapitule les mots trouvés ou non trouvés à temps ;
+  - un seul chrono pour toute la série (réglable). « Passer » met le mot de côté : il revient après les autres, avec son numéro (« Mot 2/5 »), tant qu'il reste du temps ;
+  - la série se termine quand les 5 mots sont trouvés ou quand le temps est écoulé ;
   - l'équipe suivante prend ensuite l'appareil ;
   - les mots mélangent les niveaux et ne reviennent pas dans la même partie ;
   - comme les mots ne s'affichent qu'au moment de jouer, une équipe ne peut pas voir ceux d'une autre.

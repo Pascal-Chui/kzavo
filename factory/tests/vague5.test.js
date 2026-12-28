@@ -304,25 +304,36 @@ test("symbole commun : un mauvais symbole bloque, le bon gagne la carte du centr
 });
 
 // ── Passe-mots ──
-test("passe-mots : prêts → 5 mots chronométrés → fin de série → équipe suivante ; points par difficulté", () => {
+test("passe-mots : prêts → un chrono pour la série → les mots passés reviennent → fin de série → équipe suivante", () => {
   const game = registry.create("passe-mots", { players: 2, seed: 12, now: 1000, lang: "fr", overrides: { series: { seconds: 20, series: 1, themes: ["classic"] } } });
   const s = () => game.state.c.series;
+  const data = () => game.view(game.current).modules.series.data;
   assert.equal(s().phase, "ready");
-  assert.equal(game.view("p1").modules.series.data.word, null, "aucun mot avant « prêts »");
+  assert.equal(data().word, null, "aucun mot avant « prêts »");
   play(game, [{ type: "series.start", player: "p1", payload: {}, at: 1100 }]);
   assert.deepEqual(s().words.map((w) => w.level), ["easy", "easy", "medium", "medium", "hard"]);
   assert.ok(s().words.every((w) => w.theme === "classic"));
+  assert.equal(data().index, 0, "Mot 1/5 au départ");
+  const second = s().words[1].word;
+  // Mot 1 trouvé, mot 2 passé : on voit le mot 3, puis le mot 2 revient en dernier avec son numéro.
   play(game, [{ type: "series.found", player: "p1", payload: {}, at: 1200 }, { type: "series.pass", player: "p1", payload: {}, at: 1300 }]);
-  game.tick(1300 + 20000);
-  assert.equal(s().words[2].result, "timeout", "temps écoulé : mot suivant");
-  play(game, [{ type: "series.found", player: "p1", payload: {}, at: 21400 }, { type: "series.found", player: "p1", payload: {}, at: 21500 }]);
-  assert.equal(s().phase, "end");
-  assert.equal(game.state.c.score.scores.p1, 1 + 2 + 3);
-  play(game, [{ type: "series.next", player: "p1", payload: {}, at: 21600 }]);
+  assert.equal(data().index, 2, "Mot 3/5 après un mot passé");
+  play(game, [3, 4, 5].map((k) => ({ type: "series.found", player: "p1", payload: {}, at: 1300 + k * 100 })));
+  assert.equal(s().phase, "word", "il reste le mot passé");
+  assert.equal(data().word.word, second);
+  assert.equal(data().index, 1, "le mot passé garde son numéro (Mot 2/5)");
+  // Le passer encore ne termine pas la série : il revient tant qu'il reste du temps.
+  play(game, [{ type: "series.pass", player: "p1", payload: {}, at: 2000 }]);
+  assert.equal(data().word.word, second);
+  game.tick(1100 + 20000);
+  assert.equal(s().phase, "end", "temps écoulé : fin de série");
+  assert.equal(s().words[1].result, "timeout");
+  assert.equal(game.state.c.score.scores.p1, 1 + 2 + 2 + 3);
+  play(game, [{ type: "series.next", player: "p1", payload: {}, at: 21200 }]);
   assert.equal(game.current, "p2");
-  play(game, [{ type: "series.start", player: "p2", payload: {}, at: 21700 }]);
+  play(game, [{ type: "series.start", player: "p2", payload: {}, at: 21300 }]);
   const words = [...game.state.c.series.used];
-  assert.equal(new Set(words).size, words.length, "aucun mot ne revient");
+  assert.equal(new Set(words).size, words.length, "aucun mot ne revient d'une série à l'autre");
 });
 
 test("passe-mots : banques propres à chaque langue, mêmes thèmes nommés, série classique en français", () => {
