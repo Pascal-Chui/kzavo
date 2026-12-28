@@ -41,7 +41,8 @@ C'est le principe de Gumloop appliqué aux jeux : des blocs indépendants, reli�
 | **Game Rules** | Règles spécialisées, quand le paramétrage ne suffit pas (Huit américain, Cochon, Paires). Même interface que les composants. | `rules/` |
 | **Game Factory** | Transforme une configuration JSON en partie jouable. | `factory/factory.js` |
 | **Game Registry** | Catalogue des jeux, des modules et des contenus ; filtres par catégorie, joueurs, mode. | `factory/registry.js` |
-| **Game Config** | Format déclaratif `kzavo-game/1`. | `games/*.json`, [05-format-configuration.md](05-format-configuration.md) |
+| **Game Config** | Format déclaratif `kzavo-game/1`, sans aucun texte affiché. | `games/*.json`, [05-format-configuration.md](05-format-configuration.md) |
+| **Textes (i18n)** | Catalogues fr, en, es, pt, it et traducteur, séparés du moteur. | `locales/`, `i18n/translator.js` |
 | **Game State** | Objet JSON pur, copié à chaque action ; aléatoire et temps inclus. | `engine/engine.js`, `engine/rng.js` |
 | **Game Renderer** | Dessine la vue d'un joueur, sans jamais toucher à l'état. Deux renderers génériques prouvent l'indépendance : texte (terminal) et DOM (banc d'essai). | `renderer/text.js`, `playground/` |
 | **Game Tests** | Tests déterministes (graines fixes) de chaque brique et de chaque jeu. | `tests/` |
@@ -109,7 +110,7 @@ Résultat : le composant `cards` ne connaît aucun jeu de cartes, et la règle d
 |---|---|---|
 | **Sauvegarde** | `game.save()` stocke graine, joueurs et actions ; `restore()` rejoue et vérifie l'empreinte. Une sauvegarde d'une autre version est refusée. | Instantanés pour les longues parties ; migration de versions. |
 | **Multijoueur** | `engine/sync.js` : échange des actions et vérification d'empreinte (lockstep), transport en mémoire pour les tests. | Serveur faisant autorité qui garde l'état et n'envoie que les vues (nécessaire pour les cartes cachées entre inconnus). Le transport (WebSocket…) reste hors du moteur. |
-| **Internationalisation** | Textes des configurations et contenus sous forme `{ "fr": …, "en": … }` ; `registry.list({ lang })`. | Messages d'erreur traduits (codes déjà stables : `NOT_YOUR_TURN`, `INVALID`…). |
+| **Internationalisation** | Aucun texte dans le moteur, les composants, les règles, les configurations ni les contenus. Les modules renvoient des clés (`error.grid.taken`) ; cinq catalogues (fr, en, es, pt, it) dans `factory/locales`, mêmes conventions que `i18n.js` de KZAVO ; `registry.list({ lang })`, `registry.translator(lang)`. | Fusionner ces catalogues avec ceux de l'interface lors de l'intégration ; valider l'affichage de droite à gauche. |
 | **Mobile** | Aucune dépendance au DOM dans le moteur ; `legalActions()` donne au renderer les zones jouables (utile pour de grosses cibles tactiles). | Renderer DOM tactile intégré à l'interface KZAVO. |
 | **IA** | Stratégies génériques : hasard, gloutonne, minimax alpha-bêta, « compétence » (quiz), ou stratégie fournie par la règle. | Heuristiques par famille, état mutable pour les plateaux exigeants. |
 

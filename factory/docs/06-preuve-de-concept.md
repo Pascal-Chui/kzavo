@@ -18,16 +18,16 @@ Cinq jeux aux mécaniques volontairement différentes, construits avec la même 
 
 | Jeu | Composants réutilisés | Lignes de règle spécifique | Lignes de configuration JSON | Temps humain (estimation) |
 |---|:-:|:-:|:-:|:-:|
-| Quiz éclair | 4 | 0 | 25 | 1 à 2 h |
-| Alignement 4 | 3 | 0 | 24 | 30 min |
-| Huit américain | 3 | 47 | 19 | 3 à 4 h |
-| Cochon | 4 | 39 | 28 | 1 à 2 h |
-| Paires | 5 | 47 | 29 | 2 à 3 h |
-| Morpion *(jeu ajouté sans code)* | 3 | 0 | 23 | 15 min |
-| Capitales en équipes *(jeu ajouté sans code)* | 6 | 0 | 19 | 30 min |
-| Cinq en ligne *(jeu ajouté sans code)* | 3 | 0 | 16 | 15 min |
+| Quiz éclair | 4 | 0 | 42 | 1 à 2 h |
+| Alignement 4 | 3 | 0 | 35 | 30 min |
+| Huit américain | 3 | 47 | 33 | 3 à 4 h |
+| Cochon | 4 | 39 | 32 | 1 à 2 h |
+| Paires | 5 | 47 | 57 | 2 à 3 h |
+| Morpion *(jeu ajouté sans code)* | 3 | 0 | 34 | 15 min |
+| Capitales en équipes *(jeu ajouté sans code)* | 6 | 0 | 33 | 30 min |
+| Cinq en ligne *(jeu ajouté sans code)* | 3 | 0 | 27 | 15 min |
 
-Code générique partagé (moteur, composants, IA, factory, registre) : **1023 lignes**, écrites une seule fois.
+Code générique partagé (moteur, composants, IA, factory, registre) : **1033 lignes**, écrites une seule fois.
 
 ### Réutilisation de chaque composant
 

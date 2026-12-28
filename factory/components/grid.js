@@ -33,9 +33,9 @@ export default {
   actions: {
     place: {
       validate(ctx, { payload }) {
-        if (!ctx.options.allowPlace) return "Ce plateau n'accepte pas de pose.";
+        if (!ctx.options.allowPlace) return "error.grid.noPlace";
         const target = locate(ctx, payload);
-        return typeof target === "string" ? target : null;
+        return typeof target === "string" ? target : null; // clé d'erreur
       },
       apply(ctx, { player, payload }) {
         const { row, col } = locate(ctx, payload);
@@ -119,13 +119,13 @@ export default {
 function locate(ctx, payload = {}) {
   const { rows, cols, cells } = ctx.slice;
   const col = payload.col;
-  if (!Number.isInteger(col) || col < 0 || col >= cols) return "Colonne hors du plateau.";
+  if (!Number.isInteger(col) || col < 0 || col >= cols) return "error.grid.colOut";
   if (ctx.options.gravity === "down") {
     for (let r = rows - 1; r >= 0; r--) if (cells[r * cols + col] === null) return { row: r, col };
-    return "Cette colonne est pleine.";
+    return "error.grid.colFull";
   }
   const row = payload.row;
-  if (!Number.isInteger(row) || row < 0 || row >= rows) return "Ligne hors du plateau.";
-  if (cells[row * cols + col] !== null) return "Cette case est déjà occupée.";
+  if (!Number.isInteger(row) || row < 0 || row >= rows) return "error.grid.rowOut";
+  if (cells[row * cols + col] !== null) return "error.grid.taken";
   return { row, col };
 }

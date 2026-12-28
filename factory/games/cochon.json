@@ -2,27 +2,31 @@
   "format": "kzavo-game/1",
   "id": "cochon",
   "version": 1,
-  "name": { "fr": "Cochon", "en": "Pig" },
-  "description": { "fr": "Lance le dé et cumule les points, mais un 1 fait tout perdre. Encaisse au bon moment : premier à 100.", "en": "Roll and bank points, but a 1 wipes your turn. First to 100 wins." },
   "category": ["des", "groupe"],
-  "players": { "min": 2, "max": 6 },
+  "players": {"min": 2, "max": 6},
   "modes": ["solo", "local", "online"],
   "components": [
-    { "id": "turns", "type": "turns" },
-    { "id": "dice", "type": "dice", "options": { "count": 1, "sides": 6 } },
-    { "id": "score", "type": "score" },
-    { "id": "victory", "type": "victory", "options": { "conditions": [{ "kind": "scoreAtLeast", "score": "score", "value": 100 }] } }
+    {"id": "turns", "type": "turns"},
+    {
+      "id": "dice",
+      "type": "dice",
+      "options": {"count": 1, "sides": 6}
+    },
+    {"id": "score", "type": "score"},
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {"conditions": [{"kind": "scoreAtLeast", "score": "score", "value": 100}]}
+    }
   ],
-  "rules": [
-    { "id": "luck", "type": "rule.push-your-luck", "options": { "bustOn": [1], "target": 100, "holdAt": 20 } }
-  ],
-  "ai": { "strategy": "rule" },
+  "rules": [{"id": "luck", "type": "rule.push-your-luck", "options": {"bustOn": [1], "target": 100, "holdAt": 20}}],
+  "ai": {"strategy": "rule"},
   "difficulty": {
     "default": "normal",
     "levels": {
-      "facile": { "rules": { "luck": { "options": { "holdAt": 8 } } } },
+      "facile": {"rules": {"luck": {"options": {"holdAt": 8}}}},
       "normal": {},
-      "difficile": { "rules": { "luck": { "options": { "holdAt": 25 } } } }
+      "difficile": {"rules": {"luck": {"options": {"holdAt": 25}}}}
     }
   }
 }

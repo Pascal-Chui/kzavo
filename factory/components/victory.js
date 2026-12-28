@@ -42,8 +42,8 @@ export default {
   type: "victory",
   defaults: { conditions: [] },
   validateOptions(o) {
-    if (!Array.isArray(o.conditions) || !o.conditions.length) return ["au moins une condition de victoire est requise"];
-    return o.conditions.filter((c) => !KINDS[c.kind]).map((c) => `condition inconnue : ${c.kind}`);
+    if (!Array.isArray(o.conditions) || !o.conditions.length) return ["au moins une condition de victoire est requise"]; // message développeur
+    return o.conditions.filter((c) => !KINDS[c.kind]).map((c) => `condition inconnue : ${c.kind}`); // message développeur
   },
   setup: () => ({}),
   checkEnd(ctx) {

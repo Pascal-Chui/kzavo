@@ -19,7 +19,11 @@ import { hashState } from "./hash.js";
 const MAX_EVENTS = 2000;
 const MAX_TURN_CHAIN = 64;
 
-const fail = (code, message) => ({ ok: false, error: { code, message } });
+// Les erreurs ne contiennent aucun texte : un code stable et une clé de traduction
+// (factory/locales), avec ses paramètres. Le renderer les traduit.
+const fail = (code, key = `error.${code}`, params = {}) => ({ ok: false, error: { code, key, params } });
+// Un validate() renvoie null, une clé ("error.grid.taken") ou { key, params }.
+const toProblem = (p) => (!p ? null : typeof p === "string" ? { key: p, params: {} } : { key: p.key, params: p.params ?? {} });
 // `turn` vaut true par défaut ; false pour une action simultanée ; ou une fonction(ctx).
 const needsTurn = (handler, ctx) => (typeof handler.turn === "function" ? handler.turn(ctx) : handler.turn !== false);
 
@@ -145,7 +149,7 @@ export function initialState(def, { players, seed = 1, now = 0 }) {
 }
 
 export function step(def, state, input) {
-  if (state.meta.status !== "playing") return fail("GAME_OVER", "La partie est terminée.");
+  if (state.meta.status !== "playing") return fail("GAME_OVER");
   const action = { ...input, payload: input.payload ?? {} };
   const draft = structuredClone(state);
   const run = newRun(def, draft);
@@ -156,22 +160,22 @@ export function step(def, state, input) {
     run.settle();
   }
   if (action.type === "@tick") {
-    if (typeof action.at !== "number") return fail("INVALID", "Une action @tick doit préciser `at`.");
+    if (typeof action.at !== "number") return fail("INVALID", "error.TICK_WITHOUT_TIME");
     return { ok: true, state: draft };
   }
-  if (draft.meta.status !== "playing") return fail("GAME_OVER", "La partie s'est terminée avant cette action.");
+  if (draft.meta.status !== "playing") return fail("GAME_OVER");
 
   const dot = String(action.type).indexOf(".");
   const m = dot > 0 ? run.module(action.type.slice(0, dot)) : null;
   const handler = m?.impl.actions?.[action.type.slice(dot + 1)];
-  if (!handler) return fail("UNKNOWN_ACTION", `Action inconnue : ${action.type}`);
-  if (!draft.meta.players.some((p) => p.id === action.player)) return fail("UNKNOWN_PLAYER", `Joueur inconnu : ${action.player}`);
+  if (!handler) return fail("UNKNOWN_ACTION", undefined, { type: String(action.type) });
+  if (!draft.meta.players.some((p) => p.id === action.player)) return fail("UNKNOWN_PLAYER", undefined, { player: String(action.player) });
   const ctx = run.ctx(m);
   const current = run.current();
-  if (needsTurn(handler, ctx) && current !== null && current !== action.player) return fail("NOT_YOUR_TURN", "Ce n'est pas ton tour.");
+  if (needsTurn(handler, ctx) && current !== null && current !== action.player) return fail("NOT_YOUR_TURN");
 
-  const problem = handler.validate?.(ctx, action);
-  if (problem) return fail("INVALID", problem);
+  const problem = toProblem(handler.validate?.(ctx, action));
+  if (problem) return fail("INVALID", problem.key, problem.params);
   handler.apply(ctx, action);
   run.emit("action", { action });
   run.settle();
@@ -207,7 +211,7 @@ export function viewOf(def, state, player) {
     modules[m.id] = { type: m.type, data: structuredClone(data) };
   }
   const { status, result, clock, players } = state.meta;
-  return { game: def.id, name: def.name, status, result, clock, players: structuredClone(players), current: run.current(), modules };
+  return { game: def.id, status, result, clock, players: structuredClone(players), current: run.current(), modules };
 }
 
 // Somme des heuristiques fournies par les modules (utilisée par l'IA).
@@ -273,7 +277,7 @@ export function restore(def, save) {
   const game = new Game(def, { players: save.players, seed: save.seed, now: save.now });
   for (const action of save.log) {
     const res = game.dispatch(action);
-    if (!res.ok) throw new Error(`Sauvegarde incompatible : ${res.error.message}`);
+    if (!res.ok) throw new Error(`Sauvegarde incompatible : ${res.error.key}`);
   }
   if (game.hash() !== save.hash) throw new Error("Sauvegarde incohérente : l'état rejoué diffère.");
   return game;

@@ -19,7 +19,7 @@ export default {
   },
   actions: {
     hold: {
-      validate: (ctx) => (ctx.slice.turnTotal > 0 ? null : "Lance au moins une fois avant d'encaisser."),
+      validate: (ctx) => (ctx.slice.turnTotal > 0 ? null : "error.luck.rollFirst"),
       apply(ctx, { player }) {
         ctx.api(ctx.options.score).add(player, ctx.slice.turnTotal);
         ctx.emit("luck.held", { player, points: ctx.slice.turnTotal });

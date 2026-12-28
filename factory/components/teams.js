@@ -2,7 +2,8 @@
 // Options : teams ([{ id, name }]), assign ("alternate" | "explicit").
 export default {
   type: "teams",
-  defaults: { teams: [{ id: "A", name: { fr: "Équipe A", en: "Team A" } }, { id: "B", name: { fr: "Équipe B", en: "Team B" } }], assign: "alternate" },
+  // Le nom affiché d'une équipe est la clé de traduction team.<id>.
+  defaults: { teams: [{ id: "A" }, { id: "B" }], assign: "alternate" },
   validateOptions: (o) => (Array.isArray(o.teams) && o.teams.length >= 2 ? [] : ["il faut au moins deux équipes"]),
   setup(ctx) {
     const teams = ctx.options.teams.map((t) => ({ ...t, members: [] }));
@@ -14,7 +15,7 @@ export default {
     return { teams };
   },
   api: (ctx) => ({
-    list: () => ctx.slice.teams.map(({ id, name }) => ({ id, name })),
+    list: () => ctx.slice.teams.map(({ id }) => ({ id })),
     teamOf: (player) => ctx.slice.teams.find((t) => t.members.includes(player))?.id ?? null,
     members: (team) => [...(ctx.slice.teams.find((t) => t.id === team)?.members || [])],
   }),

@@ -12,9 +12,9 @@ export default {
       validate(ctx, { payload }) {
         const grid = ctx.api(ctx.options.grid);
         const cell = grid.get(payload.row, payload.col);
-        if (!cell || !("card" in cell)) return "Il n'y a pas de carte ici.";
+        if (!cell || !("card" in cell)) return "error.pairs.noCard";
         const index = payload.row * grid.size().cols + payload.col;
-        if (cell.faceUp && !ctx.slice.toHide.includes(index)) return "Cette carte est déjà retournée.";
+        if (cell.faceUp && !ctx.slice.toHide.includes(index)) return "error.pairs.faceUp";
         return null;
       },
       apply(ctx, { player, payload }) {

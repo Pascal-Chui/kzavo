@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { loadRegistry } from "../games/load-node.js";
 import { builtinModules } from "../components/index.js";
+import { locales } from "../locales/index.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const codeLines = (path) => readFileSync(join(root, path), "utf8").split("\n").filter((l) => l.trim() && !/^\s*\/\//.test(l)).length;
@@ -26,7 +27,7 @@ const games = ids.map((id) => {
   const rules = [...new Set(types.filter((t) => t.startsWith("rule.")))];
   const configLines = readFileSync(join(root, "games", `${id}.json`), "utf8").trim().split("\n").length;
   const ruleLines = rules.reduce((s, t) => s + codeLines(fileOf(t)), 0);
-  return { id, name: cfg.name.fr, generic, rules, configLines, ruleLines, ai: cfg.ai?.strategy || "—" };
+  return { id, name: locales.fr.games[id].name, generic, rules, configLines, ruleLines, ai: cfg.ai?.strategy || "—" };
 });
 
 const genericFiles = [...readdirSync(join(root, "engine")).map((f) => `engine/${f}`), ...Object.keys(builtinModules).filter((t) => !t.startsWith("rule.")).map(fileOf), "components/ai.js", "factory/factory.js", "factory/registry.js"];

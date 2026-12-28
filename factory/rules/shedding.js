@@ -10,11 +10,11 @@ export default {
   setup: () => ({ declaredSuit: null }),
   policies: {
     "cards.canPlay"(ctx, card, action) {
-      if (card.rank === ctx.options.wildRank) return ctx.options.suits.includes(action.payload.suit) || "Choisis la couleur demandée.";
+      if (card.rank === ctx.options.wildRank) return ctx.options.suits.includes(action.payload.suit) || "error.shedding.chooseSuit";
       const top = ctx.api(ctx.options.cards).top();
       if (!top) return true;
       const suit = ctx.slice.declaredSuit ?? top.suit;
-      return card.suit === suit || card.rank === top.rank || "Il faut la même couleur ou la même valeur.";
+      return card.suit === suit || card.rank === top.rank || "error.shedding.mustMatch";
     },
     "cards.playVariants"(ctx, card) {
       return card.rank === ctx.options.wildRank ? ctx.options.suits.map((suit) => ({ card: card.id, suit })) : undefined;
@@ -42,7 +42,7 @@ export default {
     pass: {
       validate(ctx) {
         const cards = ctx.api(ctx.options.cards);
-        return cards.drawnThisTurn() > 0 || !cards.canDraw() ? null : "Pioche d'abord une carte.";
+        return cards.drawnThisTurn() > 0 || !cards.canDraw() ? null : "error.shedding.drawFirst";
       },
       apply(ctx, { player }) {
         ctx.emit("shedding.passed", { player });

@@ -3,13 +3,14 @@
 // se fait à l'extérieur (voir games/load-node.js).
 import { builtinModules } from "../components/index.js";
 import { validateConfig, createGame, ConfigError } from "./factory.js";
-
-const text = (value, lang) => (typeof value === "string" ? value : value?.[lang] ?? value?.fr ?? "");
+import { locales as builtinLocales } from "../locales/index.js";
+import { createTranslator } from "../i18n/translator.js";
 
 export class GameRegistry {
-  constructor({ modules = builtinModules, content = {} } = {}) {
+  constructor({ modules = builtinModules, content = {}, locales = builtinLocales } = {}) {
     this.modules = { ...modules };
     this.content = { ...content };
+    this.locales = locales;
     this.games = new Map();
   }
 
@@ -30,6 +31,8 @@ export class GameRegistry {
     const errors = validateConfig(config, this.modules);
     if (errors.length) throw new ConfigError(config?.id, errors);
     if (this.games.has(config.id)) throw new Error(`Le jeu ${config.id} est déjà enregistré.`);
+    const missing = Object.keys(this.locales).filter((lang) => !this.locales[lang].games?.[config.id]?.name);
+    if (missing.length) throw new ConfigError(config.id, [`nom manquant dans factory/locales (${missing.join(", ")}) : games.${config.id}`]);
     this.games.set(config.id, config);
     return this;
   }
@@ -41,15 +44,20 @@ export class GameRegistry {
     return config;
   }
 
+  translator(lang) {
+    return createTranslator(this.locales, lang);
+  }
+
   list({ category, players, mode, lang = "fr" } = {}) {
+    const tr = this.translator(lang);
     return [...this.games.values()]
       .filter((c) => !category || c.category?.includes(category))
       .filter((c) => !players || (players >= c.players.min && players <= c.players.max))
       .filter((c) => !mode || c.modes?.includes(mode))
       .map((c) => ({
         id: c.id,
-        name: text(c.name, lang),
-        description: text(c.description, lang),
+        name: tr.game(c.id).name,
+        description: tr.game(c.id).description,
         players: c.players,
         modes: c.modes || [],
         category: c.category || [],

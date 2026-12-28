@@ -8,7 +8,7 @@ Un jeu « couvert » a toutes ses **briques** disponibles. Pour certains, il res
 
 | Phase | Contenu | Jeux couverts (cumul) | Durée (estimation) |
 |---|---|:-:|:-:|
-| 1 — fait | Moteur, 9 composants, IA, sauvegarde, synchro, 8 jeux, 44 tests | 23 / 100 | — |
+| 1 — fait | Moteur, 9 composants, IA, sauvegarde, synchro, 8 jeux en 5 langues, 51 tests | 23 / 100 | — |
 | 2 | Générateurs, dictionnaire, déplacements | 46 / 100 | 3 à 4 semaines |
 | 3 | Temps réel, médias, pièces | 66 / 100 | 3 à 4 semaines |
 | 4 | Plateaux-parcours, combinaisons, manches | 83 / 100 | 3 à 4 semaines |
@@ -43,10 +43,10 @@ Règles à écrire en parallèle, par ordre de popularité : Mot mystère, Sudok
 
 | Chantier | Pourquoi | Quand |
 |---|---|---|
-| **Intégration à l'interface KZAVO** | Brancher le catalogue sur `registry.list()` et créer un renderer DOM tactile. À coordonner avec l'agent qui travaille sur l'interface. | Dès la validation de cette branche |
+| **Intégration à l'interface KZAVO** | Brancher le catalogue sur `registry.list()`, créer un renderer DOM tactile et réunir les catalogues de traduction de la factory avec ceux de `locales/`. À coordonner avec l'agent qui travaille sur l'interface. | Dès la validation de cette branche |
 | **Serveur faisant autorité** | Indispensable pour les jeux de cartes en ligne entre inconnus (sinon chaque appareil connaît les cartes cachées). Implique un hébergement : choix et éventuels coûts à décider par toi. | Avant tout jeu de cartes en ligne |
 | **Performance de l'IA** | Éviter la copie complète de l'état à chaque coup simulé (annulation de coups, heuristiques). Requis pour échecs, go, grandes grilles. | Phase 3 |
-| **Contenus** | Banques de questions originales, traduction anglaise, contrôle qualité des faits. | Continu |
+| **Contenus** | Banques de questions originales dans les cinq langues, relecture des traductions par des locuteurs natifs, contrôle qualité des faits. | Continu |
 | **Intégration continue** | Lancer `npm test` à chaque push (GitHub Actions est gratuit pour un dépôt public ; à confirmer selon la visibilité du dépôt). | Après validation |
 | **Versionnage des sauvegardes** | Migrer une sauvegarde quand la version d'un jeu change, plutôt que la refuser. | Phase 3 |
 

@@ -2,24 +2,41 @@
   "format": "kzavo-game/1",
   "id": "quiz-eclair",
   "version": 1,
-  "name": { "fr": "Quiz éclair", "en": "Lightning quiz" },
-  "description": { "fr": "Dix questions de culture générale, quinze secondes chacune. Répondre vite rapporte un bonus.", "en": "Ten general-knowledge questions, fifteen seconds each. Fast answers earn a bonus." },
   "category": ["culture", "groupe"],
-  "players": { "min": 1, "max": 8 },
+  "players": {"min": 1, "max": 8},
   "modes": ["solo", "local", "online"],
   "components": [
-    { "id": "score", "type": "score" },
-    { "id": "timer", "type": "timer", "options": { "ms": 15000, "startOn": ["game.start", "questions.next"], "stopOn": ["questions.exhausted"] } },
-    { "id": "questions", "type": "questions", "options": { "bank": "$content:culture-generale", "count": 10, "mode": "all", "points": 10, "speedBonus": 5, "timer": "timer" } },
-    { "id": "victory", "type": "victory", "options": { "conditions": [{ "kind": "exhausted", "questions": "questions" }] } }
+    {"id": "score", "type": "score"},
+    {
+      "id": "timer",
+      "type": "timer",
+      "options": {"ms": 15000, "startOn": ["game.start", "questions.next"], "stopOn": ["questions.exhausted"]}
+    },
+    {
+      "id": "questions",
+      "type": "questions",
+      "options": {
+        "bank": "$content:culture-generale",
+        "count": 10,
+        "mode": "all",
+        "points": 10,
+        "speedBonus": 5,
+        "timer": "timer"
+      }
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {"conditions": [{"kind": "exhausted", "questions": "questions"}]}
+    }
   ],
-  "ai": { "strategy": "skill", "accuracy": 0.6 },
+  "ai": {"strategy": "skill", "accuracy": 0.6},
   "difficulty": {
     "default": "normal",
     "levels": {
-      "facile": { "components": { "timer": { "options": { "ms": 25000 } } }, "ai": { "accuracy": 0.4 } },
+      "facile": {"components": {"timer": {"options": {"ms": 25000}}}, "ai": {"accuracy": 0.4}},
       "normal": {},
-      "difficile": { "components": { "timer": { "options": { "ms": 8000 } } }, "ai": { "accuracy": 0.85 } }
+      "difficile": {"components": {"timer": {"options": {"ms": 8000}}}, "ai": {"accuracy": 0.85}}
     }
   }
 }

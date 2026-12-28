@@ -38,7 +38,7 @@ test("le moteur refuse les actions invalides sans changer l'état", () => {
   assert.equal(game.dispatch({ type: "board.place", player: "p9", payload: { row: 0, col: 0 } }).error.code, "UNKNOWN_PLAYER");
   assert.equal(game.dispatch({ type: "board.place", player: "p1", payload: { row: 5, col: 0 } }).error.code, "INVALID");
   play(game, [{ type: "board.place", player: "p1", payload: { row: 0, col: 0 } }]);
-  assert.equal(game.dispatch({ type: "board.place", player: "p2", payload: { row: 0, col: 0 } }).error.message, "Cette case est déjà occupée.");
+  assert.equal(game.dispatch({ type: "board.place", player: "p2", payload: { row: 0, col: 0 } }).error.key, "error.grid.taken");
   assert.equal(game.log.length, 1);
   assert.notEqual(game.hash(), hash);
 });

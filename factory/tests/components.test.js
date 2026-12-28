@@ -4,7 +4,7 @@ import { createGame } from "../factory/factory.js";
 import { play } from "./helpers.js";
 
 const make = (components, { players = 2, rules = [], ...rest } = {}) =>
-  createGame({ format: "kzavo-game/1", id: "t", version: 1, name: { fr: "Test" }, players: { min: 1, max: 8 }, components, rules }, { players, ...rest });
+  createGame({ format: "kzavo-game/1", id: "t", version: 1, players: { min: 1, max: 8 }, components, rules }, { players, ...rest });
 const never = { id: "victory", type: "victory", options: { conditions: [{ kind: "roundLimit", rounds: 1000 }] } };
 
 test("turns : ordre des joueurs et compteur de manches", () => {
@@ -20,7 +20,7 @@ test("grid : gravité, colonne pleine, alignements dans les quatre directions", 
   const game = make([{ id: "turns", type: "turns" }, { id: "board", type: "grid", options: { rows: 3, cols: 3, gravity: "down" } }, never]);
   play(game, [{ type: "board.place", player: "p1", payload: { col: 0 } }, { type: "board.place", player: "p2", payload: { col: 0 } }, { type: "board.place", player: "p1", payload: { col: 0 } }]);
   assert.deepEqual(game.state.c.board.cells.filter((_, i) => i % 3 === 0).map((c) => c.owner), ["p1", "p2", "p1"]);
-  assert.equal(game.dispatch({ type: "board.place", player: "p2", payload: { col: 0 } }).error.message, "Cette colonne est pleine.");
+  assert.equal(game.dispatch({ type: "board.place", player: "p2", payload: { col: 0 } }).error.key, "error.grid.colFull");
   assert.deepEqual(game.legalActions("p2").map((a) => a.payload.col), [1, 2]);
 
   const diag = make([{ id: "turns", type: "turns" }, { id: "board", type: "grid", options: { rows: 4, cols: 4 } }, { id: "victory", type: "victory", options: { conditions: [{ kind: "line", grid: "board", length: 3 }] } }]);
@@ -38,7 +38,7 @@ test("cards : distribution, pioche limitée, remélange de la défausse et mains
   assert.equal(c.hands.p1.length, 2);
   assert.equal(c.draw.length, 1);
   play(game, [{ type: "cards.draw", player: "p1" }]);
-  assert.match(game.dispatch({ type: "cards.draw", player: "p1" }).error.message, /déjà pioché/);
+  assert.match(game.dispatch({ type: "cards.draw", player: "p1" }).error.key, /alreadyDrew/);
   play(game, [{ type: "cards.play", player: "p1", payload: { card: game.state.c.cards.hands.p1[0] } }]);
   play(game, [{ type: "cards.draw", player: "p2" }]); // pioche vide : la défausse est remélangée
   assert.equal(game.state.c.cards.discard.length, 1);
@@ -50,12 +50,12 @@ test("cards : distribution, pioche limitée, remélange de la défausse et mains
 
 test("dice : lancer, garder des dés, limite de lancers", () => {
   const game = make([{ id: "turns", type: "turns" }, { id: "dice", type: "dice", options: { count: 5, sides: 6, maxRolls: 2, allowKeep: true } }, never], { seed: 5 });
-  assert.match(game.dispatch({ type: "dice.roll", player: "p1", payload: { keep: [true] } }).error.message, /garder/);
+  assert.match(game.dispatch({ type: "dice.roll", player: "p1", payload: { keep: [true] } }).error.key, /cannotKeep/);
   play(game, [{ type: "dice.roll", player: "p1" }]);
   const first = [...game.state.c.dice.values];
   play(game, [{ type: "dice.roll", player: "p1", payload: { keep: [true, true, false, false, false] } }]);
   assert.deepEqual(game.state.c.dice.values.slice(0, 2), first.slice(0, 2));
-  assert.match(game.dispatch({ type: "dice.roll", player: "p1" }).error.message, /Plus de lancer/);
+  assert.match(game.dispatch({ type: "dice.roll", player: "p1" }).error.key, /noRolls/);
 });
 
 test("timer : expire uniquement quand le temps fourni dépasse l'échéance", () => {

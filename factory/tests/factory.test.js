@@ -11,7 +11,6 @@ const minimal = () => ({
   format: "kzavo-game/1",
   id: "essai",
   version: 1,
-  name: { fr: "Essai" },
   players: { min: 2, max: 2 },
   components: [
     { id: "turns", type: "turns" },
@@ -92,7 +91,7 @@ test("ajouter un jeu avec une nouvelle règle ne demande aucune modification du 
     setup: (ctx) => ({ sticks: ctx.options.sticks, lastTaker: null }),
     actions: {
       take: {
-        validate: (ctx, { payload }) => (Number.isInteger(payload.n) && payload.n >= 1 && payload.n <= Math.min(ctx.options.maxTake, ctx.slice.sticks) ? null : "Nombre invalide."),
+        validate: (ctx, { payload }) => (Number.isInteger(payload.n) && payload.n >= 1 && payload.n <= Math.min(ctx.options.maxTake, ctx.slice.sticks) ? null : "error.nim.count"),
         apply(ctx, { player, payload }) {
           ctx.slice.sticks -= payload.n;
           ctx.slice.lastTaker = player;
@@ -103,9 +102,11 @@ test("ajouter un jeu avec une nouvelle règle ne demande aucune modification du 
       },
     },
   };
-  const local = new GameRegistry({ modules: registry.modules }).registerModule(nim);
+  // Le nom du jeu est fourni dans chaque langue, comme pour les jeux livrés.
+  const locales = Object.fromEntries(Object.entries(registry.locales).map(([code, cat]) => [code, { ...cat, games: { ...cat.games, nim: { name: "Nim", description: "" } } }]));
+  const local = new GameRegistry({ modules: registry.modules, locales }).registerModule(nim);
   local.register({
-    format: "kzavo-game/1", id: "nim", version: 1, name: { fr: "Nim" }, players: { min: 2, max: 2 },
+    format: "kzavo-game/1", id: "nim", version: 1, players: { min: 2, max: 2 },
     components: [
       { id: "turns", type: "turns" },
       { id: "victory", type: "victory", options: { conditions: [{ kind: "roundLimit", rounds: 99, result: "draw" }] } },

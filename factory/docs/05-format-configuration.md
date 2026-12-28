@@ -2,6 +2,8 @@
 
 Un jeu = un fichier JSON dans `games/`. Il décrit **quoi assembler** ; le code n'est nécessaire que pour une règle vraiment nouvelle.
 
+**Aucun texte affiché dans la configuration.** Conformément à la directive de KZAVO, le nom, la description, les questions, les libellés et les messages d'erreur vivent dans `factory/locales/<langue>.js` (fr, en, es, pt, it). La configuration ne contient que des identifiants.
+
 ## Exemple complet : Morpion (aucune ligne de code)
 
 ```json
@@ -9,8 +11,6 @@ Un jeu = un fichier JSON dans `games/`. Il décrit **quoi assembler** ; le code 
   "format": "kzavo-game/1",
   "id": "morpion",
   "version": 1,
-  "name": { "fr": "Morpion", "en": "Tic-tac-toe" },
-  "description": { "fr": "Aligne trois symboles…", "en": "Get three in a row…" },
   "category": ["strategie", "reflexion"],
   "players": { "min": 2, "max": 2 },
   "modes": ["solo", "local", "online"],
@@ -34,7 +34,7 @@ Un jeu = un fichier JSON dans `games/`. Il décrit **quoi assembler** ; le code 
 | `format` | oui | Toujours `"kzavo-game/1"`. |
 | `id` | oui | Minuscules, chiffres, tirets. Unique dans le registre. |
 | `version` | oui | Entier. À augmenter quand les règles changent : les anciennes sauvegardes sont alors refusées proprement. |
-| `name`, `description` | `name.fr` oui | Textes traduits `{ "fr": …, "en": … }`. |
+| `name`, `description` | **interdits** | Les textes vont dans `factory/locales` (`games.<id>.name`, `games.<id>.description`) ; la factory refuse une configuration qui en contient. |
 | `category` | non | Familles du catalogue (`cartes`, `strategie`, `culture`…). |
 | `players` | oui | `{ "min", "max" }`. |
 | `modes` | non | Parmi `solo`, `local`, `online`. |
@@ -64,6 +64,20 @@ Un niveau est une **retouche** fusionnée avec la configuration, pas une copie :
 
 Une option peut pointer vers un contenu enregistré dans le registre : `"bank": "$content:culture-generale"` charge `content/culture-generale.json`. Les mêmes composants servent ainsi plusieurs jeux (Quiz éclair et Capitales en équipes).
 
+Un contenu ne contient que la structure, par exemple `{ "id": "cap-01", "theme": "oceania", "choices": 4, "answer": 0 }`. La bonne réponse est définie **une seule fois**, quelle que soit la langue ; les textes sont dans la section `questions` des catalogues : `"cap-01": { "q": "Capitale de l'Australie ?", "choices": ["Canberra", "Sydney", "Melbourne", "Perth"] }`.
+
+## Textes et langues
+
+| Où | Quoi |
+|---|---|
+| `locales/<langue>.js` → `games` | Nom et description de chaque jeu. Le registre refuse un jeu sans nom dans l'une des langues. |
+| `locales/<langue>.js` → `questions` | Énoncés et propositions, dans l'ordre d'origine. |
+| `locales/<langue>.js` → `strings` | Libellés, statuts, actions, erreurs (`error.*`), thèmes (`theme.*`), difficultés (`difficulty.*`), équipes (`team.*`), rangs de cartes (`card.rank.*`). |
+
+Les modules ne renvoient que des clés : une action refusée donne `{ code, key, params }` (ex. `{ code: "INVALID", key: "error.grid.taken" }`), que le renderer traduit. Les paramètres s'écrivent `{nom}`, comme dans `i18n.js` à la racine de KZAVO. Les tests `tests/i18n.test.js` vérifient que les cinq langues ont les mêmes clés et paramètres, et qu'aucun texte n'est écrit en dur dans le moteur, les composants, les règles ou les renderers.
+
+Ajouter une langue : copier `locales/fr.js`, traduire les valeurs en gardant clés et paramètres, l'ajouter dans `locales/index.js`.
+
 ## Référence des composants v1
 
 | Type | Options principales | Actions | Événements émis |
@@ -73,9 +87,9 @@ Une option peut pointer vers un contenu enregistré dans le registre : `"bank": 
 | `cards` | `deck` (`standard52`, `{ suits, ranks }`, `{ pairsOf }`, `{ items }`), `copies`, `shuffle`, `deal` (nombre ou `{ "2": 7, "default": 5 }`), `flipToDiscard`, `reshuffleDiscard`, `drawAction`, `playAction`, `maxDrawsPerTurn`, `endTurnOnPlay` | `draw`, `play { card }` | `cards.drawn`, `cards.played`, `cards.reshuffled` |
 | `dice` | `count`, `sides`, `maxRolls`, `allowKeep` | `roll { keep? }` | `dice.rolled` |
 | `score` | `initial`, `teams` (id du composant équipes) | — | `score.changed` |
-| `teams` | `teams: [{ id, name }]`, `assign` (`alternate`, `explicit`) | — | — |
+| `teams` | `teams: [{ id }]` (nom affiché : clé `team.<id>`), `assign` (`alternate`, `explicit`) | — | — |
 | `timer` | `ms`, `startOn`, `stopOn`, `onExpire` (`event`, `endTurn`) | — | `timer.expired` |
-| `questions` | `bank`, `count`, `shuffle`, `shuffleChoices`, `mode` (`all`, `turns`), `points`, `speedBonus`, `score`, `timer` | `answer { choice, q? }` | `questions.answered`, `questions.next`, `questions.exhausted` |
+| `questions` | `bank` (`{ id, theme, choices, answer }`), `count`, `shuffle`, `shuffleChoices`, `mode` (`all`, `turns`), `points`, `speedBonus`, `score`, `timer` | `answer { choice, q? }` | `questions.answered`, `questions.next`, `questions.exhausted` |
 | `victory` | `conditions: [...]` | — | — |
 
 ### Conditions de victoire

@@ -4,14 +4,16 @@ Infrastructure de production de jeux pour KZAVO : un moteur générique, une bib
 
 Ce dossier est **indépendant de l'interface actuelle** de KZAVO : il ne modifie aucun fichier existant et n'ajoute aucune dépendance ni service payant.
 
+**Multilingue** : aucun texte d'interface n'est codé en dur. Noms de jeux, questions, libellés et erreurs sont dans `locales/` en français, anglais, espagnol, portugais et italien ; le code et les configurations ne manipulent que des clés.
+
 ## Démarrer
 
 Node 20 ou plus récent, rien à installer :
 
 ```sh
 cd factory
-npm test                 # 44 tests déterministes
-npm run play -- morpion  # jouer dans le terminal contre l'IA
+npm test                 # 51 tests déterministes
+npm run play -- morpion  # jouer dans le terminal contre l'IA (ajouter --lang=en, es, pt ou it)
 npm run docs             # régénérer catalogue, matrice et priorités
 npm run measure          # régénérer les mesures de la preuve de concept
 ```
@@ -55,7 +57,9 @@ factory/
 ├── rules/        règles spécialisées : shedding, push-your-luck, pairs
 ├── factory/      fabrique (config → partie) et registre (catalogue)
 ├── games/        configurations JSON des jeux
-├── content/      contenus (banques de questions)
+├── content/      contenus sans texte (structure des questions, bonnes réponses)
+├── locales/      textes en fr, en, es, pt, it (jeux, questions, libellés, erreurs)
+├── i18n/         traducteur, indépendant du moteur
 ├── renderer/     rendu texte (exemple de renderer indépendant)
 ├── playground/   banc d'essai navigateur (second renderer générique, DOM)
 ├── research/     données du recensement (source des documents générés)

@@ -30,7 +30,7 @@ test("quiz : points, bonus de rapidité, double réponse refusée, passage à la
   const answer = game.state.c.questions.deck[0].answer;
   play(game, [{ type: "questions.answer", player: "p1", payload: { choice: answer }, at: 0 }]);
   assert.equal(game.state.c.score.scores.p1, 15); // 10 points + bonus complet (réponse immédiate)
-  assert.match(game.dispatch({ type: "questions.answer", player: "p1", payload: { choice: answer }, at: 1 }).error.message, /déjà répondu/);
+  assert.match(game.dispatch({ type: "questions.answer", player: "p1", payload: { choice: answer }, at: 1 }).error.key, /questions\.answered/);
   play(game, [{ type: "questions.answer", player: "p2", payload: { choice: (answer + 1) % 4 }, at: 7500 }]);
   assert.equal(game.state.c.score.scores.p2, 0);
   assert.equal(game.state.c.questions.index, 1);
@@ -45,7 +45,7 @@ test("quiz : le chrono fait passer la question quand personne ne répond", () =>
   assert.equal(game.state.c.questions.index, 0);
   game.tick(15000);
   assert.equal(game.state.c.questions.index, 1);
-  assert.match(game.dispatch({ type: "questions.answer", player: "p1", payload: { choice: 0, q: 0 }, at: 15001 }).error.message, /déjà passée/);
+  assert.match(game.dispatch({ type: "questions.answer", player: "p1", payload: { choice: 0, q: 0 }, at: 15001 }).error.key, /questions\.past/);
   for (let t = 30000; game.status === "playing"; t += 15000) game.tick(t);
   assert.deepEqual(game.result, { winners: ["p1", "p2"], draw: true, reason: "exhausted" });
 });
@@ -93,9 +93,9 @@ test("huit américain : couleur ou valeur obligatoire, le 8 impose une couleur, 
   const id = (suit, rank) => Object.values(c.cards).find((x) => x.suit === suit && x.rank === rank).id;
   c.discard = [id("H", "5")];
   c.hands[p] = [id("H", "K"), id("S", "5"), id("C", "2"), id("D", "8")];
-  assert.match(game.dispatch({ type: "cards.play", player: p, payload: { card: id("C", "2") } }).error.message, /même couleur/);
-  assert.match(game.dispatch({ type: "shedding.pass", player: p }).error.message, /Pioche/);
-  assert.match(game.dispatch({ type: "cards.play", player: p, payload: { card: id("D", "8") } }).error.message, /couleur demandée/);
+  assert.match(game.dispatch({ type: "cards.play", player: p, payload: { card: id("C", "2") } }).error.key, /mustMatch/);
+  assert.match(game.dispatch({ type: "shedding.pass", player: p }).error.key, /drawFirst/);
+  assert.match(game.dispatch({ type: "cards.play", player: p, payload: { card: id("D", "8") } }).error.key, /chooseSuit/);
   const plays = game.legalActions(p).filter((a) => a.type === "cards.play").map((a) => c.cards[a.payload.card].rank + (a.payload.suit ?? ""));
   assert.deepEqual(plays.sort(), ["5", "8C", "8D", "8H", "8S", "K"]);
   play(game, [{ type: "cards.play", player: p, payload: { card: id("D", "8"), suit: "C" } }]);
@@ -133,7 +133,7 @@ test("cochon : un 1 annule le tour, encaisser ajoute au score", () => {
     assert.equal(game.state.c.score.scores[p], before + total);
   }
   assert.ok(guard < 200);
-  assert.match(game.dispatch({ type: "luck.hold", player: game.current }).error.message, /Lance au moins/);
+  assert.match(game.dispatch({ type: "luck.hold", player: game.current }).error.key, /rollFirst/);
 });
 
 test("cochon : l'IA prudente encaisse plus tôt que l'IA audacieuse", () => {
@@ -191,7 +191,7 @@ test("capitales en équipes : questions à tour de rôle, points à l'équipe", 
   play(game, [{ type: "questions.answer", player: "p1", payload: { choice: answer }, at: 10 }]);
   assert.deepEqual(game.state.c.score.scores, { A: 1, B: 0 });
   assert.equal(game.current, "p2");
-  assert.match(game.dispatch({ type: "questions.answer", player: "p3", payload: { choice: 0 } }).error.message, /pas ton tour/);
+  assert.equal(game.dispatch({ type: "questions.answer", player: "p3", payload: { choice: 0 } }).error.key, "error.NOT_YOUR_TURN");
   game.tick(20010); // p2 ne répond pas à temps : la main passe
   assert.equal(game.current, "p3");
 });

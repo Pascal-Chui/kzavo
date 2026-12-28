@@ -4,6 +4,9 @@
 //   définition { id, modules: [{ id, type, impl, options }] } ──▶ new Game(...)
 //
 // Le format est décrit dans docs/05-format-configuration.md.
+// Une configuration ne contient aucun texte affiché : noms, descriptions et contenus sont
+// dans factory/locales. Les messages de validation ci-dessous s'adressent aux développeurs,
+// pas aux joueurs.
 import { builtinModules } from "../components/index.js";
 import { Game } from "../engine/engine.js";
 
@@ -28,7 +31,7 @@ export function validateConfig(config, modules = builtinModules) {
   need(config.format === FORMAT, `format doit valoir "${FORMAT}"`);
   need(typeof config.id === "string" && ID.test(config.id), "id : lettres minuscules, chiffres et tirets");
   need(Number.isInteger(config.version) && config.version >= 1, "version : entier ≥ 1");
-  need(isObject(config.name) && typeof config.name.fr === "string", "name.fr est obligatoire");
+  need(!("name" in config) && !("description" in config), "name et description ne vont pas dans la configuration : les textes sont dans factory/locales (games.<id>)");
   const p = config.players;
   need(isObject(p) && Number.isInteger(p.min) && Number.isInteger(p.max) && p.min >= 1 && p.max >= p.min, "players : { min, max } entiers avec 1 ≤ min ≤ max");
   if (config.modes !== undefined) need(Array.isArray(config.modes) && config.modes.every((m) => MODES.includes(m)), `modes : valeurs parmi ${MODES.join(", ")}`);
@@ -94,13 +97,14 @@ export function resolveConfig(config, { difficulty, content = {}, modules = buil
     return { id: entry.id, type: entry.type, impl, options };
   });
   if (moduleErrors.length) throw new ConfigError(config.id, moduleErrors);
-  return { id: cfg.id, version: cfg.version, name: cfg.name, difficulty: level, ai: cfg.ai || {}, players: cfg.players, modules: list, config: cfg };
+  return { id: cfg.id, version: cfg.version, difficulty: level, ai: cfg.ai || {}, players: cfg.players, modules: list, config: cfg };
 }
 
 export function normalizePlayers(players, range) {
   const list = typeof players === "number"
-    ? Array.from({ length: players }, (_, i) => ({ id: `p${i + 1}`, name: `Joueur ${i + 1}` }))
-    : players.map((p, i) => (typeof p === "string" ? { id: p, name: p } : { name: `Joueur ${i + 1}`, ...p }));
+    ? Array.from({ length: players }, (_, i) => ({ id: `p${i + 1}` }))
+    : players.map((p) => (typeof p === "string" ? { id: p } : { ...p }));
+  // Sans nom fourni, le renderer affiche « player.default » traduit (Joueur 1, Player 1…).
   if (list.length < range.min || list.length > range.max) throw new Error(`Ce jeu se joue de ${range.min} à ${range.max} joueurs (reçu : ${list.length}).`);
   if (new Set(list.map((p) => p.id)).size !== list.length) throw new Error("Deux joueurs ont le même identifiant.");
   return list;

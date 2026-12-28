@@ -8,8 +8,8 @@ export default {
   actions: {
     roll: {
       validate(ctx, { payload }) {
-        if (ctx.options.maxRolls !== null && ctx.slice.rolls >= ctx.options.maxRolls) return "Plus de lancer disponible ce tour-ci.";
-        if (payload.keep && (!ctx.options.allowKeep || ctx.slice.rolls === 0)) return "Impossible de garder des dés maintenant.";
+        if (ctx.options.maxRolls !== null && ctx.slice.rolls >= ctx.options.maxRolls) return "error.dice.noRolls";
+        if (payload.keep && (!ctx.options.allowKeep || ctx.slice.rolls === 0)) return "error.dice.cannotKeep";
         return null;
       },
       apply(ctx, { player, payload }) {

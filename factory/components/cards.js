@@ -13,7 +13,7 @@
 // - endTurnOnPlay    : terminer le tour après avoir joué une carte.
 //
 // Points d'extension (policies) interrogés auprès des règles :
-// - "cards.canPlay"(card, action)  → true | message d'erreur
+// - "cards.canPlay"(card, action)  → true | clé d'erreur
 // - "cards.playVariants"(card)     → liste de payloads possibles (ex. couleur choisie)
 const STANDARD = { suits: ["S", "H", "D", "C"], ranks: ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"] };
 
@@ -30,7 +30,7 @@ export default {
   defaults: { deck: "standard52", copies: 1, shuffle: true, deal: 0, flipToDiscard: 0, reshuffleDiscard: true, drawAction: true, playAction: true, maxDrawsPerTurn: null, endTurnOnPlay: false },
   validateOptions(o) {
     try { buildDeck(o.deck); } catch (e) { return [e.message]; }
-    return Number.isInteger(o.copies) && o.copies > 0 ? [] : ["copies doit être un entier positif"];
+    return Number.isInteger(o.copies) && o.copies > 0 ? [] : ["copies doit être un entier positif"]; // message développeur
   },
   setup(ctx) {
     const o = ctx.options;
@@ -49,10 +49,10 @@ export default {
   actions: {
     draw: {
       validate(ctx) {
-        if (!ctx.options.drawAction) return "Pas de pioche dans ce jeu.";
+        if (!ctx.options.drawAction) return "error.cards.noDraw";
         const max = ctx.options.maxDrawsPerTurn;
-        if (max !== null && ctx.slice.drawnThisTurn >= max) return "Tu as déjà pioché ce tour-ci.";
-        if (!available(ctx)) return "La pioche est vide.";
+        if (max !== null && ctx.slice.drawnThisTurn >= max) return "error.cards.alreadyDrew";
+        if (!available(ctx)) return "error.cards.drawEmpty";
         return null;
       },
       apply(ctx, { player }) {
@@ -65,11 +65,11 @@ export default {
     },
     play: {
       validate(ctx, action) {
-        if (!ctx.options.playAction) return "On ne joue pas de carte dans ce jeu.";
+        if (!ctx.options.playAction) return "error.cards.noPlay";
         const card = ctx.slice.cards[action.payload.card];
-        if (!card || !ctx.slice.hands[action.player].includes(card.id)) return "Cette carte n'est pas dans ta main.";
+        if (!card || !ctx.slice.hands[action.player].includes(card.id)) return "error.cards.notInHand";
         const verdict = ctx.policy("cards.canPlay", card, action);
-        return verdict === undefined || verdict === true ? null : verdict || "Cette carte ne peut pas être jouée.";
+        return verdict === undefined || verdict === true ? null : verdict || "error.cards.cannotPlay";
       },
       apply(ctx, action) {
         const hand = ctx.slice.hands[action.player];

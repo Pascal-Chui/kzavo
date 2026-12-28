@@ -1,12 +1,12 @@
 [
-  { "id": "cap-01", "theme": "Océanie", "q": { "fr": "Capitale de l'Australie ?", "en": "Capital of Australia?" }, "choices": ["Canberra", "Sydney", "Melbourne", "Perth"], "answer": 0 },
-  { "id": "cap-02", "theme": "Afrique", "q": { "fr": "Capitale du Maroc ?", "en": "Capital of Morocco?" }, "choices": ["Rabat", "Casablanca", "Marrakech", "Fès"], "answer": 0 },
-  { "id": "cap-03", "theme": "Europe", "q": { "fr": "Capitale de la Suisse ?", "en": "Capital of Switzerland?" }, "choices": ["Berne", "Zurich", "Genève", "Bâle"], "answer": 0 },
-  { "id": "cap-04", "theme": "Amériques", "q": { "fr": "Capitale du Brésil ?", "en": "Capital of Brazil?" }, "choices": ["Brasília", "Rio de Janeiro", "São Paulo", "Salvador"], "answer": 0 },
-  { "id": "cap-05", "theme": "Europe", "q": { "fr": "Capitale de la Turquie ?", "en": "Capital of Turkey?" }, "choices": ["Ankara", "Istanbul", "Izmir", "Antalya"], "answer": 0 },
-  { "id": "cap-06", "theme": "Afrique", "q": { "fr": "Capitale du Nigeria ?", "en": "Capital of Nigeria?" }, "choices": ["Abuja", "Lagos", "Kano", "Ibadan"], "answer": 0 },
-  { "id": "cap-07", "theme": "Océanie", "q": { "fr": "Capitale de la Nouvelle-Zélande ?", "en": "Capital of New Zealand?" }, "choices": ["Wellington", "Auckland", "Christchurch", "Queenstown"], "answer": 0 },
-  { "id": "cap-08", "theme": "Asie", "q": { "fr": "Capitale du Japon ?", "en": "Capital of Japan?" }, "choices": ["Tokyo", "Osaka", "Kyoto", "Nagoya"], "answer": 0 },
-  { "id": "cap-09", "theme": "Afrique", "q": { "fr": "Capitale de l'Égypte ?", "en": "Capital of Egypt?" }, "choices": [{ "fr": "Le Caire", "en": "Cairo" }, { "fr": "Alexandrie", "en": "Alexandria" }, { "fr": "Louxor", "en": "Luxor" }, { "fr": "Assouan", "en": "Aswan" }], "answer": 0 },
-  { "id": "cap-10", "theme": "Amériques", "q": { "fr": "Capitale de l'Argentine ?", "en": "Capital of Argentina?" }, "choices": ["Buenos Aires", "Córdoba", "Rosario", "Mendoza"], "answer": 0 }
+  {"id": "cap-01", "theme": "oceania", "choices": 4, "answer": 0},
+  {"id": "cap-02", "theme": "africa", "choices": 4, "answer": 0},
+  {"id": "cap-03", "theme": "europe", "choices": 4, "answer": 0},
+  {"id": "cap-04", "theme": "americas", "choices": 4, "answer": 0},
+  {"id": "cap-05", "theme": "europe", "choices": 4, "answer": 0},
+  {"id": "cap-06", "theme": "africa", "choices": 4, "answer": 0},
+  {"id": "cap-07", "theme": "oceania", "choices": 4, "answer": 0},
+  {"id": "cap-08", "theme": "asia", "choices": 4, "answer": 0},
+  {"id": "cap-09", "theme": "africa", "choices": 4, "answer": 0},
+  {"id": "cap-10", "theme": "americas", "choices": 4, "answer": 0}
 ]
