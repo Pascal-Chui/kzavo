@@ -7,23 +7,30 @@
 <link rel="stylesheet" href="../styles.css?v=font2">
 <style>
 .demo-wrap{max-width:880px;margin:0 auto;padding:26px 18px 60px}
-.demo-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
-.demo-pill{font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#14161c;color:#fff;border-radius:999px;padding:6px 12px}
-.demo-time{font-size:13px;color:var(--muted);font-weight:600}
-.demo-board-wrap{background:#fff;border:1px solid #e7e0d2;border-radius:20px;padding:22px;display:grid;place-items:center;box-shadow:0 10px 30px rgba(20,22,28,.05)}
-.demo-board{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;width:min(430px,86vw)}
-.demo-card{aspect-ratio:1;border-radius:16px;perspective:600px;background:none;border:0;padding:0}
-.demo-card .in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,.7,.3,1)}
-.demo-card.up .in{transform:rotateY(180deg)}
-.demo-face{position:absolute;inset:0;border-radius:16px;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.demo-face.back{background:repeating-linear-gradient(45deg,#171a26 0 7px,#1e2233 7px 14px);border:1px solid #262a3d}
-.demo-face.front{background:#fdf6e3;border:1.5px solid #2a2d3a;transform:rotateY(180deg);font-size:clamp(26px,7vw,40px);color:#171a26}
-.demo-card.done .demo-face.front{border-color:#e8a33c;box-shadow:0 0 0 2px #e8a33c inset}
-.demo-caption{min-height:30px;text-align:center;font-size:17px;font-weight:600;margin:18px 0 4px}
-.demo-score{text-align:center;color:var(--muted);font-size:14px;margin:2px 0 0}
-.demo-progress{height:8px;background:#efe9db;border-radius:99px;overflow:hidden;margin:18px auto 6px;max-width:430px}
-.demo-progress i{display:block;height:100%;width:0;background:#e8a33c;border-radius:99px}
-.demo-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.demo-wrap h1{font-size:34px;margin:0 0 6px}
+.demo-sub{color:var(--muted);margin:0 0 18px}
+/* --- Lecteur « vidéo » --- */
+.stage{background:#0e1015;border-radius:20px;padding:18px 18px 14px;box-shadow:0 24px 50px rgba(14,16,21,.35)}
+.stage-hud{display:flex;justify-content:space-between;align-items:center;color:#e9e6dd;font-family:var(--font-display);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+.stage-hud .badge{background:#e8a33c;color:#14161c;font-weight:700;border-radius:6px;padding:3px 9px;letter-spacing:.1em}
+.stage-hud .pairs{color:#b9bcc7;text-transform:none;letter-spacing:0;font-size:13px}
+.panel{background:#191c26;border:1px solid #262a3a;border-radius:16px;padding:20px;display:grid;place-items:center}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:min(400px,80vw)}
+.card{aspect-ratio:1;border-radius:12px;perspective:700px}
+.card .in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.35,.7,.3,1)}
+.card.up .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:12px;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.back{background:radial-gradient(120% 120% at 50% 0%,#1d2130 0%,#12141f 70%);border:1px solid #2c3044;box-shadow:inset 0 0 0 4px #12141f,inset 0 0 0 5px #8a6a2f}
+.face.back::after{content:"◆";color:#c9a24a;font-size:clamp(13px,3vw,19px)}
+.face.front{background:linear-gradient(180deg,#faf5e9,#f1e9d5);border:1px solid #3a3d4d;transform:rotateY(180deg);font-family:Georgia,"Times New Roman",serif;font-size:clamp(26px,6.5vw,38px);color:#191c2b}
+.card.done .face.front{border-color:#c9a24a;box-shadow:0 0 0 2px #c9a24a inset}
+.subtitle{min-height:28px;text-align:center;color:#f2efe6;font-size:16.5px;font-weight:600;margin:16px 4px 4px}
+.controls{display:flex;align-items:center;gap:12px;margin-top:10px}
+.playbtn{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid #3a3d4d;background:#1b1e29;color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center}
+.track{flex:1;height:6px;background:#262a3a;border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:#e8a33c;border-radius:99px}
+.clock{color:#b9bcc7;font-size:12.5px;font-variant-numeric:tabular-nums;min-width:74px;text-align:right}
+.demo-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
 </style>
 </head>
 <body>
@@ -34,13 +41,20 @@
  </div>
 </header>
 <main class="demo-wrap">
-  <h1 style="font-size:34px;margin:0 0 6px">Paires</h1>
-  <p style="color:var(--muted);margin:0 0 18px">Retourne deux cartes : si elles sont identiques, tu les gagnes et tu rejoues.</p>
-  <div class="demo-head"><span class="demo-pill">Démo</span><span class="demo-time" id="demo-time">30 s</span></div>
-  <div class="demo-board-wrap"><div class="demo-board" id="board"></div></div>
-  <p class="demo-caption" id="caption">Regarde : voici comment se joue une partie de Paires.</p>
-  <p class="demo-score" id="score">Paires trouvées : 0 / 8</p>
-  <div class="demo-progress"><i id="bar"></i></div>
+  <h1>Paires</h1>
+  <p class="demo-sub">Retourne deux cartes : si elles sont identiques, tu les gagnes et tu rejoues.</p>
+
+  <div class="stage">
+    <div class="stage-hud"><span class="badge">Démo</span><span class="pairs" id="hud-pairs">Paires trouvées : 0 / 8</span></div>
+    <div class="panel"><div class="board" id="board"></div></div>
+    <p class="subtitle" id="subtitle">Voici comment se joue une partie de Paires.</p>
+    <div class="controls">
+      <button class="playbtn" id="btn-playpause" type="button" aria-label="Pause">❚❚</button>
+      <div class="track"><i id="bar"></i></div>
+      <span class="clock" id="clock">0:00 / 0:30</span>
+    </div>
+  </div>
+
   <div class="demo-btns">
     <a class="button dark" id="btn-skip" href="#">Passer la démo →</a>
     <a class="button primary" id="btn-start" href="#" style="display:none">À toi de jouer</a>
@@ -52,62 +66,91 @@ const lang = new URLSearchParams(location.search).get("lang") || "fr";
 const playUrl = "../factory/play/?game=paires&lang=" + encodeURIComponent(lang);
 document.getElementById("btn-skip").href = playUrl;
 document.getElementById("btn-start").href = playUrl;
+
 // Plateau fixe de la démo : 0★ 1☀ 2☾ 3⚡ / 4☁ 5★ 6❄ 7☾ / 8♥ 9☁ 10⚡ 11♣ / 12❄ 13♥ 14♣ 15☀
 const DECK = ["★","☀","☾","⚡","☁","★","❄","☾","♥","☁","⚡","♣","❄","♥","♣","☀"];
 const board = document.getElementById("board");
 const cards = DECK.map((sym) => {
-  const b = document.createElement("div");
-  b.className = "demo-card";
-  b.innerHTML = `<span class="in"><span class="demo-face back"></span><span class="demo-face front">${sym}</span></span>`;
-  board.appendChild(b);
-  return b;
+  const d = document.createElement("div");
+  d.className = "card";
+  d.innerHTML = `<span class="in"><span class="face back"></span><span class="face front">${sym}</span></span>`;
+  board.appendChild(d);
+  return d;
 });
-const cap = document.getElementById("caption"), score = document.getElementById("score"),
-      bar = document.getElementById("bar"), time = document.getElementById("demo-time");
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const subtitle = document.getElementById("subtitle");
+const hudPairs = document.getElementById("hud-pairs");
+const bar = document.getElementById("bar");
+const clockEl = document.getElementById("clock");
+const btnPP = document.getElementById("btn-playpause");
 const flip = (i) => cards[i].classList.add("up");
 const unflip = (i) => cards[i].classList.remove("up");
 const done = (i) => cards[i].classList.add("done");
-const say = (t) => { cap.textContent = t; };
+const say = (t) => { subtitle.textContent = t; };
 let found = 0;
-const TOTAL = 30000, t0 = performance.now();
-requestAnimationFrame(() => { bar.style.transition = `width ${TOTAL}ms linear`; bar.style.width = "100%"; });
-const tick = setInterval(() => {
-  const left = Math.max(0, Math.ceil((TOTAL - (performance.now() - t0)) / 1000));
-  time.textContent = left + " s";
-  if (left <= 0) clearInterval(tick);
-}, 250);
-(async () => {
-  const steps = [
-    [600,  () => say("16 cartes face cachée. Retourne deux cartes…")],
-    [1500, () => flip(1)], [2300, () => flip(0)],
-    [3400, () => say("Soleil et étoile : raté ! Les cartes se retournent — retiens leur place.")],
-    [4600, () => { unflip(1); unflip(0); }],
-    [5600, () => say("On retourne l'étoile, et on cherche sa jumelle…")],
-    [6400, () => flip(0)], [7200, () => flip(5)],
-    [8300, () => { done(0); done(5); found++; score.textContent = `Paires trouvées : ${found} / 8`; say("Paire trouvée ! +1 point, et on rejoue."); }],
-    [10200, () => say("La lune avait été vue tout à l'heure, à droite…")],
-    [11000, () => flip(7)], [11800, () => flip(2)],
-    [12900, () => { done(7); done(2); found++; score.textContent = `Paires trouvées : ${found} / 8`; say("Deuxième paire ! La mémoire, c'est tout le jeu."); }],
-    [14800, () => say("Encore un essai : le nuage…")],
-    [15600, () => flip(4)], [16400, () => flip(8)],
-    [17500, () => say("Nuage et cœur : raté. Mais maintenant, on sait où est le nuage.")],
-    [18700, () => { unflip(4); unflip(8); }],
-    [19700, () => flip(9)], [20500, () => flip(4)],
-    [21600, () => { done(9); done(4); found++; score.textContent = `Paires trouvées : ${found} / 8`; say("Et voilà : le nuage retrouve sa paire. À toi de finir la partie !"); }],
-  ];
-  for (const [at, fn] of steps){
-    const wait = at - (performance.now() - t0);
-    if (wait > 0) await sleep(wait);
-    fn();
+const pair = () => { found++; hudPairs.textContent = `Paires trouvées : ${found} / 8`; };
+
+// UNE seule horloge : flips et sous-titres sont des événements du même temps.
+const EVENTS = [
+  [0.6,  () => say("16 cartes face cachée. On retourne deux cartes…")],
+  [2.0,  () => flip(1)],
+  [3.2,  () => flip(0)],
+  [4.6,  () => say("Soleil et étoile : raté ! Les cartes se retournent — retiens leur place.")],
+  [5.8,  () => { unflip(1); unflip(0); }],
+  [7.2,  () => say("On retourne l'étoile, et on cherche sa jumelle…")],
+  [8.2,  () => flip(0)],
+  [9.4,  () => flip(5)],
+  [10.8, () => { done(0); done(5); pair(); say("Paire trouvée ! On marque le point, et on rejoue."); }],
+  [13.0, () => say("La lune avait été vue tout à l'heure, à droite…")],
+  [14.0, () => flip(7)],
+  [15.2, () => flip(2)],
+  [16.6, () => { done(7); done(2); pair(); say("Deuxième paire. La mémoire, c'est tout le jeu."); }],
+  [18.8, () => say("Encore un essai : le nuage…")],
+  [19.8, () => flip(4)],
+  [21.0, () => flip(8)],
+  [22.4, () => say("Nuage et cœur : raté. Mais maintenant, on sait où est le nuage.")],
+  [23.6, () => { unflip(4); unflip(8); }],
+  [25.0, () => flip(9)],
+  [26.2, () => flip(4)],
+  [27.6, () => { done(9); done(4); pair(); say("Le nuage retrouve sa paire. À toi de finir la partie !"); }],
+];
+const TOTAL = 30;
+let fired = new Set(), elapsed = 0, lastTs = null, playing = true, ended = false;
+const fmt = (s) => `0:${String(Math.floor(s)).padStart(2, "0")}`;
+function frame(ts){
+  if (lastTs === null) lastTs = ts;
+  if (playing) elapsed += (ts - lastTs) / 1000;
+  lastTs = ts;
+  for (let i = 0; i < EVENTS.length; i++){
+    if (!fired.has(i) && elapsed >= EVENTS[i][0]){ fired.add(i); EVENTS[i][1](); }
   }
-  await sleep(2500);
-  clearInterval(tick);
-  time.textContent = "0 s";
-  say("Tu as compris le principe ? À toi de jouer !");
-  document.getElementById("btn-skip").style.display = "none";
-  document.getElementById("btn-start").style.display = "";
-})();
+  bar.style.width = Math.min(100, (elapsed / TOTAL) * 100) + "%";
+  clockEl.textContent = `${fmt(Math.min(elapsed, TOTAL))} / 0:30`;
+  if (elapsed >= TOTAL + 1.2 && !ended){
+    ended = true; playing = false; btnPP.textContent = "↺"; btnPP.setAttribute("aria-label", "Rejouer la démo");
+    say("Tu as compris le principe ? À toi de jouer !");
+    document.getElementById("btn-skip").style.display = "none";
+    document.getElementById("btn-start").style.display = "";
+    return;
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+btnPP.addEventListener("click", () => {
+  if (ended){ // Rejouer : tout réinitialiser
+    fired = new Set(); elapsed = 0; found = 0; ended = false; playing = true;
+    hudPairs.textContent = "Paires trouvées : 0 / 8";
+    cards.forEach((c) => c.classList.remove("up", "done"));
+    say("Voici comment se joue une partie de Paires.");
+    document.getElementById("btn-skip").style.display = "";
+    document.getElementById("btn-start").style.display = "none";
+    btnPP.textContent = "❚❚"; btnPP.setAttribute("aria-label", "Pause");
+    requestAnimationFrame(frame);
+    return;
+  }
+  playing = !playing;
+  btnPP.textContent = playing ? "❚❚" : "▶";
+  btnPP.setAttribute("aria-label", playing ? "Pause" : "Lecture");
+});
 </script>
 </body>
 </html>
