@@ -1,0 +1,87 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.rule.mystery-word",
+  "type": "rule.mystery-word",
+  "kind": "rule",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.mystery-word",
+  "docs": "docs/05-format-configuration.md",
+  "source": "rules/mystery-word.js",
+  "features": [
+    "mystery-word",
+    "words"
+  ],
+  "inputs": {
+    "events": [
+      "entry.submitted"
+    ],
+    "modules": [
+      {
+        "option": "words",
+        "type": "words",
+        "required": true
+      },
+      {
+        "option": "entry",
+        "type": "entry",
+        "required": true
+      }
+    ]
+  },
+  "outputs": {
+    "actions": [],
+    "events": [],
+    "api": [
+      "finished",
+      "outcome"
+    ],
+    "policies": [
+      "ai.choose",
+      "entry.keys"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "words": {
+        "type": "string"
+      },
+      "entry": {
+        "type": "string"
+      },
+      "maxTries": {
+        "type": "number"
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "type": "words",
+      "range": "^1.0.0"
+    },
+    {
+      "type": "entry",
+      "range": "^1.0.0"
+    }
+  ],
+  "tests": [
+    "tests/library.test.js",
+    "tests/vague2.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ]
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-26"
+}

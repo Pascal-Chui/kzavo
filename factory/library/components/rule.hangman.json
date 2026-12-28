@@ -1,0 +1,108 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.rule.hangman",
+  "type": "rule.hangman",
+  "kind": "rule",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.hangman",
+  "docs": "docs/05-format-configuration.md",
+  "source": "rules/hangman.js",
+  "features": [
+    "hangman",
+    "words"
+  ],
+  "inputs": {
+    "events": [
+      "entry.submitted"
+    ],
+    "modules": [
+      {
+        "option": "words",
+        "type": "words",
+        "required": true
+      },
+      {
+        "option": "entry",
+        "type": "entry",
+        "required": true
+      },
+      {
+        "option": "score",
+        "type": "score",
+        "required": false
+      }
+    ]
+  },
+  "outputs": {
+    "actions": [],
+    "events": [
+      "hangman.word"
+    ],
+    "api": [
+      "finished",
+      "outcome"
+    ],
+    "policies": [
+      "ai.choose",
+      "entry.keys"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "words": {
+        "type": "string"
+      },
+      "entry": {
+        "type": "string"
+      },
+      "score": {
+        "type": "string"
+      },
+      "maxErrors": {
+        "type": "number"
+      },
+      "rounds": {
+        "type": "number"
+      },
+      "bonus": {
+        "type": "number"
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "type": "words",
+      "range": "^1.0.0"
+    },
+    {
+      "type": "entry",
+      "range": "^1.0.0"
+    },
+    {
+      "type": "score",
+      "range": "^1.0.0",
+      "optional": true
+    }
+  ],
+  "tests": [
+    "tests/library.test.js",
+    "tests/vague2.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ]
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-26"
+}

@@ -1,0 +1,80 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.rule.higher-lower",
+  "type": "rule.higher-lower",
+  "kind": "rule",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.higher-lower",
+  "docs": "docs/05-format-configuration.md",
+  "source": "rules/higher-lower.js",
+  "features": [
+    "higher-lower",
+    "random.layout"
+  ],
+  "inputs": {
+    "events": [
+      "entry.submitted"
+    ],
+    "modules": [
+      {
+        "option": "entry",
+        "type": "entry",
+        "required": true
+      }
+    ]
+  },
+  "outputs": {
+    "actions": [],
+    "events": [],
+    "api": [
+      "finished",
+      "outcome"
+    ],
+    "policies": [
+      "ai.choose",
+      "entry.check"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "entry": {
+        "type": "string"
+      },
+      "min": {
+        "type": "number"
+      },
+      "max": {
+        "type": "number"
+      },
+      "maxTries": {
+        "type": "number"
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "type": "entry",
+      "range": "^1.0.0"
+    }
+  ],
+  "tests": [
+    "tests/library.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ]
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-26"
+}

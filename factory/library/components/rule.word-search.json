@@ -1,0 +1,97 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.rule.word-search",
+  "type": "rule.word-search",
+  "kind": "rule",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.word-search",
+  "docs": "docs/05-format-configuration.md",
+  "source": "rules/word-search.js",
+  "features": [
+    "word-search",
+    "words",
+    "random.layout"
+  ],
+  "inputs": {
+    "events": [],
+    "modules": [
+      {
+        "option": "words",
+        "type": "words",
+        "required": true
+      },
+      {
+        "option": "score",
+        "type": "score",
+        "required": false
+      }
+    ]
+  },
+  "outputs": {
+    "actions": [
+      "tap"
+    ],
+    "events": [
+      "wordsearch.found"
+    ],
+    "api": [
+      "finished"
+    ],
+    "policies": [
+      "ai.choose"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "words": {
+        "type": "string"
+      },
+      "score": {
+        "type": "string"
+      },
+      "rows": {
+        "type": "number"
+      },
+      "cols": {
+        "type": "number"
+      },
+      "count": {
+        "type": "number"
+      },
+      "directions": {
+        "type": "array"
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "type": "words",
+      "range": "^1.0.0"
+    },
+    {
+      "type": "score",
+      "range": "^1.0.0",
+      "optional": true
+    }
+  ],
+  "tests": [
+    "tests/library.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ]
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-26"
+}

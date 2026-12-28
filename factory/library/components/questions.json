@@ -1,0 +1,119 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.questions",
+  "type": "questions",
+  "kind": "component",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.questions",
+  "docs": "docs/05-format-configuration.md",
+  "source": "components/questions.js",
+  "features": [
+    "questions.bank",
+    "questions.generated",
+    "questions.clues",
+    "simultaneous"
+  ],
+  "inputs": {
+    "events": [
+      "timer.expired"
+    ],
+    "modules": [
+      {
+        "option": "score",
+        "type": "score",
+        "required": false
+      },
+      {
+        "option": "timer",
+        "type": "timer",
+        "required": false
+      }
+    ]
+  },
+  "outputs": {
+    "actions": [
+      "answer"
+    ],
+    "events": [
+      "questions.answered",
+      "questions.exhausted",
+      "questions.next"
+    ],
+    "api": [
+      "done",
+      "index",
+      "total"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "bank": {
+        "type": [
+          "string",
+          "object",
+          "array"
+        ],
+        "description": "contenu en ligne ou référence $content:<id>"
+      },
+      "count": {},
+      "shuffle": {
+        "type": "boolean"
+      },
+      "shuffleChoices": {
+        "type": "boolean"
+      },
+      "mode": {
+        "type": "string"
+      },
+      "points": {
+        "type": "number"
+      },
+      "speedBonus": {
+        "type": "number"
+      },
+      "score": {
+        "type": "string"
+      },
+      "timer": {},
+      "generator": {},
+      "clueMs": {
+        "type": "number"
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "type": "score",
+      "range": "^1.0.0",
+      "optional": true
+    },
+    {
+      "type": "timer",
+      "range": "^1.0.0",
+      "optional": true
+    }
+  ],
+  "tests": [
+    "tests/library.test.js",
+    "tests/factory.test.js",
+    "tests/games.test.js",
+    "tests/vague2.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ]
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-26"
+}

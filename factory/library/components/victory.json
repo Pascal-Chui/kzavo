@@ -1,0 +1,72 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.victory",
+  "type": "victory",
+  "kind": "component",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.victory",
+  "docs": "docs/05-format-configuration.md",
+  "source": "components/victory.js",
+  "features": [
+    "win.line",
+    "win.boardFull",
+    "win.score",
+    "win.track",
+    "win.items",
+    "win.rounds",
+    "win.emptyHand",
+    "win.questions",
+    "win.rule"
+  ],
+  "inputs": {
+    "events": [],
+    "modules": []
+  },
+  "outputs": {
+    "actions": [],
+    "events": [],
+    "api": [],
+    "victory": [
+      "line",
+      "boardFull",
+      "gridCleared",
+      "scoreAtLeast",
+      "emptyHand",
+      "exhausted",
+      "trackEnd",
+      "itemAtLeast",
+      "roundLimit",
+      "finished"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "conditions": {
+        "type": "array"
+      }
+    }
+  },
+  "dependencies": [],
+  "tests": [
+    "tests/library.test.js",
+    "tests/components.test.js",
+    "tests/factory.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ]
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-26"
+}

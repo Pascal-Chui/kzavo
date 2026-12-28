@@ -29,6 +29,18 @@ export function keyLabel(data, key, tr) {
   if (k?.label) return k.label;
   return tr.has(`color.${key}`) ? tr.t(`color.${key}`) : key;
 }
+// Cases spéciales d'un parcours : symbole et nom (track.cell.<kind>).
+export const TRACK_SYMBOLS = { boost: "»", back: "«", gain: "★", lose: "☄" };
+export function trackLines(data, view, tr) {
+  const name = (id) => nameOf(view, id, tr);
+  const lines = Object.entries(data.positions).map(([p, cell]) => (data.loop ? `${tr.t("track.position", { player: name(p), cell: tr.number(cell), total: tr.number(data.length - 1) })} · ${tr.t("track.laps", { player: name(p), laps: tr.number(data.laps[p]) })}` : tr.t("track.position", { player: name(p), cell: tr.number(cell), total: tr.number(data.length - 1) })));
+  if (data.last) lines.push([tr.t("track.last", { player: name(data.last.player), steps: tr.number(data.last.steps), to: tr.number(data.last.to) }), data.last.effect && tr.t(`track.effect.${data.last.effect}`)].filter(Boolean).join(" "));
+  return lines;
+}
+export function inventoryLine(data, view, tr) {
+  const entries = Object.entries(data.bags).map(([p, bag]) => (typeof bag === "number" ? tr.t("inventory.hidden", { player: nameOf(view, p, tr), count: tr.number(bag) }) : data.items.map((item) => tr.t("inventory.entry", { player: nameOf(view, p, tr), count: tr.number(bag[item]), item: tr.t(`item.${item}`) })).join(" ")));
+  return tr.t("inventory.line", { entries: entries.join(" · ") });
+}
 export const suitText = (tr, suit) => `${SUIT_SYMBOLS[suit]} ${tr.t(`suit.${suit}`)}`;
 
 // Nom affiché : nom fourni par l'hôte, sinon « Joueur n » traduit ; équipe : team.<id>.
@@ -130,6 +142,11 @@ const renderers = {
     tr.t("mines.left", { mines: tr.number(data.mines), flags: tr.number(data.flags) }),
     ...Array.from({ length: data.rows }, (_, r) => data.cells.slice(r * data.cols, (r + 1) * data.cols).map((c) => (c.open ? (c.count || ".") : c.mine ? "*" : c.flag ? "F" : "#")).join(" ")),
   ].join("\n"),
+  track: (data, view, viewer, tr) => [
+    data.cells.map((c, i) => (i === 0 ? "▶" : c ? TRACK_SYMBOLS[c.kind] : !data.loop && i === data.length - 1 ? "⚑" : "·")).join(""),
+    ...trackLines(data, view, tr),
+  ].join("\n"),
+  inventory: (data, view, viewer, tr) => inventoryLine(data, view, tr),
   "rule.sliding": (data, view, viewer, tr) => [
     tr.t("sliding.moves", { moves: tr.number(data.moves) }),
     ...Array.from({ length: data.size }, (_, r) => data.tiles.slice(r * data.size, (r + 1) * data.size).map((t) => String(t || "").padStart(2)).join(" ")),
@@ -170,7 +187,7 @@ export function describeAction(game, action, tr = translatorFor("fr")) {
     case "tap": return tr.t("action.placeCell", { row: p.row + 1, col: p.col + 1 });
     case "reveal": return tr.t("action.reveal", { row: p.row + 1, col: p.col + 1 });
     case "mode": return tr.t("mines.switch");
-    case "move": return tr.t("sliding.tile", { n: data.tiles[p.index] });
+    case "move": return view.modules[module]?.type === "track" ? tr.t("action.move", { steps: tr.number(data.pending.values[p.die]) }) : tr.t("sliding.tile", { n: data.tiles[p.index] });
     case "start": return tr.t("clues.start");
     case "found": return tr.t("clues.found");
     case "skip": return tr.t("clues.skip");

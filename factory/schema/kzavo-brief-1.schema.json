@@ -1,0 +1,253 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pascal-chui.github.io/kzavo/factory/schema/kzavo-brief-1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "lang",
+    "features",
+    "params",
+    "confidence"
+  ],
+  "properties": {
+    "format": {
+      "type": "string",
+      "enum": [
+        "kzavo-brief/1"
+      ]
+    },
+    "lang": {
+      "type": "string",
+      "enum": [
+        "fr",
+        "en",
+        "es",
+        "pt",
+        "it"
+      ]
+    },
+    "features": {
+      "type": "array",
+      "maxItems": 24,
+      "items": {
+        "type": "string",
+        "enum": [
+          "turns",
+          "simultaneous",
+          "teams",
+          "board.grid",
+          "board.track",
+          "board.loop",
+          "gravity",
+          "alignment",
+          "pawns",
+          "dice",
+          "dice.choose",
+          "cards.deck",
+          "cards.hand",
+          "cards.memory",
+          "inventory",
+          "score",
+          "timer",
+          "questions.bank",
+          "questions.generated",
+          "questions.clues",
+          "words",
+          "entry.keyboard",
+          "push-your-luck",
+          "hidden-role",
+          "hangman",
+          "mystery-word",
+          "anagram",
+          "word-search",
+          "minesweeper",
+          "sliding",
+          "code-breaker",
+          "higher-lower",
+          "shedding",
+          "clue-rounds",
+          "random.layout",
+          "movement.pieces",
+          "capture",
+          "bidding",
+          "tricks",
+          "drawing",
+          "realtime",
+          "media",
+          "trading",
+          "board.hex",
+          "win.line",
+          "win.boardFull",
+          "win.score",
+          "win.track",
+          "win.items",
+          "win.rounds",
+          "win.emptyHand",
+          "win.questions",
+          "win.rule",
+          "players",
+          "events",
+          "save",
+          "difficulty",
+          "ai.opponent",
+          "generators"
+        ]
+      }
+    },
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "players",
+        "gridRows",
+        "gridCols",
+        "lineLength",
+        "trackLength",
+        "diceCount",
+        "diceSides",
+        "scoreTarget",
+        "questionCount",
+        "timerSeconds",
+        "rounds",
+        "item",
+        "itemTarget"
+      ],
+      "properties": {
+        "players": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "min",
+                "max"
+              ],
+              "properties": {
+                "min": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 12
+                },
+                "max": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 12
+                }
+              }
+            }
+          ]
+        },
+        "gridRows": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 3,
+          "maximum": 19
+        },
+        "gridCols": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 3,
+          "maximum": 19
+        },
+        "lineLength": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 3,
+          "maximum": 6
+        },
+        "trackLength": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 8,
+          "maximum": 80
+        },
+        "diceCount": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "diceSides": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 4,
+          "maximum": 20
+        },
+        "scoreTarget": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 10,
+          "maximum": 500
+        },
+        "questionCount": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 3,
+          "maximum": 30
+        },
+        "timerSeconds": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 5,
+          "maximum": 120
+        },
+        "rounds": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 30
+        },
+        "itemTarget": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 2,
+          "maximum": 30
+        },
+        "item": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "star",
+            "gem",
+            "treasure",
+            "coin",
+            null
+          ]
+        }
+      }
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  }
+}

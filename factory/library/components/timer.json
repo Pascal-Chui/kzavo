@@ -1,0 +1,75 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.timer",
+  "type": "timer",
+  "kind": "component",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.timer",
+  "docs": "docs/05-format-configuration.md",
+  "source": "components/timer.js",
+  "features": [
+    "timer"
+  ],
+  "inputs": {
+    "events": [
+      "clock"
+    ],
+    "modules": []
+  },
+  "outputs": {
+    "actions": [],
+    "events": [
+      "timer.expired"
+    ],
+    "api": [
+      "duration",
+      "fractionLeft",
+      "remaining",
+      "running"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "ms": {
+        "type": "integer",
+        "minimum": 1000,
+        "maximum": 600000
+      },
+      "startOn": {
+        "type": "array"
+      },
+      "stopOn": {
+        "type": "array"
+      },
+      "onExpire": {
+        "enum": [
+          "event",
+          "endTurn"
+        ]
+      }
+    }
+  },
+  "dependencies": [],
+  "tests": [
+    "tests/library.test.js",
+    "tests/components.test.js",
+    "tests/vague2.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ]
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-26"
+}

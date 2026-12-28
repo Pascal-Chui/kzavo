@@ -1,7 +1,7 @@
 // Renderer DOM générique, partagé par le banc d'essai (playground/) et la page de jeu du
 // site (play/). Il ne connaît que les types de modules et les actions légales du moteur.
 // Aucun texte n'est écrit ici : tout vient de factory/locales via le traducteur.
-import { cardLabel, describeAction, nameOf, statusText, questionText, choiceText, suitText, themeText, keyLabel } from "./text.js";
+import { cardLabel, describeAction, nameOf, statusText, questionText, choiceText, suitText, themeText, keyLabel, TRACK_SYMBOLS, trackLines, inventoryLine } from "./text.js";
 
 const MARKS = ["X", "O", "△", "□", "◇", "☆"];
 
@@ -208,6 +208,21 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
           line(tr.t("mines.left", { mines: tr.number(data.mines), flags: tr.number(data.flags) })),
           button(tr.t(data.mode === "flag" ? "mines.modeFlag" : "mines.modeReveal"), by("mode"), { className: `kz-toggle${data.mode === "flag" ? " on" : ""}`, ariaPressed: String(data.mode === "flag") })),
         grid));
+    } else if (type === "track") {
+      // Parcours : une case par élément, pions des joueurs dessinés dans leur case.
+      const path = el("ol", { className: `kz-track${data.loop ? " loop" : ""}`, ariaLabel: tr.t("track.legend") });
+      data.cells.forEach((cell, i) => {
+        const here = Object.entries(data.positions).filter(([, pos]) => pos === i).map(([p]) => view.players.findIndex((x) => x.id === p));
+        const kind = i === 0 ? "start" : !data.loop && i === data.length - 1 ? "finish" : cell?.kind ?? "";
+        const spoken = [tr.t("track.cell", { n: i }), kind && tr.t(`track.cell.${kind}`), here.length && tr.t("track.pawns", { players: tr.list(here.map((n) => name(view.players[n].id))) })].filter(Boolean).join(", ");
+        path.append(el("li", { className: `kz-step${kind ? ` ${kind}` : ""}`, ariaLabel: spoken },
+          el("span", { className: "kz-step-mark", ariaHidden: "true", textContent: cell ? TRACK_SYMBOLS[cell.kind] : kind === "finish" ? "⚑" : kind === "start" ? "▶" : String(i) }),
+          here.length ? el("span", { className: "kz-pawns", ariaHidden: "true" }, here.map((n) => el("span", { className: "kz-pawn", dataset: { owner: String(n) }, textContent: MARKS[n] }))) : null));
+      });
+      const waiting = data.pending && humans.has(data.pending.player) && data.pending.player === viewer;
+      nodes.push(el("section", { className: "kz-block" }, path, el("p", { className: "kz-note", textContent: tr.t("track.legend") }), ...trackLines(data, view, tr).map((t) => line(t)), waiting && line(tr.t("track.choose"), "kz-question")));
+    } else if (type === "inventory") {
+      nodes.push(line(inventoryLine(data, view, tr)));
     } else if (type === "rule.sliding") {
       const grid = el("div", { className: "kz-grid kz-sliding" });
       grid.style.gridTemplateColumns = `repeat(${data.size}, minmax(0, 1fr))`;

@@ -1,0 +1,102 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.rule.clue-rounds",
+  "type": "rule.clue-rounds",
+  "kind": "rule",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.clue-rounds",
+  "docs": "docs/05-format-configuration.md",
+  "source": "rules/clue-rounds.js",
+  "features": [
+    "clue-rounds",
+    "words",
+    "teams"
+  ],
+  "inputs": {
+    "events": [
+      "turn.end",
+      "turn.start"
+    ],
+    "modules": [
+      {
+        "option": "words",
+        "type": "words",
+        "required": true
+      },
+      {
+        "option": "score",
+        "type": "score",
+        "required": true
+      }
+    ]
+  },
+  "outputs": {
+    "actions": [
+      "found",
+      "skip",
+      "start"
+    ],
+    "events": [
+      "clues.started"
+    ],
+    "api": [
+      "finished"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "words": {
+        "type": "string"
+      },
+      "score": {
+        "type": "string"
+      },
+      "skipPenalty": {
+        "type": "number"
+      },
+      "holder": {
+        "type": "string"
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "type": "words",
+      "range": "^1.0.0"
+    },
+    {
+      "type": "score",
+      "range": "^1.0.0"
+    },
+    {
+      "type": "timer",
+      "range": "^1.0.0",
+      "optional": true
+    },
+    {
+      "type": "teams",
+      "range": "^1.0.0",
+      "optional": true
+    }
+  ],
+  "tests": [
+    "tests/library.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ]
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-26"
+}

@@ -1,0 +1,105 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.grid",
+  "type": "grid",
+  "kind": "component",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.grid",
+  "docs": "docs/05-format-configuration.md",
+  "source": "components/grid.js",
+  "features": [
+    "board.grid",
+    "gravity",
+    "pawns",
+    "alignment",
+    "cards.memory"
+  ],
+  "inputs": {
+    "events": [],
+    "modules": [
+      {
+        "option": "fill",
+        "type": "cards",
+        "required": false
+      }
+    ]
+  },
+  "outputs": {
+    "actions": [
+      "place"
+    ],
+    "events": [
+      "grid.placed"
+    ],
+    "api": [
+      "cells",
+      "countBy",
+      "findLine",
+      "get",
+      "isEmpty",
+      "isFull",
+      "lineThreats",
+      "set",
+      "size"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "rows": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 50
+      },
+      "cols": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 50
+      },
+      "gravity": {
+        "enum": [
+          null,
+          "down"
+        ]
+      },
+      "allowPlace": {
+        "type": "boolean"
+      },
+      "endTurnOnPlace": {
+        "type": "boolean"
+      },
+      "fill": {},
+      "lineLength": {}
+    }
+  },
+  "dependencies": [
+    {
+      "type": "cards",
+      "range": "^1.0.0",
+      "optional": true
+    }
+  ],
+  "tests": [
+    "tests/library.test.js",
+    "tests/catalogue.test.js",
+    "tests/components.test.js",
+    "tests/engine.test.js",
+    "tests/factory.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ]
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-26"
+}

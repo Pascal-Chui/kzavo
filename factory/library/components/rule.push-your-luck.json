@@ -1,0 +1,98 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.rule.push-your-luck",
+  "type": "rule.push-your-luck",
+  "kind": "rule",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.push-your-luck",
+  "docs": "docs/05-format-configuration.md",
+  "source": "rules/push-your-luck.js",
+  "features": [
+    "push-your-luck"
+  ],
+  "inputs": {
+    "events": [
+      "dice.rolled",
+      "turn.start"
+    ],
+    "modules": [
+      {
+        "option": "dice",
+        "type": "dice",
+        "required": true
+      },
+      {
+        "option": "score",
+        "type": "score",
+        "required": true
+      }
+    ]
+  },
+  "outputs": {
+    "actions": [
+      "hold"
+    ],
+    "events": [
+      "luck.bust",
+      "luck.held"
+    ],
+    "api": [],
+    "policies": [
+      "ai.choose"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "dice": {
+        "type": "string"
+      },
+      "score": {
+        "type": "string"
+      },
+      "bustOn": {
+        "type": "array"
+      },
+      "holdAt": {
+        "type": "number"
+      },
+      "target": {
+        "type": "number"
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "type": "dice",
+      "range": "^1.0.0"
+    },
+    {
+      "type": "score",
+      "range": "^1.0.0"
+    },
+    {
+      "type": "turns",
+      "range": "^1.0.0"
+    }
+  ],
+  "tests": [
+    "tests/library.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ],
+    "requiresTurns": true
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-26"
+}

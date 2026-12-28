@@ -1,0 +1,51 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.save",
+  "type": "@save",
+  "kind": "capability",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.save",
+  "docs": "docs/03-architecture.md",
+  "source": "engine/engine.js",
+  "features": [
+    "save"
+  ],
+  "inputs": {
+    "events": [],
+    "modules": []
+  },
+  "outputs": {
+    "actions": [],
+    "events": [],
+    "api": [
+      "save",
+      "restore",
+      "hash"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  },
+  "dependencies": [],
+  "tests": [
+    "tests/library.test.js",
+    "tests/engine.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ]
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-26"
+}

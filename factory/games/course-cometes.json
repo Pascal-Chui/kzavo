@@ -1,0 +1,42 @@
+{
+  "format": "kzavo-game/1",
+  "id": "course-cometes",
+  "version": 1,
+  "category": ["des", "groupe"],
+  "players": {"min": 2, "max": 4},
+  "modes": ["solo", "local"],
+  "components": [
+    {"id": "turns", "type": "turns"},
+    {"id": "dice", "type": "dice", "options": {"count": 2, "sides": 6, "maxRolls": 1}},
+    {"id": "stars", "type": "inventory", "options": {"items": ["star"]}},
+    {
+      "id": "track",
+      "type": "track",
+      "options": {
+        "length": 40,
+        "dice": "dice",
+        "moveBy": "choose",
+        "inventory": "stars",
+        "specials": {"boost": 4, "back": 5, "gain": 6},
+        "effects": {"boost": {"steps": 4}, "back": {"steps": 5}}
+      }
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {"conditions": [
+        {"kind": "trackEnd", "track": "track"},
+        {"kind": "itemAtLeast", "inventory": "stars", "item": "star", "value": 4}
+      ]}
+    }
+  ],
+  "ai": {"strategy": "mcts", "playouts": 24},
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {"ai": {"strategy": "random"}},
+      "normal": {"ai": {"strategy": "greedy"}},
+      "difficile": {}
+    }
+  }
+}

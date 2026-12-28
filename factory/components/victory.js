@@ -9,6 +9,8 @@
 // - emptyHand   { cards }                 → le premier qui vide sa main gagne.
 // - exhausted   { questions, result }     → plus de question.
 // - roundLimit  { turns, rounds, result } → limite de manches dépassée.
+// - trackEnd    { track }                 → le premier pion arrivé au bout du parcours gagne.
+// - itemAtLeast { inventory, item, value }→ le premier qui possède assez d'objets gagne.
 // - finished    { module, result }        → une règle annonce la fin (api.finished()) ; son
 //                                           api.outcome() donne le résultat (défaite en solo…).
 // `result` : "draw" (égalité) ou "highestScore" (meilleur score, défaut).
@@ -30,6 +32,15 @@ const KINDS = {
     return winner && { winners: [winner] };
   },
   exhausted: (ctx, c) => ctx.api(c.questions || "questions").done() && resolve(ctx, c.result || "highestScore"),
+  trackEnd(ctx, c) {
+    const first = ctx.api(c.track || "track").finished()[0];
+    return first && { winners: [first] };
+  },
+  itemAtLeast(ctx, c) {
+    const api = ctx.api(c.inventory || "inventory");
+    const reached = ctx.players.filter((p) => api.get(p, c.item) >= c.value);
+    return reached.length > 0 && { winners: reached };
+  },
   roundLimit: (ctx, c) => ctx.api(c.turns || "turns").round() > c.rounds && resolve(ctx, c.result || "highestScore"),
   finished(ctx, c) {
     const api = ctx.api(c.module);

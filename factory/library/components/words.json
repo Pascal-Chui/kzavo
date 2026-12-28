@@ -1,0 +1,81 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.words",
+  "type": "words",
+  "kind": "component",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.words",
+  "docs": "docs/05-format-configuration.md",
+  "source": "components/words.js",
+  "features": [
+    "words"
+  ],
+  "inputs": {
+    "events": [],
+    "modules": []
+  },
+  "outputs": {
+    "actions": [],
+    "events": [],
+    "api": [
+      "alphabet",
+      "candidates",
+      "custom",
+      "draw",
+      "drawMany",
+      "frequency",
+      "normalize",
+      "remaining"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "bank": {
+        "type": [
+          "string",
+          "object",
+          "array"
+        ],
+        "description": "contenu en ligne ou référence $content:<id>"
+      },
+      "source": {
+        "type": "string"
+      },
+      "themes": {},
+      "custom": {
+        "type": "array"
+      },
+      "letters": {
+        "type": "boolean"
+      },
+      "minLength": {},
+      "maxLength": {},
+      "count": {},
+      "minCustom": {
+        "type": "number"
+      }
+    }
+  },
+  "dependencies": [],
+  "tests": [
+    "tests/library.test.js",
+    "tests/vague2.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ]
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-26"
+}

@@ -1,0 +1,71 @@
+{
+  "format": "kzavo-component/1",
+  "id": "kzavo.rule.minesweeper",
+  "type": "rule.minesweeper",
+  "kind": "rule",
+  "version": "1.0.0",
+  "status": "stable",
+  "summary": "lib.minesweeper",
+  "docs": "docs/05-format-configuration.md",
+  "source": "rules/minesweeper.js",
+  "features": [
+    "minesweeper",
+    "random.layout"
+  ],
+  "inputs": {
+    "events": [],
+    "modules": []
+  },
+  "outputs": {
+    "actions": [
+      "flag",
+      "mode",
+      "reveal"
+    ],
+    "events": [],
+    "api": [
+      "finished",
+      "outcome"
+    ],
+    "policies": [
+      "ai.choose"
+    ]
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "rows": {
+        "type": "number"
+      },
+      "cols": {
+        "type": "number"
+      },
+      "mines": {
+        "type": "number"
+      }
+    }
+  },
+  "dependencies": [],
+  "tests": [
+    "tests/library.test.js"
+  ],
+  "compatibility": {
+    "engine": "kzavo-engine/1",
+    "format": "kzavo-game/1",
+    "runtimes": [
+      "browser",
+      "node",
+      "deno"
+    ],
+    "players": {
+      "min": 1,
+      "max": 1
+    }
+  },
+  "license": {
+    "spdx": "LicenseRef-KZAVO",
+    "origin": "original"
+  },
+  "since": "2026-12-26"
+}

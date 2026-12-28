@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pascal-chui.github.io/kzavo/factory/schema/kzavo-component-1.schema.json",
+  "title": "kzavo-component/1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "id",
+    "type",
+    "kind",
+    "version",
+    "status",
+    "summary",
+    "docs",
+    "features",
+    "inputs",
+    "outputs",
+    "params",
+    "dependencies",
+    "tests",
+    "compatibility",
+    "license"
+  ],
+  "properties": {
+    "format": {
+      "const": "kzavo-component/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^kzavo\\.[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)?$"
+    },
+    "type": {
+      "type": "string",
+      "pattern": "^(@|rule\\.)?[a-z][a-z0-9-]*$"
+    },
+    "kind": {
+      "enum": [
+        "component",
+        "rule",
+        "capability"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "status": {
+      "enum": [
+        "stable",
+        "experimental",
+        "deprecated"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "pattern": "^lib\\.[a-z0-9.-]+$"
+    },
+    "docs": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "source": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "features": {
+      "type": "array",
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][A-Za-z0-9.-]*$"
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "events",
+        "modules"
+      ],
+      "properties": {
+        "events": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][A-Za-z0-9.-]{0,63}$"
+          }
+        },
+        "modules": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "option",
+              "type",
+              "required"
+            ],
+            "properties": {
+              "option": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "outputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actions",
+        "events",
+        "api"
+      ],
+      "properties": {
+        "actions": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][A-Za-z0-9.-]{0,63}$"
+          }
+        },
+        "events": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][A-Za-z0-9.-]{0,63}$"
+          }
+        },
+        "api": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][A-Za-z0-9.-]{0,63}$"
+          }
+        },
+        "victory": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][A-Za-z0-9.-]{0,63}$"
+          }
+        },
+        "policies": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][A-Za-z0-9.-]{0,63}$"
+          }
+        }
+      }
+    },
+    "params": {
+      "type": "object"
+    },
+    "dependencies": {
+      "type": "array",
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "range"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "range": {
+            "type": "string",
+            "pattern": "^\\^\\d+\\.\\d+\\.\\d+$"
+          },
+          "optional": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "tests": {
+      "type": "array",
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^tests/[a-z0-9-]+\\.test\\.js$"
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine",
+        "format",
+        "runtimes"
+      ],
+      "properties": {
+        "engine": {
+          "const": "kzavo-engine/1"
+        },
+        "format": {
+          "const": "kzavo-game/1"
+        },
+        "runtimes": {
+          "type": "array",
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "browser",
+              "node",
+              "deno"
+            ]
+          }
+        },
+        "players": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "requiresTurns": {
+          "type": "boolean"
+        }
+      }
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spdx",
+        "origin"
+      ],
+      "properties": {
+        "spdx": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "origin": {
+          "enum": [
+            "original",
+            "third-party"
+          ]
+        },
+        "notice": {
+          "type": "string",
+          "maxLength": 300
+        }
+      }
+    },
+    "since": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    }
+  }
+}
