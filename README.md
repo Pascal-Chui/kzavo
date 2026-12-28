@@ -27,6 +27,16 @@ Les illustrations et icônes sont issues des deux maquettes fournies par le prop
 
 Pas de compte serveur, matchmaking, génération IA, scores en ligne ou moteur intégré pour les jeux non marqués disponibles. L'atelier stocke des idées sur l'appareil, sans appeler d'IA. Échecs propose un lien vers le projet Square Chess.
 
+## Game Factory, atelier et IA hybride
+
+Le dossier [factory/](factory/) contient le moteur de jeux, la bibliothèque de briques réutilisables et la fabrique : voir [factory/README.md](factory/README.md).
+
+- **Atelier** (`factory/studio/`, lien depuis la section Créer) : décrire un jeu en français, anglais, espagnol, portugais ou italien ; la fabrique reconnaît les règles, assemble des briques testées, vérifie le jeu en simulant des parties et le rend jouable. Gratuit, dans le navigateur.
+- **IA hybride** (`factory/ai/`) : algorithmes (minimax, Monte-Carlo, arbres de décision) d'abord, modèles locaux (Ollama, Transformers.js) ensuite, OpenAI seulement sur autorisation, derrière un serveur et sous plafond. Le site ne reçoit jamais de clé.
+- **Production** : passerelle Supabase Edge Function préparée dans [supabase/](supabase/), **non déployée et désactivée par défaut** — guide dans [factory/docs/12-deploiement.md](factory/docs/12-deploiement.md).
+
+En local : `cd factory && npm test && npm run dev` (Node 20+, aucune dépendance). Les secrets vont dans `.env.local` (ignoré par Git), à partir de [.env.example](.env.example).
+
 ## Déploiement GitHub Pages
 
 1. Créer un dépôt public `Pascal-Chui/kzavo`.

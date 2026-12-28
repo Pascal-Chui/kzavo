@@ -2,7 +2,7 @@
 
 Infrastructure de production de jeux pour KZAVO : un moteur générique, une bibliothèque de composants réutilisables et une fabrique qui assemble un jeu à partir d'un fichier JSON.
 
-Ce dossier est **indépendant de l'interface actuelle** de KZAVO : il ne modifie aucun fichier existant et n'ajoute aucune dépendance ni service payant.
+Ce dossier est **indépendant de l'interface actuelle** de KZAVO et n'ajoute aucune dépendance. Il comprend aussi une **couche IA hybride** (algorithmes d'abord, modèles locaux ensuite, OpenAI seulement sur autorisation et sous plafond) et une **fabrique intelligente** qui crée un jeu jouable à partir d'une description, sans appel payant.
 
 **Multilingue** : aucun texte d'interface n'est codé en dur. Noms de jeux, questions, libellés et erreurs sont dans `locales/` en français, anglais, espagnol, portugais et italien ; le code et les configurations ne manipulent que des clés.
 
@@ -12,13 +12,18 @@ Node 20 ou plus récent, rien à installer :
 
 ```sh
 cd factory
-npm test                 # 82 tests déterministes
+npm test                 # tests déterministes, sans réseau
+npm run check            # manifestes = code, copies générées à jour
+npm run dev              # site + atelier + passerelle IA simulée sur http://127.0.0.1:8787/
+npm run ai:check         # configuration IA (présence de la clé, jamais sa valeur)
 npm run play -- morpion  # jouer dans le terminal contre l'IA (ajouter --lang=en, es, pt ou it)
 npm run docs             # régénérer catalogue, matrice et priorités
 npm run measure          # régénérer les mesures de la preuve de concept
 ```
 
-Banc d'essai dans le navigateur (page de test distincte de l'interface KZAVO) : depuis la racine du dépôt, lancer `python3 -m http.server 8000` puis ouvrir http://localhost:8000/factory/playground/. Les 22 jeux y sont dessinés par un même renderer générique.
+Banc d'essai dans le navigateur (page de test distincte de l'interface KZAVO) : depuis la racine du dépôt, lancer `python3 -m http.server 8000` puis ouvrir http://localhost:8000/factory/playground/. Les 24 jeux y sont dessinés par un même renderer générique.
+
+Atelier de création : http://localhost:8000/factory/studio/ (ou `npm run dev`). Décrire un jeu, l'essayer, le modifier, l'enregistrer.
 
 Dans du code :
 
@@ -48,17 +53,28 @@ console.log(game.view("p1"), game.status, game.result);
 | Tests automatisés | [tests/](tests/) |
 | Feuille de route | [docs/07-feuille-de-route.md](docs/07-feuille-de-route.md) |
 | Deuxième vague : 14 jeux sans IA générative | [docs/08-vague-2.md](docs/08-vague-2.md) |
+| Infrastructure IA hybride (déterministe, local, OpenAI) | [docs/09-ia-hybride.md](docs/09-ia-hybride.md), [ai/](ai/) |
+| Architecture des agents | [docs/10-agents.md](docs/10-agents.md) |
+| Registre des briques et création intelligente | [docs/11-game-builder.md](docs/11-game-builder.md), [library/](library/), [builder/](builder/), [studio/](studio/) |
+| Configuration locale et déploiement (secrets Supabase) | [docs/12-deploiement.md](docs/12-deploiement.md), [server/](server/), [../supabase/](../supabase/) |
+| Rapport : réalisé et limites | [docs/13-rapport.md](docs/13-rapport.md) |
 
 ## Organisation
 
 ```
 factory/
 ├── engine/       moteur pur : état, actions, événements, aléatoire, sauvegarde, synchro
-├── components/   briques génériques : turns, grid, cards, dice, score, teams, timer, questions, victory, ai, words, entry
+├── components/   briques génériques : turns, grid, track, cards, dice, inventory, score, teams, timer, questions, victory, ai, words, entry
 ├── rules/        règles spécialisées : shedding, push-your-luck, pairs, hangman, mystery-word, anagram,
 │                 word-search, clue-rounds, secret-role, higher-lower, code-breaker, minesweeper, sliding
 ├── generators/   générateurs d'énigmes à graine : calculs, suites, codes, mines, taquin, mots mêlés
 ├── factory/      fabrique (config → partie) et registre (catalogue)
+├── schema/       schémas versionnés : kzavo-game/1, kzavo-component/1 (+ copies JSON générées) et validateur
+├── library/      registre central des briques : un manifeste par brique, catalogue généré, propositions
+├── builder/      création intelligente : analyse, assemblage, validation, propositions, brouillons
+├── ai/           couche IA hybride : routeur, fournisseurs, moteurs, client OpenAI, budget, garde-fous
+├── server/       serveur de développement local (seul endroit, avec l'Edge Function, qui lit la clé)
+├── studio/       atelier de création de jeux du site : studio/
 ├── games/        configurations JSON des jeux
 ├── content/      contenus : structure des questions (sans texte) et banques de mots par langue (words-<langue>.json)
 ├── locales/      textes en fr, en, es, pt, it (jeux, questions, libellés, erreurs)
@@ -68,7 +84,7 @@ factory/
 ├── play/         page de jeu du site : play/?game=<id>&lang=<code>
 ├── site/         pont vers le site : games.json (fiches du catalogue) et catalog.js (généré)
 ├── research/     données du recensement (source des documents générés)
-├── scripts/      génération des documents, mesures, jeu en terminal
+├── scripts/      documents, mesures, jeu en terminal, bibliothèque, copie Edge, schémas, propositions, import
 ├── docs/         documentation
 └── tests/        tests node:test
 ```

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10121b">
+<!-- Passerelle IA distante (Supabase Edge Function). Vide = analyse locale seulement.
+     En développement, le serveur local (npm run dev) sert /api/ai et l'atelier le détecte. -->
+<meta name="kzavo-ai-gateway" content="">
+<title>KZAVO</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css?v=i18n1">
+<link rel="stylesheet" href="../play/play.css?v=3">
+<link rel="stylesheet" href="./studio.css?v=1">
+</head>
+<body class="kz-play kz-studio">
+<!-- Aucun texte d'interface ici : les éléments data-i18n sont remplis depuis factory/locales. -->
+<header class="topbar">
+ <div class="header-inner kz-head">
+  <a class="brand" id="home-link" href="../../" data-i18n-aria-label="play.home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span aria-hidden="true">KZ<span class="brand-accent">A</span>VO<span class="brand-dot">.</span></span></a>
+  <a class="kz-back" id="back-link" href="../../#jeux"><span aria-hidden="true">←</span> <span data-i18n="play.back"></span></a>
+  <label class="kz-lang"><span class="sr-only" data-i18n="ui.language"></span><select id="lang"></select></label>
+ </div>
+</header>
+<main id="main" class="kz-main st-main">
+ <h1 data-i18n="studio.title"></h1>
+ <p class="kz-desc" data-i18n="studio.intro"></p>
+ <p id="load-error" class="kz-error" role="alert" hidden></p>
+
+ <section class="kz-block st-form">
+  <label for="description" class="st-label" data-i18n="studio.describe"></label>
+  <textarea id="description" rows="5" maxlength="2000" autocomplete="off" aria-describedby="description-hint"></textarea>
+  <small id="description-hint" class="kz-note" data-i18n="studio.describeHint"></small>
+  <div class="st-examples">
+   <span class="kz-note" data-i18n="studio.examples"></span>
+   <button type="button" class="chip" data-example="track" data-i18n="feature.board.track"></button>
+   <button type="button" class="chip" data-example="grid" data-i18n="feature.board.grid"></button>
+   <button type="button" class="chip" data-example="quiz" data-i18n="feature.questions.bank"></button>
+  </div>
+  <label class="st-check"><input type="checkbox" id="use-remote" disabled> <span data-i18n="studio.useRemote"></span></label>
+  <small id="remote-note" class="kz-note" data-i18n="studio.remoteUnavailable"></small>
+  <button type="button" class="button primary" id="build" data-i18n="studio.build"></button>
+  <p id="build-error" class="kz-error" role="alert" hidden></p>
+ </section>
+
+ <section id="result" class="st-result" hidden aria-live="polite">
+  <p id="result-status" class="kz-status"></p>
+  <p id="result-engine" class="kz-note"></p>
+  <div class="st-columns">
+   <section class="kz-block"><h2 data-i18n="studio.features"></h2><ul id="features" class="st-list"></ul></section>
+   <section class="kz-block"><h2 data-i18n="studio.components"></h2><ul id="components" class="st-list"></ul></section>
+   <section class="kz-block"><h2 data-i18n="studio.decisions"></h2><ul id="decisions" class="st-list"></ul></section>
+   <section class="kz-block"><h2 data-i18n="studio.missing"></h2><ul id="missing" class="st-list"></ul>
+    <div id="not-integrated-box" hidden><h3 data-i18n="studio.notIntegrated"></h3><ul id="not-integrated" class="st-list"></ul></div>
+    <div id="proposals-box" hidden><h3 data-i18n="studio.proposals"></h3><ul id="proposals" class="st-list"></ul>
+     <button type="button" class="button dark" id="export-proposals" data-i18n="studio.exportProposals"></button></div>
+   </section>
+  </div>
+  <section class="kz-block"><h2 data-i18n="studio.validation"></h2><ul id="validation" class="st-list"></ul></section>
+
+  <section id="editor" class="kz-block" hidden>
+   <h2 data-i18n="studio.edit"></h2>
+   <div class="kz-fields">
+    <label><span data-i18n="studio.name"></span><input id="draft-name" maxlength="60" autocomplete="off"></label>
+    <label><span data-i18n="studio.gameDescription"></span><input id="draft-desc" maxlength="400" autocomplete="off"></label>
+   </div>
+   <p id="translate-note" class="kz-note"></p>
+   <details class="st-json"><summary data-i18n="studio.config"></summary><textarea id="draft-json" rows="16" spellcheck="false" autocomplete="off"></textarea></details>
+   <p id="edit-error" class="kz-error" role="alert" hidden></p>
+   <div class="kz-row">
+    <button type="button" class="button dark" id="apply" data-i18n="studio.apply"></button>
+    <button type="button" class="button dark" id="save" data-i18n="studio.save"></button>
+    <button type="button" class="button dark" id="export" data-i18n="studio.export"></button>
+   </div>
+   <p id="save-note" class="kz-note" role="status" hidden></p>
+  </section>
+
+  <section id="preview" class="st-preview" hidden>
+   <h2 data-i18n="studio.preview"></h2>
+   <p class="kz-note" data-i18n="studio.previewNote"></p>
+   <p id="status" class="kz-status" role="status" aria-live="polite"></p>
+   <p id="error" class="kz-error" role="alert" hidden></p>
+   <div id="board" class="kz-board"></div>
+   <button type="button" class="button primary kz-new" id="restart" data-i18n="ui.newGame"></button>
+  </section>
+ </section>
+
+ <section class="kz-block st-saved">
+  <h2 data-i18n="studio.saved"></h2>
+  <ul id="saved" class="st-list"></ul>
+  <label class="button dark st-import"><span data-i18n="studio.import"></span><input type="file" id="import" accept="application/json,.json" class="sr-only"></label>
+  <p id="import-error" class="kz-error" role="alert" hidden></p>
+  <p class="kz-note" data-i18n="studio.privacy"></p>
+ </section>
+</main>
+<script type="module" src="./studio.js?v=1"></script>
+</body>
+</html>
