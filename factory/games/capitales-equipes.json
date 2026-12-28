@@ -1,0 +1,33 @@
+{
+  "format": "kzavo-game/1",
+  "id": "capitales-equipes",
+  "version": 1,
+  "category": ["culture", "groupe"],
+  "players": {"min": 2, "max": 8},
+  "modes": ["local", "online"],
+  "components": [
+    {"id": "teams", "type": "teams"},
+    {"id": "turns", "type": "turns"},
+    {
+      "id": "score",
+      "type": "score",
+      "options": {"teams": "teams"}
+    },
+    {
+      "id": "timer",
+      "type": "timer",
+      "options": {"ms": 20000, "startOn": ["turn.start"], "onExpire": "endTurn"}
+    },
+    {
+      "id": "questions",
+      "type": "questions",
+      "options": {"bank": "$content:capitales", "mode": "turns", "points": 1, "timer": "timer"}
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {"conditions": [{"kind": "exhausted", "questions": "questions"}]}
+    }
+  ],
+  "ai": {"strategy": "skill", "accuracy": 0.7}
+}

@@ -1,0 +1,12 @@
+[
+  {"id": "cap-01", "theme": "oceania", "choices": 4, "answer": 0},
+  {"id": "cap-02", "theme": "africa", "choices": 4, "answer": 0},
+  {"id": "cap-03", "theme": "europe", "choices": 4, "answer": 0},
+  {"id": "cap-04", "theme": "americas", "choices": 4, "answer": 0},
+  {"id": "cap-05", "theme": "europe", "choices": 4, "answer": 0},
+  {"id": "cap-06", "theme": "africa", "choices": 4, "answer": 0},
+  {"id": "cap-07", "theme": "oceania", "choices": 4, "answer": 0},
+  {"id": "cap-08", "theme": "asia", "choices": 4, "answer": 0},
+  {"id": "cap-09", "theme": "africa", "choices": 4, "answer": 0},
+  {"id": "cap-10", "theme": "americas", "choices": 4, "answer": 0}
+]

@@ -1,0 +1,34 @@
+{
+  "format": "kzavo-game/1",
+  "id": "morpion",
+  "version": 1,
+  "category": ["strategie", "reflexion"],
+  "players": {"min": 2, "max": 2},
+  "modes": ["solo", "local", "online"],
+  "components": [
+    {"id": "turns", "type": "turns"},
+    {
+      "id": "board",
+      "type": "grid",
+      "options": {"rows": 3, "cols": 3, "lineLength": 3}
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {"kind": "line", "grid": "board", "length": 3},
+          {"kind": "boardFull", "grid": "board", "result": "draw"}
+        ]
+      }
+    }
+  ],
+  "ai": {"strategy": "minimax", "depth": 9},
+  "difficulty": {
+    "default": "imbattable",
+    "levels": {
+      "facile": {"ai": {"strategy": "random"}},
+      "imbattable": {}
+    }
+  }
+}

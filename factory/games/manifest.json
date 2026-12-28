@@ -1,0 +1,16 @@
+{
+  "games": [
+    "alignement-4",
+    "capitales-equipes",
+    "cochon",
+    "gomoku",
+    "huit-americain",
+    "morpion",
+    "paires",
+    "quiz-eclair"
+  ],
+  "content": [
+    "capitales",
+    "culture-generale"
+  ]
+}

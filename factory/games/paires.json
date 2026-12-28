@@ -1,0 +1,57 @@
+{
+  "format": "kzavo-game/1",
+  "id": "paires",
+  "version": 1,
+  "category": ["memoire", "reflexion"],
+  "players": {"min": 1, "max": 6},
+  "modes": ["solo", "local", "online"],
+  "components": [
+    {"id": "turns", "type": "turns"},
+    {
+      "id": "cards",
+      "type": "cards",
+      "options": {
+        "deck": {"pairsOf": ["★", "☾", "☀", "☁", "⚡", "❄", "♥", "♣"]},
+        "drawAction": false,
+        "playAction": false
+      }
+    },
+    {
+      "id": "board",
+      "type": "grid",
+      "options": {"rows": 4, "cols": 4, "allowPlace": false, "fill": {"from": "cards", "faceDown": true}}
+    },
+    {"id": "score", "type": "score"},
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {"conditions": [{"kind": "gridCleared", "grid": "board", "result": "highestScore"}]}
+    }
+  ],
+  "rules": [{"id": "pairs", "type": "rule.pairs", "options": {"grid": "board", "matchBy": "symbol"}}],
+  "ai": {"strategy": "random"},
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "components": {
+          "cards": {"options": {"deck": {"pairsOf": ["★", "☾", "☀", "☁", "⚡", "❄"]}}},
+          "board": {"options": {"rows": 3, "cols": 4}}
+        }
+      },
+      "normal": {},
+      "expert": {
+        "components": {
+          "cards": {
+            "options": {
+              "deck": {
+                "pairsOf": ["★", "☾", "☀", "☁", "⚡", "❄", "♥", "♣", "♦", "♠", "♪", "☂", "✿", "⚓", "☘", "♞", "✈", "☕"]
+              }
+            }
+          },
+          "board": {"options": {"rows": 6, "cols": 6}}
+        }
+      }
+    }
+  }
+}

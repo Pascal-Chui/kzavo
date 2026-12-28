@@ -1,0 +1,35 @@
+{
+  "format": "kzavo-game/1",
+  "id": "alignement-4",
+  "version": 1,
+  "category": ["strategie", "reflexion"],
+  "players": {"min": 2, "max": 2},
+  "modes": ["solo", "local", "online"],
+  "components": [
+    {"id": "turns", "type": "turns"},
+    {
+      "id": "board",
+      "type": "grid",
+      "options": {"rows": 6, "cols": 7, "gravity": "down", "lineLength": 4}
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {"kind": "line", "grid": "board", "length": 4},
+          {"kind": "boardFull", "grid": "board", "result": "draw"}
+        ]
+      }
+    }
+  ],
+  "ai": {"strategy": "minimax", "depth": 4},
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {"ai": {"strategy": "minimax", "depth": 1}},
+      "normal": {},
+      "difficile": {"ai": {"depth": 5}}
+    }
+  }
+}
