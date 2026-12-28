@@ -117,7 +117,7 @@ function toggleFavorite(id){
 function openGame(id){
  const game=games.find(g=>g.id===id);if(!game)return;
  currentGame=game;quizSession=null;setArtwork($("dialog-art"),game);
- const body=$("dialog-body");body.innerHTML=`<h2 id="dialog-title">${esc(game.name)}</h2><div class="dialog-tags"><span>${esc(playerText(game))}</span><span>${esc(gameTime(game))}</span><span>${esc(categoryById(game.categories[0]).name)}</span></div><p>${esc(game.description)}</p>`;
+ const body=$("dialog-body");body.innerHTML=`<h2 id="dialog-title">${esc(game.name)}</h2><div class="dialog-tags"><span>${esc(playerText(game))}</span><span>${esc(gameTime(game))}</span><span>${esc((game.categories.map(c=>categoryById(c)).find(Boolean)||{name:game.categories[0]}).name)}</span></div><p>${esc(game.description)}</p>`;
  if(game.demo)body.insertAdjacentHTML("beforeend",`<p class="muted">${h("game.demo")}</p><button class="button primary" data-start="${game.demo}">${h("game.play")}</button>`);
  else if(game.factory){const playHref=game.factory==="paires"?`./demo/paires.html?v=2&lang=${encodeURIComponent(I18n.locale)}`:KZAVO_FACTORY.playUrl(game.factory,I18n.locale);body.insertAdjacentHTML("beforeend",`<p class="muted">${h("factory.playable")}</p><a class="button primary" href="${esc(playHref)}">${h("game.play")}</a>`);}
  else if(game.external)body.insertAdjacentHTML("beforeend",`<p>${h("game.squareChess")}</p><a class="button primary" href="${game.external}" target="_blank" rel="noopener noreferrer">${h("game.squareLink")} ↗</a>`);
