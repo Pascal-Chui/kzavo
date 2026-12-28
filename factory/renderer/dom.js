@@ -71,7 +71,7 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
     } else if (type === "score") {
       nodes.push(el("p", { className: "kz-line", textContent: tr.t("score.line", { scores: Object.entries(data.scores).map(([k, v]) => tr.t("score.entry", { name: name(k), points: tr.number(v) })).join(" · ") }) }));
     } else if (type === "timer" && data.deadline !== null) {
-      nodes.push(el("p", { className: "kz-line", textContent: tr.t("timer.left", { seconds: tr.number(Math.ceil(data.remaining / 1000)) }) }));
+      nodes.push(el("p", { className: "kz-line kz-timer", textContent: tr.t("timer.left", { seconds: tr.number(Math.ceil(data.remaining / 1000)) }) }));
     } else if (type === "rule.push-your-luck") {
       nodes.push(el("p", { className: "kz-line", textContent: [tr.t("luck.total", { total: tr.number(data.turnTotal) }), data.lastBust && tr.t("luck.bust", { player: name(data.lastBust.player) })].filter(Boolean).join(" · ") }));
     } else if (type === "rule.shedding" && data.declaredSuit) {

@@ -83,6 +83,7 @@ function start() {
   clearTimeout(aiTimer);
   aiTimer = null;
   revealedFor = null;
+  lastKey = null;
   $("error").hidden = true;
   game = registry.create(info.id, { players: Number($("players").value), difficulty: $("difficulty").value || undefined, seed: Date.now() % 1e6, now: Date.now() });
   humans = new Set($("mode").value === "local" ? game.players : ["p1"]);
@@ -97,8 +98,14 @@ const viewer = () => {
   if (humans.size < 2) return "p1";
   return game.current ?? game.players.find((p) => game.legalActions(p).length) ?? "p1";
 };
-// Les mains de cartes sont secrètes : à plusieurs sur un appareil, on passe l'appareil.
-const hasSecrets = () => game.def.modules.some((m) => m.type === "cards");
+// Des mains de cartes secrètes (pas seulement des cartes posées sur un plateau, comme
+// aux Paires) : à plusieurs sur un appareil, on passe l'appareil.
+const hasSecrets = () => Object.values(game.view(game.players[0]).modules).some(({ type, data }) => type === "cards" && data.inUse);
+// Le chrono ne change que le temps restant : on ne redessine pas les boutons pour lui
+// (sinon le focus clavier et les appuis en cours seraient perdus toutes les 250 ms).
+const boardKey = (view) => JSON.stringify([tr.lang, viewer(), revealedFor, view.status, view.current,
+  Object.values(view.modules).map(({ type, data }) => (type === "timer" ? { ...data, remaining: null } : data))]);
+let lastKey = null;
 
 function act(action) {
   const res = game.dispatch({ ...action, at: Date.now() });
@@ -126,6 +133,7 @@ function render() {
   if (!game) return;
   const me = viewer();
   if (humans.size > 1 && hasSecrets() && game.status === "playing" && game.current && revealedFor !== game.current) {
+    lastKey = null;
     const player = nameOf(game.view(me), game.current, tr);
     $("status").textContent = tr.t("play.handoff", { player });
     $("board").replaceChildren(el("section", { className: "kz-block kz-handoff" },
@@ -134,6 +142,16 @@ function render() {
     ));
     return;
   }
+  const view = game.view(me);
+  const key = boardKey(view);
+  if (key === lastKey) {
+    const timer = Object.values(view.modules).find((m) => m.type === "timer" && m.data.deadline !== null);
+    const line = $("board").querySelector(".kz-timer");
+    if (timer && line) line.textContent = tr.t("timer.left", { seconds: tr.number(Math.ceil(timer.data.remaining / 1000)) });
+    scheduleAi();
+    return;
+  }
+  lastKey = key;
   const { status, nodes } = renderBoard(game, { tr, viewer: me, humans, onAct: act });
   const sharedTurn = humans.size > 1 && game.status === "playing" && !game.current && game.legalActions(me).length;
   $("status").textContent = sharedTurn ? tr.t("status.turn", { player: nameOf(game.view(me), me, tr) }) : status;
