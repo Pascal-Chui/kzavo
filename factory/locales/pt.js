@@ -976,7 +976,7 @@ export default {
     "series.turnOf": "Vez da {team}",
     "series.number": "Série {series} de {total}",
     "series.start": "Prontos!",
-    "series.found": "Acertou ✓",
+    "series.found": "Acertou",
     "series.pass": "Passar",
     "series.next": "Próxima equipe",
     "series.header": "{team} · Série {series} · Palavra {index}/{count} · {level}",

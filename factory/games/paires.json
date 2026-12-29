@@ -11,7 +11,7 @@
       "id": "cards",
       "type": "cards",
       "options": {
-        "deck": {"pairsOf": ["★", "☾", "☀", "☁", "⚡", "❄", "♥", "♣"]},
+        "deck": {"pairsOf": ["★", "☾", "☀", "☁", "✦", "❄", "♥", "♣"]},
         "drawAction": false,
         "playAction": false
       }
@@ -35,7 +35,7 @@
     "levels": {
       "facile": {
         "components": {
-          "cards": {"options": {"deck": {"pairsOf": ["★", "☾", "☀", "☁", "⚡", "❄"]}}},
+          "cards": {"options": {"deck": {"pairsOf": ["★", "☾", "☀", "☁", "✦", "❄"]}}},
           "board": {"options": {"rows": 3, "cols": 4}}
         }
       },
@@ -45,7 +45,7 @@
           "cards": {
             "options": {
               "deck": {
-                "pairsOf": ["★", "☾", "☀", "☁", "⚡", "❄", "♥", "♣", "♦", "♠", "♪", "☂", "✿", "⚓", "☘", "♞", "✈", "☕"]
+                "pairsOf": ["★", "☾", "☀", "☁", "✦", "❄", "♥", "♣", "♦", "♠", "♪", "☂", "✿", "✚", "☘", "♞", "✈", "✧"]
               }
             }
           },

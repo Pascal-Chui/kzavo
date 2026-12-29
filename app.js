@@ -54,7 +54,7 @@ function iconMarkup(id,extra=""){return `<span class="sprite ${extra}" data-icon
 function gameCard(game){
  const article=document.createElement("article");article.className="game-card";article.dataset.game=game.id;
  article.addEventListener("click",(event)=>{if(event.target.closest("button"))return;openGame(game.id);});
- article.innerHTML=`<div class="game-thumb" aria-hidden="true"></div><button type="button" class="favorite" data-favorite="${game.id}" aria-label="${h(favorites.has(game.id)?"fav.remove":"fav.add")} : ${esc(game.name)}" aria-pressed="${favorites.has(game.id)}" title="${h("fav.title")}"><span aria-hidden="true">${favorites.has(game.id)?"★":"☆"}</span></button><div class="game-info"><h3>${esc(game.name)}</h3><div class="game-meta"><div><p><span class="mini-icon" aria-hidden="true">♟</span>${esc(playerText(game))}</p><p><span class="mini-icon" aria-hidden="true">◷</span>${esc(gameTime(game))}</p></div><button type="button" class="play-button" data-play="${game.id}" aria-label="${h("game.discover",{game:game.name})}"><span aria-hidden="true">▶</span></button></div></div>`;
+ article.innerHTML=`<div class="game-thumb" aria-hidden="true"></div><button type="button" class="favorite" data-favorite="${game.id}" aria-label="${h(favorites.has(game.id)?"fav.remove":"fav.add")} : ${esc(game.name)}" aria-pressed="${favorites.has(game.id)}" title="${h("fav.title")}"><span class="ico ico-star" aria-hidden="true"></span></button><div class="game-info"><h3>${esc(game.name)}</h3><div class="game-meta"><div><p><span class="mini-icon" aria-hidden="true"><span class="ico ico-user"></span></span>${esc(playerText(game))}</p><p><span class="mini-icon" aria-hidden="true"><span class="ico ico-clock"></span></span>${esc(gameTime(game))}</p></div><button type="button" class="play-button" data-play="${game.id}" aria-label="${h("game.discover",{game:game.name})}"><span class="ico ico-play" aria-hidden="true"></span></button></div></div>`;
  setArtwork(article.querySelector(".game-thumb"),game);hydrateIcons(article);return article;
 }
 function setArtwork(el,game){
@@ -122,7 +122,7 @@ function toggleFavorite(id){
  const game=games.find(g=>g.id===id);if(!game)return;
  if(favorites.has(id)){favorites.delete(id);notify(t("fav.removed",{game:game.name}));}else{favorites.add(id);notify(t("fav.added",{game:game.name}));}
  writeLocal("favorites",[...favorites]);
- document.querySelectorAll("[data-favorite]").forEach(btn=>{let g=games.find(g=>g.id===btn.dataset.favorite);if(g?.id===id){const on=favorites.has(id);btn.setAttribute("aria-pressed",String(on));btn.setAttribute("aria-label",`${t(on?"fav.remove":"fav.add")} : ${g.name}`);const star=btn.querySelector("span");if(star)star.textContent=on?"★":"☆";if(btn.classList.contains("dialog-fav"))btn.textContent=t(on?"fav.remove":"fav.add");}});
+ document.querySelectorAll("[data-favorite]").forEach(btn=>{let g=games.find(g=>g.id===btn.dataset.favorite);if(g?.id===id){const on=favorites.has(id);btn.setAttribute("aria-pressed",String(on));btn.setAttribute("aria-label",`${t(on?"fav.remove":"fav.add")} : ${g.name}`);if(btn.classList.contains("dialog-fav"))btn.textContent=t(on?"fav.remove":"fav.add");}});
  if(currentRoute==="favoris"){const focused=document.activeElement;renderFavorites();if(!document.contains(focused))$("favorites-grid").querySelector("button")?.focus();}
 }
 function openGame(id){
@@ -131,7 +131,7 @@ function openGame(id){
  const body=$("dialog-body");body.innerHTML=`<h2 id="dialog-title">${esc(game.name)}</h2><div class="dialog-tags"><span>${esc(playerText(game))}</span><span>${esc(gameTime(game))}</span><span>${esc((game.categories.map(c=>categoryById(c)).find(Boolean)||{name:game.categories[0]}).name)}</span></div><p>${esc(game.description)}</p>`;
  if(game.demo)body.insertAdjacentHTML("beforeend",`<p class="muted">${h("game.demo")}</p><button class="button primary" data-start="${game.demo}">${h("game.play")}</button>`);
  else if(game.factory){const playHref=game.factory==="paires"?`./demo/paires.html?v=2&lang=${encodeURIComponent(I18n.locale)}`:KZAVO_FACTORY.playUrl(game.factory,I18n.locale);body.insertAdjacentHTML("beforeend",`<p class="muted">${h("factory.playable")}</p><a class="button primary" href="${esc(playHref)}">${h("game.play")}</a>`);}
- else if(game.external)body.insertAdjacentHTML("beforeend",`<p>${h("game.squareChess")}</p><a class="button primary" href="${game.external}" target="_blank" rel="noopener noreferrer">${h("game.squareLink")} ↗</a>`);
+ else if(game.external)body.insertAdjacentHTML("beforeend",`<p>${h("game.squareChess")}</p><a class="button primary" href="${game.external}" target="_blank" rel="noopener noreferrer">${h("game.squareLink")} <span class="ico ico-arrow-up-right" aria-hidden="true"></span></a>`);
  else body.insertAdjacentHTML("beforeend",`<p class="muted">${h("game.planned")}</p>`);
  body.insertAdjacentHTML("beforeend",`<button class="button dark dialog-fav" data-favorite="${id}" aria-pressed="${favorites.has(id)}">${h(favorites.has(id)?"fav.remove":"fav.add")}</button>`);
  if(!$("game-dialog").open)$("game-dialog").showModal();
