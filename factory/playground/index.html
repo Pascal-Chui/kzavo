@@ -21,6 +21,11 @@
     .kz-row, .kz-choices { display: flex; flex-wrap: wrap; gap: 8px; }
     .kz-note { font-size: 0.85rem; opacity: 0.75; }
     .kz-cell.hidden { background: repeating-linear-gradient(45deg, #8882 0 6px, transparent 6px 12px); }
+    /* Pierres et pions en images (renderer/stones.js) : tenus dans leur case. */
+    .kz-grid .kz-cell { position: relative; }
+    .kz-stone { position: absolute; inset: 0; width: 100%; height: 100%; padding: 7%; box-sizing: border-box; object-fit: contain; pointer-events: none; color-scheme: only light; }
+    .kz-stone-ghost { z-index: 2; }
+    .kz-stones .kz-cell:disabled, .kz-pieces .kz-cell:disabled { opacity: 1; }
   </style>
 </head>
 <body>
