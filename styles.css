@@ -186,3 +186,32 @@ html.kz-scroll{scrollbar-width:none}html.kz-scroll::-webkit-scrollbar{display:no
 .footer-langs .ico-chevron-down{width:12px;height:12px;pointer-events:none}
 .footer-langs:focus-within{outline:3px solid #147ab6;outline-offset:2px}
 .footer-langs select:focus-visible{outline:none}
+
+/* ===== Listes déroulantes (select.js ; règles : DESIGN.md) =====
+   Même bouton et même menu partout : réglages de partie, langue, filtres du catalogue. */
+.kz-select{position:relative;display:block;min-width:0}
+.kz-select-native{position:absolute!important;inset:0!important;width:1px!important;height:1px!important;min-width:0!important;min-height:0!important;padding:0!important;border:0!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important}
+.kz-select-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:8px 12px 8px 14px;border:1px solid #d9d9df;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:650;line-height:1.25;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.kz-select-btn:hover{border-color:#a9aab3}
+.kz-select-btn[aria-expanded=true]{border-color:var(--ink);box-shadow:0 0 0 3px #14151c14}
+.kz-select-btn:disabled{opacity:.55;cursor:default}
+.kz-select-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kz-select-chevron{width:14px;height:14px;color:#575964;transition:transform .15s}
+.kz-select-btn[aria-expanded=true] .kz-select-chevron{transform:rotate(180deg)}
+.kz-select-list{position:fixed;z-index:1000;margin:0;padding:6px;list-style:none;overflow:auto;overscroll-behavior:contain;background:#fff;border:1px solid #e3e3e8;border-radius:12px;box-shadow:0 14px 34px #14151c26,0 2px 6px #14151c12;color:var(--ink);font-size:14px;font-weight:550;max-width:min(360px,calc(100vw - 16px))}
+.kz-select-list:focus{outline:none}
+.kz-select-list li{position:relative;padding:9px 12px 9px 34px;border-radius:8px;cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kz-select-list li.active{background:#f2f2f5}
+.kz-select-list li[aria-selected=true]{font-weight:750}
+.kz-select-list li[aria-selected=true]::before{content:"";position:absolute;left:11px;top:50%;width:15px;height:15px;margin-top:-7.5px;background:currentColor;-webkit-mask:var(--i-check) center/contain no-repeat;mask:var(--i-check) center/contain no-repeat}
+.kz-select-list li[aria-disabled=true]{opacity:.45;cursor:default}
+@media(prefers-reduced-motion:reduce){.kz-select-btn,.kz-select-chevron{transition:none}}
+/* En-tête du site : la pastille « FR » reste visible, le bouton invisible la recouvre. */
+.language-control .kz-select{position:absolute;inset:0}
+.language-control .kz-select-btn{position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:0;border:0;opacity:0}
+.language-control:has(.kz-select-btn:focus-visible){outline:3px solid #147ab6;outline-offset:4px}
+/* Pied de page : le bouton se fond dans la pilule (globe + langue). */
+.kz-selects .footer-langs > .ico-chevron-down{display:none}
+.footer-langs .kz-select{display:inline-block}
+.footer-langs .kz-select-btn{min-height:38px;padding:6px 0;border:0;background:none;box-shadow:none;width:auto;gap:8px}
+.footer-langs .kz-select-btn[aria-expanded=true]{box-shadow:none}

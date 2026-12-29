@@ -564,3 +564,10 @@ html:has(body.kz-is-immersive), body.kz-is-immersive { overflow: hidden; }
 }
 @media (max-width: 959px) { .kz-howto { display: none; } }
 @media (max-width: 520px) { .kz-back { padding: 8px 12px 8px 10px; font-size: 13px; } .kz-statusbar .kz-status { font-size: 16px; } }
+
+/* Listes déroulantes (select.js) : sélecteur de langue sombre de l'en-tête des pages de jeu. */
+.kz-lang .kz-select{display:inline-block}
+.kz-lang .kz-select-btn{min-width:150px;min-height:40px;padding:6px 10px 6px 12px;background:#20222b;color:#f6f5f7;border-color:#42444f;border-radius:9px;font-weight:700}
+.kz-lang .kz-select-btn:hover{border-color:#6a6c79}
+.kz-lang .kz-select-btn[aria-expanded=true]{border-color:#f6f5f7;box-shadow:0 0 0 3px #ffffff22}
+.kz-lang .kz-select-chevron{color:#c9cad1}
