@@ -79,7 +79,7 @@ export default {
     "lib.stage-fit": "Game page: board enlarged to the available space, full screen without scrolling.",
     "player.default": "Player {n}",
     "player.ai": "{player} (AI)",
-    "player.you": "You",
+    "player.you": "Player",
     "player.computer": "Computer",
     "player.computerN": "Computer {n}",
     "ui.opponents": "Opponents",

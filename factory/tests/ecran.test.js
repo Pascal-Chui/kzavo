@@ -167,10 +167,10 @@ test("pages de jeu sur téléphone : jeu visible dès l'arrivée, Comment jouer 
   assert.match(css, /\.kz-back \{ white-space: nowrap;/);
 });
 
-test("contre l'ordinateur : « Toi » et « Ordinateur », mêmes mots que la fiche, dans les 5 langues", async () => {
+test("contre l'ordinateur : « Joueur » et « Ordinateur », mêmes mots que la fiche, dans les 5 langues", async () => {
   const { playerLabel } = await import("../renderer/names.js");
   const view = { players: [{ id: "p1", nameKey: "player.you" }, { id: "p2", nameKey: "player.computerN", nameParams: { n: 2 } }, { id: "p3" }] };
-  assert.equal(playerLabel(view, "p1", fr), "Toi");
+  assert.equal(playerLabel(view, "p1", fr), "Joueur");
   assert.equal(playerLabel(view, "p2", fr), "Ordinateur 2");
   assert.equal(playerLabel(view, "p3", fr), "Joueur 3");
   assert.equal(playerLabel(view, "zz", fr), null);

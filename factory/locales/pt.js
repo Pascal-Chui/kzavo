@@ -79,7 +79,7 @@ export default {
     "lib.stage-fit": "Página de jogo: tabuleiro ampliado ao espaço disponível, ecrã inteiro sem deslocamento.",
     "player.default": "Jogador {n}",
     "player.ai": "{player} (IA)",
-    "player.you": "Você",
+    "player.you": "Jogador",
     "player.computer": "Computador",
     "player.computerN": "Computador {n}",
     "ui.opponents": "Adversários",

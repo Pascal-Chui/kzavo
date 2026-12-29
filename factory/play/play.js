@@ -281,7 +281,8 @@ function playersFor(count) {
   const config = registry.get(info.id);
   const named = [...config.components, ...(config.rules || [])].map((e) => builtinModules[e.type]?.playerNames).find(Boolean);
   if (named) return Array.from({ length: count }, (_, i) => ({ id: `p${i + 1}`, nameKey: named[i % named.length] }));
-  // Contre l'ordinateur : « Toi » et « Ordinateur » (« Ordinateur 2 »… s'ils sont plusieurs).
+  // Contre l'ordinateur : « Joueur » (sans numéro) et « Ordinateur » (« Ordinateur 2 »… s'ils sont plusieurs).
+  // Un nom plutôt qu'un pronom : il reste juste dans toutes les phrases (« Pion de Joueur », « Player's pawn »).
   if (vsComputer()) return Array.from({ length: count }, (_, i) => ({ id: `p${i + 1}`, ...(i === 0 ? { nameKey: "player.you" } : count > 2 ? { nameKey: "player.computerN", nameParams: { n: i } } : { nameKey: "player.computer" }) }));
   return count;
 }
@@ -568,7 +569,7 @@ function render() {
 }
 
 // Contre l'ordinateur : phrases à la deuxième personne (« À toi de jouer », « Tu as gagné »)
-// plutôt que « Au tour de Toi ». null : la ligne d'état du rendu convient.
+// plutôt que « Au tour de Joueur ». null : la ligne d'état du rendu convient.
 function computerStatus(view) {
   if (room || humans.size !== 1 || !humans.has("p1") || view.players[0]?.nameKey !== "player.you") return null;
   const single = view.players.length === 2;

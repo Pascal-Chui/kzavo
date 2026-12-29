@@ -656,6 +656,8 @@ body.kz-play { background: #f3f3f6; }
   .kz-play:not(.kz-studio) .kz-room-entry { order: 3; }
   .kz-howto .kz-desc { font-size: 16px; }
 }
+/* Pas de « Comment jouer » seul pendant le chargement du jeu. */
+.kz-howto:has(#game-desc:empty) { display: none; }
 
 /* En-tête des pages de jeu : même sélecteur de langue compact que le site (code « FR »),
    bouton retour sur une seule ligne. */
