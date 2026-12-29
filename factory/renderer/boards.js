@@ -4,6 +4,7 @@
 //
 // Sélection en deux temps (pièce puis case d'arrivée, ou deux tuiles) : gérée dans le DOM,
 // sans action du moteur, pour que l'IA et les sauvegardes ne voient que des coups complets.
+import { animateCells } from "./letters.js";
 import { EASE, EASE_IN, MS, VANISH } from "./motion.js";
 import { el } from "./dom.js";
 import { IMAGE_PIECES, pieceImage, animatePieces } from "./stones.js";
@@ -137,6 +138,8 @@ function swipe(node, onSwipe) {
   });
 }
 const ARROWS = { up: "↑", down: "↓", left: "←", right: "→" };
+// Bataille navale : impact et éclaboussure en images (play/naval/), jamais en symboles.
+const navalIcon = (name) => el("img", { className: "kz-icon", src: new URL(`../play/naval/${name}.svg`, import.meta.url).href, alt: "", draggable: false });
 
 export function renderBoards(type, id, data, h) {
   const { view, tr, legal, used, button, line, onAct, describe } = h;
@@ -229,20 +232,31 @@ export function renderBoards(type, id, data, h) {
     const size = data.size;
     if (data.phase !== "place") {
       const target = cellGrid(size, "kz-sea", "target");
+      const targetCells = [];
       for (let i = 0; i < size * size; i++) {
         const shot = data.target.shots[i];
         const sunk = data.target.sunk.includes(i);
         const ship = data.target.ships?.some((s) => s.includes(i));
-        target.append(button(shot === "hit" ? "✸" : shot === "miss" ? "·" : "", fires.find((a) => a.payload.index === i), { className: `kz-cell sea${shot ? ` ${shot}` : ""}${sunk ? " sunk" : ""}${ship ? " ship" : ""}`, ariaLabel: `${tr.t("ui.cell", { row: Math.floor(i / size) + 1, col: (i % size) + 1 })} : ${tr.t(shot ? `fleet.${sunk ? "sunk" : shot}` : "fleet.unknown")}` }));
+        const node = button("", fires.find((a) => a.payload.index === i), { className: `kz-cell sea${shot ? ` ${shot}` : ""}${sunk ? " sunk" : ""}${ship ? " ship" : ""}`, ariaLabel: `${tr.t("ui.cell", { row: Math.floor(i / size) + 1, col: (i % size) + 1 })} : ${tr.t(shot ? `fleet.${sunk ? "sunk" : shot}` : "fleet.unknown")}` });
+        if (shot) node.append(navalIcon(shot === "hit" ? "hit" : "splash"));
+        targetCells.push(node);
+        target.append(node);
       }
+      // Tir : l'éclaboussure ou l'impact apparaît sur la case visée.
+      animateCells(`${id}:target`, targetCells, targetCells.map((_, i) => `${data.target.shots[i] ?? ""}${data.target.sunk.includes(i) ? "s" : ""}`));
       block.append(line(tr.t("fleet.targetTitle")), target);
     }
     const own = cellGrid(size, "kz-sea", "own");
     const ships = new Set(data.own.ships.flat());
+    const ownCells = [];
     for (let i = 0; i < size * size; i++) {
       const hit = data.own.hits[i];
-      own.append(el("span", { className: `kz-cell sea${ships.has(i) ? " ship" : ""}${hit ? ` ${hit}` : ""}`, textContent: hit === "hit" ? "✸" : hit === "miss" ? "·" : "", ariaLabel: `${tr.t("ui.cell", { row: Math.floor(i / size) + 1, col: (i % size) + 1 })} : ${tr.t(ships.has(i) ? (hit ? "fleet.shipHit" : "fleet.ship") : hit ? "fleet.miss" : "fleet.water")}` }));
+      const node = el("span", { className: `kz-cell sea${ships.has(i) ? " ship" : ""}${hit ? ` ${hit}` : ""}`, ariaLabel: `${tr.t("ui.cell", { row: Math.floor(i / size) + 1, col: (i % size) + 1 })} : ${tr.t(ships.has(i) ? (hit ? "fleet.shipHit" : "fleet.ship") : hit ? "fleet.miss" : "fleet.water")}` });
+      if (hit) node.append(navalIcon(hit === "hit" ? "hit" : "splash"));
+      ownCells.push(node);
+      own.append(node);
     }
+    animateCells(`${id}:own`, ownCells, ownCells.map((_, i) => data.own.hits[i] ?? ""));
     block.append(line(tr.t("fleet.ownTitle")), own, line(fleetLine(data, view, tr), "kz-note"));
     return [block];
   }

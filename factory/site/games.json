@@ -31,7 +31,7 @@
     {"game": "go", "ready": true, "categories": ["strategie", "reflexion"], "time": [15, 40], "icon": "layers"},
     {"game": "nim", "categories": ["strategie", "reflexion"], "time": [2, 5], "icon": "stats"},
     {"game": "awale", "ready": true, "categories": ["strategie", "societe"], "time": [10, 25], "icon": "dice"},
-    {"game": "bataille-navale", "categories": ["strategie", "societe"], "time": [10, 20], "icon": "search"},
+    {"game": "bataille-navale", "ready": true, "categories": ["strategie", "societe"], "time": [10, 20], "icon": "search"},
     {"game": "pipopipette", "categories": ["strategie", "groupe"], "time": [5, 15], "icon": "layers"},
     {"game": "fusion-tuiles", "ready": true, "categories": ["reflexion"], "time": [5, 20], "icon": "stats"},
     {"game": "pousse-caisses", "categories": ["reflexion"], "time": [3, 15], "icon": "games"},

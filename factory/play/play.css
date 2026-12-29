@@ -932,3 +932,14 @@ html, body { touch-action: manipulation; }
 .kz-board .kz-fill, .kz-board .kz-fill *, .kz-board .kz-nonogram, .kz-board .kz-nonogram * { color-scheme: only light; }
 .kz-board .kz-fill, .kz-board .kz-nonogram { padding: 6px; border-radius: 12px; background: #fff; color: #1b1d26; }
 .kz-board .kz-nonogram .kz-clue { color: #4a4f5c; }
+/* Bataille navale : une mer en image (play/naval/sea.svg), des navires gris en relief, impacts
+   et éclaboussures en images. Mêmes couleurs dans les deux thèmes. */
+.kz-board .kz-sea, .kz-board .kz-sea .kz-cell { color-scheme: only light; }
+.kz-board .kz-sea { gap: 2px; padding: 4px; border-radius: 12px; background: url("./naval/sea.svg") 0 0 / 40px 20px repeat, #2a6fb0; overflow: clip; }
+.kz-board .kz-sea .kz-cell { position: relative; border: 1px solid rgb(255 255 255 / .22); border-radius: 4px; background: transparent; }
+.kz-board .kz-sea .kz-cell:not(:disabled):hover { background: rgb(255 255 255 / .18); }
+.kz-board .kz-sea .kz-cell.ship { background: url("./tiles/bevel.svg") center / 100% 100% no-repeat, #8b94a5; border-color: #5d6573; }
+.kz-board .kz-sea .kz-cell.sunk { background: url("./tiles/bevel.svg") center / 100% 100% no-repeat, #7a2a31; border-color: #4f1a1f; }
+.kz-board .kz-sea .kz-cell.miss .kz-icon { inset: 6%; width: 88%; height: 88%; }
+.kz-board .kz-sea.target { min-width: min(100%, calc(var(--cols) * 38px)); margin-inline: auto; }
+.kz-board .kz-sea.own { min-width: min(70%, calc(var(--cols) * 26px)); margin-inline: auto; }
