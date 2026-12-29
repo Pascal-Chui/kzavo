@@ -11,7 +11,10 @@
 import { el } from "./dom.js";
 
 const asset = (name) => new URL(`../play/cards/${name}.svg`, import.meta.url).href;
-const SYMBOLS = { "★": "star", "☾": "moon", "☀": "sun", "☁": "cloud", "✦": "sparkle", "❄": "snow", "♥": "heart", "♣": "club" };
+const SYMBOLS = {
+  "★": "star", "☾": "moon", "☀": "sun", "☁": "cloud", "✦": "sparkle", "❄": "snow", "♥": "heart", "♣": "club", "♦": "diamond",
+  "♠": "spade", "♪": "note", "☂": "umbrella", "✿": "flower", "✚": "cross", "☘": "shamrock", "♞": "horse", "✈": "plane", "✧": "twinkle",
+};
 const img = (className, name) => el("img", { className, src: asset(name), alt: "", draggable: false });
 
 // Valeur affichée dans le coin (A, V, D, R… selon la langue ; 2 à 10 tels quels).

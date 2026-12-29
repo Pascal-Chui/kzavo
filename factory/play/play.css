@@ -769,7 +769,7 @@ body.kz-play { background: #f3f3f6; }
 .kz-pc-mini { width: calc(var(--cw) * .2); height: auto; }
 .kz-pc-pip { position: absolute; left: 50%; top: 56%; width: 44%; height: auto; transform: translate(-50%, -50%); pointer-events: none; }
 .kz-pc-symbol { position: absolute; inset: 14%; width: 72%; height: 72%; object-fit: contain; pointer-events: none; }
-.kz-pc-sym { position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(var(--cw) * .5); }
+.kz-pc-sym { position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(18px, 5vw, 40px); }
 .kz-pc.down { background: url("./cards/back.svg") center / cover no-repeat, #26356a; border-color: #1f2b52; }
 .kz-pc.empty { border: 2px dashed #c9cad3; background: transparent; box-shadow: none; }
 .kz-board button.kz-pc { min-height: 0; min-width: 0; padding: 0; border: 1px solid #c9cad3; background-color: #fff; cursor: pointer; transition: transform 150ms ease; }
