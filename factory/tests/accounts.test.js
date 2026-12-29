@@ -158,8 +158,11 @@ test("configuration publique : aucune valeur secrète, SDK figé et vérifié", 
   const ctx = {};
   ctx.globalThis = ctx;
   vm.runInNewContext(read("config.js"), ctx);
-  assert.deepEqual(Object.keys(ctx.KZAVO_CONFIG).sort(), ["aiGatewayUrl", "publishableKey", "supabaseUrl"]);
-  for (const value of Object.values(ctx.KZAVO_CONFIG)) {
+  assert.deepEqual(Object.keys(ctx.KZAVO_CONFIG).sort(), ["aiGatewayUrl", "publishableKey", "realtimeRooms", "supabaseUrl"]);
+  assert.equal(typeof ctx.KZAVO_CONFIG.realtimeRooms, "boolean");
+  // La passerelle, si elle est donnée, est la fonction ai-gateway du même projet Supabase.
+  if (ctx.KZAVO_CONFIG.aiGatewayUrl) assert.equal(ctx.KZAVO_CONFIG.aiGatewayUrl, `${ctx.KZAVO_CONFIG.supabaseUrl}/functions/v1/ai-gateway`);
+  for (const value of Object.values(ctx.KZAVO_CONFIG).filter((v) => typeof v === "string")) {
     assert.doesNotMatch(value, /sb_secret|sk-|service_role/);
     // Une ancienne clé JWT doit être celle du rôle « anon », jamais « service_role ».
     if (/^eyJ/.test(value)) assert.equal(JSON.parse(Buffer.from(value.split(".")[1], "base64url")).role, "anon");
@@ -167,5 +170,5 @@ test("configuration publique : aucune valeur secrète, SDK figé et vérifié", 
   assert.match(AUTH_SOURCE, /supabase-js@\d+\.\d+\.\d+\/dist\/umd\/supabase\.js/);
   assert.match(AUTH_SOURCE, /SDK_INTEGRITY = "sha384-[A-Za-z0-9+/=]{64}"/);
   assert.match(AUTH_SOURCE, /crossOrigin = "anonymous"/);
-  for (const page of ["index.html", "factory/play/index.html", "factory/studio/index.html"]) assert.match(read(page), /config\.js[^"]*"[^>]*><\/script>\s*<script src="[./]*auth\.js/, page);
+  for (const page of ["index.html", "factory/play/index.html", "factory/studio/index.html", "factory/quiz/index.html"]) assert.match(read(page), /config\.js[^"]*"[^>]*><\/script>\s*<script src="[./]*auth\.js/, page);
 });

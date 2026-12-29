@@ -106,7 +106,16 @@ supabase secrets set KZAVO_AI_GATEWAY_ENABLED=true      # 4. interrupteur de la 
 supabase secrets set KZAVO_AI_MODE=live                 # 5. vrais appels (après essais en mock)
 ```
 
-Puis renseigner `aiGatewayUrl: "https://<ref>.supabase.co/functions/v1/ai-gateway"` dans `config.js` (racine du site). L'atelier envoie le jeton de la session Google (`window.kzavoSession.accessToken`). La connexion Google se configure d'abord : voir [14-comptes.md](14-comptes.md).
+`config.js` (racine du site) contient déjà `aiGatewayUrl` (fonction `ai-gateway` du projet KZAVO) : tant que la fonction n'est pas déployée et ouverte, la page « Créer un quiz » affiche un message et le reste du site fonctionne.
+
+**Création de quiz pour tous** (migration `20261229000000_quiz_ouvert.sql`) : toute tâche listée dans `ai_settings.open_tasks` (par défaut `quiz.create`) est permise à tout compte Google connecté, avec `open_daily_requests` créations par jour et par personne (3 par défaut). Le plafond global `daily_budget_usd` reste la limite de dépense.
+
+```sql
+update public.ai_settings set open_daily_requests = 5 where id;   -- plus de quiz par personne
+update public.ai_settings set open_tasks = '{}' where id;          -- réserver de nouveau aux créateurs
+```
+
+Ancienne consigne, toujours valable pour un autre projet : renseigner `aiGatewayUrl: "https://<ref>.supabase.co/functions/v1/ai-gateway"` dans `config.js`. L'atelier envoie le jeton de la session Google (`window.kzavoSession.accessToken`). La connexion Google se configure d'abord : voir [14-comptes.md](14-comptes.md).
 
 ### 3.5 Surveiller, couper, réactiver
 
@@ -120,6 +129,10 @@ select public.ai_purge(90);                                       -- purge du jo
 ```
 
 En cas de doute : `supabase secrets set KZAVO_AI_GATEWAY_ENABLED=false` coupe tout sans toucher à la base. Pour changer de clé, la révoquer chez OpenAI puis refaire 3.2.
+
+### 3.6 Salles entre téléphones
+
+`config.js` contient `realtimeRooms: true` : les salles (quiz en direct, jeux de groupe) passent par Supabase Realtime, canal « broadcast » ; aucune table ni fonction à déployer. Offre gratuite : quotas de connexions simultanées et de messages par mois, à surveiller dans le tableau de bord (Realtime → Usage). Pour revenir aux salles d'un seul navigateur, mettre `realtimeRooms: false`.
 
 ## 4. Site public
 
