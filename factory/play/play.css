@@ -720,3 +720,8 @@ body.kz-play { background: #f3f3f6; }
 .kz-howto .kz-rules[open] summary::before { transform: none; }
 .kz-howto .kz-rules ol { margin: 0; padding: 0 14px 12px 34px; display: grid; gap: 8px; font-size: 16px; line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) { .kz-howto .kz-rules summary::before { transition: none; } }
+
+/* Jeu en construction (visiteurs) : message avec l'icône de chantier. */
+#load-error.kz-building { display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border: 1px solid #ffc04d; border-radius: 12px; background: #fff8e6; color: #14151c; font-size: 17px; line-height: 1.5; }
+#load-error.kz-building[hidden] { display: none; }
+#load-error.kz-building::before { content: ""; flex: none; width: 24px; height: 24px; margin-top: 1px; background: #a86a00; -webkit-mask: var(--i-construction) center/contain no-repeat; mask: var(--i-construction) center/contain no-repeat; }

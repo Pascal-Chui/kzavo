@@ -148,10 +148,11 @@ main{padding-top:18px}
  --i-star-fill:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/%3E%3C/svg%3E");
  --i-user:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4.5 20a7.5 7.5 0 0 1 15 0'/%3E%3C/svg%3E");
  --i-clock:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 7.5V12l3 2'/%3E%3C/svg%3E");
+ --i-construction:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 3.5h4l5 16H5z'/%3E%3Cpath d='M8.1 10h7.8M6.8 15h10.4M3 20.5h18'/%3E%3C/svg%3E");
  --i-spark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z'/%3E%3C/svg%3E");
 }
 .ico{display:inline-block;width:1em;height:1em;flex:none;vertical-align:-.14em;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
-.ico-arrow-left{--ico:var(--i-arrow-left)}.ico-arrow-right{--ico:var(--i-arrow-right)}.ico-arrow-up-right{--ico:var(--i-arrow-up-right)}.ico-chevron-right{--ico:var(--i-chevron-right)}.ico-chevron-down{--ico:var(--i-chevron-down)}.ico-play{--ico:var(--i-play)}.ico-pause{--ico:var(--i-pause)}.ico-check{--ico:var(--i-check)}.ico-close{--ico:var(--i-close)}.ico-timer{--ico:var(--i-timer)}.ico-restart{--ico:var(--i-restart)}.ico-fullscreen{--ico:var(--i-fullscreen)}.ico-menu{--ico:var(--i-menu)}.ico-star{--ico:var(--i-star)}.ico-star-fill{--ico:var(--i-star-fill)}.ico-user{--ico:var(--i-user)}.ico-clock{--ico:var(--i-clock)}.ico-spark{--ico:var(--i-spark)}
+.ico-construction{--ico:var(--i-construction)}.ico-arrow-left{--ico:var(--i-arrow-left)}.ico-arrow-right{--ico:var(--i-arrow-right)}.ico-arrow-up-right{--ico:var(--i-arrow-up-right)}.ico-chevron-right{--ico:var(--i-chevron-right)}.ico-chevron-down{--ico:var(--i-chevron-down)}.ico-play{--ico:var(--i-play)}.ico-pause{--ico:var(--i-pause)}.ico-check{--ico:var(--i-check)}.ico-close{--ico:var(--i-close)}.ico-timer{--ico:var(--i-timer)}.ico-restart{--ico:var(--i-restart)}.ico-fullscreen{--ico:var(--i-fullscreen)}.ico-menu{--ico:var(--i-menu)}.ico-star{--ico:var(--i-star)}.ico-star-fill{--ico:var(--i-star-fill)}.ico-user{--ico:var(--i-user)}.ico-clock{--ico:var(--i-clock)}.ico-spark{--ico:var(--i-spark)}
 .favorite .ico{width:18px;height:18px}.favorite[aria-pressed=true] .ico-star{--ico:var(--i-star-fill)}
 .mobile-menu .ico{width:22px;height:22px;vertical-align:middle}.language-chevron .ico{width:12px;height:12px;vertical-align:middle}
 .play-button .ico{width:15px;height:15px;margin-left:-2px}.game-meta .mini-icon .ico{width:13px;height:13px}
@@ -239,3 +240,12 @@ html.kz-scroll{scrollbar-width:none}html.kz-scroll::-webkit-scrollbar{display:no
 /* Icône micro (dictée) */
 :root{--i-mic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='3' width='6' height='11' rx='3'/%3E%3Cpath d='M5 11a7 7 0 0 0 14 0M12 18v3'/%3E%3C/svg%3E")}
 .ico-mic{--ico:var(--i-mic)}
+
+/* Jeux en construction : voile gris opaque et badge, la carte reste cliquable (message). */
+.game-card.building .building-veil{position:absolute;inset:0;z-index:0;display:grid;place-items:start;padding:8px;background:#5e6170d9;pointer-events:none}
+.game-card.building .favorite{z-index:2}
+.building-badge{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;background:#10121b;color:#fff;border:1px solid #ffc04d;font-family:var(--font-display);font-size:14px;font-weight:700;letter-spacing:-.01em}
+.building-badge .ico{width:18px;height:18px;color:#ffc04d}
+.building-note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid #ffc04d;border-radius:12px;background:#fff8e6;color:#14151c;line-height:1.5}
+.building-note .ico{width:20px;height:20px;flex:none;margin-top:2px;color:#a86a00}
+@media(max-width:720px){.building-badge{font-size:12px;padding:7px 10px;gap:6px}.building-badge .ico{width:15px;height:15px}}
