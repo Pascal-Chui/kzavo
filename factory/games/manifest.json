@@ -8,6 +8,8 @@
     "bataille-corse",
     "bataille-navale",
     "bataille",
+    "bible-qui-suis-je",
+    "bible-versets",
     "blocs",
     "calcudoku",
     "calcul-mental",
@@ -61,6 +63,8 @@
     "vrai-faux"
   ],
   "content": [
+    "bible-enigmes",
+    "bible-versets",
     "capitales",
     "culture-generale",
     "devinettes",

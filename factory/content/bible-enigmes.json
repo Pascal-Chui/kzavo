@@ -1,0 +1,114 @@
+[
+ {
+  "id": "bib-moise",
+  "theme": "person",
+  "choices": 4,
+  "answer": 0,
+  "clues": 10
+ },
+ {
+  "id": "bib-david",
+  "theme": "person",
+  "choices": 4,
+  "answer": 0,
+  "clues": 10
+ },
+ {
+  "id": "bib-noe",
+  "theme": "person",
+  "choices": 4,
+  "answer": 0,
+  "clues": 10
+ },
+ {
+  "id": "bib-abraham",
+  "theme": "person",
+  "choices": 4,
+  "answer": 0,
+  "clues": 10
+ },
+ {
+  "id": "bib-joseph",
+  "theme": "person",
+  "choices": 4,
+  "answer": 0,
+  "clues": 10
+ },
+ {
+  "id": "bib-daniel",
+  "theme": "person",
+  "choices": 4,
+  "answer": 0,
+  "clues": 10
+ },
+ {
+  "id": "bib-jonas",
+  "theme": "person",
+  "choices": 4,
+  "answer": 0,
+  "clues": 10
+ },
+ {
+  "id": "bib-esther",
+  "theme": "person",
+  "choices": 4,
+  "answer": 0,
+  "clues": 10
+ },
+ {
+  "id": "bib-pierre",
+  "theme": "person",
+  "choices": 4,
+  "answer": 0,
+  "clues": 10
+ },
+ {
+  "id": "bib-paul",
+  "theme": "person",
+  "choices": 4,
+  "answer": 0,
+  "clues": 10
+ },
+ {
+  "id": "bib-jerusalem",
+  "theme": "place",
+  "choices": 4,
+  "answer": 0,
+  "clues": 10
+ },
+ {
+  "id": "bib-bethleem",
+  "theme": "place",
+  "choices": 4,
+  "answer": 0,
+  "clues": 10
+ },
+ {
+  "id": "bib-jericho",
+  "theme": "place",
+  "choices": 4,
+  "answer": 0,
+  "clues": 10
+ },
+ {
+  "id": "bib-arche-alliance",
+  "theme": "object",
+  "choices": 4,
+  "answer": 0,
+  "clues": 10
+ },
+ {
+  "id": "bib-tables-loi",
+  "theme": "object",
+  "choices": 4,
+  "answer": 0,
+  "clues": 10
+ },
+ {
+  "id": "bib-serpent-airain",
+  "theme": "object",
+  "choices": 4,
+  "answer": 0,
+  "clues": 10
+ }
+]

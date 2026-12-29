@@ -20,11 +20,13 @@
 //                    contient alors que l'énoncé.
 // - clueMs         : pour une question à indices (champ `clues` du contenu), un indice de
 //                    plus s'affiche toutes les clueMs millisecondes (chrono requis).
+// - clueScoring    : question à indices : les points baissent à chaque indice révélé
+//                    (tous les points au 1er indice, 1/n au dernier).
 import { questionGenerators } from "../generators/index.js";
 
 export default {
   type: "questions",
-  defaults: { bank: [], count: null, shuffle: true, shuffleChoices: true, mode: "all", points: 1, speedBonus: 0, score: "score", timer: null, generator: null, labels: null, clueMs: 8000 },
+  defaults: { bank: [], count: null, shuffle: true, shuffleChoices: true, mode: "all", points: 1, speedBonus: 0, score: "score", timer: null, generator: null, labels: null, clueMs: 8000, clueScoring: false },
   validateOptions(o) {
     if (o.generator) {
       if (!questionGenerators[o.generator.kind]) return [`générateur inconnu : ${o.generator.kind}`]; // message développeur
@@ -74,7 +76,8 @@ export default {
         s.answers[player] = { choice: payload.choice, correct };
         if (correct && ctx.has(ctx.options.score)) {
           const bonus = ctx.options.timer && ctx.has(ctx.options.timer) ? Math.round(ctx.options.speedBonus * ctx.api(ctx.options.timer).fractionLeft()) : 0;
-          ctx.api(ctx.options.score).add(player, ctx.options.points + bonus);
+          const base = ctx.options.clueScoring && item.clues ? Math.round(ctx.options.points * (item.clues - revealed(ctx, item) + 1) / item.clues) : ctx.options.points;
+          ctx.api(ctx.options.score).add(player, base + bonus);
         }
         ctx.emit("questions.answered", { player, correct });
         if (ctx.options.mode === "turns") {
@@ -86,6 +89,24 @@ export default {
         const s = ctx.slice;
         return s.done ? [] : s.deck[s.index].choices.map((_, choice) => ({ choice, q: s.index }));
       },
+    },
+  },
+  policies: {
+    // IA d'une question à indices notée de façon dégressive : elle attend d'avoir assez
+    // d'indices (plus tôt si elle est forte), puis répond juste avec la probabilité `accuracy`.
+    // Seuil fixe par question et par joueur : l'IA ne change pas d'avis d'un instant à l'autre.
+    "ai.choose"(ctx, player, actions, settings = {}) {
+      const s = ctx.slice;
+      const item = s.done ? null : s.deck[s.index];
+      if (!ctx.options.clueScoring || !item?.clues) return undefined;
+      const accuracy = settings.accuracy ?? 0.6;
+      let h = s.index * 31;
+      for (const ch of player) h = (h * 33 + ch.charCodeAt(0)) % 9973;
+      const wait = Math.min(item.clues, Math.max(2, Math.round(9 - accuracy * 6)) + (h % 3));
+      if (revealed(ctx, item) < wait) return false;
+      const random = settings.random;
+      if (!random || random.float() < accuracy) return actions.find((a) => a.payload.choice === item.answer) ?? undefined;
+      return random.pick(actions);
     },
   },
   on: {

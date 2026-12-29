@@ -219,6 +219,10 @@ export default {
     "play.ready": "Soy yo, mostrar",
     "site.playable": "Ya se puede jugar: contra el ordenador o con amigos en el mismo dispositivo.",
     "result.lost": "¡Has perdido!",
+    "theme.person": "Personajes",
+    "theme.place": "Lugares",
+    "theme.object": "Objetos",
+    "theme.verse": "Versículos",
     "theme.animals": "Animales",
     "theme.food": "Comida",
     "theme.home": "Casa",
@@ -1106,6 +1110,14 @@ export default {
     "difficulty.long": "Partida larga"
   },
   "games": {
+    "bible-qui-suis-je": {
+      "name": "Biblia: ¿quién soy?",
+      "description": "Un personaje, un lugar o un objeto de la Biblia se esconde tras diez pistas, de la más difícil a la más fácil. Cuanto antes aciertes, más puntos."
+    },
+    "bible-versets": {
+      "name": "Biblia: ¿dónde está escrito?",
+      "description": "Aparece un versículo: encuentra el libro, el capítulo y el versículo. Responde rápido para ganar un bonus."
+    },
     "quiz-eclair": {
       "name": "Quiz relámpago",
       "description": "Diez preguntas de cultura general, quince segundos cada una. Responder rápido da un bonus."
@@ -1344,6 +1356,150 @@ export default {
     }
   },
   "questions": {
+    "bib-moise": {
+      "q": "¿Qué personaje soy?",
+      "clues": ["Mi nombre recuerda una palabra que significa «sacado de las aguas».", "Viví muchos años como pastor en la tierra de Madián.", "Mi suegro se llamaba Jetro.", "Mi hermano Aarón hablaba a menudo por mí.", "Golpeé una roca para que brotara agua.", "Vi una zarza que ardía sin consumirse.", "Anuncié plagas al faraón.", "De bebé, me encontraron en una canasta en el Nilo.", "Saqué al pueblo hebreo de Egipto.", "Recibí los diez mandamientos en el monte Sinaí."],
+      "choices": ["Moisés", "Aarón", "Josué", "Elías"]
+    },
+    "bib-david": {
+      "q": "¿Qué personaje soy?",
+      "clues": ["Era el menor de los hijos de Isaí.", "En una cueva perdoné a mi enemigo y solo corté el borde de su manto.", "Mi mejor amigo se llamaba Jonatán.", "Danzé delante del arca de la alianza.", "Tocaba el arpa para calmar al rey Saúl.", "El profeta Samuel me ungió mientras cuidaba las ovejas.", "Mi hijo Salomón me sucedió.", "Se me atribuyen muchos salmos.", "Llegué a ser rey de Israel.", "Vencí al gigante Goliat con una honda."],
+      "choices": ["David", "Saúl", "Salomón", "Samuel"]
+    },
+    "bib-noe": {
+      "q": "¿Qué personaje soy?",
+      "clues": ["Mi abuelo Matusalén es el hombre más anciano de la Biblia.", "Después de una gran prueba, planté una viña.", "Mis hijos se llamaban Sem, Cam y Jafet.", "Solté un cuervo y después una paloma.", "La paloma me trajo una hoja de olivo.", "Un arcoíris fue la señal de un pacto conmigo.", "Llovió cuarenta días y cuarenta noches.", "Hice entrar a los animales de dos en dos.", "Sobreviví al diluvio con mi familia.", "Construí un arca inmensa."],
+      "choices": ["Noé", "Abraham", "Enoc", "Lot"]
+    },
+    "bib-abraham": {
+      "q": "¿Qué personaje soy?",
+      "clues": ["Salí de Ur de los caldeos.", "Mi sobrino se llamaba Lot.", "Mi primer nombre era Abram.", "Recibí a tres visitantes junto a las encinas de Mamré.", "Mi sierva Agar me dio un hijo, Ismael.", "Mi esposa Sara se rió al saber que tendría un hijo.", "Dios me prometió una descendencia tan numerosa como las estrellas.", "Tuve a mi hijo Isaac a los cien años.", "Dios me pidió que ofreciera a mi hijo sobre un monte.", "Me llaman padre de muchedumbre de naciones."],
+      "choices": ["Abraham", "Isaac", "Jacob", "Lot"]
+    },
+    "bib-joseph": {
+      "q": "¿Qué personaje soy?",
+      "clues": ["Mi madre se llamaba Raquel.", "Mis dos hijos se llamaban Manasés y Efraín.", "Hice esconder una copa en el saco de mi hermano Benjamín.", "Fui acusado injustamente por la mujer de Potifar.", "En la cárcel expliqué los sueños del copero y del panadero.", "Anuncié siete años de abundancia y luego siete años de hambre.", "Mis hermanos me vendieron como esclavo.", "Mi padre me regaló una túnica de muchos colores.", "Llegué a ser gobernador de Egipto.", "Hijo preferido de Jacob, expliqué los sueños del faraón."],
+      "choices": ["José", "Benjamín", "Judá", "Rubén"]
+    },
+    "bib-daniel": {
+      "q": "¿Qué personaje soy?",
+      "clues": ["En Babilonia me dieron el nombre de Beltsasar.", "Rechacé la comida del rey y solo comí legumbres.", "Mis compañeros se llamaban Ananías, Misael y Azarías.", "Expliqué el sueño de una estatua hecha de varios metales.", "Leí una inscripción trazada por una mano en una pared.", "Serví bajo Nabucodonosor y después bajo Darío.", "Oraba tres veces al día, con la ventana abierta hacia Jerusalén.", "Un decreto prohibía orar a nadie más que al rey, y no lo obedecí.", "Me echaron en un foso.", "Los leones no me hicieron ningún daño."],
+      "choices": ["Daniel", "Ezequiel", "Jeremías", "Nehemías"]
+    },
+    "bib-jonas": {
+      "q": "¿Qué personaje soy?",
+      "clues": ["Mi padre se llamaba Amitai.", "Me embarqué en Jope rumbo a Tarsis.", "Los marineros echaron suertes para saber quién causaba la tormenta.", "Pedí que me echaran al mar.", "Una planta me dio sombra y luego se secó.", "Me enojé porque Dios perdonó a una ciudad.", "Anuncié a Nínive que sería destruida en cuarenta días.", "Dios me envió a Nínive, pero huí.", "Pasé tres días y tres noches en el vientre de un pez.", "Un gran pez me tragó."],
+      "choices": ["Jonás", "Elías", "Amós", "Oseas"]
+    },
+    "bib-esther": {
+      "q": "¿Qué personaje soy?",
+      "clues": ["Mi nombre hebreo era Hadasa.", "Huérfana, me crió mi primo Mardoqueo.", "Ocupé el lugar de la reina Vasti.", "Mi esposo era el rey Asuero.", "Pedí a mi pueblo que ayunara tres días por mí.", "Amán quería exterminar a mi pueblo.", "Me presenté ante el rey sin ser llamada, arriesgando mi vida.", "La fiesta de Purim recuerda mi historia.", "Joven judía, llegué a ser reina de Persia.", "Como reina salvé a mi pueblo; un libro de la Biblia lleva mi nombre."],
+      "choices": ["Ester", "Rut", "Débora", "Rebeca"]
+    },
+    "bib-pierre": {
+      "q": "¿Qué personaje soy?",
+      "clues": ["Mi hermano se llamaba Andrés.", "Al principio me llamaban Simón, hijo de Jonás.", "Devolví la vida a una mujer llamada Tabita.", "Corté la oreja a un siervo del sumo sacerdote.", "Caminé sobre el agua y luego tuve miedo.", "Prediqué el día de Pentecostés.", "Era pescador en el lago de Galilea.", "Negué a Jesús tres veces antes de que cantara el gallo.", "Jesús me dio un nombre que significa «piedra».", "Apóstol, a menudo hablaba en nombre de los Doce."],
+      "choices": ["Pedro", "Juan", "Santiago", "Andrés"]
+    },
+    "bib-paul": {
+      "q": "¿Qué personaje soy?",
+      "clues": ["Soy de la tribu de Benjamín.", "Estudié con Gamaliel.", "Fabricaba tiendas de campaña.", "Nací en Tarso.", "Naufragué cerca de la isla de Malta.", "Al principio perseguí a los discípulos de Jesús.", "Una luz me cegó en el camino de Damasco.", "Mi primer nombre era Saulo.", "Viajé para anunciar el Evangelio a los gentiles.", "Escribí muchas cartas del Nuevo Testamento."],
+      "choices": ["Pablo", "Bernabé", "Timoteo", "Silas"]
+    },
+    "bib-jerusalem": {
+      "q": "¿Qué lugar soy?",
+      "clues": ["Antes de ser conquistada me llamaban Jebús.", "Nehemías reconstruyó mis murallas.", "Nabucodonosor me tomó y destruyó mi templo.", "El monte de los Olivos está muy cerca de mí.", "Salomón construyó aquí el templo.", "David me convirtió en su capital.", "Jesús entró en mí montado en un pollino.", "Jesús fue crucificado justo fuera de mis muros.", "También me llaman Sion.", "Me llaman la ciudad santa."],
+      "choices": ["Jerusalén", "Belén", "Nazaret", "Samaria"]
+    },
+    "bib-bethleem": {
+      "q": "¿Qué lugar soy?",
+      "clues": ["Mi nombre significa «casa del pan».", "Raquel fue enterrada en el camino que lleva hasta mí.", "Rut espigó en los campos de Booz, cerca de mí.", "El profeta Miqueas me llamó pequeña entre las ciudades de Judá.", "Samuel vino a ungir a un joven pastor.", "Soy la ciudad natal del rey David.", "Unos pastores de mis alrededores recibieron la visita de ángeles.", "Unos magos de Oriente llegaron hasta mí.", "El rey Herodes mandó matar aquí a los niños pequeños.", "Jesús nació aquí."],
+      "choices": ["Belén", "Nazaret", "Jerusalén", "Betania"]
+    },
+    "bib-jericho": {
+      "q": "¿Qué lugar soy?",
+      "clues": ["Me llaman la ciudad de las palmeras.", "El profeta Eliseo sanó aquí un manantial.", "Zaqueo se subió aquí a un sicómoro para ver a Jesús.", "Cerca de mí, Jesús sanó al ciego Bartimeo.", "Josué maldijo a quien me reconstruyera.", "Rahab escondió aquí a dos espías.", "Los israelitas rodearon mis murallas durante siete días.", "Unos sacerdotes tocaron trompetas a mi alrededor.", "Soy la primera ciudad tomada por Josué después del Jordán.", "Mis murallas se derrumbaron."],
+      "choices": ["Jericó", "Hai", "Hebrón", "Silo"]
+    },
+    "bib-arche-alliance": {
+      "q": "¿Qué objeto soy?",
+      "clues": ["Medía dos codos y medio de largo.", "Bezaleel me fabricó.", "Soy de madera de acacia cubierta de oro.", "Dos querubines de oro estaban sobre mí.", "Contuve una vasija de maná y la vara de Aarón que reverdeció.", "Los filisteos me capturaron y después me devolvieron.", "Uza murió por tocarme.", "Los levitas me llevaban sobre los hombros con varas.", "Me colocaban en el lugar santísimo.", "Soy el cofre sagrado que guardaba las tablas de la Ley."],
+      "choices": ["El arca de la alianza", "El arca de Noé", "El candelabro de oro", "El altar del incienso"]
+    },
+    "bib-tables-loi": {
+      "q": "¿Qué objeto soy?",
+      "clues": ["Estábamos escritas por ambos lados.", "Éramos dos.", "Somos de piedra.", "Las primeras se rompieron al pie del monte.", "Hubo que labrar otras nuevas.", "Nos guardaban en el arca de la alianza.", "Fuimos escritas por el dedo de Dios.", "Moisés nos recibió tras cuarenta días en el monte.", "Moisés nos recibió en el monte Sinaí.", "Llevamos los diez mandamientos."],
+      "choices": ["Las tablas de la Ley", "El rollo de Isaías", "El Urim y el Tumim", "El libro de la Ley"]
+    },
+    "bib-serpent-airain": {
+      "q": "¿Qué objeto soy?",
+      "clues": ["El rey Ezequías me destruyó porque me quemaban incienso.", "Me llamaron Nehustán.", "El pueblo acababa de quejarse del maná.", "Unas serpientes ardientes mordían al pueblo en el desierto.", "Moisés me hizo por orden de Dios.", "Me pusieron en lo alto de un asta.", "Quien me miraba tras una mordedura seguía con vida.", "Jesús se comparó conmigo al hablar con Nicodemo.", "Estoy hecha de bronce.", "Serpiente de metal, sanaba a quienes me miraban."],
+      "choices": ["La serpiente de bronce", "El becerro de oro", "La vara de Moisés", "La honda de David"]
+    },
+    "ver-01": {
+      "q": "¿Dónde está escrito? «En el principio crió Dios los cielos y la tierra.»",
+      "choices": ["Génesis 1:1", "Juan 1:1", "Salmo 8:4", "Isaías 40:28"]
+    },
+    "ver-02": {
+      "q": "¿Dónde está escrito? «Porque de tal manera amó Dios al mundo, que ha dado á su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.»",
+      "choices": ["Juan 3:16", "Romanos 5:8", "1 Juan 4:9", "Juan 1:12"]
+    },
+    "ver-03": {
+      "q": "¿Dónde está escrito? «Jehová es mi pastor; nada me faltará.»",
+      "choices": ["Salmo 23:1", "Salmo 100:3", "Isaías 40:11", "Juan 10:11"]
+    },
+    "ver-04": {
+      "q": "¿Dónde está escrito? «Y lloró Jesús.»",
+      "choices": ["Juan 11:35", "Lucas 19:41", "Mateo 26:38", "Marcos 14:34"]
+    },
+    "ver-05": {
+      "q": "¿Dónde está escrito? «Yo soy el camino, y la verdad, y la vida: nadie viene al Padre, sino por mí.»",
+      "choices": ["Juan 14:6", "Juan 10:9", "Juan 8:12", "Hechos 4:12"]
+    },
+    "ver-06": {
+      "q": "¿Dónde está escrito? «Todo lo puedo en Cristo que me fortalece.»",
+      "choices": ["Filipenses 4:13", "2 Corintios 12:9", "Isaías 40:31", "Romanos 8:37"]
+    },
+    "ver-07": {
+      "q": "¿Dónde está escrito? «Y dijo Dios: Sea la luz: y fué la luz.»",
+      "choices": ["Génesis 1:3", "Juan 1:5", "Salmo 27:1", "Génesis 1:14"]
+    },
+    "ver-08": {
+      "q": "¿Dónde está escrito? «Por cuanto todos pecaron, y están destituídos de la gloria de Dios.»",
+      "choices": ["Romanos 3:23", "Romanos 6:23", "Eclesiastés 7:20", "1 Juan 1:8"]
+    },
+    "ver-09": {
+      "q": "¿Dónde está escrito? «Fíate de Jehová de todo tu corazón, y no estribes en tu prudencia.»",
+      "choices": ["Proverbios 3:5", "Salmo 37:5", "Jeremías 17:7", "Proverbios 16:3"]
+    },
+    "ver-10": {
+      "q": "¿Dónde está escrito? «Padre nuestro que estás en los cielos, santificado sea tu nombre.»",
+      "choices": ["Mateo 6:9", "Mateo 5:3", "Juan 17:1", "Marcos 11:25"]
+    },
+    "ver-11": {
+      "q": "¿Dónde está escrito? «La caridad es sufrida, es benigna.»",
+      "choices": ["1 Corintios 13:4", "Gálatas 5:22", "1 Juan 4:8", "Colosenses 3:14"]
+    },
+    "ver-12": {
+      "q": "¿Dónde está escrito? «No tendrás dioses ajenos delante de mí.»",
+      "choices": ["Éxodo 20:3", "Deuteronomio 6:4", "Éxodo 34:14", "Levítico 19:4"]
+    },
+    "ver-13": {
+      "q": "¿Dónde está escrito? «Lámpara es á mis pies tu palabra, y lumbrera á mi camino.»",
+      "choices": ["Salmo 119:105", "Proverbios 6:23", "Salmo 19:9", "Juan 8:12"]
+    },
+    "ver-14": {
+      "q": "¿Dónde está escrito? «Es pues la fe la sustancia de las cosas que se esperan, la demostración de las cosas que no se ven.»",
+      "choices": ["Hebreos 11:1", "Romanos 10:17", "2 Corintios 5:7", "Santiago 2:17"]
+    },
+    "ver-15": {
+      "q": "¿Dónde está escrito? «En el principio era el Verbo, y el Verbo era con Dios, y el Verbo era Dios.»",
+      "choices": ["Juan 1:1", "Génesis 1:1", "1 Juan 1:1", "Colosenses 1:17"]
+    },
+    "ver-16": {
+      "q": "¿Dónde está escrito? «Porque la paga del pecado es muerte: mas la dádiva de Dios es vida eterna en Cristo Jesús Señor nuestro.»",
+      "choices": ["Romanos 6:23", "Romanos 3:23", "Juan 3:36", "Efesios 2:8"]
+    },
     "cg-01": {
       "q": "¿Qué planeta está más cerca del Sol?",
       "choices": [

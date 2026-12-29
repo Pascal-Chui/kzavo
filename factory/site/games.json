@@ -59,6 +59,8 @@
     {"game": "speed", "categories": ["cartes", "rapidite"], "time": [2, 5], "icon": "dice"},
     {"game": "symbole-commun", "categories": ["rapidite", "groupe"], "time": [3, 8], "icon": "search"},
     {"game": "quiz-direct", "categories": ["culture", "groupe"], "time": [5, 15], "icon": "multiplayer"},
-    {"game": "passe-mots", "categories": ["mots", "groupe", "societe"], "time": [10, 30], "icon": "messages"}
+    {"game": "passe-mots", "categories": ["mots", "groupe", "societe"], "time": [10, 30], "icon": "messages"},
+    {"game": "bible-qui-suis-je", "categories": ["culture", "groupe"], "time": [8, 15], "icon": "history"},
+    {"game": "bible-versets", "categories": ["culture", "groupe"], "time": [5, 10], "icon": "history"}
   ]
 }
