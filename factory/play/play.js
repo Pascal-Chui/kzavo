@@ -73,7 +73,6 @@ function applyStatic() {
   else { $("back-link").href = `../../${query}#jeux`; backLabel.dataset.i18n = "play.back"; }
   backLabel.textContent = tr.t(backLabel.dataset.i18n);
   if (info) {
-    $("board").dataset.game = info.id;
     const { description } = tr.game(info.id);
     const name = customQuiz?.title ?? tr.game(info.id).name;
     $("game-title").textContent = name;
