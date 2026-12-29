@@ -1,7 +1,8 @@
 // Renderer DOM générique, partagé par le banc d'essai (playground/) et la page de jeu du
 // site (play/). Il ne connaît que les types de modules et les actions légales du moteur.
 // Aucun texte n'est écrit ici : tout vient de factory/locales via le traducteur.
-import { renderBoards, STONES } from "./boards.js";
+import { renderBoards } from "./boards.js";
+import { stoneImage, stoneLook, gobanImage, animateStones } from "./stones.js";
 import { renderPuzzles } from "./puzzles.js";
 import { renderRealtime } from "./realtime.js";
 import { cardLabel, describeAction, nameOf, statusText, questionText, choiceText, suitText, themeText, keyLabel, TRACK_SYMBOLS, trackLines, inventoryLine } from "./text.js";
@@ -71,19 +72,29 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
 
   for (const [id, { type, data }] of Object.entries(view.modules)) {
     if (type === "grid") {
-      const grid = el("div", { className: `kz-grid${data.style === "stones" ? " kz-stones" : ""}` });
+      // Pierres noires et blanches : des images (stones.js), sur un plateau propre au jeu.
+      const stones = data.style === "stones";
+      const look = stones ? stoneLook(view, data) : null;
+      const grid = el("div", { className: `kz-grid${stones ? ` kz-stones look-${look}` : ""}` });
       grid.style.gridTemplateColumns = `repeat(${data.cols}, minmax(0, 1fr))`;
       grid.style.setProperty("--cols", data.cols);
-      data.cells.forEach((cell, i) => {
+      if (look === "goban" || look === "wood") grid.style.backgroundImage = gobanImage(data.rows, data.cols, { edges: look === "wood" });
+      const turn = view.players.findIndex((p) => p.id === view.current);
+      if (stones && turn >= 0 && legal.length) grid.dataset.turn = String(turn);
+      const cells = data.cells.map((cell, i) => {
         const row = Math.floor(i / data.cols), col = i % data.cols;
         const action = find((a) => a.type.startsWith(`${id}.`) && a.payload.col === col && (a.payload.row === undefined || a.payload.row === row))
           || find((a) => a.type.endsWith(".flip") && a.payload.row === row && a.payload.col === col);
         const owner = cell && !cell.hidden && !cell.card ? view.players.findIndex((p) => p.id === cell.owner) : -1;
-        const label = cell === null || cell.hidden ? "" : cell.card ? cardLabel(cell.card, tr) : (data.style === "stones" ? STONES : MARKS)[owner];
-        const spoken = cell?.hidden ? tr.t("ui.hiddenCard") : label || tr.t("ui.emptyCell");
+        const label = cell === null || cell.hidden ? "" : cell.card ? cardLabel(cell.card, tr) : stones ? "" : MARKS[owner];
+        const spoken = cell?.hidden ? tr.t("ui.hiddenCard") : stones && owner >= 0 ? tr.t(`stone.${owner}`) : label || tr.t("ui.emptyCell");
         const state = cell === null ? "empty" : cell.hidden ? "hidden" : cell.card ? "card" : "mark";
-        grid.append(button(label, action, { className: `kz-cell ${state}`, dataset: { owner: String(owner) }, ariaLabel: `${tr.t("ui.cell", { row: row + 1, col: col + 1 })} : ${spoken}` }));
+        const node = button(label, action, { className: `kz-cell ${state}`, dataset: { owner: String(owner) }, ariaLabel: `${tr.t("ui.cell", { row: row + 1, col: col + 1 })} : ${spoken}` });
+        if (stones && owner >= 0) node.append(stoneImage(owner));
+        grid.append(node);
+        return node;
       });
+      if (stones) animateStones(`${id}:${data.rows}x${data.cols}`, cells, data, view);
       nodes.push(el("section", { className: "kz-block" }, grid));
     } else if (type === "cards" && data.inUse) {
       const hand = Array.isArray(data.hands[viewer]) ? data.hands[viewer] : [];

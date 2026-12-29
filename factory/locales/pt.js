@@ -662,6 +662,8 @@ export default {
     "dir.right": "Para a direita",
     "side.0": "Pretas",
     "side.1": "Brancas",
+    "stone.0": "peça preta",
+    "stone.1": "peça branca",
     "flank.count": "{side} ({player}): {count}",
     "flank.passed": "{player} não pode jogar e passa a vez.",
     "error.flank.noFlip": "A tua peça tem de cercar pelo menos uma peça adversária.",

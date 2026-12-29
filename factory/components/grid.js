@@ -113,7 +113,7 @@ export default {
   },
   view(ctx) {
     const { rows, cols, cells, last } = ctx.slice;
-    return { rows, cols, last, style: ctx.options.style, cells: cells.map((x) => (x && "card" in x && !x.faceUp ? { hidden: true } : x)) };
+    return { rows, cols, last, style: ctx.options.style, gravity: ctx.options.gravity, cells: cells.map((x) => (x && "card" in x && !x.faceUp ? { hidden: true } : x)) };
   },
   // Heuristique d'alignement : utile aux jeux d'alignement, neutre ailleurs.
   evaluate(ctx, player) {

@@ -12,12 +12,13 @@ test("catalogue du site : jeux prêts ouverts, les autres en construction", () =
   vm.runInNewContext(buildSiteCatalog(), sandbox);
   const { games, building } = sandbox.KZAVO_FACTORY;
   const ready = games.filter((g) => !g.building).map((g) => g.factory).sort();
-  assert.equal(ready.join(","), "awale,code-secret,gemmes,passe-mots");
-  assert.equal(building("dames"), true);
+  assert.equal(ready.join(","), "alignement-4,awale,code-secret,dames,gemmes,go,gomoku,passe-mots,reversi");
+  assert.equal(building("echecs"), true);
+  assert.equal(building("dames"), false);
   assert.equal(building("gemmes"), false);
   // Une fiche du site reliée à un jeu en construction garde le voile après merge().
-  const merged = sandbox.KZAVO_FACTORY.merge([{ id: "dames", categories: [] }]);
-  assert.equal(merged.find((g) => g.id === "dames").building, true);
+  const merged = sandbox.KZAVO_FACTORY.merge([{ id: "echecs", categories: [] }]);
+  assert.equal(merged.find((g) => g.id === "echecs").building, true);
 });
 
 test("textes du voile dans les cinq langues, et blocage sur la page de jeu", () => {

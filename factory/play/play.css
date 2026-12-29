@@ -147,9 +147,6 @@
 .kz-pad { display: grid; grid-template-columns: repeat(3, 56px); grid-template-areas: ". up ." "left . right" ". down ."; gap: 6px; justify-content: center; margin: 12px 0 6px; }
 .kz-pad .up { grid-area: up; } .kz-pad .down { grid-area: down; } .kz-pad .left { grid-area: left; } .kz-pad .right { grid-area: right; }
 .kz-board .kz-arrow { min-height: 52px; font-size: 22px; padding: 0; }
-.kz-stones .kz-cell { background: #dcb878; border-color: #b8924e; font-size: clamp(16px, 6vw, 30px); }
-.kz-stones .kz-cell.mark[data-owner="0"] { color: #15161c; }
-.kz-stones .kz-cell.mark[data-owner="1"] { color: #fbfaf6; text-shadow: 0 0 2px #000, 0 0 1px #000; }
 .kz-heaps { display: grid; gap: 10px; }
 .kz-heap-row { display: flex; align-items: center; gap: 10px; }
 .kz-heap-label { min-width: 1.5em; font-weight: 800; color: var(--muted); }
@@ -725,3 +722,42 @@ body.kz-play { background: #f3f3f6; }
 #load-error.kz-building { display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border: 1px solid #ffc04d; border-radius: 12px; background: #fff8e6; color: #14151c; font-size: 17px; line-height: 1.5; }
 #load-error.kz-building[hidden] { display: none; }
 #load-error.kz-building::before { content: ""; flex: none; width: 24px; height: 24px; margin-top: 1px; background: #a86a00; -webkit-mask: var(--i-construction) center/contain no-repeat; mask: var(--i-construction) center/contain no-repeat; }
+
+/* Pièces noires et blanches (Dames, Reversi, Go, Cinq en ligne, Alignement 4) : images SVG de
+   play/stones/ (renderer/stones.js), jamais des dégradés CSS. Chaque plateau garde sa couleur
+   dans les deux thèmes. Les cases n'ont pas de z-index : une pièce qui glisse passe au-dessus. */
+.kz-stone { position: absolute; inset: 0; width: 100%; height: 100%; padding: 7%; box-sizing: border-box; object-fit: contain; pointer-events: none; z-index: 1; filter: drop-shadow(0 2px 1.5px rgb(0 0 0 / .4)); color-scheme: only light; }
+.kz-stone-ghost { z-index: 2; }
+.kz-stones, .kz-checkers { color-scheme: only light; }
+.kz-board .kz-stones .kz-cell { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.kz-board .kz-stones .kz-cell:focus-visible { outline: 3px solid #ffc04d; outline-offset: -3px; }
+/* Aperçu discret de la pierre à poser, au survol d'une case jouable (souris seulement). */
+@media (hover: hover) {
+  .kz-stones:not(.look-frame)[data-turn] .kz-cell.empty:not(:disabled):hover::before { content: ""; position: absolute; inset: 7%; background: center / 100% 100% no-repeat; opacity: .38; pointer-events: none; }
+  .kz-stones[data-turn="0"] .kz-cell.empty:not(:disabled):hover::before { background-image: url("./stones/black.svg"); }
+  .kz-stones[data-turn="1"] .kz-cell.empty:not(:disabled):hover::before { background-image: url("./stones/white.svg"); }
+}
+/* Go : goban en bois clair, lignes et points (image SVG posée par stones.js). */
+.kz-board .kz-stones.look-goban { gap: 0; padding: 0; background-color: #dcb46c; background-size: 100% 100%; border: 1px solid #a37b3d; border-radius: 12px; }
+/* Cinq en ligne : grande grille de cases en bois (traits en image SVG, nets à toute taille). */
+.kz-board .kz-stones.look-wood { gap: 0; padding: 0; background-color: #e2c486; background-size: 100% 100%; border: 3px solid #9c763c; border-radius: 12px; overflow: clip; max-width: min(100%, calc(var(--cols) * 44px)); }
+.kz-board .kz-stones.look-wood .kz-cell:not(:disabled):hover { background: #ead1a080; }
+/* Reversi : tapis vert, cases séparées par des lignes sombres. */
+.kz-board .kz-stones.look-felt { gap: 2px; padding: 4px; background: #174a2f; border-radius: 12px; }
+.kz-board .kz-stones.look-felt .kz-cell { background: #2e7d52; }
+.kz-board .kz-stones.look-felt .kz-cell:not(:disabled):hover { background: #37905f; }
+/* Alignement 4 : cadre bleu percé de trous, les pions tombent dans les colonnes. */
+.kz-board .kz-stones.look-frame { gap: 6px; padding: 8px; background: #2459a8; border-radius: 16px; overflow: clip; max-width: min(100%, calc(var(--cols) * 72px)); }
+.kz-board .kz-stones.look-frame .kz-cell { border-radius: 50%; background: #e7eaf1; box-shadow: inset 0 3px 5px rgb(0 0 0 / .35); }
+.kz-board .kz-stones.look-frame .kz-cell:not(:disabled):hover { background: #f6f7fa; }
+.kz-board .kz-stones.look-frame .kz-stone { padding: 2%; }
+/* Dames : pions et dames en images sur le damier en bois. */
+.kz-board .kz-checkers .kz-stone { padding: 8%; }
+.kz-board .kz-checkers .kz-cell.target::after { z-index: 1; }
+/* Pastilles du tour et des scores : la pièce du joueur plutôt qu'une couleur. Aux Dames et aux
+   échecs, le premier joueur a les blancs ; aux jeux de pierres, les noirs. */
+[data-pieces="stones"] [data-owner="0"], [data-pieces="checkers"] [data-owner="1"] { --pc: #14151c; --piece: url("./stones/badge-black.svg"); }
+[data-pieces="stones"] [data-owner="1"], [data-pieces="checkers"] [data-owner="0"] { --pc: #6f6a60; --piece: url("./stones/white.svg"); }
+[data-pieces] .kz-statusbar .kz-status.turn::before, [data-pieces] .kz-score::before { background: var(--piece) center / 100% 100% no-repeat; color-scheme: only light; }
+[data-pieces] .kz-statusbar .kz-status.turn::before { width: 18px; height: 18px; }
+[data-pieces] .kz-score::before { width: 14px; height: 14px; }
