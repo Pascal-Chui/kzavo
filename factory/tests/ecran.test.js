@@ -210,3 +210,31 @@ test("Pendu : un dessin qui se complète à chaque erreur, entier à la dernièr
     delete globalThis.document;
   }
 });
+
+test("Pendu contre l'ordinateur : le clavier reste affiché, touches désactivées, pendant le tour de l'ordinateur", async () => {
+  globalThis.document = fakeDocument();
+  try {
+    const { renderBoard } = await import("../renderer/dom.js");
+    const game = registry.create("pendu", { players: 2, seed: 5, now: 0, lang: "fr" });
+    for (let i = 0; i < 30 && game.current === "p1"; i++) {
+      const key = game.legalActions("p1").find((a) => a.type.endsWith(".key"));
+      game.dispatch({ ...key, player: "p1", at: i });
+    }
+    assert.equal(game.current, "p2", "le tour passe à l'ordinateur");
+    const { nodes } = renderBoard(game, { tr: fr, viewer: "p1", humans: new Set(["p1"]), onAct: () => {} });
+    const root = document.createElement("div");
+    root.append(...nodes);
+    const entry = [...root.walk()].find((n) => String(n.className).split(" ").includes("kz-entry"));
+    assert.ok(entry, "clavier affiché pendant le tour de l'ordinateur");
+    const keys = [...entry.walk()].filter((n) => String(n.className).split(" ").includes("kz-key"));
+    assert.ok(keys.length > 20 && keys.every((k) => k.disabled), "touches désactivées");
+  } finally {
+    delete globalThis.document;
+  }
+});
+
+test("bouton profil : le lien suit la langue de la page, même fixée après le chargement du script", () => {
+  const js = read("ui/profile-link.js");
+  assert.match(js, /new MutationObserver\(syncHref\)\.observe\(document\.documentElement, \{ attributes: true, attributeFilter: \["lang"\] \}\)/);
+  for (const page of ["play/index.html", "studio/index.html"]) assert.match(read(page), /profile-link\.js\?v=2/);
+});
