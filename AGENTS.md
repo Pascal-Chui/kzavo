@@ -50,7 +50,7 @@ cd factory && npm test && npm run check   # dont tests/design.test.js : emojis, 
 cd .. && node tests/unit.cjs && python tests/static.py
 ```
 
-Puis regarder la page modifiée dans un navigateur, en largeur ordinateur et téléphone (voir la commande de capture dans [DESIGN.md](DESIGN.md)). Un test vert ne prouve pas qu'une page est belle.
+Puis regarder la page modifiée dans un navigateur, en largeur ordinateur et téléphone, **en thème clair et en thème sombre** (voir les commandes de capture dans [DESIGN.md](DESIGN.md)). Un test vert ne prouve pas qu'une page est belle.
 
 ## 7. Compte rendu
 

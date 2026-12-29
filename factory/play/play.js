@@ -22,6 +22,7 @@ import { renderField, summarize, teamsValue } from "../ui/settings-panel.js";
 import { listenPresenter } from "../ui/presenter.js";
 import { quizOverrides } from "../schema/quiz.js";
 import { quizFromLocation } from "../ui/quiz-store.js";
+import { celebrate } from "../ui/celebrate.js";
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -458,6 +459,7 @@ function start() {
   }
   humans = new Set($("mode").value === "local" ? game.players : ["p1"]);
   recorded = false;
+  celebrated = false;
   $("account-note").hidden = true;
   $("settings-pending").hidden = true;
   updateSummary();
@@ -587,7 +589,7 @@ function render() {
   fit();
   closeSettingsOnPhone();
   updateTimer(view);
-  if (game.status === "ended") keepResult();
+  if (game.status === "ended") { celebrateWin(); keepResult(); }
   scheduleAi();
 }
 
@@ -776,6 +778,7 @@ function renderRoom() {
     game = api.game;
     lastKey = null;
     recorded = false;
+    celebrated = false;
     game.subscribe(() => render());
   }
   box.replaceChildren(el("p", { className: "kz-note", textContent: api.seat ? tr.t("room.you", { player: nameOf(game.view(api.seat), api.seat, tr) }) : tr.t("room.spectator") }));
@@ -819,7 +822,17 @@ async function joinRoom(code) {
 
 // Fin de partie : avec un compte Google, les points sont gardés ; sinon, on propose la connexion
 // et les points de la partie sont mis de côté sur l'appareil jusqu'à la connexion.
-let recorded = false, accountKey = null;
+let recorded = false, celebrated = false, accountKey = null;
+// Fête de victoire : une fois par partie, quand un joueur de cet appareil gagne (ou, sur
+// l'écran de l'hôte d'une salle, quand quelqu'un gagne).
+function celebrateWin() {
+  if (celebrated) return;
+  celebrated = true;
+  const { winners = [], draw } = game.view(viewer()).result ?? {};
+  if (draw || !winners.length) return;
+  const mine = room?.role === "host" || (room?.role === "client" ? winners.includes(room.api.seat) : winners.some((w) => humans.has(w)));
+  if (mine) celebrate();
+}
 const auth = globalThis.KZAVO_AUTH;
 function showAccount(key, withButton = false) {
   accountKey = key;
