@@ -6,7 +6,7 @@
 // sans action du moteur, pour que l'IA et les sauvegardes ne voient que des coups complets.
 import { el } from "./dom.js";
 import { IMAGE_PIECES, pieceImage, animatePieces } from "./stones.js";
-import { mahjongArt, blockTint, animateTilt, animateBlocks, animatePairs } from "./tiles.js";
+import { mahjongArt, tileArtName, blockTint, animateTilt, animateBlocks, animatePairs } from "./tiles.js";
 import { findMatches } from "../generators/boards.js";
 
 // Awalé : couleurs des graines et places dans un trou (centre de chaque graine, en % du trou ;
@@ -365,7 +365,7 @@ export function renderBoards(type, id, data, h) {
     // Symbole de la tuile : un dessin (tiles.js) ou, au-delà des dessins prévus, le symbole texte.
     const face = (symbol) => mahjongArt(symbol) ?? el("span", { className: "kz-tile-glyph", ariaHidden: "true", textContent: TILE_GLYPHS[symbol % TILE_GLYPHS.length] });
     const list = data.tiles.map((t, i) => {
-      const node = el("button", { type: "button", className: `kz-cell tile-stack${t ? ` h${Math.min(t.height, 4)}` : " gone"}${t?.free ? " free" : ""}`, dataset: { symbol: t ? String(t.symbol) : "" }, ariaLabel: `${tr.t("ui.cell", { row: Math.floor(i / data.cols) + 1, col: (i % data.cols) + 1 })} : ${t ? tr.t(t.free ? "tiles.free" : "tiles.blocked", { symbol: TILE_GLYPHS[t.symbol % TILE_GLYPHS.length], height: t.height }) : tr.t("ui.emptyCell")}` });
+      const node = el("button", { type: "button", className: `kz-cell tile-stack${t ? ` h${Math.min(t.height, 4)}` : " gone"}${t?.free ? " free" : ""}`, dataset: { symbol: t ? String(t.symbol) : "" }, ariaLabel: `${tr.t("ui.cell", { row: Math.floor(i / data.cols) + 1, col: (i % data.cols) + 1 })} : ${t ? tr.t(t.free ? "tiles.free" : "tiles.blocked", { symbol: tileArtName(t.symbol, tr) ?? TILE_GLYPHS[t.symbol % TILE_GLYPHS.length], height: t.height }) : tr.t("ui.emptyCell")}` });
       if (t) node.append(face(t.symbol));
       if (t && t.height > 1) node.append(el("span", { className: "kz-height", ariaHidden: "true", textContent: String(t.height) }));
       grid.append(node);

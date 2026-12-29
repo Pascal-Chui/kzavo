@@ -16,6 +16,8 @@ const MAHJONG_ART = [
   "cards/sym-flower", "cards/sym-cross", "cards/sym-shamrock", "cards/sym-horse", "cards/sym-plane", "cards/sym-twinkle",
   "tiles/drop", "chess/king-black", "chess/queen-black", "chess/rook-black", "chess/bishop-black", "chess/pawn-black",
 ];
+// Nom lu par le lecteur d'écran : celui du dessin affiché (tileArt.<nom>), sinon le symbole texte.
+export const tileArtName = (symbol, tr) => (symbol < MAHJONG_ART.length ? tr.t(`tileArt.${MAHJONG_ART[symbol].split("/")[1].replace(/^sym-/, "").replace(/-black$/, "")}`) : null);
 export const mahjongArt = (symbol) => (symbol < MAHJONG_ART.length ? el("img", { className: "kz-tile-art", src: asset(MAHJONG_ART[symbol]), alt: "", draggable: false }) : null);
 
 // Blocs : une teinte par famille de formes.
