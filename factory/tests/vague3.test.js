@@ -334,6 +334,13 @@ test("renderer DOM : les 13 jeux se dessinent, et la sélection en deux temps d�
         const all = nodes.flatMap((n) => [...n.walk()]);
         const enabled = all.filter((n) => n.tagName === "button" && !n.disabled && n.onclick);
         assert.ok(enabled.length > 0, `${id} : au moins un bouton actif`);
+        // Gemmes : les cases jouables ne sont pas signalées ; on touche les deux pierres d'un échange légal.
+        if (id === "gemmes") {
+          const swap = game.legalActions(viewer).find((a) => a.type === "match.swap");
+          const cells = all.filter((n) => n.tagName === "button" && n.className.includes("gem"));
+          cells[swap.payload.a].onclick();
+          cells[swap.payload.b].onclick();
+        }
         // Clique jusqu'à obtenir une action (au plus deux clics : source puis arrivée).
         let guard = 0;
         while (!acted.length && guard++ < 3) {

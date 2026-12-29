@@ -187,11 +187,16 @@
 .kz-tilt .kz-cell[data-v="32"] { background: #ec7350; color: #fff; } .kz-tilt .kz-cell[data-v="64"] { background: #d6453c; color: #fff; }
 .kz-tilt .kz-cell[data-v="128"], .kz-tilt .kz-cell[data-v="256"], .kz-tilt .kz-cell[data-v="512"] { background: #2e7bd6; color: #fff; }
 .kz-tilt .kz-cell[data-v="1024"], .kz-tilt .kz-cell[data-v="2048"], .kz-tilt .kz-cell[data-v="4096"] { background: #1b1d26; color: #f5b800; }
-.kz-gems .kz-cell { font-size: clamp(16px, 6vw, 28px); background: #f4f2f7; }
-.kz-gems .kz-cell[data-kind="0"] { color: #2e7bd6; } .kz-gems .kz-cell[data-kind="1"] { color: #9aa0ad; }
-.kz-gems .kz-cell[data-kind="2"] { color: #2e9e6b; } .kz-gems .kz-cell[data-kind="3"] { color: #a86a00; }
-.kz-gems .kz-cell[data-kind="4"] { color: #e0a800; } .kz-gems .kz-cell[data-kind="5"] { color: #d6453c; }
-.kz-gems .kz-cell[data-kind="6"] { color: #7a3cd6; }
+/* Gemmes : plateau sombre dans les deux thèmes, pierres en images (play/gems/). */
+.kz-board .kz-gems { --gap: 4px; gap: var(--gap); padding: 8px; max-width: min(100%, 600px); background: #17171b; border-radius: 16px; overflow: clip; color-scheme: only light; touch-action: none; user-select: none; }
+.kz-board .kz-gems .kz-cell { position: relative; overflow: visible; background: #212128; border: 0; border-radius: 10px; }
+.kz-board .kz-gems .kz-cell:hover:not(:disabled) { background: #2b2b34; }
+.kz-board .kz-gems .kz-cell.selected { outline: 3px solid #ffc04d; outline-offset: -3px; background: #2e2a22; }
+.kz-gems .kz-gem { position: absolute; inset: 0; width: 100%; height: 100%; padding: 6%; box-sizing: border-box; object-fit: contain; pointer-events: none; z-index: 1; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .45)); }
+.kz-gems .kz-gem-pop { z-index: 3; }
+.kz-board .kz-gems .kz-cell.selected .kz-gem { animation: kz-gem-pick 900ms ease-in-out infinite alternate; }
+@keyframes kz-gem-pick { to { transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .kz-board .kz-gems .kz-cell.selected .kz-gem { animation: none; } }
 .kz-blocks .kz-cell { background: #f4f2f7; }
 .kz-blocks .kz-cell.filled { background: #2e7bd6; border-color: #1f5ea8; }
 .kz-tray { display: flex; gap: 10px; justify-content: center; margin-top: 10px; }
