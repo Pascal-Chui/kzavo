@@ -219,6 +219,10 @@ export default {
     "play.ready": "Sono io, mostra",
     "site.playable": "Si può giocare subito: contro il computer o con gli amici sullo stesso dispositivo.",
     "result.lost": "Hai perso!",
+    "theme.person": "Personaggi",
+    "theme.place": "Luoghi",
+    "theme.object": "Oggetti",
+    "theme.verse": "Versetti",
     "theme.animals": "Animali",
     "theme.food": "Cibo",
     "theme.home": "Casa",
@@ -1106,6 +1110,14 @@ export default {
     "difficulty.long": "Partita lunga"
   },
   "games": {
+    "bible-qui-suis-je": {
+      "name": "Bibbia: chi sono?",
+      "description": "Un personaggio, un luogo o un oggetto della Bibbia si nasconde dietro dieci indizi, dal più difficile al più facile. Prima indovini, più punti fai."
+    },
+    "bible-versets": {
+      "name": "Bibbia: dove sta scritto?",
+      "description": "Appare un versetto: trova il libro, il capitolo e il versetto. Rispondi in fretta per un bonus."
+    },
     "quiz-eclair": {
       "name": "Quiz lampo",
       "description": "Dieci domande di cultura generale, quindici secondi ciascuna. Rispondere in fretta dà un bonus."
@@ -1344,6 +1356,150 @@ export default {
     }
   },
   "questions": {
+    "bib-moise": {
+      "q": "Quale personaggio sono?",
+      "clues": ["Il mio nome ricorda una parola che significa «tratto fuori dalle acque».", "Ho vissuto a lungo come pastore nel paese di Madian.", "Mio suocero si chiamava Ietro.", "Mio fratello Aaronne parlava spesso al posto mio.", "Ho percosso una roccia per farne uscire acqua.", "Ho visto un roveto che ardeva senza consumarsi.", "Ho annunciato le piaghe al faraone.", "Da neonato mi hanno trovato in un cesto sul Nilo.", "Ho guidato il popolo ebreo fuori dall'Egitto.", "Ho ricevuto i dieci comandamenti sul monte Sinai."],
+      "choices": ["Mosè", "Aaronne", "Giosuè", "Elia"]
+    },
+    "bib-david": {
+      "q": "Quale personaggio sono?",
+      "clues": ["Ero il più giovane dei figli di Iesse.", "In una caverna ho risparmiato il mio nemico, tagliando solo il lembo del suo mantello.", "Il mio migliore amico si chiamava Gionatan.", "Ho danzato davanti all'arca dell'alleanza.", "Suonavo l'arpa per calmare il re Saul.", "Il profeta Samuele mi ha unto mentre pascolavo le pecore.", "Mio figlio Salomone mi è succeduto.", "Mi vengono attribuiti molti salmi.", "Sono diventato re d'Israele.", "Ho sconfitto il gigante Golia con una fionda."],
+      "choices": ["Davide", "Saul", "Salomone", "Samuele"]
+    },
+    "bib-noe": {
+      "q": "Quale personaggio sono?",
+      "clues": ["Mio nonno Matusalemme è l'uomo più anziano della Bibbia.", "Dopo una grande prova, ho piantato una vigna.", "I miei figli si chiamavano Sem, Cam e Iafet.", "Ho fatto uscire un corvo, poi una colomba.", "La colomba mi ha riportato una foglia d'ulivo.", "Un arcobaleno è stato il segno di un patto con me.", "È piovuto per quaranta giorni e quaranta notti.", "Ho fatto entrare gli animali a due a due.", "Sono sopravvissuto al diluvio con la mia famiglia.", "Ho costruito un'arca immensa."],
+      "choices": ["Noè", "Abramo", "Enoc", "Lot"]
+    },
+    "bib-abraham": {
+      "q": "Quale personaggio sono?",
+      "clues": ["Sono partito da Ur dei Caldei.", "Mio nipote si chiamava Lot.", "Il mio primo nome era Abram.", "Ho accolto tre visitatori presso le querce di Mamre.", "La mia serva Agar mi ha dato un figlio, Ismaele.", "Mia moglie Sara ha riso sapendo che avrebbe avuto un figlio.", "Dio mi ha promesso una discendenza numerosa come le stelle.", "Ho avuto mio figlio Isacco a cento anni.", "Dio mi ha chiesto di offrire mio figlio su un monte.", "Mi chiamano padre di una moltitudine di nazioni."],
+      "choices": ["Abramo", "Isacco", "Giacobbe", "Lot"]
+    },
+    "bib-joseph": {
+      "q": "Quale personaggio sono?",
+      "clues": ["Mia madre si chiamava Rachele.", "I miei due figli si chiamavano Manasse ed Efraim.", "Ho fatto nascondere una coppa nel sacco di mio fratello Beniamino.", "Sono stato accusato ingiustamente dalla moglie di Potifar.", "In prigione ho spiegato i sogni del coppiere e del panettiere.", "Ho annunciato sette anni di abbondanza, poi sette anni di carestia.", "I miei fratelli mi hanno venduto come schiavo.", "Mio padre mi aveva regalato una tunica di molti colori.", "Sono diventato governatore dell'Egitto.", "Figlio preferito di Giacobbe, ho spiegato i sogni del faraone."],
+      "choices": ["Giuseppe", "Beniamino", "Giuda", "Ruben"]
+    },
+    "bib-daniel": {
+      "q": "Quale personaggio sono?",
+      "clues": ["A Babilonia mi hanno dato il nome di Baltazzar.", "Ho rifiutato i cibi del re per mangiare solo legumi.", "I miei compagni si chiamavano Anania, Misael e Azaria.", "Ho spiegato il sogno di una statua fatta di diversi metalli.", "Ho letto una scritta tracciata da una mano su un muro.", "Ho servito sotto Nabucodonosor, poi sotto Dario.", "Pregavo tre volte al giorno, con la finestra aperta verso Gerusalemme.", "Un decreto vietava di pregare altri che il re, e non l'ho rispettato.", "Mi hanno gettato in una fossa.", "I leoni non mi hanno fatto alcun male."],
+      "choices": ["Daniele", "Ezechiele", "Geremia", "Neemia"]
+    },
+    "bib-jonas": {
+      "q": "Quale personaggio sono?",
+      "clues": ["Mio padre si chiamava Amittai.", "Mi sono imbarcato a Giaffa diretto a Tarsis.", "I marinai hanno tirato a sorte per sapere chi causava la tempesta.", "Ho chiesto di essere gettato in mare.", "Una pianta mi ha fatto ombra, poi si è seccata.", "Mi sono arrabbiato perché Dio ha perdonato una città.", "Ho annunciato a Ninive che sarebbe stata distrutta in quaranta giorni.", "Dio mi ha mandato a Ninive, ma sono fuggito.", "Sono rimasto tre giorni e tre notti nel ventre di un pesce.", "Un grande pesce mi ha inghiottito."],
+      "choices": ["Giona", "Elia", "Amos", "Osea"]
+    },
+    "bib-esther": {
+      "q": "Quale personaggio sono?",
+      "clues": ["Il mio nome ebraico era Hadassa.", "Orfana, sono stata cresciuta da mio cugino Mardocheo.", "Ho preso il posto della regina Vasti.", "Mio marito era il re Assuero.", "Ho chiesto al mio popolo di digiunare tre giorni per me.", "Haman voleva sterminare il mio popolo.", "Mi sono presentata al re senza essere chiamata, rischiando la vita.", "La festa di Purim ricorda la mia storia.", "Giovane ebrea, sono diventata regina di Persia.", "Da regina ho salvato il mio popolo; un libro della Bibbia porta il mio nome."],
+      "choices": ["Ester", "Rut", "Debora", "Rebecca"]
+    },
+    "bib-pierre": {
+      "q": "Quale personaggio sono?",
+      "clues": ["Mio fratello si chiamava Andrea.", "All'inizio mi chiamavano Simone, figlio di Giona.", "Ho riportato in vita una donna di nome Tabità.", "Ho tagliato l'orecchio a un servo del sommo sacerdote.", "Ho camminato sull'acqua, poi ho avuto paura.", "Ho predicato il giorno di Pentecoste.", "Ero pescatore sul lago di Galilea.", "Ho rinnegato Gesù tre volte prima che il gallo cantasse.", "Gesù mi ha dato un nome che significa «pietra».", "Apostolo, ero spesso il portavoce dei Dodici."],
+      "choices": ["Pietro", "Giovanni", "Giacomo", "Andrea"]
+    },
+    "bib-paul": {
+      "q": "Quale personaggio sono?",
+      "clues": ["Sono della tribù di Beniamino.", "Ho studiato con Gamaliele.", "Fabbricavo tende.", "Sono nato a Tarso.", "Ho fatto naufragio vicino all'isola di Malta.", "All'inizio ho perseguitato i discepoli di Gesù.", "Una luce mi ha accecato sulla via di Damasco.", "Il mio primo nome era Saulo.", "Ho viaggiato per annunciare il Vangelo ai pagani.", "Ho scritto molte lettere del Nuovo Testamento."],
+      "choices": ["Paolo", "Barnaba", "Timoteo", "Sila"]
+    },
+    "bib-jerusalem": {
+      "q": "Quale luogo sono?",
+      "clues": ["Prima di essere conquistata mi chiamavano Gebus.", "Neemia ha ricostruito le mie mura.", "Nabucodonosor mi ha presa e ha distrutto il mio tempio.", "Il monte degli Ulivi è proprio accanto a me.", "Salomone vi ha costruito il tempio.", "Davide ha fatto di me la sua capitale.", "Gesù vi è entrato in groppa a un asinello.", "Gesù è stato crocifisso appena fuori dalle mie mura.", "Mi chiamano anche Sion.", "Mi chiamano la città santa."],
+      "choices": ["Gerusalemme", "Betlemme", "Nazaret", "Samaria"]
+    },
+    "bib-bethleem": {
+      "q": "Quale luogo sono?",
+      "clues": ["Il mio nome significa «casa del pane».", "Rachele è stata sepolta sulla strada che porta a me.", "Rut ha spigolato nei campi di Boaz, vicino a me.", "Il profeta Michea mi ha detto piccola fra le città di Giuda.", "Samuele è venuto qui a ungere un giovane pastore.", "Sono la città natale del re Davide.", "Alcuni pastori dei dintorni hanno ricevuto la visita di angeli.", "Dei magi venuti dall'Oriente sono arrivati fino a me.", "Il re Erode vi ha fatto uccidere i bambini.", "Qui è nato Gesù."],
+      "choices": ["Betlemme", "Nazaret", "Gerusalemme", "Betania"]
+    },
+    "bib-jericho": {
+      "q": "Quale luogo sono?",
+      "clues": ["Mi chiamano la città delle palme.", "Il profeta Eliseo vi ha risanato una sorgente.", "Zaccheo è salito qui su un sicomoro per vedere Gesù.", "Vicino a me Gesù ha guarito il cieco Bartimeo.", "Giosuè ha maledetto chi mi avrebbe ricostruita.", "Raab vi ha nascosto due spie.", "Gli Israeliti hanno girato intorno alle mie mura per sette giorni.", "Dei sacerdoti hanno suonato le trombe intorno a me.", "Sono la prima città presa da Giosuè dopo il Giordano.", "Le mie mura sono crollate."],
+      "choices": ["Gerico", "Ai", "Ebron", "Silo"]
+    },
+    "bib-arche-alliance": {
+      "q": "Quale oggetto sono?",
+      "clues": ["Ero lunga due cubiti e mezzo.", "Mi ha costruita Besaleel.", "Sono di legno d'acacia rivestito d'oro.", "Sopra di me c'erano due cherubini d'oro.", "Ho contenuto un vaso di manna e la verga di Aaronne che era fiorita.", "I Filistei mi hanno presa, poi mi hanno restituita.", "Uzza è morto per avermi toccata.", "I Leviti mi portavano sulle spalle con delle stanghe.", "Mi tenevano nel luogo santissimo.", "Sono il forziere sacro che custodiva le tavole della Legge."],
+      "choices": ["L'arca dell'alleanza", "L'arca di Noè", "Il candelabro d'oro", "L'altare dei profumi"]
+    },
+    "bib-tables-loi": {
+      "q": "Quale oggetto sono?",
+      "clues": ["Eravamo scritte su entrambi i lati.", "Eravamo due.", "Siamo di pietra.", "Le prime sono state spezzate ai piedi del monte.", "Se ne sono dovute tagliare di nuove.", "Ci custodivano nell'arca dell'alleanza.", "Siamo state scritte dal dito di Dio.", "Mosè ci ha ricevute dopo quaranta giorni sul monte.", "Mosè ci ha ricevute sul monte Sinai.", "Portiamo i dieci comandamenti."],
+      "choices": ["Le tavole della Legge", "Il rotolo di Isaia", "L'Urim e il Tummim", "Il libro della Legge"]
+    },
+    "bib-serpent-airain": {
+      "q": "Quale oggetto sono?",
+      "clues": ["Il re Ezechia mi ha distrutto perché mi si bruciava incenso.", "Mi chiamavano Neustan.", "Il popolo si era appena lamentato della manna.", "Dei serpenti velenosi mordevano il popolo nel deserto.", "Mosè mi ha fatto per ordine di Dio.", "Mi hanno posto in cima a un'asta.", "Chi mi guardava dopo un morso restava in vita.", "Gesù si è paragonato a me parlando con Nicodemo.", "Sono fatto di rame.", "Serpente di metallo, guarivo chi mi guardava."],
+      "choices": ["Il serpente di rame", "Il vitello d'oro", "Il bastone di Mosè", "La fionda di Davide"]
+    },
+    "ver-01": {
+      "q": "Dove sta scritto? «Nel principio Iddio creò i cieli e la terra.»",
+      "choices": ["Genesi 1:1", "Giovanni 1:1", "Salmo 8:4", "Isaia 40:28"]
+    },
+    "ver-02": {
+      "q": "Dove sta scritto? «Poiché Iddio ha tanto amato il mondo, che ha dato il suo unigenito Figliuolo, affinché chiunque crede in lui non perisca, ma abbia vita eterna.»",
+      "choices": ["Giovanni 3:16", "Romani 5:8", "1 Giovanni 4:9", "Giovanni 1:12"]
+    },
+    "ver-03": {
+      "q": "Dove sta scritto? «L'Eterno è il mio pastore, nulla mi mancherà.»",
+      "choices": ["Salmo 23:1", "Salmo 100:3", "Isaia 40:11", "Giovanni 10:11"]
+    },
+    "ver-04": {
+      "q": "Dove sta scritto? «Gesù pianse.»",
+      "choices": ["Giovanni 11:35", "Luca 19:41", "Matteo 26:38", "Marco 14:34"]
+    },
+    "ver-05": {
+      "q": "Dove sta scritto? «Io son la via, la verità e la vita; niuno viene al Padre se non per mezzo di me.»",
+      "choices": ["Giovanni 14:6", "Giovanni 10:9", "Giovanni 8:12", "Atti 4:12"]
+    },
+    "ver-06": {
+      "q": "Dove sta scritto? «Io posso ogni cosa in Colui che mi fortifica.»",
+      "choices": ["Filippesi 4:13", "2 Corinzi 12:9", "Isaia 40:31", "Romani 8:37"]
+    },
+    "ver-07": {
+      "q": "Dove sta scritto? «E Dio disse: Sia la luce! E la luce fu.»",
+      "choices": ["Genesi 1:3", "Giovanni 1:5", "Salmo 27:1", "Genesi 1:14"]
+    },
+    "ver-08": {
+      "q": "Dove sta scritto? «Difatti, tutti hanno peccato e son privi della gloria di Dio.»",
+      "choices": ["Romani 3:23", "Romani 6:23", "Ecclesiaste 7:20", "1 Giovanni 1:8"]
+    },
+    "ver-09": {
+      "q": "Dove sta scritto? «Confida nell'Eterno con tutto il cuore, e non t'appoggiare sul tuo discernimento.»",
+      "choices": ["Proverbi 3:5", "Salmo 37:5", "Geremia 17:7", "Proverbi 16:3"]
+    },
+    "ver-10": {
+      "q": "Dove sta scritto? «Padre nostro che sei ne' cieli, sia santificato il tuo nome.»",
+      "choices": ["Matteo 6:9", "Matteo 5:3", "Giovanni 17:1", "Marco 11:25"]
+    },
+    "ver-11": {
+      "q": "Dove sta scritto? «L'amore è paziente, è benigno.»",
+      "choices": ["1 Corinzi 13:4", "Galati 5:22", "1 Giovanni 4:8", "Colossesi 3:14"]
+    },
+    "ver-12": {
+      "q": "Dove sta scritto? «Non avere altri dii nel mio cospetto.»",
+      "choices": ["Esodo 20:3", "Deuteronomio 6:4", "Esodo 34:14", "Levitico 19:4"]
+    },
+    "ver-13": {
+      "q": "Dove sta scritto? «La tua parola è una lampada al mio piè ed una luce sul mio sentiero.»",
+      "choices": ["Salmo 119:105", "Proverbi 6:23", "Salmo 19:9", "Giovanni 8:12"]
+    },
+    "ver-14": {
+      "q": "Dove sta scritto? «Or la fede è certezza di cose che si sperano, dimostrazione di cose che non si vedono.»",
+      "choices": ["Ebrei 11:1", "Romani 10:17", "2 Corinzi 5:7", "Giacomo 2:17"]
+    },
+    "ver-15": {
+      "q": "Dove sta scritto? «Nel principio era la Parola, e la Parola era con Dio, e la Parola era Dio.»",
+      "choices": ["Giovanni 1:1", "Genesi 1:1", "1 Giovanni 1:1", "Colossesi 1:17"]
+    },
+    "ver-16": {
+      "q": "Dove sta scritto? «Perché il salario del peccato è la morte; ma il dono di Dio è la vita eterna in Cristo Gesù, nostro Signore.»",
+      "choices": ["Romani 6:23", "Romani 3:23", "Giovanni 3:36", "Efesini 2:8"]
+    },
     "cg-01": {
       "q": "Quale pianeta è il più vicino al Sole?",
       "choices": [

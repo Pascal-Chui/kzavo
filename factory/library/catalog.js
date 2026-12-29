@@ -1347,7 +1347,7 @@ export const manifests = [
   "id": "kzavo.questions",
   "type": "questions",
   "kind": "component",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "status": "stable",
   "summary": "lib.questions",
   "docs": "docs/05-format-configuration.md",
@@ -1388,6 +1388,9 @@ export const manifests = [
     "done",
     "index",
     "total"
+   ],
+   "policies": [
+    "ai.choose"
    ]
   },
   "params": {
@@ -1435,6 +1438,10 @@ export const manifests = [
       "type": "string"
      },
      "description": "clés de traduction communes des propositions (Vrai / Faux)"
+    },
+    "clueScoring": {
+     "type": "boolean",
+     "description": "points dégressifs selon les indices révélés"
     }
    }
   },
@@ -1455,7 +1462,8 @@ export const manifests = [
    "tests/factory.test.js",
    "tests/games.test.js",
    "tests/vague2.test.js",
-   "tests/vague4.test.js"
+   "tests/vague4.test.js",
+   "tests/bible.test.js"
   ],
   "compatibility": {
    "engine": "kzavo-engine/1",

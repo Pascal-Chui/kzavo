@@ -219,6 +219,10 @@ export default {
     "play.ready": "It's me, show it",
     "site.playable": "Playable now: against the computer or with friends on the same device.",
     "result.lost": "You lost!",
+    "theme.person": "People",
+    "theme.place": "Places",
+    "theme.object": "Objects",
+    "theme.verse": "Verses",
     "theme.animals": "Animals",
     "theme.food": "Food",
     "theme.home": "Home",
@@ -1106,6 +1110,14 @@ export default {
     "difficulty.long": "Long game"
   },
   "games": {
+    "bible-qui-suis-je": {
+      "name": "Bible: who am I?",
+      "description": "A person, place or object from the Bible hides behind ten clues, from hardest to easiest. The sooner you find it, the more you score."
+    },
+    "bible-versets": {
+      "name": "Bible: where is it written?",
+      "description": "A verse appears: find the book, chapter and verse. Answer fast for a bonus."
+    },
     "quiz-eclair": {
       "name": "Lightning quiz",
       "description": "Ten general-knowledge questions, fifteen seconds each. Fast answers earn a bonus."
@@ -1344,6 +1356,150 @@ export default {
     }
   },
   "questions": {
+    "bib-moise": {
+      "q": "Which person am I?",
+      "clues": ["My name recalls a word meaning “drawn out of the water”.", "I lived for many years as a shepherd in the land of Midian.", "My father-in-law was called Jethro.", "My brother Aaron often spoke for me.", "I struck a rock to make water flow from it.", "I saw a bush that burned without burning up.", "I announced plagues to Pharaoh.", "As a baby, I was found in a basket on the Nile.", "I led the Hebrew people out of Egypt.", "I received the Ten Commandments on Mount Sinai."],
+      "choices": ["Moses", "Aaron", "Joshua", "Elijah"]
+    },
+    "bib-david": {
+      "q": "Which person am I?",
+      "clues": ["I was the youngest of Jesse's sons.", "In a cave, I spared my enemy and only cut off the edge of his robe.", "My best friend was called Jonathan.", "I danced before the Ark of the Covenant.", "I played the harp to calm King Saul.", "The prophet Samuel anointed me while I was keeping sheep.", "My son Solomon succeeded me.", "Many psalms are attributed to me.", "I became king of Israel.", "I defeated the giant Goliath with a sling."],
+      "choices": ["David", "Saul", "Solomon", "Samuel"]
+    },
+    "bib-noe": {
+      "q": "Which person am I?",
+      "clues": ["My grandfather Methuselah is the oldest man in the Bible.", "After a great ordeal, I planted a vineyard.", "My sons were called Shem, Ham and Japheth.", "I sent out a raven, then a dove.", "The dove brought me back an olive leaf.", "A rainbow was the sign of a covenant with me.", "It rained for forty days and forty nights.", "I brought the animals in two by two.", "I survived the flood with my family.", "I built a huge ark."],
+      "choices": ["Noah", "Abraham", "Enoch", "Lot"]
+    },
+    "bib-abraham": {
+      "q": "Which person am I?",
+      "clues": ["I set out from Ur of the Chaldeans.", "My nephew was called Lot.", "My first name was Abram.", "I welcomed three visitors near the oaks of Mamre.", "My servant Hagar gave me a son, Ishmael.", "My wife Sarah laughed when she heard she would have a child.", "God promised me descendants as many as the stars.", "I had my son Isaac at a hundred years old.", "God asked me to offer my son on a mountain.", "I am called the father of many nations."],
+      "choices": ["Abraham", "Isaac", "Jacob", "Lot"]
+    },
+    "bib-joseph": {
+      "q": "Which person am I?",
+      "clues": ["My mother was called Rachel.", "My two sons were called Manasseh and Ephraim.", "I had a cup hidden in my brother Benjamin's sack.", "I was falsely accused by Potiphar's wife.", "In prison, I explained the dreams of the cupbearer and the baker.", "I foretold seven years of plenty, then seven years of famine.", "My brothers sold me as a slave.", "My father gave me a coat of many colours.", "I became governor of Egypt.", "Jacob's favourite son, I explained Pharaoh's dreams."],
+      "choices": ["Joseph", "Benjamin", "Judah", "Reuben"]
+    },
+    "bib-daniel": {
+      "q": "Which person am I?",
+      "clues": ["In Babylon, I was given the name Belteshazzar.", "I refused the king's food and ate only vegetables.", "My companions were called Hananiah, Mishael and Azariah.", "I explained the dream of a statue made of several metals.", "I read words written by a hand on a wall.", "I served under Nebuchadnezzar, then under Darius.", "I prayed three times a day, window open towards Jerusalem.", "A decree forbade praying to anyone but the king, and I did not obey it.", "I was thrown into a den.", "The lions did me no harm."],
+      "choices": ["Daniel", "Ezekiel", "Jeremiah", "Nehemiah"]
+    },
+    "bib-jonas": {
+      "q": "Which person am I?",
+      "clues": ["My father was called Amittai.", "I boarded a ship at Joppa bound for Tarshish.", "The sailors cast lots to find out who caused the storm.", "I asked to be thrown into the sea.", "A plant gave me shade, then withered.", "I was angry that God forgave a city.", "I told Nineveh it would be destroyed in forty days.", "God sent me to Nineveh, but I ran away.", "I spent three days and three nights inside a fish.", "A great fish swallowed me."],
+      "choices": ["Jonah", "Elijah", "Amos", "Hosea"]
+    },
+    "bib-esther": {
+      "q": "Which person am I?",
+      "clues": ["My Hebrew name was Hadassah.", "An orphan, I was raised by my cousin Mordecai.", "I took the place of Queen Vashti.", "My husband was King Ahasuerus.", "I asked my people to fast for three days for me.", "Haman wanted to have my people wiped out.", "I went to the king without being called, at the risk of my life.", "The feast of Purim recalls my story.", "A young Jewish woman, I became queen of Persia.", "As queen, I saved my people; a book of the Bible bears my name."],
+      "choices": ["Esther", "Ruth", "Deborah", "Rebekah"]
+    },
+    "bib-pierre": {
+      "q": "Which person am I?",
+      "clues": ["My brother was called Andrew.", "I was first called Simon, son of Jonah.", "I brought back to life a woman named Tabitha.", "I cut off the ear of the high priest's servant.", "I walked on the water, then grew afraid.", "I preached on the day of Pentecost.", "I was a fisherman on the Sea of Galilee.", "I denied Jesus three times before the rooster crowed.", "Jesus gave me a name that means “rock”.", "An apostle, I was often the spokesman of the Twelve."],
+      "choices": ["Peter", "John", "James", "Andrew"]
+    },
+    "bib-paul": {
+      "q": "Which person am I?",
+      "clues": ["I am from the tribe of Benjamin.", "I studied under Gamaliel.", "I made tents for a living.", "I was born in Tarsus.", "I was shipwrecked near the island of Malta.", "At first I persecuted the followers of Jesus.", "A light blinded me on the road to Damascus.", "My first name was Saul.", "I travelled to bring the Gospel to the Gentiles.", "I wrote many of the letters of the New Testament."],
+      "choices": ["Paul", "Barnabas", "Timothy", "Silas"]
+    },
+    "bib-jerusalem": {
+      "q": "Which place am I?",
+      "clues": ["Before I was conquered, I was called Jebus.", "Nehemiah rebuilt my walls.", "Nebuchadnezzar took me and destroyed my temple.", "The Mount of Olives is right next to me.", "Solomon built the temple here.", "David made me his capital.", "Jesus entered me riding a young donkey.", "Jesus was crucified just outside my walls.", "I am also called Zion.", "I am known as the holy city."],
+      "choices": ["Jerusalem", "Bethlehem", "Nazareth", "Samaria"]
+    },
+    "bib-bethleem": {
+      "q": "Which place am I?",
+      "clues": ["My name means “house of bread”.", "Rachel was buried on the road leading to me.", "Ruth gleaned in the fields of Boaz, near me.", "The prophet Micah called me small among the towns of Judah.", "Samuel came to me to anoint a young shepherd.", "I am the hometown of King David.", "Shepherds near me were visited by angels.", "Wise men from the East came all the way to me.", "King Herod had the little children killed here.", "Jesus was born here."],
+      "choices": ["Bethlehem", "Nazareth", "Jerusalem", "Bethany"]
+    },
+    "bib-jericho": {
+      "q": "Which place am I?",
+      "clues": ["I am known as the city of palm trees.", "The prophet Elisha healed a spring here.", "Zacchaeus climbed a sycamore tree here to see Jesus.", "Near me, Jesus healed blind Bartimaeus.", "Joshua cursed whoever would rebuild me.", "Rahab hid two spies here.", "The Israelites marched around my walls for seven days.", "Priests blew trumpets around me.", "I am the first city taken by Joshua after the Jordan.", "My walls came tumbling down."],
+      "choices": ["Jericho", "Ai", "Hebron", "Shiloh"]
+    },
+    "bib-arche-alliance": {
+      "q": "Which object am I?",
+      "clues": ["I was two and a half cubits long.", "Bezalel made me.", "I am made of acacia wood covered with gold.", "Two golden cherubim stood on top of me.", "I held a jar of manna and Aaron's rod that had budded.", "The Philistines captured me, then sent me back.", "Uzzah died for touching me.", "The Levites carried me on their shoulders with poles.", "I was kept in the Most Holy Place.", "I am the sacred chest that held the tablets of the Law."],
+      "choices": ["The Ark of the Covenant", "Noah's ark", "The golden lampstand", "The altar of incense"]
+    },
+    "bib-tables-loi": {
+      "q": "Which object am I?",
+      "clues": ["We were written on both sides.", "There were two of us.", "We are made of stone.", "The first of us were broken at the foot of the mountain.", "New ones had to be cut.", "We were kept in the Ark of the Covenant.", "We were written by the finger of God.", "Moses received us after forty days on the mountain.", "Moses received us on Mount Sinai.", "We bear the Ten Commandments."],
+      "choices": ["The tablets of the Law", "The scroll of Isaiah", "The Urim and Thummim", "The Book of the Law"]
+    },
+    "bib-serpent-airain": {
+      "q": "Which object am I?",
+      "clues": ["King Hezekiah destroyed me because people burned incense to me.", "I was called Nehushtan.", "The people had just complained about the manna.", "Fiery serpents were biting the people in the desert.", "Moses made me at God's command.", "I was set on top of a pole.", "Whoever looked at me after a bite stayed alive.", "Jesus compared himself to me when speaking with Nicodemus.", "I am made of bronze.", "A metal serpent, I healed those who looked at me."],
+      "choices": ["The bronze serpent", "The golden calf", "Moses' staff", "David's sling"]
+    },
+    "ver-01": {
+      "q": "Where is it written? “In the beginning God created the heaven and the earth.”",
+      "choices": ["Genesis 1:1", "John 1:1", "Psalm 8:4", "Isaiah 40:28"]
+    },
+    "ver-02": {
+      "q": "Where is it written? “For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.”",
+      "choices": ["John 3:16", "Romans 5:8", "1 John 4:9", "John 1:12"]
+    },
+    "ver-03": {
+      "q": "Where is it written? “The LORD is my shepherd; I shall not want.”",
+      "choices": ["Psalm 23:1", "Psalm 100:3", "Isaiah 40:11", "John 10:11"]
+    },
+    "ver-04": {
+      "q": "Where is it written? “Jesus wept.”",
+      "choices": ["John 11:35", "Luke 19:41", "Matthew 26:38", "Mark 14:34"]
+    },
+    "ver-05": {
+      "q": "Where is it written? “I am the way, the truth, and the life: no man cometh unto the Father, but by me.”",
+      "choices": ["John 14:6", "John 10:9", "John 8:12", "Acts 4:12"]
+    },
+    "ver-06": {
+      "q": "Where is it written? “I can do all things through Christ which strengtheneth me.”",
+      "choices": ["Philippians 4:13", "2 Corinthians 12:9", "Isaiah 40:31", "Romans 8:37"]
+    },
+    "ver-07": {
+      "q": "Where is it written? “And God said, Let there be light: and there was light.”",
+      "choices": ["Genesis 1:3", "John 1:5", "Psalm 27:1", "Genesis 1:14"]
+    },
+    "ver-08": {
+      "q": "Where is it written? “For all have sinned, and come short of the glory of God.”",
+      "choices": ["Romans 3:23", "Romans 6:23", "Ecclesiastes 7:20", "1 John 1:8"]
+    },
+    "ver-09": {
+      "q": "Where is it written? “Trust in the LORD with all thine heart; and lean not unto thine own understanding.”",
+      "choices": ["Proverbs 3:5", "Psalm 37:5", "Jeremiah 17:7", "Proverbs 16:3"]
+    },
+    "ver-10": {
+      "q": "Where is it written? “Our Father which art in heaven, Hallowed be thy name.”",
+      "choices": ["Matthew 6:9", "Matthew 5:3", "John 17:1", "Mark 11:25"]
+    },
+    "ver-11": {
+      "q": "Where is it written? “Charity suffereth long, and is kind.”",
+      "choices": ["1 Corinthians 13:4", "Galatians 5:22", "1 John 4:8", "Colossians 3:14"]
+    },
+    "ver-12": {
+      "q": "Where is it written? “Thou shalt have no other gods before me.”",
+      "choices": ["Exodus 20:3", "Deuteronomy 6:4", "Exodus 34:14", "Leviticus 19:4"]
+    },
+    "ver-13": {
+      "q": "Where is it written? “Thy word is a lamp unto my feet, and a light unto my path.”",
+      "choices": ["Psalm 119:105", "Proverbs 6:23", "Psalm 19:9", "John 8:12"]
+    },
+    "ver-14": {
+      "q": "Where is it written? “Now faith is the substance of things hoped for, the evidence of things not seen.”",
+      "choices": ["Hebrews 11:1", "Romans 10:17", "2 Corinthians 5:7", "James 2:17"]
+    },
+    "ver-15": {
+      "q": "Where is it written? “In the beginning was the Word, and the Word was with God, and the Word was God.”",
+      "choices": ["John 1:1", "Genesis 1:1", "1 John 1:1", "Colossians 1:17"]
+    },
+    "ver-16": {
+      "q": "Where is it written? “For the wages of sin is death; but the gift of God is eternal life through Jesus Christ our Lord.”",
+      "choices": ["Romans 6:23", "Romans 3:23", "John 3:36", "Ephesians 2:8"]
+    },
     "cg-01": {
       "q": "Which planet is closest to the Sun?",
       "choices": [
