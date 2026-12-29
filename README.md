@@ -2,6 +2,8 @@
 
 Maquette interactive, autonome et responsive de plateforme de jeux en français.
 
+> **Agents IA et contributeurs : lisez d'abord [AGENTS.md](AGENTS.md) (règles obligatoires) et [DESIGN.md](DESIGN.md) (règles de design).**
+
 ## Démarrage
 
 Ce projet ne requiert ni dépendances, ni clé API, ni forfait payant. Servir le dossier via HTTP (ou GitHub Pages) :
