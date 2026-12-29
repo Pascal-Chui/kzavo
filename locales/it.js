@@ -86,6 +86,7 @@ globalThis.KZAVO_LOCALES["it"] = {
     "create.new": "Nuova idea",
     "create.notice": "Prototipo: salva un concept in locale. La generazione con IA sarà integrata in una versione futura.",
     "create.studio": "Prova il laboratorio Game Factory (analisi locale gratuita)",
+    "create.quiz": "Crea un quiz con l’IA",
     "create.name": "Nome del gioco",
     "create.namePlaceholder": "Es. Duello di parole",
     "create.category": "Categoria",

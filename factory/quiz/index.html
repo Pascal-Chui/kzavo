@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10121b">
+<title>KZAVO</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css?v=quiz1">
+<link rel="stylesheet" href="../play/play.css?v=21">
+<link rel="stylesheet" href="./quiz.css?v=2">
+</head>
+<body class="kz-play kz-quizmaker">
+<!-- Aucun texte d'interface ici : les éléments data-i18n sont remplis depuis factory/locales. -->
+<header class="topbar">
+ <div class="header-inner kz-head">
+  <a class="brand" id="home-link" href="../../" data-i18n-aria-label="play.home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span aria-hidden="true">KZ<span class="brand-accent">A</span>VO<span class="brand-dot">.</span></span></a>
+  <a class="kz-back" id="back-link" href="../../#jeux"><span class="ico ico-arrow-left" aria-hidden="true"></span> <span data-i18n="play.back"></span></a>
+  <div class="language-control"><span aria-hidden="true" id="language-code"></span><span aria-hidden="true" class="language-chevron"><span class="ico ico-chevron-down"></span></span><select id="lang" class="language-select" data-i18n-aria-label="ui.language"></select></div>
+  <a class="icon-button kz-profile" id="profile-link" href="../../#profil" data-i18n-aria-label="play.profile"><span class="sprite kz-profile-icon" aria-hidden="true"></span><img class="kz-profile-avatar" alt="" width="34" height="34" referrerpolicy="no-referrer" hidden></a>
+ </div>
+</header>
+<main id="main" class="kz-main qm-main">
+ <h1 data-i18n="quiz.title"></h1>
+ <p class="kz-desc" data-i18n="quiz.intro"></p>
+
+ <section class="kz-block qm-form">
+  <label for="request" class="qm-label" data-i18n="quiz.request"></label>
+  <div class="qm-request">
+   <textarea id="request" rows="4" maxlength="1500" autocomplete="off" aria-describedby="request-hint"></textarea>
+   <button type="button" class="button kz-tool qm-mic" id="mic" aria-pressed="false" hidden><span class="ico ico-mic" aria-hidden="true"></span> <span id="mic-label" data-i18n="quiz.dictate"></span></button>
+  </div>
+  <small id="request-hint" class="kz-note" data-i18n="quiz.requestHint"></small>
+  <p id="mic-status" class="kz-note" role="status" hidden></p>
+  <div class="kz-fields">
+   <label><span data-i18n="quiz.kind"></span><select id="kind"><option value="clues" data-i18n="quiz.kind.clues"></option><option value="choices" data-i18n="quiz.kind.choices"></option></select></label>
+   <label><span data-i18n="quiz.count"></span><select id="count"><option value="5">5</option><option value="10" selected>10</option></select></label>
+   <label><span data-i18n="ui.difficulty"></span><select id="difficulty"><option value="facile" data-i18n="difficulty.facile"></option><option value="normal" data-i18n="difficulty.normal" selected></option><option value="difficile" data-i18n="difficulty.difficile"></option></select></label>
+  </div>
+  <div id="signin-box" class="qm-signin" hidden>
+   <p class="kz-note" data-i18n="quiz.signin"></p>
+   <button type="button" class="button dark" id="signin" data-i18n="auth.google"></button>
+  </div>
+  <p id="offline" class="kz-note" data-i18n="quiz.offline" hidden></p>
+  <button type="button" class="button primary" id="create" data-i18n="quiz.create"></button>
+  <p id="status" class="kz-note" role="status" aria-live="polite" hidden></p>
+  <p id="error" class="kz-error" role="alert" hidden></p>
+ </section>
+
+ <section id="result" class="kz-block qm-result" hidden aria-labelledby="result-title">
+  <h2 id="result-title"></h2>
+  <p class="kz-note" data-i18n="quiz.check"></p>
+  <ol id="items" class="qm-items"></ol>
+  <div class="kz-row qm-actions">
+   <a class="button primary" id="play" data-i18n="quiz.play"></a>
+   <button type="button" class="button" id="save" data-i18n="quiz.save"></button>
+   <button type="button" class="button" id="share" data-i18n="quiz.share"></button>
+  </div>
+  <p id="result-status" class="kz-note" role="status" hidden></p>
+ </section>
+
+ <section class="kz-block qm-saved" aria-labelledby="saved-title">
+  <h2 id="saved-title" data-i18n="quiz.mine"></h2>
+  <p id="saved-empty" class="kz-note" data-i18n="quiz.none"></p>
+  <ul id="saved" class="qm-saved-list"></ul>
+ </section>
+</main>
+<dialog id="confirm" class="kz-confirm" aria-labelledby="confirm-text">
+ <p id="confirm-text" data-confirm-text></p>
+ <div class="kz-row kz-confirm-actions">
+  <button type="button" class="button" data-confirm-cancel></button>
+  <button type="button" class="button primary" data-confirm-ok></button>
+ </div>
+</dialog>
+<script src="../../scroll.js?v=1" defer></script>
+<script src="../../select.js?v=1" defer></script>
+<script src="../../config.js?v=1"></script>
+<script src="../../auth.js?v=1"></script>
+<script src="../ui/profile-link.js?v=1" defer></script>
+<script type="module" src="./quiz.js?v=3"></script>
+</body>
+</html>

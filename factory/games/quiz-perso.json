@@ -1,0 +1,94 @@
+{
+  "format": "kzavo-game/1",
+  "id": "quiz-perso",
+  "version": 1,
+  "category": [
+    "culture",
+    "groupe"
+  ],
+  "players": {
+    "min": 1,
+    "max": 100
+  },
+  "modes": [
+    "solo",
+    "local",
+    "online"
+  ],
+  "components": [
+    {
+      "id": "score",
+      "type": "score"
+    },
+    {
+      "id": "timer",
+      "type": "timer",
+      "options": {
+        "ms": 25000,
+        "startOn": [
+          "game.start",
+          "questions.next"
+        ],
+        "stopOn": [
+          "questions.exhausted"
+        ]
+      },
+      "settings": [
+        "ms"
+      ]
+    },
+    {
+      "id": "questions",
+      "type": "questions",
+      "options": {
+        "bank": "$content:culture-generale",
+        "count": 10,
+        "mode": "all",
+        "points": 100,
+        "speedBonus": 50,
+        "timer": "timer",
+        "clueMs": 6000
+      },
+      "settings": [
+        "bank",
+        "count",
+        "points",
+        "speedBonus",
+        "clueMs",
+        "clueScoring"
+      ]
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "exhausted",
+            "questions": "questions"
+          }
+        ]
+      }
+    }
+  ],
+  "ai": {
+    "strategy": "rule",
+    "accuracy": 0.6
+  },
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "ai": {
+          "accuracy": 0.4
+        }
+      },
+      "normal": {},
+      "difficile": {
+        "ai": {
+          "accuracy": 0.85
+        }
+      }
+    }
+  }
+}

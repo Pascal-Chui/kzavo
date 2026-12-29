@@ -77,13 +77,16 @@ export async function handleAIRequest(body, { enabled, user, client, quota = nul
 
 // Réponse simulée par tâche (mode mock) : branchée sur le faux transport du client.
 export function taskMockResponder(body) {
-  const name = { kzavo_brief: "game.analyze", kzavo_questions: "content.questions" }[body.text?.format?.name];
+  const name = { kzavo_brief: "game.analyze", kzavo_questions: "content.questions", kzavo_quiz: "quiz.create" }[body.text?.format?.name];
   const task = TASKS[name];
   if (!task?.mock) return null;
   // Le prompt contient l'entrée : pour l'analyse, on récupère la description entre balises.
   if (name === "game.analyze") {
     const match = /<user_description>\n([\s\S]*)\n<\/user_description>/.exec(body.input);
     return task.mock({ description: match ? match[1] : "" });
+  }
+  if (name === "quiz.create") {
+    return task.mock({ kind: /Kind: (choices|clues)/.exec(body.input)?.[1] ?? "choices", count: Number(/Number of items: (\d+)/.exec(body.input)?.[1] ?? 3), lang: /Language: ([a-z]{2})/.exec(body.input)?.[1] ?? "fr" });
   }
   const theme = /Theme: ([a-z]+)/.exec(body.input)?.[1] ?? "sciences";
   const count = Number(/Number of questions: (\d+)/.exec(body.input)?.[1] ?? 1);
