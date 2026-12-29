@@ -64,7 +64,11 @@ function applyStatic() {
   document.querySelectorAll("[data-i18n-placeholder]").forEach((node) => node.setAttribute("placeholder", tr.t(node.dataset.i18nPlaceholder)));
   const query = `?lang=${encodeURIComponent(tr.lang)}`;
   $("home-link").href = `../../${query}#accueil`;
-  $("back-link").href = `../../${query}#jeux`;
+  // Dans une salle, le bouton retour ramène à la page du jeu ; sinon, au catalogue.
+  const backLabel = $("back-link").querySelector("[data-i18n]");
+  if (inRoom()) { $("back-link").href = gameUrl(); backLabel.dataset.i18n = "play.backToGame"; }
+  else { $("back-link").href = `../../${query}#jeux`; backLabel.dataset.i18n = "play.back"; }
+  backLabel.textContent = tr.t(backLabel.dataset.i18n);
   if (info) {
     const { name, description } = tr.game(info.id);
     $("game-title").textContent = name;
@@ -183,11 +187,26 @@ function confirmLoss(kind) {
 const restart = () => confirmLoss("restart").then((ok) => { if (ok) start(); });
 function guardLink(link) {
   link.addEventListener("click", (e) => {
-    if (room || !inProgress(game) || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    if (inRoom() && link.id === "back-link") { e.preventDefault(); leaveRoom(); return; }
+    if (room || !inProgress(game)) return;
     e.preventDefault();
     confirmLoss("quit").then((ok) => { if (ok) leave(link.href); });
   });
 }
+// Salle ouverte (hôte) ou rejointe (page ouverte avec ?room=…).
+const inRoom = () => Boolean(room || normalizeCode(params.get("room")));
+// Page du jeu, sans salle, dans la langue choisie.
+const gameUrl = () => `?game=${encodeURIComponent(gameId)}&lang=${encodeURIComponent(tr.lang)}`;
+// Quitter la salle pour revenir au jeu (confirmation si une salle est ouverte ou rejointe).
+async function leaveRoom() {
+  const ok = await askConfirm($("confirm"), { text: tr.t(room?.role === "host" ? "room.confirmClose" : "room.confirmLeave"), ok: tr.t("room.leaveYes"), cancel: tr.t("room.stay") });
+  if (!ok) return;
+  try { if (room?.role === "host") room.api.close?.(); } catch { /* salle déjà fermée */ }
+  leave(gameUrl());
+}
+const leaveButton = () => el("button", { type: "button", className: "button kz-room-leave", textContent: tr.t("play.backToGame"), onclick: leaveRoom });
+
 function leave(href) {
   leaving = true;
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -260,6 +279,10 @@ async function boot() {
       return;
     }
     applyStatic();
+    // En salle : l'écran de la salle est redessiné dans la nouvelle langue.
+    if (room) { renderRoom(); return; }
+    const pendingCode = normalizeCode(params.get("room"));
+    if (pendingCode) { joinRoom(pendingCode); return; }
     render();
   };
   applyStatic();
@@ -574,6 +597,7 @@ function hostRoom() {
     onChange: () => renderRoom(),
   });
   room = { role: "host", api, transport };
+  applyStatic();
   $("settings").hidden = true;
   $("room-entry").hidden = true;
   $("start").hidden = true;
@@ -644,7 +668,7 @@ function renderRoom() {
           el("p", { className: "kz-note", textContent: tr.t(room.transport.kind === "online" ? "room.online" : "room.localOnly") }))),
       el("p", { className: "kz-line", textContent: tr.t("room.count", { count: list.length, max: tr.number(api.max) }) }),
       el("ul", { className: "kz-room-players" }, list.map((p) => el("li", { textContent: p.name || tr.t("room.guest") }))),
-      startButton,
+      el("div", { className: "kz-row kz-room-actions" }, startButton, leaveButton()),
     );
     $("game-area").hidden = false;
     return;
@@ -658,6 +682,7 @@ function renderRoom() {
       el("h2", { textContent: tr.t("room.joined", { code: api.code }) }),
       el("p", { className: "kz-line", textContent: lobby ? tr.t("room.waiting", { count: lobby.players.length }) : tr.t("room.connecting") }),
       el("p", { className: "kz-note", textContent: tr.t(room.transport.kind === "online" ? "room.online" : "room.localOnly") }),
+      leaveButton(),
     );
     return;
   }
@@ -684,7 +709,7 @@ function joinRoom(code) {
   box.hidden = false;
   const name = el("input", { maxLength: 24, autocomplete: "nickname", value: profile.name || tr.t("room.guestName", { n: profile.number }) });
   const go = el("button", { type: "button", className: "button primary", textContent: tr.t("room.enter") });
-  box.replaceChildren(el("h2", { textContent: tr.t("room.joinTitle", { code }) }), el("label", { className: "kz-join" }, el("span", { textContent: tr.t("room.yourName") }), name), go);
+  box.replaceChildren(el("h2", { textContent: tr.t("room.joinTitle", { code }) }), el("label", { className: "kz-join" }, el("span", { textContent: tr.t("room.yourName") }), name), el("div", { className: "kz-row kz-room-actions" }, go, leaveButton()));
   go.onclick = async () => {
     profile.name = name.value.trim().slice(0, 24) || tr.t("room.guestName", { n: profile.number });
     saveGuest(profile);
