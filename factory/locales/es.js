@@ -117,6 +117,7 @@ export default {
     "room.confirmLeave": "¿Salir de la sala y volver al juego?",
     "room.leaveYes": "Volver al juego",
     "room.stay": "Quedarse en la sala",
+    "play.profile": "Mi perfil",
     "play.howTo": "Cómo se juega",
     "score.title": "Puntuaciones",
     "score.line": "Puntuación: {scores}",
