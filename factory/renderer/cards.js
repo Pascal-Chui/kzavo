@@ -8,6 +8,7 @@
 // l'ancienne, une carte qui se retourne pivote, et une carte nouvelle se retourne en arrivant.
 // Sans `animate` ni `requestAnimationFrame` (DOM simulé des tests), ou quand l'utilisateur
 // limite les animations, rien ne bouge.
+import { EASE, EASE_OUT } from "./motion.js";
 import { el } from "./dom.js";
 
 const asset = (name) => new URL(`../play/cards/${name}.svg`, import.meta.url).href;
@@ -84,13 +85,13 @@ export function moveCards(before) {
       const old = before.get(key);
       if (old && (Math.abs(old.x - r.left) > 2 || Math.abs(old.y - r.top) > 2)) {
         const s = old.w / r.width;
-        node.animate([{ transform: `translate(${old.x - r.left}px, ${old.y - r.top}px) scale(${s})`, zIndex: 5 }, { transform: "none", zIndex: 5 }], { duration: 280, easing: "cubic-bezier(.3,.7,.4,1)" });
-        if (old.face !== node.dataset.face) node.animate(FLIP, { duration: 200, delay: 140, easing: "ease-out", fill: "backwards" });
+        node.animate([{ transform: `translate(${old.x - r.left}px, ${old.y - r.top}px) scale(${s})`, zIndex: 5 }, { transform: "none", zIndex: 5 }], { duration: 480, easing: EASE });
+        if (old.face !== node.dataset.face) node.animate(FLIP, { duration: 320, delay: 220, easing: EASE_OUT, fill: "backwards" });
       } else if (old && old.face !== node.dataset.face) {
-        node.animate(FLIP, { duration: 220, easing: "ease-out" });
+        node.animate(FLIP, { duration: 360, easing: EASE_OUT });
       } else if (!old && before.size) {
         // Carte nouvelle : elle se retourne en arrivant (les suivantes avec un léger décalage).
-        node.animate([{ transform: "translateY(-14px) perspective(600px) rotateY(90deg)", opacity: 0.4 }, { transform: "none", opacity: 1 }], { duration: 240, delay: Math.min(k++, 6) * 40, easing: "ease-out", fill: "backwards" });
+        node.animate([{ transform: "translateY(-14px) perspective(600px) rotateY(90deg)", opacity: 0.4 }, { transform: "none", opacity: 1 }], { duration: 420, delay: Math.min(k++, 6) * 70, easing: EASE_OUT, fill: "backwards" });
       }
     }
   });

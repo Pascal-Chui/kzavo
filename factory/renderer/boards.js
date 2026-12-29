@@ -4,6 +4,7 @@
 //
 // Sélection en deux temps (pièce puis case d'arrivée, ou deux tuiles) : gérée dans le DOM,
 // sans action du moteur, pour que l'IA et les sauvegardes ne voient que des coups complets.
+import { EASE, EASE_IN, MS, VANISH } from "./motion.js";
 import { el } from "./dom.js";
 import { IMAGE_PIECES, pieceImage, animatePieces } from "./stones.js";
 import { mahjongArt, tileArtName, blockTint, animateTilt, animateBlocks, animatePairs } from "./tiles.js";
@@ -37,11 +38,11 @@ function gemSlide(nodes, a, b, cols, refused) {
     const frames = refused
       ? [{ transform: "none" }, { transform: gemShift(x * 0.55, y * 0.55), offset: 0.45 }, { transform: gemShift(x * 0.45, y * 0.45), offset: 0.55 }, { transform: "none" }]
       : [{ transform: "none" }, { transform: gemShift(x, y) }];
-    const anim = img.animate(frames, { duration: refused ? 380 : 220, easing: "cubic-bezier(.3,.7,.4,1)", fill: refused ? "none" : "forwards" });
+    const anim = img.animate(frames, { duration: refused ? MS.refused : MS.slide - 60, easing: EASE, fill: refused ? "none" : "forwards" });
     return anim.finished;
   };
   const done = Promise.all([move(nodes[a], dx, dy), move(nodes[b], -dx, -dy)]);
-  if (refused) for (const i of [a, b]) nodes[i].animate([{ transform: "none" }, { transform: "translateX(-3px)" }, { transform: "translateX(3px)" }, { transform: "none" }], { duration: 160, delay: 380 });
+  if (refused) for (const i of [a, b]) nodes[i].animate([{ transform: "none" }, { transform: "translateX(-3px)" }, { transform: "translateX(3px)" }, { transform: "none" }], { duration: 220, delay: MS.refused, easing: "ease-in-out" });
   return done.catch(() => {});
 }
 function gemCascade(nodes, before, data) {
@@ -53,7 +54,7 @@ function gemCascade(nodes, before, data) {
   for (const i of hits) {
     const ghost = el("img", { className: "kz-gem kz-gem-pop", src: gemSrc(old[i]), alt: "", draggable: false });
     nodes[i].append(ghost);
-    ghost.animate([{ transform: "scale(1)", opacity: 1 }, { transform: "scale(1.35)", opacity: 0.9, offset: 0.4 }, { transform: "scale(.2)", opacity: 0 }], { duration: 260, easing: "ease-in", fill: "forwards" }).finished.then(() => ghost.remove(), () => ghost.remove());
+    ghost.animate(VANISH, { duration: MS.vanish, easing: EASE_IN, fill: "forwards" }).finished.then(() => ghost.remove(), () => ghost.remove());
   }
   // Puis chaque colonne tombe d'autant de cases qu'elle a perdu de pierres.
   for (let c = 0; c < cols; c++) {
@@ -67,14 +68,16 @@ function gemCascade(nodes, before, data) {
     drop = Math.max(drop, 1);
     for (let r = 0; r <= low; r++) {
       const img = nodes[r * cols + c].querySelector(".kz-gem:not(.kz-gem-pop)");
-      img.animate([{ transform: gemShift(0, -drop) }, { transform: "none", offset: 0.85 }, { transform: gemShift(0, 0.06) }, { transform: "none" }], { duration: 280 + drop * 70, delay: 200, easing: "cubic-bezier(.5,0,.75,.4)", fill: "backwards" });
+      img.animate([{ transform: gemShift(0, -drop) }, { transform: "none", offset: 0.85 }, { transform: gemShift(0, 0.04) }, { transform: "none" }], { duration: MS.fall + drop * MS.fallStep, delay: MS.vanish - 100, easing: EASE_IN, fill: "backwards" });
     }
   }
 }
 
 // Relie des cases cliquables : `moves` = [{ a, b, action }] (a : départ, b : arrivée).
 // Une seule pièce jouable : ses arrivées sont directement cliquables.
-export function twoStep(nodes, moves, onAct, { choices, tr, describe } = {}) {
+// `choiceArt(action)` : image d'une option quand plusieurs coups partagent départ et arrivée
+// (promotion aux échecs : on choisit la pièce en image, pas dans une longue phrase).
+export function twoStep(nodes, moves, onAct, { choices, tr, describe, choiceArt, choiceName } = {}) {
   let selected = null;
   const sources = new Set(moves.map((m) => m.a));
   const paint = () => {
@@ -95,7 +98,11 @@ export function twoStep(nodes, moves, onAct, { choices, tr, describe } = {}) {
         const options = moves.filter((m) => m.a === selected && m.b === key);
         if (options.length === 1) return onAct(options[0].action);
         if (options.length > 1 && choices) {
-          choices.replaceChildren(...options.map((m) => el("button", { type: "button", className: "kz-choice", textContent: describe(m.action), onclick: () => onAct(m.action) })));
+          const art = choiceArt && options.every((m) => choiceArt(m.action));
+          const head = art ? [el("p", { className: "kz-promote-head", textContent: tr.t("board.promoteChoose") })] : [];
+          choices.replaceChildren(...head, ...options.map((m) => (art
+            ? el("button", { type: "button", className: "kz-choice kz-choice-piece", ariaLabel: describe(m.action), onclick: () => onAct(m.action) }, choiceArt(m.action), el("span", { textContent: choiceName(m.action) }))
+            : el("button", { type: "button", className: "kz-choice", textContent: describe(m.action), onclick: () => onAct(m.action) }))));
           choices.hidden = false;
           return undefined;
         }
@@ -158,7 +165,12 @@ export function renderBoards(type, id, data, h) {
     if (checkers) animatePieces(`${id}:${data.rows}x${data.cols}`, nodes, data, view);
     const moves = mark(mine("move")).map((action) => ({ a: action.payload.from, b: action.payload.to, action }));
     const choices = el("div", { className: "kz-row kz-promote", hidden: true });
-    if (moves.length) twoStep(nodes, moves, onAct, { choices, tr, describe });
+    // Promotion : chaque pièce proposée en image, avec son nom.
+    const promoted = (action) => action.payload.promote;
+    const choiceArt = (action) => IMAGE_PIECES.has(promoted(action)) && data.cells[action.payload.from]
+      ? pieceImage({ kind: promoted(action) }, ownerIndex(view, data.cells[action.payload.from].owner)) : null;
+    const choiceName = (action) => tr.t(`piece.${promoted(action)}`);
+    if (moves.length) twoStep(nodes, moves, onAct, { choices, tr, describe, choiceArt, choiceName });
     else for (const node of nodes.values()) node.disabled = true;
     const block = el("section", { className: "kz-block" }, grid, choices);
     // Une seule pièce qui bouge (pousse-caisses) : croix directionnelle en plus des cases.

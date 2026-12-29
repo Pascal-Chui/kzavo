@@ -4,6 +4,7 @@
 // tuiles, pose et effacement des blocs, paires retirées. Sans `animate` (DOM simulé des tests)
 // ou quand l'utilisateur limite les animations, rien ne bouge et le rendu reste synchrone.
 import { el } from "./dom.js";
+import { EASE, EASE_IN, EASE_OUT, MS, VANISH } from "./motion.js";
 import { slide } from "../rules/tilt.js";
 
 const asset = (path) => new URL(`../play/${path}.svg`, import.meta.url).href;
@@ -34,8 +35,7 @@ const reducedMotion = () => Boolean(globalThis.matchMedia?.("(prefers-reduced-mo
 const canAnimate = (node) => node && typeof node.animate === "function" && !reducedMotion();
 const memory = new Map();
 const shift = (dx, dy, gap) => `translate(calc(${dx} * (100% + ${gap}px)), calc(${dy} * (100% + ${gap}px)))`;
-const POP = [{ transform: "scale(.3)", opacity: 0 }, { transform: "scale(1.1)", opacity: 1, offset: 0.7 }, { transform: "none" }];
-const VANISH = [{ transform: "scale(1)", opacity: 1 }, { transform: "scale(1.2)", opacity: 0.9, offset: 0.4 }, { transform: "scale(.2)", opacity: 0 }];
+const POP = [{ transform: "scale(.5)", opacity: 0 }, { transform: "none", opacity: 1 }];
 function ghost(node, make, frames, options) {
   const copy = make();
   copy.classList.add("kz-tile-ghost");
@@ -68,10 +68,10 @@ export function animateTilt(key, nodes, data, makeTile) {
       if (tile) {
         const dx = (src) => (src % n) - (to % n), dy = (src) => Math.floor(src / n) - Math.floor(to / n);
         // La tuile d'arrivée part de la source la plus proche ; l'autre source glisse en copie.
-        tile.animate([{ transform: shift(dx(sources[0]), dy(sources[0]), GAP) }, { transform: "none" }], { duration: 140, easing: "ease-out", fill: "backwards" });
+        tile.animate([{ transform: shift(dx(sources[0]), dy(sources[0]), GAP) }, { transform: "none" }], { duration: MS.slide - 100, easing: EASE, fill: "backwards" });
         if (merge) {
-          ghost(nodes[to], () => makeTile(before[sources[1]]), [{ transform: shift(dx(sources[1]), dy(sources[1]), GAP) }, { transform: "none", opacity: 1 }, { transform: "none", opacity: 0 }], { duration: 160, easing: "ease-out" });
-          tile.animate([{ transform: "none" }, { transform: "scale(1.15)" }, { transform: "none" }], { duration: 160, delay: 140 });
+          ghost(nodes[to], () => makeTile(before[sources[1]]), [{ transform: shift(dx(sources[1]), dy(sources[1]), GAP) }, { transform: "none", opacity: 1 }, { transform: "none", opacity: 0 }], { duration: MS.slide - 60, easing: EASE });
+          tile.animate([{ transform: "none" }, { transform: "scale(1.08)" }, { transform: "none" }], { duration: 260, delay: MS.slide - 100, easing: "ease-in-out" });
         }
       }
       if (merge) k++;
@@ -80,7 +80,7 @@ export function animateTilt(key, nodes, data, makeTile) {
   }
   // Tuile apparue après le glissement.
   data.cells.forEach((v, i) => {
-    if (v && !slid[i]) nodes[i].querySelector(".kz-tile2")?.animate(POP, { duration: 200, delay: 150, easing: "ease-out", fill: "backwards" });
+    if (v && !slid[i]) nodes[i].querySelector(".kz-tile2")?.animate(POP, { duration: MS.pose, delay: MS.slide, easing: EASE_OUT, fill: "backwards" });
   });
 }
 
@@ -91,11 +91,11 @@ export function animateBlocks(key, nodes, data, makeBlock) {
   if (!before || before.length !== data.cells.length || !data.last || !canAnimate(nodes[0])) return;
   if (before.every((v, i) => v === data.cells[i])) return;
   before.forEach((v, i) => {
-    if (v && !data.cells[i]) ghost(nodes[i], () => makeBlock(v), VANISH, { duration: 280, delay: 160, easing: "ease-in" });
+    if (v && !data.cells[i]) ghost(nodes[i], () => makeBlock(v), VANISH, { duration: MS.vanish, delay: 200, easing: EASE_IN });
   });
   // Cases nouvellement remplies (la forme posée), et celles de la forme posée puis effacées.
   data.cells.forEach((v, i) => {
-    if (v && !before[i]) nodes[i].animate(POP, { duration: 180, easing: "ease-out" });
+    if (v && !before[i]) nodes[i].animate(POP, { duration: MS.pose - 80, easing: EASE_OUT });
   });
 }
 
@@ -108,6 +108,6 @@ export function animatePairs(key, nodes, data, makeTile) {
   if (before.every((v, i) => v === now[i])) return;
   for (const i of [data.last.a, data.last.b]) {
     if (!nodes[i]) continue;
-    ghost(nodes[i], () => makeTile(data.last.symbol), VANISH, { duration: 300, easing: "ease-in" });
+    ghost(nodes[i], () => makeTile(data.last.symbol), VANISH, { duration: MS.vanish, easing: EASE_IN });
   }
 }
