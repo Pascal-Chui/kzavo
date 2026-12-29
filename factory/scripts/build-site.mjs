@@ -20,6 +20,9 @@ export function buildSiteCatalog() {
   const games = spec.games.map((entry) => {
     const config = registry.get(entry.game);
     const game = { id: entry.site ?? entry.game, factory: entry.game };
+    // Jeu jouable mais pas encore finalisé (graphismes) : voile « En construction » sur le site,
+    // seul l'administrateur peut l'ouvrir. On retire le voile avec "ready": true dans games.json.
+    if (!entry.ready) game.building = true;
     // Un jeu jouable contre l'IA compte comme jouable en solo dans les filtres du site.
     const min = config.modes?.includes("solo") && config.ai ? 1 : config.players.min;
     if (!entry.site) Object.assign(game, { categories: entry.categories, min, max: config.players.max, time: entry.time, icon: entry.icon });
@@ -50,9 +53,11 @@ export function buildSiteCatalog() {
   // Ajoute les jeux de la factory au catalogue du site ; une fiche existante du même jeu devient jouable.
   merge(list) {
    const known = new Set(list.map((game) => game.id));
-   const linked = list.map((game) => { const entry = data.games.find((f) => f.id === game.id); return entry ? { ...game, factory: entry.factory } : game; });
+   const linked = list.map((game) => { const entry = data.games.find((f) => f.id === game.id); return entry ? { ...game, factory: entry.factory, building: entry.building } : game; });
    return linked.concat(data.games.filter((entry) => !known.has(entry.id)).map((entry) => ({ ...entry })));
   },
+  // Vrai si le jeu (identifiant de la factory) porte encore le voile « En construction ».
+  building: (factory) => Boolean(data.games.find((entry) => entry.factory === factory)?.building),
   playUrl: (id, lang) => "./factory/play/?game=" + encodeURIComponent(id) + "&lang=" + encodeURIComponent(lang),
  };
 })();

@@ -27,7 +27,7 @@ const games = (globalThis.KZAVO_FACTORY?.merge??(list=>list))([
  {id:"enigmes",categories:["reflexion"],min:1,max:4,time:[3,10],icon:"create",demo:"riddles"},
  {id:"capitales",categories:["culture"],min:1,max:6,time:[5,15],icon:"stats",demo:"quiz"},
  {id:"association",categories:["groupe","societe"],min:3,max:10,time:[10,20],icon:"group"}
-]).map(game=>({...game,get name(){return I18n.game(game.id).name;},get description(){return I18n.game(game.id).description;}}));
+]).map(game=>({...game,building:!game.factory||Boolean(game.building),get name(){return I18n.game(game.id).name;},get description(){return I18n.game(game.id).description;}}));
 const icons = {
  home:[54,100,168,160],games:[248,100,159,160],layers:[428,100,160,160],trophy:[611,100,156,160],group:[792,100,158,160],create:[972,100,156,160],stats:[1152,100,156,160],calendar:[1332,100,156,160],
  profile:[54,335,165,153],settings:[246,335,161,153],bookmark:[428,335,160,153],history:[611,335,156,153],multiplayer:[792,335,158,153],solo:[972,335,156,153],dice:[1152,335,156,153],crown:[1332,335,156,153],
@@ -55,6 +55,7 @@ function gameCard(game){
  const article=document.createElement("article");article.className="game-card";article.dataset.game=game.id;
  article.addEventListener("click",(event)=>{if(event.target.closest("button"))return;openGame(game.id);});
  article.innerHTML=`<div class="game-thumb" aria-hidden="true"></div><button type="button" class="favorite" data-favorite="${game.id}" aria-label="${h(favorites.has(game.id)?"fav.remove":"fav.add")} : ${esc(game.name)}" aria-pressed="${favorites.has(game.id)}" title="${h("fav.title")}"><span class="ico ico-star" aria-hidden="true"></span></button><div class="game-info"><h3>${esc(game.name)}</h3><div class="game-meta"><div><p><span class="mini-icon" aria-hidden="true"><span class="ico ico-user"></span></span>${esc(playerText(game))}</p><p><span class="mini-icon" aria-hidden="true"><span class="ico ico-clock"></span></span>${esc(gameTime(game))}</p></div><button type="button" class="play-button" data-play="${game.id}" aria-label="${h("game.discover",{game:game.name})}"><span class="ico ico-play" aria-hidden="true"></span></button></div></div>`;
+ if(game.building){article.classList.add("building");article.insertAdjacentHTML("beforeend",`<div class="building-veil"><span class="building-badge"><span class="ico ico-construction" aria-hidden="true"></span>${h("factory.building")}</span></div>`);}
  setArtwork(article.querySelector(".game-thumb"),game);hydrateIcons(article);return article;
 }
 function setArtwork(el,game){
@@ -131,10 +132,17 @@ function openGame(id){
  const game=games.find(g=>g.id===id);if(!game)return;
  currentGame=game;quizSession=null;setArtwork($("dialog-art"),game);
  const body=$("dialog-body");body.innerHTML=`<h2 id="dialog-title">${esc(game.name)}</h2><div class="dialog-tags"><span>${esc(playerText(game))}</span><span>${esc(gameTime(game))}</span><span>${esc((game.categories.map(c=>categoryById(c)).find(Boolean)||{name:game.categories[0]}).name)}</span></div><p>${esc(game.description)}</p>`;
- if(game.demo)body.insertAdjacentHTML("beforeend",`<p class="muted">${h("game.demo")}</p><button class="button primary" data-start="${game.demo}">${h("game.play")}</button>`);
- else if(game.factory){const playHref=KZAVO_FACTORY.playUrl(game.factory,I18n.locale);body.insertAdjacentHTML("beforeend",`<p class="muted">${h("factory.playable")}</p><a class="button primary" href="${esc(playHref)}">${h("game.play")}</a>`);}
- else if(game.external)body.insertAdjacentHTML("beforeend",`<p>${h("game.squareChess")}</p><a class="button primary" href="${game.external}" target="_blank" rel="noopener noreferrer">${h("game.squareLink")} <span class="ico ico-arrow-up-right" aria-hidden="true"></span></a>`);
- else body.insertAdjacentHTML("beforeend",`<p class="muted">${h("game.planned")}</p>`);
+ let action;
+ if(game.demo)action=`<p class="muted">${h("game.demo")}</p><button class="button primary" data-start="${game.demo}">${h("game.play")}</button>`;
+ else if(game.factory){const playHref=KZAVO_FACTORY.playUrl(game.factory,I18n.locale);action=`<p class="muted">${h("factory.playable")}</p><a class="button primary" href="${esc(playHref)}">${h("game.play")}</a>`;}
+ else if(game.external)action=`<p>${h("game.squareChess")}</p><a class="button primary" href="${game.external}" target="_blank" rel="noopener noreferrer">${h("game.squareLink")} <span class="ico ico-arrow-up-right" aria-hidden="true"></span></a>`;
+ else action=`<p class="muted">${h("game.planned")}</p>`;
+ if(game.building){
+  // Jeu en construction : message pour tous ; l'administrateur garde l'accès (factory/ui/role.js).
+  body.insertAdjacentHTML("beforeend",`<p class="building-note"><span class="ico ico-construction" aria-hidden="true"></span><span>${h("factory.buildingText")}</span></p>`);
+  globalThis.KZAVO_ROLE?.isAdmin().then(admin=>{if(admin&&currentGame===game)body.querySelector(".building-note")?.insertAdjacentHTML("afterend",`<p class="muted">${h("factory.buildingAdmin")}</p>${action}`);});
+ }
+ else body.insertAdjacentHTML("beforeend",action);
  body.insertAdjacentHTML("beforeend",`<button class="button dark dialog-fav" data-favorite="${id}" aria-pressed="${favorites.has(id)}">${h(favorites.has(id)?"fav.remove":"fav.add")}</button>`);
  if(!$("game-dialog").open)$("game-dialog").showModal();
 }
@@ -155,7 +163,7 @@ function answerQuestion(index){
  document.querySelectorAll(".quiz-option").forEach(btn=>{let i=Number(btn.dataset.answer);btn.disabled=true;if(i===correct)btn.classList.add("correct");else if(i===index)btn.classList.add("wrong");});
  $("quiz-feedback").textContent=t(index===correct?"quiz.correct":"quiz.incorrect")+" "+explanation;$("quiz-next").hidden=false;if(s.index===questionSets[s.key].length-1)$("quiz-next").textContent=t("quiz.viewResult");$("quiz-next").focus();
 }
-function randomGame(items=games){if(!items.length){notify(t("game.noMatch"));return;}openGame(items[Math.floor(Math.random()*items.length)].id);}
+function randomGame(items=games){if(!items.length){notify(t("game.noMatch"));return;}const open=items.filter(g=>!g.building),pool=open.length?open:items;openGame(pool[Math.floor(Math.random()*pool.length)].id);}
 function renderIdeas(){
  const list=$("idea-list");list.replaceChildren();
  if(!ideas.length){const p=document.createElement("p");p.className="muted";p.textContent=t("create.empty");list.append(p);return;}
@@ -195,7 +203,7 @@ function applyLocale(){
  $("language-select").value=I18n.locale;renderFooterLangs();stabilizeNav();
  $("menu-toggle").setAttribute("aria-label",t($("main-nav").classList.contains("open")?"nav.closeMenu":"nav.openMenu"));
  questionSets=localizedQuestionSets();
- renderCategories();renderCards($("popular-grid"),games.slice(0,6));renderCatalog();renderFavorites();renderIdeas();syncControls();
+ renderCategories();renderCards($("popular-grid"),[...games.filter(g=>!g.building),...games.filter(g=>g.building)].slice(0,6));renderCatalog();renderFavorites();renderIdeas();syncControls();
  document.title=`KZAVO — ${I18n.title(currentRoute)}`;
  $("toast").hidden=true;
 }

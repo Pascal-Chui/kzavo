@@ -351,6 +351,12 @@ async function boot() {
   try {
     manifest = await (await fetch("../games/manifest.json", FRESH)).json();
     if (!manifest.games.includes(gameId)) { showLoadError("play.unknown"); return; }
+    // Jeu en construction : seul l'administrateur peut y jouer (voir ui/role.js).
+    if (globalThis.KZAVO_FACTORY?.building?.(gameId) && !(await globalThis.KZAVO_ROLE?.isAdmin?.())) {
+      $("load-error").classList.add("kz-building");
+      showLoadError("play.building");
+      return;
+    }
     registry.register(await (await fetch(`../games/${gameId}.json`, FRESH)).json());
     await ensureContent(tr.lang);
   } catch {
