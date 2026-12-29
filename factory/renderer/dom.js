@@ -240,6 +240,8 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
     } else if (type === "rule.code-breaker") {
       const rows = data.tries.map((t) => el("div", { className: "kz-coderow" },
         el("span", { className: "kz-code" }, t.code.map((c) => el("span", { className: "kz-peg", dataset: { color: c }, ariaLabel: tr.t(`color.${c}`) }))),
+        // Petites billes de résultat : noires = bien placées, blanches = mal placées.
+        el("span", { className: "kz-fb", ariaHidden: "true" }, Array.from({ length: data.length }, (_, i) => el("i", { className: i < t.exact ? "exact" : i < t.exact + t.near ? "near" : "none" }))),
         el("span", { className: "kz-feedback", textContent: tr.t("code.result", { exact: tr.number(t.exact), near: tr.number(t.near) }) })));
       nodes.push(el("section", { className: "kz-block" },
         line(tr.t("code.tries", { n: tr.number(data.tries.length), max: tr.number(data.maxTries), length: tr.number(data.length) })),
