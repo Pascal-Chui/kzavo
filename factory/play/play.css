@@ -675,6 +675,7 @@ body.kz-play { background: #f3f3f6; }
 .kz-hang-info { min-width: 0; }
 .kz-gallows { width: clamp(84px, 24vw, 128px); height: auto; flex: none; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .kz-gallows .frame, .kz-gallows .figure { stroke-width: 4; stroke: #e2e2e8; }
+.kz-gallows .figure:not(.on) { stroke: transparent; }
 .kz-gallows .frame.on { stroke: #8a8b94; }
 .kz-gallows .figure.on { stroke: var(--ink); }
 .kz-gallows.lost .figure.on { stroke: var(--red); }
