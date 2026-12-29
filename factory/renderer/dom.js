@@ -89,10 +89,10 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
           || find((a) => a.type.endsWith(".flip") && a.payload.row === row && a.payload.col === col);
         const owner = cell && !cell.hidden && !cell.card ? view.players.findIndex((p) => p.id === cell.owner) : -1;
         const label = cell === null || cell.hidden ? "" : cell.card ? cardLabel(cell.card, tr) : stones ? "" : MARKS[owner];
-        const spoken = cell?.hidden ? tr.t("ui.hiddenCard") : stones && owner >= 0 ? tr.t(`stone.${owner}`) : label || tr.t("ui.emptyCell");
+        const spoken = cell?.hidden ? tr.t("ui.hiddenCard") : stones && owner >= 0 ? tr.t(`${look === "frame" ? "disc" : "stone"}.${owner}`) : label || tr.t("ui.emptyCell");
         const state = cell === null ? "empty" : cell.hidden ? "hidden" : cell.card ? "card" : "mark";
         const node = button(label, action, { className: `kz-cell ${state}`, dataset: { owner: String(owner) }, ariaLabel: `${tr.t("ui.cell", { row: row + 1, col: col + 1 })} : ${spoken}` });
-        if (stones && owner >= 0) node.append(stoneImage(owner));
+        if (stones && owner >= 0) node.append(stoneImage(owner, look));
         if (cell && (cell.hidden || cell.card)) dressCard(node, cell.hidden ? { hidden: true } : cell.card, tr, { key: `cell-${i}` });
         grid.append(node);
         return node;
