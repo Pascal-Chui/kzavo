@@ -339,19 +339,13 @@
 .kz-countdown.low { color: var(--red); }
 .kz-countdown.big { font-size: clamp(40px, 14vw, 88px); font-weight: 950; line-height: 1; }
 /* Cartes */
-:is(.kz-war, .kz-slap, .kz-speed) .kz-card { display: inline-grid; place-items: center; min-width: 52px; min-height: 72px; padding: 4px 6px; border: 1px solid #1b1d26; border-radius: 9px; background: #fff; font-weight: 900; }
-:is(.kz-war, .kz-slap, .kz-speed) :is(.kz-card.H, .kz-card.D) { color: var(--red); }
-:is(.kz-war, .kz-slap, .kz-speed) .kz-card.down { background: repeating-linear-gradient(45deg, #1b1d26 0 6px, #2b2e3a 6px 12px); color: transparent; }
-:is(.kz-war, .kz-slap, .kz-speed) .kz-card.empty { border-style: dashed; color: var(--muted); background: transparent; }
-:is(.kz-war, .kz-slap, .kz-speed) .kz-card.big { min-width: 72px; min-height: 100px; font-size: 26px; }
 .kz-sides { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
 .kz-side { display: grid; gap: 8px; align-content: start; }
 .kz-flip { transform: rotate(180deg); }
 .kz-table, .kz-hand { align-items: center; }
 .kz-center { justify-content: center; margin: 10px 0; }
 .kz-pile { display: flex; justify-content: center; min-height: 110px; padding: 8px 40px 8px 0; margin: 8px 0; }
-.kz-pile .kz-card { margin-right: -40px; box-shadow: 0 2px 6px #0002; }
-.kz-pile .kz-card.top { min-width: 72px; min-height: 100px; font-size: 24px; }
+.kz-pile .kz-pc { margin-right: -40px; }
 .kz-totem-seats { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); margin: 8px 0; }
 .kz-shape { font-size: 40px; line-height: 1.1; text-align: center; }
 .kz-shape.c0 { color: #c81d36; } .kz-shape.c1 { color: #1654cc; } .kz-shape.c2 { color: #1f8a4c; } .kz-shape.c3 { color: #a86a00; } .kz-shape.c4 { color: #7b2fa8; } .kz-shape.c5 { color: #f78c19; }
@@ -763,3 +757,36 @@ body.kz-play { background: #f3f3f6; }
 [data-pieces] .kz-statusbar .kz-status.turn::before, [data-pieces] .kz-score::before { background: var(--piece) center / 100% 100% no-repeat; color-scheme: only light; }
 [data-pieces] .kz-statusbar .kz-status.turn::before { width: 18px; height: 18px; }
 [data-pieces] .kz-score::before { width: 14px; height: 14px; }
+
+/* Cartes à jouer (Bataille, Huit américain, Speed, Bataille corse, Paires) : face blanche,
+   valeur et enseigne en images SVG (play/cards/), dos en image (renderer/cards.js). La carte
+   garde ses couleurs dans les deux thèmes. */
+.kz-pc { --cw: 58px; position: relative; display: inline-block; flex: none; width: var(--cw); height: auto; aspect-ratio: 5 / 7; box-sizing: border-box; padding: 0; border: 1px solid #c9cad3; border-radius: calc(var(--cw) * .12); background: #fff; color: #1b1d26; box-shadow: 0 2px 5px rgb(0 0 0 / .18); color-scheme: only light; overflow: hidden; vertical-align: middle; }
+.kz-pc.big { --cw: clamp(64px, 20vw, 84px); }
+.kz-pc.suit-H, .kz-pc.suit-D { color: #c81d36; }
+.kz-pc-corner { position: absolute; top: 5%; left: 7%; display: grid; justify-items: center; gap: 1px; line-height: 1; }
+.kz-pc-rank { font-family: var(--font-display); font-weight: 800; font-size: calc(var(--cw) * .27); letter-spacing: -.02em; }
+.kz-pc-mini { width: calc(var(--cw) * .2); height: auto; }
+.kz-pc-pip { position: absolute; left: 50%; top: 56%; width: 44%; height: auto; transform: translate(-50%, -50%); pointer-events: none; }
+.kz-pc-symbol { position: absolute; inset: 14%; width: 72%; height: 72%; object-fit: contain; pointer-events: none; }
+.kz-pc-sym { position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(18px, 5vw, 40px); }
+.kz-pc.down { background: url("./cards/back.svg") center / cover no-repeat, #26356a; border-color: #1f2b52; }
+.kz-pc.empty { border: 2px dashed #c9cad3; background: transparent; box-shadow: none; }
+.kz-board button.kz-pc { min-height: 0; min-width: 0; padding: 0; border: 1px solid #c9cad3; background-color: #fff; cursor: pointer; transition: transform 150ms ease; }
+.kz-board button.kz-pc.suit-H, .kz-board button.kz-pc.suit-D { color: #c81d36; }
+.kz-board button.kz-pc.suit-S, .kz-board button.kz-pc.suit-C { color: #1b1d26; }
+.kz-board button.kz-pc:not(:disabled):hover { transform: translateY(-4px); border-color: #1b1d26; }
+.kz-board button.kz-pc:focus-visible { outline: 3px solid #ffc04d; outline-offset: 2px; }
+/* Main : les cartes qu'on ne peut pas jouer sont estompées. */
+.kz-board .kz-hand button.kz-pc:disabled { opacity: .5; cursor: default; }
+.kz-hand { gap: 8px; }
+.kz-hand .kz-pc { --cw: clamp(52px, 14vw, 68px); }
+.kz-choose { gap: 6px; align-items: center; padding: 6px; border: 1px solid #d6d6de; border-radius: 12px; }
+.kz-cardtable .kz-center { gap: 16px; }
+.kz-cardtable > .kz-note { text-align: center; }
+/* Paires : grille de cartes carrées, dos bleu nuit, symboles en couleur. */
+.kz-board .kz-grid .kz-cell.kz-pc { --cw: 100%; width: 100%; aspect-ratio: 1; border-radius: 10px; }
+.kz-board .kz-grid .kz-cell.kz-pc.down { background: url("./cards/back-square.svg") center / 100% 100% no-repeat, #26356a; border-color: #1f2b52; }
+.kz-board .kz-grid .kz-cell.kz-pc.down:not(:disabled):hover { transform: translateY(-3px); }
+.kz-board .kz-grid .kz-cell.kz-pc.card { background-color: #fff; }
+@media (prefers-reduced-motion: reduce) { .kz-board button.kz-pc { transition: none; } }

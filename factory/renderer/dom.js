@@ -3,6 +3,7 @@
 // Aucun texte n'est écrit ici : tout vient de factory/locales via le traducteur.
 import { renderBoards } from "./boards.js";
 import { stoneImage, stoneLook, gobanImage, animateStones } from "./stones.js";
+import { dressCard, cardSpan, noteCards, moveCards } from "./cards.js";
 import { renderPuzzles } from "./puzzles.js";
 import { renderRealtime } from "./realtime.js";
 import { cardLabel, describeAction, nameOf, statusText, questionText, choiceText, suitText, themeText, keyLabel, TRACK_SYMBOLS, trackLines, inventoryLine } from "./text.js";
@@ -54,6 +55,7 @@ export function el(tag, props = {}, ...children) {
 // `onAct(action)` est appelé quand un humain choisit une action légale.
 // Renvoie { status, nodes } : la ligne d'état et les blocs du plateau.
 export function renderBoard(game, { tr, viewer, humans, onAct }) {
+  const cardsBefore = noteCards(); // place des cartes avant ce rendu (animations, cards.js)
   const view = game.view(viewer);
   const legal = humans.has(viewer) ? game.legalActions(viewer) : [];
   const used = new Set();
@@ -91,6 +93,7 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
         const state = cell === null ? "empty" : cell.hidden ? "hidden" : cell.card ? "card" : "mark";
         const node = button(label, action, { className: `kz-cell ${state}`, dataset: { owner: String(owner) }, ariaLabel: `${tr.t("ui.cell", { row: row + 1, col: col + 1 })} : ${spoken}` });
         if (stones && owner >= 0) node.append(stoneImage(owner));
+        if (cell && (cell.hidden || cell.card)) dressCard(node, cell.hidden ? { hidden: true } : cell.card, tr, { key: `cell-${i}` });
         grid.append(node);
         return node;
       });
@@ -99,12 +102,17 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
     } else if (type === "cards" && data.inUse) {
       const hand = Array.isArray(data.hands[viewer]) ? data.hands[viewer] : [];
       const plays = (card) => legal.filter((a) => a.type === `${id}.play` && a.payload.card === card.id);
-      nodes.push(el("section", { className: "kz-block" },
-        el("p", { textContent: tr.t("cards.table", { card: data.discard.top ? cardLabel(data.discard.top, tr) : tr.t("cards.empty"), count: tr.number(data.draw) }) }),
+      // Table : défausse (carte du dessus) et pioche (dos de carte), puis la main en cartes.
+      const tableLine = tr.t("cards.table", { card: data.discard.top ? cardLabel(data.discard.top, tr) : tr.t("cards.empty"), count: tr.number(data.draw) });
+      nodes.push(el("section", { className: "kz-block kz-cardtable" },
+        el("div", { className: "kz-row kz-center", ariaLabel: tableLine },
+          cardSpan(data.discard.top ?? null, tr, { ariaHidden: "true" }, { size: "big" }),
+          cardSpan(data.draw ? { down: true } : null, tr, { ariaHidden: "true" }, { size: "big", key: "deck" })),
+        el("p", { className: "kz-note", textContent: tableLine }),
         el("div", { className: "kz-row kz-hand" }, hand.map((card) => {
           const options = plays(card);
-          if (options.length > 1) return el("span", { className: "kz-row" }, options.map((a) => button(describeAction(game, a, tr), a, { className: "kz-card" })));
-          return button(cardLabel(card, tr), options[0], { className: `kz-card suit-${card.suit ?? ""}` });
+          if (options.length > 1) return el("span", { className: "kz-row kz-choose" }, cardSpan(card, tr, { ariaHidden: "true" }), options.map((a) => button(describeAction(game, a, tr), a, { className: "kz-choice" })));
+          return dressCard(button("", options[0], { ariaLabel: cardLabel(card, tr) }), card, tr);
         })),
         el("p", { className: "kz-note", textContent: Object.entries(data.hands).filter(([p]) => p !== viewer).map(([p, n]) => tr.t("cards.hand", { player: name(p), cards: tr.t("cards.count", { count: n }) })).join(" · ") }),
       ));
@@ -308,5 +316,6 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
   // Toute action légale non dessinée ci-dessus devient un bouton (piocher, passer, lancer…).
   const rest = legal.filter((a) => !used.has(a));
   if (rest.length) nodes.push(el("div", { className: "kz-row kz-actions" }, rest.map((a) => button(describeAction(game, a, tr), a))));
+  moveCards(cardsBefore);
   return { status, nodes };
 }
