@@ -83,3 +83,15 @@ export function animateQuestion(key, card, answers, note, index, verdict) {
   if (note && verdict === true) note.animate([{ transform: "none" }, { transform: "scale(1.06)", offset: 0.4 }, { transform: "none" }], { duration: MS.pose + 100, easing: "ease-in-out" });
   if (note && verdict === false) note.animate(SHAKE, { duration: MS.refused, easing: "ease-in-out" });
 }
+
+// Grilles de logique et morpion (Démineur, Sudoku, Calcudoku, Nonogramme, Morpion) : chaque
+// case qui vient de changer (chiffre posé, case découverte, marque jouée) apparaît en douceur,
+// les unes après les autres, dans l'ordre de la grille.
+export function animateCells(key, nodes, signs) {
+  const before = memory.get(key);
+  memory.set(key, signs);
+  if (!before || before.length !== signs.length || !canAnimate(nodes[0])) return;
+  const changed = signs.map((s, i) => (s !== before[i] ? i : -1)).filter((i) => i >= 0);
+  if (!changed.length || changed.length > 60) return;
+  changed.forEach((i, k) => nodes[i].animate(POP, { duration: MS.pose - 80, delay: Math.min(k, 20) * 25, easing: EASE_OUT, fill: "backwards" }));
+}

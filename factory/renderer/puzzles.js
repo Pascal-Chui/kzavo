@@ -3,7 +3,7 @@
 // Même principe que boards.js : il ne lit que la vue et les actions légales, et tout texte
 // vient du traducteur. Les choix en cours (case sélectionnée, outil, premier nombre) restent
 // dans le DOM : le moteur ne voit que des coups complets.
-import { animateGroups } from "./letters.js";
+import { animateCells, animateGroups } from "./letters.js";
 import { el } from "./dom.js";
 import { valueLabel, cageText, cageOf, clueText, puzzleLine, flowLine, combineLast, groupsFeedback, ladderLine, ladderLast, eventText, yearText, slotText, timelineLast, timelineLine } from "./puzzles-text.js";
 
@@ -54,6 +54,7 @@ export function renderPuzzles(type, id, data, h) {
     if (data.kind === "nonogram") {
       // Indices des colonnes en haut, des lignes à gauche ; un outil « noircir » ou « croix ».
       const grid = cellGrid(data.cols + 1, "kz-nonogram");
+      const nonoCells = [];
       grid.append(el("span", { className: "kz-corner" }));
       data.clues.colClues.forEach((clue) => grid.append(el("span", { className: "kz-clue col", textContent: (clue.length ? clue : [0]).join("\n") })));
       for (let r = 0; r < data.rows; r++) {
@@ -62,11 +63,14 @@ export function renderPuzzles(type, id, data, h) {
           const i = r * data.cols + c;
           const v = shown[i];
           const next = v === state.tool ? 0 : state.tool;
-          grid.append(button(v === 2 ? "×" : "", setFor(i, next), { className: `kz-cell nono v${v}${data.fixed[i] ? " given" : ""}`, ariaLabel: `${cellName(tr, i, data.cols)} : ${valueLabel(data, i, v, tr)}` }));
+          const cell = button(v === 2 ? "×" : "", setFor(i, next), { className: `kz-cell nono v${v}${data.fixed[i] ? " given" : ""}`, ariaLabel: `${cellName(tr, i, data.cols)} : ${valueLabel(data, i, v, tr)}` });
+          nonoCells.push(cell);
+          grid.append(cell);
         }
       }
       const tools = el("div", { className: "kz-row kz-tools", role: "group", ariaLabel: tr.t("puzzle.tool") }, [1, 2].map((tool) =>
         el("button", { type: "button", className: `kz-tool${state.tool === tool ? " active" : ""}`, textContent: tr.t(tool === 1 ? "puzzle.fill" : "puzzle.cross"), ariaPressed: String(state.tool === tool), disabled: data.over, onclick: () => { state.tool = tool; redraw(); } })));
+      animateCells(`${id}:nono`, nonoCells, nonoCells.map((_, i) => String(shown[i])));
       block.append(grid, tools);
     } else {
       // Sudoku, calcudoku, déduction : choisir une case, puis une valeur sur le pavé.
@@ -76,6 +80,7 @@ export function renderPuzzles(type, id, data, h) {
       }
       const deduction = data.kind === "deduction";
       const grid = cellGrid(data.cols + (deduction ? 1 : 0), `kz-fill kind-${data.kind}`);
+      const fillCells = [], fillSigns = [];
       if (deduction) {
         grid.append(el("span", { className: "kz-corner" }));
         data.names.categories.forEach((cat) => grid.append(el("span", { className: "kz-clue col", textContent: cat.label })));
@@ -108,7 +113,11 @@ export function renderPuzzles(type, id, data, h) {
         const spoken = [cellName(tr, i, data.cols), data.kind === "cages" && tr.t("puzzle.cage", { target: tr.number(cageOf(data, i).target), op: tr.t(`op.${cageOf(data, i).op}`) }), valueLabel(data, i, v, tr), data.fixed[i] && tr.t("puzzle.given")].filter(Boolean).join(" : ");
         const node = el("button", { type: "button", className: classes.join(" "), ariaLabel: spoken, ariaPressed: String(state.selected === i), disabled: data.over || data.fixed[i], onclick: () => { state.selected = i; redraw(); } }, label, el("span", { className: "kz-value", textContent: text }));
         grid.append(node);
+        fillCells.push(node);
+        fillSigns.push(String(v));
       }
+      // Chiffre posé : il apparaît en douceur.
+      animateCells(`${id}:fill`, fillCells, fillSigns);
       block.append(grid);
       if (state.selected !== null && !data.fixed[state.selected] && !data.over) {
         const s = state.selected;

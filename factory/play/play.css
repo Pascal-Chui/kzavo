@@ -910,3 +910,25 @@ html, body { touch-action: manipulation; }
 .kz-board .kz-verdict { margin-top: 12px; padding: 8px 12px; border-radius: 12px; background: #eef0f4; color: #2b2f3a; }
 .kz-board .kz-verdict.right { background: #d9f0e0; color: #1d5c34; }
 .kz-board .kz-verdict.wrong { background: #f8dcdf; color: #8a1f2a; }
+/* Logique et morpion : icônes en images (play/logic/), cases à découvrir en relief. */
+.kz-icon { position: absolute; inset: 12%; width: 76%; height: 76%; object-fit: contain; pointer-events: none; z-index: 1; color-scheme: only light; }
+.kz-board .kz-mines .kz-cell, .kz-board .kz-mines, .kz-board .kz-numpad .kz-key, .kz-board .kz-nonogram .kz-cell.v1 { color-scheme: only light; }
+.kz-board .kz-mines .kz-cell { position: relative; border: 0; border-radius: 6px; background: url("./tiles/bevel.svg") center / 100% 100% no-repeat, #a9b6cb; font-family: var(--font-display); font-weight: 800; }
+.kz-board .kz-mines .kz-cell:not(:disabled):not(.open):hover { background-color: #b8c4d7; }
+.kz-board .kz-mines .kz-cell.open { background: #eef1f6; box-shadow: inset 0 0 0 1px #d5dbe6; }
+.kz-board .kz-mines .kz-cell.mine { background: #f2d3d7; }
+.kz-board .kz-mines .kz-cell.boom { background: #d33a44; }
+.kz-board .kz-mines .kz-cell.flag { background-color: #a9b6cb; }
+/* Sudoku, Calcudoku : le pavé de chiffres en jetons de bois clair. */
+.kz-board .kz-numpad .kz-key { border: 0; border-radius: 8px; color: #3b2a14; font-family: var(--font-display); font-weight: 800; background: url("./tiles/bevel.svg") center / 100% 100% no-repeat, #f3e6c6; box-shadow: 0 2px 0 #b59c6c, 0 3px 6px rgb(0 0 0 / .18); }
+.kz-board .kz-numpad .kz-key.erase { background-color: #e4e6ec; color: #2b2f3a; box-shadow: 0 2px 0 #b9bcc6; }
+.kz-board .kz-fill .kz-value { font-family: var(--font-display); }
+/* Nonogramme : cases noircies en relief. */
+.kz-board .kz-nonogram .kz-cell.v1 { background: url("./tiles/bevel.svg") center / 100% 100% no-repeat, #2b2f3a; }
+/* Morpion : la grille en cases claires, les X et O en images. */
+.kz-board .kz-cell:has(> .kz-icon) { position: relative; }
+/* Sudoku, Calcudoku, Nonogramme : une feuille claire dans les deux thèmes, comme les autres
+   plateaux ; le mode sombre du navigateur ne la recolore pas. */
+.kz-board .kz-fill, .kz-board .kz-fill *, .kz-board .kz-nonogram, .kz-board .kz-nonogram * { color-scheme: only light; }
+.kz-board .kz-fill, .kz-board .kz-nonogram { padding: 6px; border-radius: 12px; background: #fff; color: #1b1d26; }
+.kz-board .kz-nonogram .kz-clue { color: #4a4f5c; }
