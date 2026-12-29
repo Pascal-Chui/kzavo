@@ -5,6 +5,7 @@
 // À plusieurs sur un même appareil, ces jeux se jouent en même temps : chaque joueur
 // humain a ses propres boutons (helpers.humans), réagissant dès l'appui (pointerdown).
 import { el } from "./dom.js";
+import { dressCard, cardSpan } from "./cards.js";
 import { SYMBOL_ART, DIR_ARROWS } from "./symbols.js";
 import {
   playerName, cardText, cardSpoken, shapeText, shapeArt, symbolName, padName,
@@ -173,14 +174,14 @@ export function renderRealtime(type, id, data, h) {
       const cards = data.table[p.id];
       return el("div", { className: "kz-side" },
         el("p", { className: "kz-line", textContent: tr.t("war.count", { player: name(p.id), count: data.counts[p.id] }) }),
-        el("div", { className: "kz-row kz-table" }, cards.length ? cards.map((c) => el("span", { className: `kz-card${c.down ? " down" : ""} ${c.suit ?? ""}`, textContent: cardText(c, tr), ariaLabel: cardSpoken(c, tr) })) : el("span", { className: "kz-card empty", textContent: "—" })),
+        el("div", { className: "kz-row kz-table" }, cards.length ? cards.map((c, i) => cardSpan(c, tr, { ariaLabel: cardSpoken(c, tr) }, { key: `war-${p.id}-${i}`, size: "big" })) : cardSpan(null, tr, { ariaLabel: tr.t("cards.empty") }, { size: "big" })),
         humans?.has(p.id) ? tapButton(tr.t("war.flip"), action, onAct, { className: "button dark kz-big" }) : null);
     });
     return [el("section", { className: "kz-block kz-war" }, data.war ? line(tr.t("war.battle"), "kz-question") : null, el("div", { className: "kz-sides" }, sides), line(warLast(view, data, tr) ?? tr.t("war.rounds", { count: tr.number(data.rounds), max: tr.number(data.maxRounds) }), "kz-note"))];
   }
 
   if (type === "rule.slap") {
-    const pile = el("div", { className: "kz-pile" }, data.pile.length ? data.pile.map((c, i) => el("span", { className: `kz-card ${c.suit}${i === data.pile.length - 1 ? " top" : ""}`, textContent: cardText(c, tr), ariaLabel: cardSpoken(c, tr) })) : el("span", { className: "kz-card empty", textContent: "—" }));
+    const pile = el("div", { className: "kz-pile" }, data.pile.length ? data.pile.map((c, i) => cardSpan(c, tr, { className: i === data.pile.length - 1 ? "top" : "", ariaLabel: cardSpoken(c, tr) }, { size: "big" })) : cardSpan(null, tr, { ariaLabel: tr.t("cards.empty") }, { size: "big" }));
     const counts = line(view.players.map((p) => tr.t("slap.count", { player: name(p.id), count: data.counts[p.id] }) + (data.current === p.id ? " ◀" : "")).join(" · "));
     const controls = el("div", { className: `kz-rpads count-${Math.max(1, people.length)}` }, people.map((p) => el("div", { className: "kz-seat" },
       el("span", { className: "kz-seat-name", textContent: name(p) }),
@@ -204,14 +205,14 @@ export function renderRealtime(type, id, data, h) {
   }
 
   if (type === "rule.speed") {
-    const center = el("div", { className: "kz-row kz-center" }, data.center.map((c, i) => el("span", { className: `kz-card big ${c.suit}`, textContent: cardText(c, tr), ariaLabel: tr.t("speed.pile", { n: tr.number(i + 1), card: cardSpoken(c, tr) }) })));
+    const center = el("div", { className: "kz-row kz-center" }, data.center.map((c, i) => cardSpan(c, tr, { ariaLabel: tr.t("speed.pile", { n: tr.number(i + 1), card: cardSpoken(c, tr) }) }, { size: "big" })));
     const hand = (p) => {
       const list = actionsOf(p);
       return el("div", { className: `kz-side${people.length > 1 && p === people[1] ? " kz-flip" : ""}` },
         el("p", { className: "kz-line", textContent: tr.t("speed.draw", { player: name(p), count: data.draws[p] }) }),
         el("div", { className: "kz-row kz-hand" }, data.hands[p].map((c) => {
           const action = list.find((a) => a.payload.card === c.id);
-          return tapButton(cardText(c, tr), action, onAct, { className: `kz-card ${c.suit}`, ariaLabel: cardSpoken(c, tr) });
+          return dressCard(tapButton("", action, onAct, { ariaLabel: cardSpoken(c, tr) }), c, tr);
         })));
     };
     const others = view.players.map((p) => p.id).filter((p) => !people.includes(p));
