@@ -70,7 +70,7 @@ function advance(ctx) {
   }
   // Les queues avancent aussi (sauf celles qui grandissent) : on les retire avant le test.
   const blocked = new Set();
-  for (const [p, sn] of alive) sn.body.forEach((c, i) => { if (i < sn.body.length - 1 || sn.grow > 0) blocked.add(c); });
+  for (const [, sn] of alive) sn.body.forEach((c, i) => { if (i < sn.body.length - 1 || sn.grow > 0) blocked.add(c); });
   const dead = new Set();
   for (const [p] of alive) {
     const h = heads[p];
