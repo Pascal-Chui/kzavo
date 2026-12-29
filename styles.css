@@ -215,3 +215,11 @@ html.kz-scroll{scrollbar-width:none}html.kz-scroll::-webkit-scrollbar{display:no
 .footer-langs .kz-select{display:inline-block}
 .footer-langs .kz-select-btn{min-height:38px;padding:6px 0;border:0;background:none;box-shadow:none;width:auto;gap:8px}
 .footer-langs .kz-select-btn[aria-expanded=true]{box-shadow:none}
+
+/* ===== Coins (règles : DESIGN.md) : rectangles aux coins arrondis, jamais de pilule ni d'ovale.
+   Boutons et champs 12 px, puces de filtre 10 px, cartes et panneaux 14–16 px. */
+.chip{border-radius:10px}
+.footer-langs{border-radius:12px}
+.footer-lang{border-radius:10px}
+.kz-select-btn{border-radius:12px}
+.language-control{border-radius:12px}
