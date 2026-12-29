@@ -108,6 +108,8 @@ function route(){
  // Le lien « Retour au catalogue » ne porte pas les filtres : on reprend ceux du départ.
  if(saved&&!params&&saved.hash&&saved.hash!==location.hash){history.replaceState(null,"",saved.hash);params=(saved.hash.split("?")[1]||"");}
  const views={accueil:"home-view",jeux:"catalog-view",favoris:"favorites-view",creer:"create-view",classement:"ranking-view",communaute:"community-view"};
+ // Bouton profil des pages de jeu : ouvre « Ton espace » sur l'accueil.
+ if(name==="profil"){history.replaceState(null,"","#accueil");name="accueil";setTimeout(()=>{const d=$("profile-dialog");if(!d.open)d.showModal();});}
  if(!Object.hasOwn(views,name)){location.hash="#accueil";return;}
  currentRoute=name;Object.entries(views).forEach(([key,id])=>{$(id).hidden=key!==name;});
  document.querySelectorAll("[data-route]").forEach(el=>{if(el.dataset.route===name)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current");});

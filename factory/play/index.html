@@ -7,7 +7,7 @@
 <title>KZAVO</title>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../styles.css?v=foot2">
-<link rel="stylesheet" href="./play.css?v=17">
+<link rel="stylesheet" href="./play.css?v=18">
 </head>
 <body class="kz-play">
 <!-- Aucun texte d'interface ici : les éléments data-i18n sont remplis depuis factory/locales. -->
@@ -16,6 +16,7 @@
   <a class="brand" id="home-link" href="../../" data-i18n-aria-label="play.home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span aria-hidden="true">KZ<span class="brand-accent">A</span>VO<span class="brand-dot">.</span></span></a>
   <a class="kz-back" id="back-link" href="../../#jeux"><span class="ico ico-arrow-left" aria-hidden="true"></span> <span data-i18n="play.back"></span></a>
   <label class="kz-lang"><span class="sr-only" data-i18n="ui.language"></span><select id="lang"></select></label>
+  <a class="icon-button kz-profile" id="profile-link" href="../../#profil" data-i18n-aria-label="play.profile"><span class="sprite kz-profile-icon" aria-hidden="true"></span><img class="kz-profile-avatar" alt="" width="34" height="34" referrerpolicy="no-referrer" hidden></a>
  </div>
 </header>
 <main id="main" class="kz-main kz-layout">
@@ -77,6 +78,7 @@
 <script src="../../select.js?v=1" defer></script>
 <script src="../../config.js?v=1"></script>
 <script src="../../auth.js?v=1"></script>
-<script type="module" src="./play.js?v=11"></script>
+<script src="../ui/profile-link.js?v=1" defer></script>
+<script type="module" src="./play.js?v=12"></script>
 </body>
 </html>

@@ -318,6 +318,7 @@ async function boot() {
   $("quit").onclick = () => confirmLoss("quit").then((ok) => { if (ok) leave($("back-link").href); });
   guardLink($("back-link"));
   guardLink($("home-link"));
+  guardLink($("profile-link"));
   addEventListener("beforeunload", (e) => { if (!leaving && !room && inProgress(game)) e.preventDefault(); });
   watchResize(fit);
   listenPresenter(document, presenterTarget);
