@@ -85,7 +85,13 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
         ariaLabel: tr.t("score.entry", { name: name(k), points: tr.number(v) }),
       }, el("span", { className: "kz-score-name", textContent: name(k), ariaHidden: "true" }), el("strong", { className: "kz-score-points", textContent: tr.number(v), ariaHidden: "true" })))));
     } else if (type === "timer" && data.deadline !== null) {
-      nodes.push(el("p", { className: "kz-line kz-timer", textContent: tr.t("timer.left", { seconds: tr.number(Math.ceil(data.remaining / 1000)) }) }));
+      // Chrono bien visible : gros chiffres et barre du temps restant (mise à jour par play.js).
+      const timer = el("div", { className: "kz-timer", role: "timer" },
+        el("span", { className: "kz-timer-text", textContent: tr.t("timer.left", { seconds: tr.number(Math.ceil(data.remaining / 1000)) }) }),
+        el("span", { className: "kz-timer-bar", ariaHidden: "true" }, el("i")));
+      timer.style.setProperty("--left", String(Math.max(0, Math.min(1, data.remaining / data.ms))));
+      timer.classList.toggle("low", data.remaining <= Math.min(10000, data.ms * 0.25));
+      nodes.push(timer);
     } else if (type === "rule.push-your-luck") {
       nodes.push(el("p", { className: "kz-line", textContent: [tr.t("luck.total", { total: tr.number(data.turnTotal) }), data.lastBust && tr.t("luck.bust", { player: name(data.lastBust.player) })].filter(Boolean).join(" · ") }));
     } else if (type === "rule.shedding" && data.declaredSuit) {
