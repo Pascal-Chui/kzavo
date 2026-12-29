@@ -104,6 +104,8 @@ export default {
     "shedding.declared": "Couleur demandée : {suit}",
     "dice.values": "Dés : {values}",
     "dice.none": "pas encore lancés",
+    "play.howTo": "Comment jouer",
+    "score.title": "Scores",
     "score.line": "Score : {scores}",
     "score.entry": "{name} {points}",
     "timer.left": "Chrono : {seconds} s",

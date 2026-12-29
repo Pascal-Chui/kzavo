@@ -104,6 +104,8 @@ export default {
     "shedding.declared": "Suit called: {suit}",
     "dice.values": "Dice: {values}",
     "dice.none": "not rolled yet",
+    "play.howTo": "How to play",
+    "score.title": "Scores",
     "score.line": "Score: {scores}",
     "score.entry": "{name} {points}",
     "timer.left": "Timer: {seconds} s",

@@ -104,6 +104,8 @@ export default {
     "shedding.declared": "Palo pedido: {suit}",
     "dice.values": "Dados: {values}",
     "dice.none": "aún sin lanzar",
+    "play.howTo": "Cómo se juega",
+    "score.title": "Puntuaciones",
     "score.line": "Puntuación: {scores}",
     "score.entry": "{name} {points}",
     "timer.left": "Tiempo: {seconds} s",

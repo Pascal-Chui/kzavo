@@ -519,3 +519,48 @@ html:has(body.kz-is-immersive), body.kz-is-immersive { overflow: hidden; }
 .kz-board:has(.kz-slide) > :not(.kz-slide) { display: none; }
 .kz-board.kz-fit:has(.kz-slide) > .kz-slide { flex: 1 1 auto; min-height: 0; }
 #game-area.kz-immersive .kz-board:has(.kz-slide) { height: auto; }
+
+/* ===== Lisibilité de la page de jeu (règles : DESIGN.md, « Page de jeu ») ===== */
+/* Couleurs des joueurs : bannière du tour, pastilles de score. */
+[data-owner="0"] { --pc: #c81d36; } [data-owner="1"] { --pc: #1654cc; } [data-owner="2"] { --pc: #1f8a4c; } [data-owner="3"] { --pc: #a86a00; }
+[data-owner="4"] { --pc: #7c47c9; } [data-owner="5"] { --pc: #d4621a; } [data-owner="6"] { --pc: #138a96; } [data-owner="7"] { --pc: #c43f86; }
+/* Retour au catalogue : un vrai bouton, visible sur l'en-tête sombre. */
+.kz-back { margin-right: auto; min-height: 40px; padding: 8px 16px 8px 12px; border: 1px solid #4a4c58; border-radius: 999px; background: #22242e; color: #fff; font-size: 14px; font-weight: 700; transition: background .15s, border-color .15s; }
+.kz-back .ico { width: 18px; height: 18px; color: var(--gold); }
+.kz-back:hover { background: #2d303c; border-color: #6a6c79; }
+/* Bannière du tour : pastille à la couleur du joueur. */
+.kz-statusbar .kz-status { font-size: 19px; font-weight: 800; line-height: 1.3; padding-top: 6px; }
+.kz-statusbar .kz-status.turn { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 12px; border: 2px solid var(--pc); border-radius: 999px; background: color-mix(in srgb, var(--pc) 9%, #fff); color: var(--ink); }
+.kz-statusbar .kz-status.turn::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--pc); flex: none; }
+.kz-statusbar .kz-status.ended { display: inline-flex; padding: 8px 16px; border-radius: 999px; background: #10121b; color: #fff; }
+/* Scores : une pastille par joueur ; le joueur dont c'est le tour est encadré. */
+.kz-scores { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0 0 12px; padding: 0; }
+.kz-score { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 8px 6px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-size: 15px; font-weight: 650; }
+.kz-score::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--pc, #8a8b94); flex: none; }
+.kz-score-points { min-width: 32px; padding: 3px 8px; border-radius: 8px; background: #f2f2f4; text-align: center; font-size: 16px; font-variant-numeric: tabular-nums; }
+.kz-score.current { border: 2px solid var(--pc); background: color-mix(in srgb, var(--pc) 7%, #fff); }
+.kz-score.current .kz-score-points { background: var(--pc); color: #fff; }
+.kz-line.kz-timer { width: fit-content; justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 10px; background: #f2f2f4; font-size: 16px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.kz-line.kz-timer::before { content: ""; width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--i-timer) center / contain no-repeat; mask: var(--i-timer) center / contain no-repeat; }
+/* Comment jouer : même place et même hauteur dans toutes les langues (play.js, reserveText). */
+.kz-howto { margin: 0 0 16px; }
+.kz-howto h2 { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: #8a8b94; letter-spacing: 0; }
+.kz-howto .kz-desc { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink); }
+.kz-panel h1 { margin-bottom: 14px; line-height: 1.05; }
+/* Mots mêlés : consigne lisible, liste des mots en pastilles à côté de la grille sur grand écran. */
+.kz-wordsearch .kz-help { font-size: 17px; font-weight: 700; margin-bottom: 12px; }
+.kz-wordside { margin-top: 14px; }
+.kz-wordcount { font-size: 15px; font-weight: 700; color: var(--muted); margin: 0 0 8px; }
+.kz-wordlist { gap: 8px; margin: 0; }
+.kz-wordlist li { padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 17px; font-weight: 700; }
+.kz-wordlist li.done { background: #f2f2f4; border-color: transparent; }
+.kz-board .kz-letters .kz-cell { font-weight: 800; }
+@media (min-width: 1100px) {
+  .kz-wordsearch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); grid-template-areas: "help help" "grid side"; gap: 0 28px; align-items: start; }
+  .kz-wordsearch > .kz-help { grid-area: help; }
+  .kz-wordsearch > .kz-letters { grid-area: grid; }
+  .kz-wordsearch > .kz-wordside { grid-area: side; margin-top: 0; }
+  .kz-wordsearch .kz-wordlist { flex-direction: column; align-items: stretch; }
+}
+@media (max-width: 959px) { .kz-howto { display: none; } }
+@media (max-width: 520px) { .kz-back { padding: 8px 12px 8px 10px; font-size: 13px; } .kz-statusbar .kz-status { font-size: 16px; } }

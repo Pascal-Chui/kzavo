@@ -7,7 +7,7 @@
 <title>KZAVO</title>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../styles.css?v=nav1">
-<link rel="stylesheet" href="./play.css?v=10">
+<link rel="stylesheet" href="./play.css?v=11">
 </head>
 <body class="kz-play">
 <!-- Aucun texte d'interface ici : les éléments data-i18n sont remplis depuis factory/locales. -->
@@ -21,7 +21,7 @@
 <main id="main" class="kz-main kz-layout">
  <aside id="panel" class="kz-panel">
   <h1 id="game-title"></h1>
-  <p id="game-desc" class="kz-desc"></p>
+  <section class="kz-howto" aria-labelledby="howto-title"><h2 id="howto-title" data-i18n="play.howTo"></h2><p id="game-desc" class="kz-desc"></p></section>
   <p id="load-error" class="kz-error" role="alert" hidden></p>
   <details id="settings" class="kz-settings" open hidden>
    <summary><span class="kz-settings-title" data-i18n="play.settings"></span><span id="settings-summary" class="kz-summary"></span></summary>
@@ -75,6 +75,6 @@
 <script src="../../scroll.js?v=1" defer></script>
 <script src="../../config.js?v=1"></script>
 <script src="../../auth.js?v=1"></script>
-<script type="module" src="./play.js?v=7"></script>
+<script type="module" src="./play.js?v=8"></script>
 </body>
 </html>
