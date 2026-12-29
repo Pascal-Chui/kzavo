@@ -8,7 +8,7 @@ import { el } from "./dom.js";
 
 // Awalé : couleurs des graines et places dans un trou (centre de chaque graine, en % du trou ;
 // légère rotation pour un tas naturel). Au-delà de 12 graines, seul le nombre change.
-const SEED_COLORS = ["red", "orange", "cream"];
+const SEED_COLORS = ["red-1", "orange-1", "cream-1", "red-2", "orange-2", "cream-2"];
 const SEED_SLOTS = [[38, 38, -20], [62, 38, 15], [38, 62, 10], [62, 62, -25], [50, 22, 80], [78, 50, 5], [50, 78, -70], [22, 50, 30], [50, 50, 45], [30, 25, -40], [70, 75, 60], [72, 26, -10]];
 function seedSpots(count) {
   if (count === 1) return [[50, 50, 10]];
