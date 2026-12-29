@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+<path d="M0 0 H100 V5 H5 V100 H0 Z" fill="#fff" fill-opacity=".42"/>
+<path d="M100 100 H0 V95 H95 V0 H100 Z" fill="#000" fill-opacity=".2"/>
+<path d="M5 5 H95 V8 H8 V95 H5 Z" fill="#fff" fill-opacity=".12"/>
+</svg>
