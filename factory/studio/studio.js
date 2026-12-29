@@ -9,6 +9,8 @@ import { el, renderBoard } from "../renderer/dom.js";
 import { ComponentLibrary } from "../library/registry.js";
 import { buildGame, checkDraft, updateDraft, previewRegistry, routerAnalyzerFor } from "./studio-core.js";
 import { validateGame } from "../builder/validate.js";
+// Données des jeux : le navigateur demande au serveur si le fichier a changé (cache de GitHub Pages).
+const FRESH = { cache: "no-cache" };
 
 const $ = (id) => document.getElementById(id);
 const STORE = "kzavo:studio:drafts";
@@ -323,10 +325,10 @@ function renderPreview() {
 
 // ── Démarrage ────────────────────────────────────────────────────────────────
 async function loadFactory() {
-  const manifest = await (await fetch("../games/manifest.json")).json();
+  const manifest = await (await fetch("../games/manifest.json", FRESH)).json();
   // Gabarits : les jeux validés servent de point de départ (aucun code n'est chargé).
-  await Promise.all(manifest.games.map(async (id) => { templates.set(id, await (await fetch(`../games/${id}.json`)).json()); }));
-  await Promise.all(manifest.content.map(async (id) => { content[id] = await (await fetch(`../content/${id}.json`)).json(); }));
+  await Promise.all(manifest.games.map(async (id) => { templates.set(id, await (await fetch(`../games/${id}.json`, FRESH)).json()); }));
+  await Promise.all(manifest.content.map(async (id) => { content[id] = await (await fetch(`../content/${id}.json`, FRESH)).json(); }));
 }
 
 async function boot() {

@@ -18,8 +18,9 @@
     "library": "node scripts/library.mjs",
     "edge": "node scripts/build-edge.mjs",
     "schemas": "node scripts/schemas.mjs",
+    "versions": "node scripts/versions.mjs",
     "proposals": "node scripts/proposals.mjs",
     "import-draft": "node scripts/import-draft.mjs",
-    "check": "node scripts/library.mjs --check && node scripts/build-edge.mjs --check && node scripts/schemas.mjs --check && node scripts/build-site.mjs --check"
+    "check": "node scripts/library.mjs --check && node scripts/build-edge.mjs --check && node scripts/schemas.mjs --check && node scripts/build-site.mjs --check && node scripts/versions.mjs --check"
   }
 }

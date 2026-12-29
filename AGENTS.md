@@ -39,7 +39,7 @@ Ne pas modifier sans l'accord explicite du propriétaire, après avoir expliqué
 - **Toujours partir de `main` à jour** (`git pull`) : le propriétaire commite parfois directement sur `main`. Ne jamais recopier une ancienne version de `app.js`, `index.html` ou `styles.css` par-dessus la version actuelle : cela efface le travail déjà fusionné. Après un changement de ces fichiers, vérifier que les fonctions récentes sont toujours là (catégories, tri A–Z, reprise de la position, pied de page traduit).
 - Une branche et une pull request par changement, avec une description en français. Ne fusionner dans `main` que si le propriétaire l'a autorisé.
 - Fins de ligne **LF** (sous Windows avec Python : `open(..., newline="")`).
-- **Cache de GitHub Pages** (environ 10 minutes) : à chaque modification d'un CSS ou d'un JS chargé par une page, augmenter son numéro `?v=` dans les pages qui le chargent.
+- **Cache de GitHub Pages** (environ 10 minutes) : à chaque modification d'un CSS ou d'un JS chargé par une page, augmenter son numéro `?v=` dans les pages qui le chargent. Pour les modules JavaScript de la factory (pages de jeu, quiz, atelier), ne rien faire à la main : lancer `npm run versions` dans `factory/`, qui écrit dans chaque page une table d'import avec l'empreinte de chaque module (`npm run check` échoue si on l'a oublié).
 
 ## 6. Vérifications avant chaque pull request
 

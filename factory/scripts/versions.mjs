@@ -1,0 +1,56 @@
+// Versions des modules JavaScript du navigateur, pour déjouer le cache de GitHub Pages.
+// Les pages de la factory chargent play.js, quiz.js ou studio.js, qui importent des dizaines
+// de modules sans numéro de version : un téléphone pouvait garder un ancien module avec un
+// nouveau CSS. Ce script calcule une empreinte du contenu de chaque module et écrit dans
+// chaque page une table d'import (`importmap`) qui ajoute `?v=empreinte` à chaque import,
+// ainsi que la version du module d'entrée. Un module modifié change d'adresse ; les autres
+// restent en cache.
+//
+// npm run versions          écrit les tables
+// npm run versions -- --check   échoue si une page n'est pas à jour (lancé par npm run check)
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
+import { join, relative, dirname, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const SKIP = new Set(["node_modules", "tests", "scripts", "server", "docs", "research"]);
+const PAGES = ["play/index.html", "quiz/index.html", "studio/index.html", "playground/index.html"];
+const START = "<!-- kz-versions:start (npm run versions) -->";
+const END = "<!-- kz-versions:end -->";
+
+function modules(dir = root, out = []) {
+  for (const name of readdirSync(dir).sort()) {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) { if (!SKIP.has(name)) modules(path, out); }
+    else if (name.endsWith(".js")) out.push(path);
+  }
+  return out;
+}
+const hash = (path) => createHash("sha1").update(readFileSync(path)).digest("hex").slice(0, 8);
+const rel = (from, to) => { const r = relative(from, to).split(sep).join("/"); return r.startsWith(".") ? r : `./${r}`; };
+
+export function render(page) {
+  const file = join(root, page), dir = dirname(file);
+  let html = readFileSync(file, "utf8");
+  const imports = {};
+  for (const path of modules()) { const r = rel(dir, path); imports[r] = `${r}?v=${hash(path)}`; }
+  const block = `${START}\n<script type="importmap">${JSON.stringify({ imports })}</script>\n${END}`;
+  const at = html.indexOf(START);
+  if (at >= 0) html = html.slice(0, at) + block + html.slice(html.indexOf(END) + END.length);
+  else html = html.replace(/(\n[ \t]*)<script type="module"/, (m, space) => `${space}${block}${m}`);
+  // Module d'entrée : sa version suit aussi son contenu.
+  html = html.replace(/<script type="module" src="([^"?]+)(\?v=[^"]*)?"><\/script>/g, (m, src) => `<script type="module" src="${src}?v=${hash(join(dir, src))}"></script>`);
+  return { file, html };
+}
+
+const check = process.argv.includes("--check");
+let stale = 0;
+for (const page of PAGES) {
+  const { file, html } = render(page);
+  if (readFileSync(file, "utf8") === html) continue;
+  if (check) { stale++; console.error(`${page} : versions des modules à mettre à jour (npm run versions).`); }
+  else { writeFileSync(file, html); console.log(`${page} : versions écrites.`); }
+}
+if (check && stale) process.exit(1);
+if (check) console.log("Versions des modules à jour.");
