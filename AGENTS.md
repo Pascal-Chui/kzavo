@@ -1,0 +1,57 @@
+# Règles pour tout agent IA qui travaille sur KZAVO
+
+Ce fichier est **obligatoire**. Tout agent (Claude, Codex, Cursor, Copilot, Gemini, autre) le lit en entier avant de toucher au dépôt, puis lit [DESIGN.md](DESIGN.md) avant de modifier une page, un style ou un jeu. Une règle de ces deux fichiers ne se contourne pas : si une demande la contredit, l'agent le signale au propriétaire avant d'agir.
+
+KZAVO est un site de jeux statique (HTML, CSS, JavaScript sans dépendances), publié par GitHub Pages depuis `main`. La Game Factory, qui fabrique les jeux, est dans `factory/` ; lire aussi [factory/README.md](factory/README.md) et `factory/docs/` pour le fonctionnement interne.
+
+## 1. Langues : le site est traduit à 100 %
+
+Le site et chaque jeu existent en **français, anglais, espagnol, portugais et italien**. Aucun texte visible n'est écrit en dur, dans aucune langue.
+
+- **Pages HTML** : tout texte visible est porté par un élément `data-i18n="clé"` (ou `data-i18n-aria-label`, `data-i18n-placeholder`, `data-i18n-content`). Le français écrit à l'intérieur n'est qu'une valeur de repli. Les noms propres d'exemple et les logos portent `translate="no"`.
+- **JavaScript** : jamais de chaîne affichée dans le code. Le site utilise `t("clé")` (catalogues `locales/*.js`), la factory `tr.t("clé")` (catalogues `factory/locales/*.js`). Cela vaut aussi pour les `aria-label`, les `title`, les messages d'erreur, les confirmations et le nom des boutons.
+- **Une clé ajoutée l'est dans les cinq langues**, dans le même commit. Les pluriels utilisent les clés `.one` et `.other` (règles `Intl.PluralRules`).
+- **Contenus de jeu** (mots, questions, indices) : ils ont du sens dans chaque langue, ce ne sont pas des traductions mot à mot. Mot de passe n'accepte que des mots simples : aucun mot composé (espace, trait d'union, apostrophe).
+- Une langue choisie s'applique partout : un bouton resté en anglais sur la page française est un bogue.
+
+## 2. Design : sobre, net, sans « look IA »
+
+Résumé ; le détail est dans [DESIGN.md](DESIGN.md).
+
+- **Aucun emoji**, nulle part : ni dans l'interface, ni dans les traductions, ni dans les jeux, ni dans les messages. Pas de symbole Unicode décoratif dans les boutons (⏸ ▶ ✓ ✕ ↻ ★ ✨ 🚀…). Les pictogrammes sont les icônes SVG de `styles.css` (classe `.ico`) ou les icônes illustrées de `assets/icons.webp`.
+- Garder les polices actuelles : **Space Grotesk** pour les titres et les boutons, **Inter** pour le texte. Ne pas en ajouter.
+- Clarté avant décoration : de l'espace, une grille alignée, une seule action principale par zone. Pas de dégradés criards, de lueurs, de barres d'accent sur le bord des cartes, de soulignés décoratifs sous les titres.
+- Chaque écran fonctionne sur téléphone (largeur 390 px) et sur grand écran, sans défilement horizontal.
+
+## 3. Jeux
+
+- **Zéro token** : aucun appel à une IA ni à une API payante dans un jeu. Les adversaires utilisent les moteurs déterministes de `factory/ai/engines` (minimax alpha-bêta, Monte-Carlo, arbres de décision), jamais le routeur vers un fournisseur d'IA.
+- **Noms et contenus originaux** : pas de nom de jeu commercial protégé, pas de contenu copié.
+- Chaque jeu se joue sur téléphone, en solo contre l'IA ou à plusieurs sur le même appareil quand ça s'y prête, et se termine par un état de fin clair (gagnant, égalité ou score), pour que les points des joueurs connectés soient enregistrés.
+- Écrire les jeux en JSON (`factory/games/`) avec les briques de `factory/library/` ; une brique nouvelle a son manifeste `kzavo-component/1`.
+
+## 4. Fichiers protégés
+
+Ne pas modifier sans l'accord explicite du propriétaire, après avoir expliqué pourquoi : `factory/ai/`, `supabase/`, `auth.js`, `account.js`, `config.js`, `a-faire/`. Aucun frais engagé, aucun déploiement, aucune clé ni secret dans le dépôt.
+
+## 5. Git et publication
+
+- **Toujours partir de `main` à jour** (`git pull`) : le propriétaire commite parfois directement sur `main`. Ne jamais recopier une ancienne version de `app.js`, `index.html` ou `styles.css` par-dessus la version actuelle : cela efface le travail déjà fusionné. Après un changement de ces fichiers, vérifier que les fonctions récentes sont toujours là (catégories, tri A–Z, reprise de la position, pied de page traduit).
+- Une branche et une pull request par changement, avec une description en français. Ne fusionner dans `main` que si le propriétaire l'a autorisé.
+- Fins de ligne **LF** (sous Windows avec Python : `open(..., newline="")`).
+- **Cache de GitHub Pages** (environ 10 minutes) : à chaque modification d'un CSS ou d'un JS chargé par une page, augmenter son numéro `?v=` dans les pages qui le chargent.
+
+## 6. Vérifications avant chaque pull request
+
+Tout doit être au vert :
+
+```sh
+cd factory && npm test && npm run check   # dont tests/design.test.js : emojis, symboles, texte en dur
+cd .. && node tests/unit.cjs && python tests/static.py
+```
+
+Puis regarder la page modifiée dans un navigateur, en largeur ordinateur et téléphone (voir la commande de capture dans [DESIGN.md](DESIGN.md)). Un test vert ne prouve pas qu'une page est belle.
+
+## 7. Compte rendu
+
+Terminer par un résumé court en français : ce qui a été fait, fichiers touchés (surtout hors de `factory/`), limites, et ce qui n'a pas été vérifié (navigateur réel, téléphone, relecture des traductions).

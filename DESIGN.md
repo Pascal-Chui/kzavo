@@ -1,0 +1,80 @@
+# Règles de design de KZAVO
+
+À lire avant de créer ou de modifier une page, un composant, un style ou l'affichage d'un jeu. Les règles marquées **obligatoire** sont vérifiées par `factory/tests/design.test.js` ou en revue.
+
+## 1. Principes
+
+- **Clarté d'abord.** Référence de ton : les sites produits sobres comme ElevenLabs. Beaucoup d'espace, une grille régulière, du texte noir sur fond blanc, une hiérarchie portée par la taille et la graisse des caractères, pas par la décoration.
+- **Une action principale par zone.** Un seul bouton rouge (`.button.primary`) visible à la fois dans une zone ; les autres actions sont secondaires.
+- **Le contenu remplit l'écran utile.** Sur ordinateur, un jeu occupe la place disponible (panneau de réglages à gauche, zone de jeu à droite). Pas de petit bloc perdu au milieu d'une grande page.
+- **Pas de « look IA ».** Le site doit avoir l'air dessiné par une personne, pas généré.
+
+## 2. Interdits (obligatoire)
+
+- **Emojis** : aucun, nulle part (interface, traductions, contenus de jeu, messages, documentation affichée).
+- **Symboles Unicode décoratifs** dans l'interface : ⏸ ▶ ◀ ✓ ✔ ✕ ✗ ↻ ⛶ ⏱ ★ ☆ ✦ ✨ ☰ ▾ et autres flèches ou pictos en caractères. Utiliser une icône SVG (section 5).
+- Dans les jeux, un glyphe qui sert de pièce ou de carte ne doit jamais s'afficher en emoji couleur sur téléphone (caractères `Emoji_Presentation`, comme ⚡ ⚓ ☕ ⛵ ⌛). Pour des images (animaux, objets, drapeaux), prévoir de vraies illustrations dans `assets/`. Exception temporaire, à remplacer : `factory/renderer/symbols.js` (Symbole commun).
+- Dégradés néon ou arc-en-ciel, lueurs (`glow`), ombres lourdes, verre dépoli décoratif.
+- Barre de couleur sur un seul bord d'une carte, trait décoratif sous les titres, bandeaux d'accent.
+- Cartes imbriquées dans des cartes, badges partout, texte en majuscules sur des paragraphes entiers.
+- Paragraphes centrés (seuls les titres courts et les écrans de jeu plein écran peuvent l'être).
+- Formules creuses (« Bienvenue dans l'expérience ultime… »), faux contenu (lorem ipsum, chiffres inventés présentés comme réels).
+
+## 3. Typographie
+
+- **Space Grotesk** (`--font-display`) : titres, boutons, navigation, noms de jeux. **Inter** : tout le reste. Ce choix est validé par le propriétaire ; ne pas en changer et ne pas ajouter de police.
+- Échelle : titre de page 36–54 px (34–44 px sur téléphone), titre de section 20–24 px, texte 15–16 px, texte secondaire 13–14 px, jamais moins de 12 px.
+- Interlignage du texte courant : 1,45 à 1,6. Titres serrés : 1 à 1,15.
+
+## 4. Couleurs et formes
+
+Toujours utiliser les variables de `styles.css` plutôt que de nouvelles couleurs.
+
+| Rôle | Valeur |
+|---|---|
+| Fond des pages | `--paper` `#ffffff` |
+| Texte | `--ink` `#14151c` |
+| Texte secondaire | `--muted` `#575964` ; légendes `#8a8b94` |
+| Traits et bordures | `--line` `#e8e8ec` |
+| Action principale | `--red` `#c81d36` (bouton `.button.primary`) |
+| Accent de marque | `--gold` `#ffc04d`, avec parcimonie |
+| Barre du haut, blocs sombres | `#10121b` / `#11121a` |
+| Fond du pied de page | `#f7f7f8` |
+
+- Rayons : 14–16 px pour les cartes et panneaux, 12 px pour les boutons, pilule (`999px`) pour les puces et choix de langue.
+- Bordure fine `1px solid var(--line)` plutôt qu'une ombre. Pas d'ombre sur les cartes du catalogue.
+- Espacements en multiples de 4 px (8, 12, 16, 24, 32, 48, 56). Largeur maximale `--wrap` (1440 px), marges 34 px (ordinateur), 24 px (tablette), 15 px (téléphone).
+
+## 5. Icônes (obligatoire)
+
+- **Petits pictogrammes** (flèches, lecture, pause, coche, fermer, plein écran, étoile, joueurs, durée…) : icônes au trait en SVG définies une seule fois dans `styles.css` (variables `--i-nom`), affichées avec `<span class="ico ico-nom" aria-hidden="true"></span>` ou en `::before` avec `--ico: var(--i-nom)`. Elles prennent la couleur du texte.
+- **Ajouter une icône** : la dessiner dans une grille 24 × 24, trait de 2, extrémités arrondies (ou forme pleine pour lecture, pause, étoile pleine), l'ajouter au bloc « Icônes » de `styles.css` avec sa classe `.ico-nom`. Ne pas importer de bibliothèque d'icônes.
+- **Grandes icônes illustrées** (catégories, navigation) : sprite `assets/icons.webp` (fonction `sprite()` de `app.js`). Les visuels des jeux sont dans `assets/cards/`.
+- Une icône seule dans un bouton a un `aria-label` traduit.
+
+## 6. Composants
+
+- **Boutons** : `.button.primary` (rouge, action principale), `.button.dark` (sombre), `.button` simple à bordure fine (secondaire), `.kz-link` (lien texte). Hauteur minimale 44 px sur téléphone.
+- **Cartes de jeu** : image en haut ou en fond, nom en Space Grotesk, ligne joueurs et durée avec icônes `.ico-user` et `.ico-clock`, bouton de lecture rond.
+- **Pied de page** : pleine largeur sur `#f7f7f8`. À gauche : logo, phrase courte, choix de la langue (pilules). À droite : colonnes de liens avec un petit intitulé gris (Jouer, Ensemble, Créer). En bas : ligne légale séparée par un trait fin. Sur téléphone : liens sur deux colonnes.
+- **Page de jeu** : en-tête sombre avec retour au catalogue et langue ; panneau de réglages à gauche (repliable sur téléphone, avec un résumé des réglages) ; zone de jeu à droite qui prend toute la place ; outils (nouvelle partie, plein écran, quitter) en haut, loin de la zone où l'on touche pour jouer.
+- **Écrans projetés** (Mot de passe, quiz) : très grands caractères, contraste fort, une information principale par écran, commandes clavier indiquées discrètement.
+
+## 7. Téléphone et accessibilité (obligatoire)
+
+- Concevoir d'abord pour 390 px de large ; aucune barre de défilement horizontale.
+- Zones tactiles d'au moins 44 × 44 px, espacées.
+- Contraste AA au minimum ; focus clavier toujours visible.
+- Respecter `prefers-reduced-motion`. Animations courtes (150–250 ms), jamais décoratives en boucle.
+- Le lecteur d'écran reçoit un texte traduit pour chaque élément interactif.
+
+## 8. Vérifier le rendu
+
+Avant une pull request qui touche l'affichage, regarder la page en largeur ordinateur (1440 px) et téléphone (390 px). Sous Windows, avec un serveur local lancé à la racine (`python -m http.server 8765`) :
+
+```sh
+"/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" --headless=new --hide-scrollbars \
+  --window-size=390,844 --virtual-time-budget=5000 --screenshot=capture.png "http://localhost:8765/index.html"
+```
+
+Vérifier : rien ne déborde, rien ne se chevauche, aucun emoji, aucun texte dans une autre langue que celle choisie, un seul bouton principal par zone.
