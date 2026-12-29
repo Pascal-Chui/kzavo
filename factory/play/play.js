@@ -676,9 +676,12 @@ function setupFullscreen() {
   const area = $("game-area");
   const button = $("fullscreen");
   button.hidden = false;
+  // En plein écran, le bouton est une croix qui en sort, y compris du mode immersif de repli
+  // (API refusée) : c'est la seule sortie au doigt, Quitter étant masqué en plein écran.
   button.onclick = () => {
-    if (!area.requestFullscreen) { setImmersive(!immersive()); return; }
-    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => setImmersive(false));
+    else if (immersive()) setImmersive(false);
+    else if (!area.requestFullscreen) setImmersive(true);
     else area.requestFullscreen().catch(() => setImmersive(true));
   };
   document.addEventListener("fullscreenchange", () => setImmersive(document.fullscreenElement === area));
