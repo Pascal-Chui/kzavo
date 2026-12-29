@@ -1,19 +1,20 @@
 /* Billes 3D (Code secret), à l'essai : retirer ce fichier de play/index.html pour revenir
    aux cases plates. Seuls les éléments « couleur » du jeu sont touchés. */
-.kz-draft.colors .kz-slot,
-.kz-board .kz-keys.colors .kz-key,
-.kz-peg { --swatch-light: color-mix(in srgb, var(--swatch) 45%, #fff); --swatch-dark: color-mix(in srgb, var(--swatch) 50%, #000); }
+/* Chaque bille est une petite image (marbles/*.svg) et non un dégradé CSS : les modes sombres
+   des navigateurs et des extensions recolorent les dégradés (reflet devenu noir) mais laissent
+   les images intactes. */
+[data-color="red"] { --marble: url("./marbles/red.svg"); } [data-color="blue"] { --marble: url("./marbles/blue.svg"); }
+[data-color="green"] { --marble: url("./marbles/green.svg"); } [data-color="yellow"] { --marble: url("./marbles/yellow.svg"); }
+[data-color="purple"] { --marble: url("./marbles/purple.svg"); } [data-color="orange"] { --marble: url("./marbles/orange.svg"); }
+[data-color="pink"] { --marble: url("./marbles/pink.svg"); } [data-color="cyan"] { --marble: url("./marbles/cyan.svg"); }
 
-/* Bille : reflet en haut à gauche, ombre dans le bas, ombre portée légère. */
 .kz-board .kz-keys.colors .kz-key,
 .kz-draft.colors .kz-slot.filled,
 .kz-peg {
   border: 0;
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 34% 28%, #fff 0 5%, #ffffffb3 9%, #fff0 22%),
-    radial-gradient(circle at 40% 35%, var(--swatch-light) 0, var(--swatch) 42%, var(--swatch-dark) 100%);
-  box-shadow: inset -3px -5px 9px #00000059, inset 2px 2px 4px #ffffff33, 0 3px 6px #00000047;
+  background: var(--marble) center / 100% 100% no-repeat, var(--swatch);
+  box-shadow: 0 3px 6px #00000052;
 }
 
 /* Trous vides de l'essai en cours. */
@@ -40,10 +41,10 @@
 .kz-peg { width: 30px; height: 30px; }
 
 /* Résultat : petites billes noires (bien placées) et blanches (mal placées). */
-.kz-fb { display: inline-grid; grid-template-columns: repeat(2, 11px); gap: 4px; padding: 5px; border: 1px solid #d6d6de; border-radius: 10px; background: #f3f3f6; }
-.kz-fb i { width: 11px; height: 11px; border-radius: 50%; }
-.kz-fb i.exact { background: radial-gradient(circle at 35% 30%, #8a8b94 0, #14151c 55%); box-shadow: 0 1px 2px #00000059; }
-.kz-fb i.near { background: radial-gradient(circle at 35% 30%, #fff 0, #f1eee8 50%, #c4beb3 100%); box-shadow: 0 0 0 1px #8a8b94, 0 1px 2px #00000040; }
+.kz-fb { display: inline-grid; grid-template-columns: repeat(2, 12px); gap: 4px; padding: 5px; border: 1px solid #d6d6de; border-radius: 10px; background: #f3f3f6; }
+.kz-fb i { width: 12px; height: 12px; border-radius: 50%; }
+.kz-fb i.exact { background: url("./marbles/black.svg") center / 100% 100% no-repeat; }
+.kz-fb i.near { background: url("./marbles/white.svg") center / 100% 100% no-repeat; }
 .kz-fb i.none { background: #e4e5ea; box-shadow: inset 0 1px 2px #00000026; }
 
 @media (max-width: 520px) {
@@ -53,3 +54,5 @@
   .kz-peg { width: 26px; height: 26px; }
 }
 @media (prefers-reduced-motion: reduce) { .kz-board .kz-keys.colors .kz-key { transition: none; } }
+/* Les billes gardent leurs vraies couleurs quand le navigateur force un mode sombre. */
+.kz-board .kz-keys.colors .kz-key, .kz-draft.colors .kz-slot.filled, .kz-peg, .kz-fb i.exact, .kz-fb i.near { color-scheme: only light; }
