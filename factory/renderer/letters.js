@@ -70,3 +70,16 @@ export function animateKeys(key, keys, signature) {
   if (before === undefined || before === signature || !canAnimate(keys[0])) return;
   keys.forEach((node, i) => node.animate([{ transform: "translateY(-10px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: MS.pose, delay: i * 50, easing: EASE_OUT, fill: "backwards" }));
 }
+
+// Quiz : la nouvelle question arrive de la droite, ses réponses apparaissent l'une après
+// l'autre ; la ligne qui donne la bonne réponse précédente rebondit si on avait juste,
+// tremble si on s'était trompé.
+export function animateQuestion(key, card, answers, note, index, verdict) {
+  const before = memory.get(key);
+  memory.set(key, index);
+  if (before === undefined || before === index || !canAnimate(card)) return;
+  card.animate([{ transform: "translateX(28px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: MS.slide, easing: EASE_OUT });
+  answers.forEach((node, i) => node.animate(POP, { duration: MS.pose, delay: 120 + i * 70, easing: EASE_OUT, fill: "backwards" }));
+  if (note && verdict === true) note.animate([{ transform: "none" }, { transform: "scale(1.06)", offset: 0.4 }, { transform: "none" }], { duration: MS.pose + 100, easing: "ease-in-out" });
+  if (note && verdict === false) note.animate(SHAKE, { duration: MS.refused, easing: "ease-in-out" });
+}

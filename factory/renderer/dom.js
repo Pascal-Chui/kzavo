@@ -3,7 +3,7 @@
 // Aucun texte n'est écrit ici : tout vient de factory/locales via le traducteur.
 import { renderBoards } from "./boards.js";
 import { stoneImage, stoneLook, gobanImage, animateStones } from "./stones.js";
-import { animateDraft, animateFound, animateKeys, animateTries, animateWord } from "./letters.js";
+import { animateDraft, animateFound, animateKeys, animateQuestion, animateTries, animateWord } from "./letters.js";
 import { dressCard, cardSpan, noteCards, moveCards } from "./cards.js";
 import { renderPuzzles } from "./puzzles.js";
 import { renderRealtime } from "./realtime.js";
@@ -123,12 +123,16 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
       if (data.done) continue;
       const { choices } = data.current;
       const clues = data.current.clues ? (tr.question(data.current.id).clues || []).slice(0, data.current.clues) : [];
-      nodes.push(el("section", { className: "kz-block" },
+      // Carte de question, réponses en tuiles de couleur (une couleur par place, jamais la
+      // bonne réponse), et la réponse précédente, verte si on avait juste, rouge sinon.
+      const card = el("div", { className: "kz-quiz-card" },
         el("p", { className: "kz-question", textContent: tr.t("questions.header", { n: data.index + 1, total: data.total, question: questionText(tr, data.current) }) }),
-        clues.map((clue, i) => el("p", { className: "kz-clue", textContent: tr.t("questions.clue", { n: i + 1, clue }) })),
-        el("div", { className: "kz-choices" }, choices.map((original, i) => button(choiceText(tr, data.current, original), find((a) => a.type === `${id}.answer` && a.payload.choice === i)))),
-        data.previous && el("p", { className: "kz-note", textContent: tr.t("questions.previous", { answer: choiceText(tr, data.previous, data.previous.choices[data.previous.answer]) }) }),
-      ));
+        clues.map((clue, i) => el("p", { className: "kz-clue", textContent: tr.t("questions.clue", { n: i + 1, clue }) })));
+      const answers = choices.map((original, i) => button(choiceText(tr, data.current, original), find((a) => a.type === `${id}.answer` && a.payload.choice === i), { className: "kz-answer", dataset: { k: String(i % 4) } }));
+      const verdict = data.previous?.results?.[viewer];
+      const note = data.previous && el("p", { className: `kz-note kz-verdict${verdict === true ? " right" : verdict === false ? " wrong" : ""}`, textContent: tr.t("questions.previous", { answer: choiceText(tr, data.previous, data.previous.choices[data.previous.answer]) }) });
+      animateQuestion(`${id}:questions`, card, answers, note, data.index, verdict);
+      nodes.push(el("section", { className: "kz-block kz-quiz" }, card, el("div", { className: `kz-choices${choices.length === 2 ? " two" : ""}` }, answers), note));
     } else if (type === "score") {
       // Pastilles de score : une par joueur, à sa couleur ; celle du joueur dont c'est le tour est mise en avant.
       const ids = view.players.map((p) => p.id);
