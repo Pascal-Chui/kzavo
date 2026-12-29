@@ -37,13 +37,20 @@ export function shrinkWidths(grids, overflow, { minCell = 18 } = {}) {
 // fixed : hauteur qui ne rétrécit pas (espaces entre les blocs).
 export const zoomFor = (content, height, { fixed = 0, floor = 0.5 } = {}) => (content <= height + 1 ? 1 : Math.max(floor, Math.floor(((height - fixed) / Math.max(1, content - fixed)) * 100) / 100));
 
-export function fitBoard(board, height, { minCell = 18, shrinkAll = false } = {}) {
+// widths : largeurs déjà calculées pour cette partie et cette taille de fenêtre. On les
+// réapplique telles quelles, pour que le plateau ne grandisse ni ne rétrécisse d'un coup à
+// l'autre quand une ligne de texte apparaît ou disparaît sous la grille. Renvoie les largeurs.
+export function fitBoard(board, height, { minCell = 18, shrinkAll = false, widths = null } = {}) {
   board.style.setProperty("--stage-h", `${height}px`);
   const grids = [...board.querySelectorAll(FIT_TARGETS)];
-  for (const g of grids) g.style.maxWidth = "";
   for (const child of board.children) child.style.zoom = "";
-  shrinkGrids(board, grids, height, minCell);
-  if (!shrinkAll) return;
+  if (widths && widths.length === grids.length) grids.forEach((g, i) => { g.style.maxWidth = widths[i]; });
+  else {
+    for (const g of grids) g.style.maxWidth = "";
+    shrinkGrids(board, grids, height, minCell);
+  }
+  const result = grids.map((g) => g.style.maxWidth);
+  if (!shrinkAll) return result;
   const gap = parseFloat(getComputedStyle(board).rowGap) || 0;
   const fixed = gap * Math.max(0, board.children.length - 1);
   for (let pass = 0; pass < 3; pass++) {
@@ -51,6 +58,7 @@ export function fitBoard(board, height, { minCell = 18, shrinkAll = false } = {}
     if (zoom === 1) break;
     for (const child of board.children) child.style.zoom = String((Number(child.style.zoom) || 1) * zoom);
   }
+  return result;
 }
 
 function shrinkGrids(board, grids, height, minCell) {

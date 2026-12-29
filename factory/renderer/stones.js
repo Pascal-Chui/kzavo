@@ -4,10 +4,12 @@
 // pose, chute, retournement, prise et déplacement. Sans `animate` (DOM simulé des tests) ou
 // quand l'utilisateur limite les animations, rien ne bouge et le rendu reste synchrone.
 import { el } from "./dom.js";
+import { EASE, EASE_IN, EASE_OUT, MS, VANISH } from "./motion.js";
 
 const src = (name) => new URL(`../play/stones/${name}.svg`, import.meta.url).href;
-// Pierres (grilles « stones ») : le premier joueur a les noirs, comme au Go.
-export const stoneSrc = (owner) => src(owner === 0 ? "black" : "white");
+// Pierres (grilles « stones ») : le premier joueur a les noirs, comme au Go. Sur le cadre
+// à gravité (Alignement 4), des jetons rouges (premier joueur) et jaunes.
+export const stoneSrc = (owner, look) => (look === "frame" ? src(owner === 0 ? "disc-red" : "disc-yellow") : src(owner === 0 ? "black" : "white"));
 // Pions des Dames et pièces d'échecs : le premier joueur a les blancs.
 const CHESS = new Set(["pawn", "knight", "bishop", "rook", "queen", "king"]);
 export const checkerSrc = (owner, kind) => {
@@ -17,14 +19,15 @@ export const checkerSrc = (owner, kind) => {
 };
 export const IMAGE_PIECES = new Set(["checker", "crowned", ...CHESS]);
 
-export const stoneImage = (owner, extra = "") => el("img", { className: `kz-stone${extra}`, src: stoneSrc(owner), alt: "", draggable: false });
+export const stoneImage = (owner, look) => el("img", { className: "kz-stone", src: stoneSrc(owner, look), alt: "", draggable: false });
 export const pieceImage = (piece, owner, extra = "") => el("img", { className: `kz-stone${extra}`, src: checkerSrc(owner, piece.kind), alt: "", draggable: false });
 
 // Jeu de pièces de la partie, pour les pastilles du tour et des scores (play.js) :
-// "stones" (premier joueur noir), "checkers" (premier joueur blanc : Dames, échecs) ou null.
+// "stones" (premier joueur noir), "discs" (rouge et jaune : Alignement 4), "checkers"
+// (premier joueur blanc : Dames, échecs) ou null.
 export function pieceSet(view) {
   for (const { type, data } of Object.values(view.modules)) {
-    if (type === "grid" && data.style === "stones") return "stones";
+    if (type === "grid" && data.style === "stones") return data.gravity ? "discs" : "stones";
     if (type === "board" && data.cells.some((p) => p && IMAGE_PIECES.has(p.kind))) return "checkers";
   }
   return null;
@@ -69,7 +72,6 @@ function ghost(node, srcUrl, frames, options) {
   const done = () => copy.remove();
   copy.animate(frames, { fill: "forwards", ...options }).finished.then(done, done);
 }
-const VANISH = [{ transform: "scale(1)", opacity: 1 }, { transform: "scale(1.25)", opacity: 0.9, offset: 0.4 }, { transform: "scale(.2)", opacity: 0 }];
 
 // Dernier état dessiné de chaque plateau : permet d'animer le passage au suivant, et de ne
 // rien rejouer quand le même état est redessiné (changement de langue, redimensionnement).
@@ -79,6 +81,7 @@ const owners = (cells, view) => cells.map((c) => (c && !c.hidden && !c.card ? vi
 // Grille à pierres : pose (ou chute si la grille a de la gravité), retournements, prises.
 export function animateStones(key, nodes, data, view) {
   const now = owners(data.cells, view);
+  const look = stoneLook(view, data);
   const before = memory.get(key);
   memory.set(key, now);
   if (!before || before.length !== now.length || !data.last || !canAnimate(nodes[0])) return;
@@ -89,22 +92,22 @@ export function animateStones(key, nodes, data, view) {
   if (data.gravity) {
     // Le pion tombe du haut de la colonne et rebondit légèrement au fond.
     const fall = data.last.row + 1;
-    placed.animate([{ transform: shift(0, -fall, GAP) }, { transform: "none", offset: 0.8 }, { transform: shift(0, -0.08, GAP), offset: 0.9 }, { transform: "none" }], { duration: 240 + fall * 45, easing: "cubic-bezier(.5,0,.75,.4)", fill: "backwards" });
+    placed.animate([{ transform: shift(0, -fall, GAP) }, { transform: "none", offset: 0.8 }, { transform: shift(0, -0.05, GAP), offset: 0.9 }, { transform: "none" }], { duration: MS.fall + fall * MS.fallStep, easing: EASE_IN, fill: "backwards" });
   } else {
-    placed.animate([{ transform: "scale(.4)", opacity: 0 }, { transform: "scale(1.08)", opacity: 1, offset: 0.7 }, { transform: "none" }], { duration: 220, easing: "ease-out", fill: "backwards" });
+    placed.animate([{ transform: "scale(.55)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: MS.pose, easing: EASE_OUT, fill: "backwards" });
   }
   const r0 = data.last.row, c0 = data.last.col;
   now.forEach((o, i) => {
     if (i === at || before[i] === o) return;
     const dist = Math.max(Math.abs(Math.floor(i / data.cols) - r0), Math.abs((i % data.cols) - c0));
-    const delay = 140 + dist * 60;
+    const delay = 220 + dist * 90;
     if (before[i] >= 0 && o >= 0) {
       // Retournement : l'ancienne couleur se referme, la nouvelle s'ouvre.
-      ghost(nodes[i], stoneSrc(before[i]), [{ transform: "scaleX(1)" }, { transform: "scaleX(0)" }], { duration: 130, delay, easing: "ease-in" });
-      nodes[i].querySelector(".kz-stone:not(.kz-stone-ghost)").animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 150, delay: delay + 130, easing: "ease-out", fill: "backwards" });
+      ghost(nodes[i], stoneSrc(before[i], look), [{ transform: "scaleX(1)" }, { transform: "scaleX(0)" }], { duration: MS.flip, delay, easing: EASE_IN });
+      nodes[i].querySelector(".kz-stone:not(.kz-stone-ghost)").animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: MS.flip, delay: delay + MS.flip, easing: EASE_OUT, fill: "backwards" });
     } else if (before[i] >= 0 && o < 0) {
       // Prise : la pierre gonfle puis disparaît.
-      ghost(nodes[i], stoneSrc(before[i]), VANISH, { duration: 260, delay, easing: "ease-in" });
+      ghost(nodes[i], stoneSrc(before[i], look), VANISH, { duration: MS.vanish, delay, easing: EASE_IN });
     }
   });
 }
@@ -124,15 +127,15 @@ export function animatePieces(key, nodes, data, view) {
   if (!img) return;
   const dx = (last.from % data.cols) - (last.to % data.cols), dy = Math.floor(last.from / data.cols) - Math.floor(last.to / data.cols);
   const steps = Math.max(Math.abs(dx), Math.abs(dy));
-  const duration = 200 + steps * 30;
-  img.animate([{ transform: shift(dx, dy, 0) }, { transform: "none" }], { duration, easing: "cubic-bezier(.3,.7,.4,1)", fill: "backwards" });
+  const duration = MS.slide + steps * MS.step;
+  img.animate([{ transform: shift(dx, dy, 0) }, { transform: "none" }], { duration, easing: EASE, fill: "backwards" });
   // Autre pièce déplacée par le même coup (la tour au roque) : elle glisse aussi.
   const gone = before.map((p, i) => (p && !now[i] && i !== last.from ? i : -1)).filter((i) => i >= 0 && !(last.captured ?? []).includes(i));
   for (const i of now.map((p, k) => (p && !before[k] && k !== last.to ? k : -1)).filter((k) => k >= 0)) {
     const from = gone.find((g) => before[g] === now[i]);
     const piece = from !== undefined && nodes.get(i).querySelector(".kz-stone");
     if (!piece) continue;
-    piece.animate([{ transform: shift((from % data.cols) - (i % data.cols), Math.floor(from / data.cols) - Math.floor(i / data.cols), 0) }, { transform: "none" }], { duration, easing: "cubic-bezier(.3,.7,.4,1)", fill: "backwards" });
+    piece.animate([{ transform: shift((from % data.cols) - (i % data.cols), Math.floor(from / data.cols) - Math.floor(i / data.cols), 0) }, { transform: "none" }], { duration, easing: EASE, fill: "backwards" });
   }
   for (const c of last.captured ?? []) {
     const [ownerId, kind] = (before[c] || "").split(":");
@@ -140,6 +143,6 @@ export function animatePieces(key, nodes, data, view) {
     const owner = view.players.findIndex((p) => p.id === ownerId);
     // La pièce prise disparaît quand la pièce qui saute passe au-dessus d'elle.
     const along = Math.max(Math.abs((c % data.cols) - (last.from % data.cols)), Math.abs(Math.floor(c / data.cols) - Math.floor(last.from / data.cols)));
-    ghost(nodes.get(c), checkerSrc(owner, kind), VANISH, { duration: 260, delay: Math.round(duration * (along / Math.max(1, steps))), easing: "ease-in" });
+    ghost(nodes.get(c), checkerSrc(owner, kind), VANISH, { duration: MS.vanish, delay: Math.round(duration * (along / Math.max(1, steps))), easing: EASE_IN });
   }
 }

@@ -522,7 +522,7 @@ function scheduleAi() {
     if (game.status !== "playing") return;
     const action = chooseAction(game, pending[0]);
     if (action) act(action);
-  }, game.current ? 500 : 900 + Math.random() * 1500);
+  }, game.current ? 850 : 900 + Math.random() * 1500);
 }
 
 // Temps restant du chrono : en salle, d'après l'heure estimée de l'hôte.
@@ -638,10 +638,18 @@ function presenterTarget() {
 
 // ── Ajustement à l'écran et plein écran (tous les jeux) ──
 const immersive = () => $("game-area").classList.contains("kz-immersive");
+// La taille du plateau est calculée une fois par partie et par largeur de fenêtre (et par
+// hauteur en plein écran), puis gardée : sur téléphone, la barre du navigateur qui apparaît
+// au défilement, ou une ligne de texte de plus sous la grille, ne font plus bouger le plateau.
+let fitMemo = null;
 function fit() {
   const board = $("board");
   if ($("game-area").hidden) return;
-  fitBoard(board, stageHeight(board, { immersive: immersive() }), { shrinkAll: immersive() });
+  const height = stageHeight(board, { immersive: immersive() });
+  const key = [globalThis.innerWidth, immersive(), immersive() ? height : ""].join("|");
+  const keep = fitMemo && fitMemo.game === game && fitMemo.key === key ? fitMemo.widths : null;
+  const widths = fitBoard(board, height, { shrinkAll: immersive(), widths: keep });
+  fitMemo = { game, key, widths };
 }
 // Sur téléphone, le panneau se replie dès que la partie commence (le résumé reste visible).
 const narrow = () => globalThis.matchMedia?.("(max-width: 959px)").matches;

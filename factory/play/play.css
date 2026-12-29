@@ -144,6 +144,12 @@
 .kz-pieces .kz-cell.last { box-shadow: inset 0 0 0 3px #f5b80099; }
 .kz-pieces .kz-cell.check { background: #d6453c !important; }
 .kz-promote { justify-content: center; margin-top: 10px; }
+.kz-promote-head { flex-basis: 100%; margin: 0; text-align: center; font-family: var(--font-display); font-weight: 700; font-size: 16px; }
+.kz-board .kz-choice-piece { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 76px; min-height: 0; padding: 8px 6px; border-radius: 12px; background: #f1e6cf; color: #1b1d26; border: 2px solid #b58a5d; }
+.kz-board .kz-choice-piece:hover { background: #f7eedb; }
+.kz-board .kz-choice-piece img { position: static; width: 48px; height: 48px; padding: 0; color-scheme: only light; }
+.kz-board .kz-choice-piece span { display: block; font-size: 14px; font-weight: 700; }
+.kz-board .kz-choice-piece span::first-letter { text-transform: uppercase; }
 .kz-pad { display: grid; grid-template-columns: repeat(3, 56px); grid-template-areas: ". up ." "left . right" ". down ."; gap: 6px; justify-content: center; margin: 12px 0 6px; }
 .kz-pad .up { grid-area: up; } .kz-pad .down { grid-area: down; } .kz-pad .left { grid-area: left; } .kz-pad .right { grid-area: right; }
 .kz-board .kz-arrow { min-height: 52px; font-size: 22px; padding: 0; }
@@ -584,8 +590,10 @@ html:has(body.kz-is-immersive), body.kz-is-immersive { overflow: hidden; }
 .kz-summary { font-size: 14px; }
 .kz-settings summary { font-size: 17px; }
 .kz-scores .kz-score { font-size: 16px; }
-.kz-quit { display: none; }
-#game-area.kz-immersive .kz-quit { display: inline-flex; }
+/* Plein écran : le bouton plein écran devient une croix qui en sort seulement ; le bouton
+   Quitter (qui quitte la partie) reste sur la page du jeu et disparaît en plein écran. */
+#game-area.kz-immersive .kz-quit { display: none; }
+#game-area.kz-immersive .kz-fullscreen::before { --ico: var(--i-close); }
 /* Objectif 24, Chasse au nombre : la cible est l'information principale. */
 .kz-board .kz-target { font-family: var(--font-display); font-size: clamp(26px, 3.2vw, 38px); font-weight: 800; color: var(--ink); text-align: center; margin: 4px 0 8px; }
 .kz-board .kz-tile { width: clamp(52px, 6vw, 72px); font-size: clamp(24px, 3vw, 32px); }
@@ -732,12 +740,14 @@ body.kz-play { background: #f3f3f6; }
   .kz-stones[data-turn="1"] .kz-cell.empty:not(:disabled):hover::before { background-image: url("./stones/white.svg"); }
 }
 /* Go : goban en bois clair, lignes et points (image SVG posée par stones.js). */
-.kz-board .kz-stones.look-goban { gap: 0; padding: 0; background-color: #dcb46c; background-size: 100% 100%; border: 1px solid #a37b3d; border-radius: 12px; }
+.kz-board .kz-stones.look-goban { gap: 0; padding: 0; background-color: #dcb46c; background-size: 100% 100%; border: 1px solid #a37b3d; border-radius: 12px; overflow: clip; }
 /* Cinq en ligne : grande grille de cases en bois (traits en image SVG, nets à toute taille). */
 .kz-board .kz-stones.look-wood { gap: 0; padding: 0; background-color: #e2c486; background-size: 100% 100%; border: 3px solid #9c763c; border-radius: 12px; overflow: clip; max-width: min(100%, calc(var(--cols) * 44px)); }
 .kz-board .kz-stones.look-wood .kz-cell:not(:disabled):hover { background: #ead1a080; }
 /* Reversi : tapis vert, cases séparées par des lignes sombres. */
-.kz-board .kz-stones.look-felt { gap: 2px; padding: 4px; background: #174a2f; border-radius: 12px; }
+/* Le cadre est une bordure, et la grille est découpée à l'arrondi : les cases des coins
+   suivent la courbe au lieu de dépasser. */
+.kz-board .kz-stones.look-felt { gap: 2px; padding: 0; background: #174a2f; border: 4px solid #174a2f; border-radius: 12px; overflow: clip; }
 .kz-board .kz-stones.look-felt .kz-cell { background: #2e7d52; }
 .kz-board .kz-stones.look-felt .kz-cell:not(:disabled):hover { background: #37905f; }
 /* Alignement 4 : cadre bleu percé de trous, les pions tombent dans les colonnes. */
@@ -754,6 +764,8 @@ body.kz-play { background: #f3f3f6; }
    échecs, le premier joueur a les blancs ; aux jeux de pierres, les noirs. */
 [data-pieces="stones"] [data-owner="0"], [data-pieces="checkers"] [data-owner="1"] { --pc: #14151c; --piece: url("./stones/badge-black.svg"); }
 [data-pieces="stones"] [data-owner="1"], [data-pieces="checkers"] [data-owner="0"] { --pc: #6f6a60; --piece: url("./stones/white.svg"); }
+[data-pieces="discs"] [data-owner="0"] { --pc: #c4182a; --piece: url("./stones/disc-red.svg"); }
+[data-pieces="discs"] [data-owner="1"] { --pc: #c99406; --piece: url("./stones/disc-yellow.svg"); }
 [data-pieces] .kz-statusbar .kz-status.turn::before, [data-pieces] .kz-score::before { background: var(--piece) center / 100% 100% no-repeat; color-scheme: only light; }
 [data-pieces] .kz-statusbar .kz-status.turn::before { width: 18px; height: 18px; }
 [data-pieces] .kz-score::before { width: 14px; height: 14px; }
@@ -790,3 +802,14 @@ body.kz-play { background: #f3f3f6; }
 .kz-board .kz-grid .kz-cell.kz-pc.down:not(:disabled):hover { transform: translateY(-3px); }
 .kz-board .kz-grid .kz-cell.kz-pc.card { background-color: #fff; }
 @media (prefers-reduced-motion: reduce) { .kz-board button.kz-pc { transition: none; } }
+
+/* Toucher : un double tap ne zoome plus sur les pages de jeu (on tape souvent deux fois de
+   suite en jouant) ; le zoom à deux doigts reste possible. */
+html, body { touch-action: manipulation; }
+.kz-board { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* Téléphone : quatre outils (favori, nouvelle partie, plein écran, quitter) tiennent à côté de
+   l'état sans le couper en deux lignes. */
+@media (max-width: 420px) {
+  .kz-statusbar .kz-tools { gap: 4px; }
+  .kz-tools .kz-tool { min-width: 40px; padding: 6px 8px; }
+}
