@@ -1,6 +1,5 @@
 // Schéma versionné du format de jeu kzavo-game/1 (source unique).
 // schema/kzavo-game-1.schema.json en est une copie générée (npm run schemas) pour les outils externes.
-export const GAME_FORMAT = "kzavo-game/1";
 
 export const gameSchema = {
   "$id": "https://pascal-chui.github.io/kzavo/factory/schema/kzavo-game-1.schema.json",

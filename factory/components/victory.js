@@ -73,4 +73,3 @@ export default {
   },
 };
 
-export const victoryKinds = Object.keys(KINDS);

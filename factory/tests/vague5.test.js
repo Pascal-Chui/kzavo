@@ -54,7 +54,6 @@ function runSeries(game) {
   }
   return game;
 }
-const at = (game, ms) => game.tick(game.state.meta.clock + ms);
 const act = (game, type, player, payload = {}, ms = 10) => game.dispatch({ type, player, payload, at: game.state.meta.clock + ms });
 
 // ── Toutes les parties se terminent ──

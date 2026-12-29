@@ -8,7 +8,7 @@ import { el } from "./dom.js";
 import { SYMBOL_ART, DIR_ARROWS } from "./symbols.js";
 import {
   playerName, cardText, cardSpoken, shapeText, shapeArt, symbolName, padName,
-  reflexLine, reflexResult, snakeLine, sequenceLine, sequenceLast, warLine, warLast, slapLast, slapChallenge,
+  reflexLine, reflexResult, snakeLine, sequenceLine, sequenceLast, warLast, slapLast, slapChallenge,
   totemLast, spotLast, seriesHeader, seriesResult, seriesRanking,
 } from "./realtime-text.js";
 import { fold } from "../rules/typing.js";

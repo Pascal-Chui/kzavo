@@ -356,6 +356,5 @@ export function deduction(rng, { people = 3, categories = 2, direct = true, cont
   const solution = range(people).flatMap((p) => cats.map((_, c) => sol[c][p] + 1));
   return { rows: people, cols: categories, max: people, solution, givens: Array(people * categories).fill(0), clues: { names, cats, list: clues } };
 }
-export const deductionOk = (values, clues, solution) => values.every((v, i) => v === solution[i]);
 // Nombre de solutions d'une énigme de déduction (au plus 2) : pour les tests et l'atelier.
 export const deductionSolutions = (people, categories, clues) => countSolutions(permutations(people), categories, clues);

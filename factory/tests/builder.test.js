@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { analyzeDescription, detectLanguage } from "../builder/analyze.js";
 import { checkBrief, emptyParams, BRIEF_FORMAT } from "../builder/brief.js";
-import { assemble, TEMPLATES } from "../builder/assemble.js";
+import { TEMPLATES } from "../builder/assemble.js";
 import { validateGame } from "../builder/validate.js";
 import { proposeComponents, checkProposal, reviewProposal } from "../builder/proposals.js";
 import { buildGame, checkDraft, updateDraft, previewRegistry, deterministicAnalyzer } from "../builder/builder.js";
