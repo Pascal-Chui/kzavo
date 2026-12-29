@@ -157,3 +157,32 @@ main{padding-top:18px}
 .favorite .ico{width:18px;height:18px}.favorite[aria-pressed=true] .ico-star{--ico:var(--i-star-fill)}
 .mobile-menu .ico{width:22px;height:22px;vertical-align:middle}.language-chevron .ico{width:12px;height:12px;vertical-align:middle}
 .play-button .ico{width:15px;height:15px;margin-left:-2px}.game-meta .mini-icon .ico{width:13px;height:13px}
+
+:root{--i-globe:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18'/%3E%3C/svg%3E")}.ico-globe{--ico:var(--i-globe)}
+
+/* ===== Défilement (règles : DESIGN.md) =====
+   La barre du navigateur est masquée sur la page (scroll.js ajoute .kz-scroll) : elle ne décale
+   plus le site. Indicateur fin sous l'en-tête, visible pendant le défilement ou au survol du bord.
+   Les zones internes qui défilent gardent une barre fine et discrète. */
+*{scrollbar-width:thin;scrollbar-color:#c9cad1 transparent}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#c9cad1;border-radius:6px}
+html.kz-scroll{scrollbar-width:none}html.kz-scroll::-webkit-scrollbar{display:none;width:0}
+.kz-scrollbar{position:fixed;right:0;width:14px;z-index:40;opacity:0;transition:opacity .25s}
+.kz-scrollbar.on{opacity:1}
+.kz-scrollbar-thumb{position:absolute;right:3px;top:0;width:5px;border-radius:5px;background:#14151c59;transition:width .15s,background .15s;cursor:grab;touch-action:none}
+.kz-scrollbar:hover .kz-scrollbar-thumb,.kz-scrollbar.drag .kz-scrollbar-thumb{width:8px;background:#14151c8c}
+.kz-scrollbar.drag .kz-scrollbar-thumb{cursor:grabbing}
+@media(pointer:coarse){.kz-scrollbar{pointer-events:none}}
+@media(prefers-reduced-motion:reduce){.kz-scrollbar,.kz-scrollbar-thumb{transition:none}}
+
+/* Menus de l'en-tête : largeur fixée sur le libellé le plus long des cinq langues (app.js),
+   pour que rien ne bouge quand on change de langue. */
+.main-nav a > span[data-i18n]{display:inline-block;text-align:center}
+
+/* Choix de la langue du pied de page : un seul sélecteur compact. */
+.footer-langs{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid #d9d9df;border-radius:999px;background:#fff;color:var(--ink);font-size:14px;font-weight:600}
+.footer-langs .ico{width:16px;height:16px;color:#575964}
+.footer-langs select{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:inherit;font:inherit;padding:8px 18px 8px 0;margin-right:-18px;cursor:pointer}
+.footer-langs .ico-chevron-down{width:12px;height:12px;pointer-events:none}
+.footer-langs:focus-within{outline:3px solid #147ab6;outline-offset:2px}
+.footer-langs select:focus-visible{outline:none}

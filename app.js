@@ -183,11 +183,14 @@ window.addEventListener("hashchange",route);
 window.addEventListener("pagehide",rememberPosition);
 // Retour par le bouton du navigateur depuis le cache : la page est déjà à sa place.
 window.addEventListener("pageshow",e=>{if(e.persisted)try{sessionStorage.removeItem(RETURN_KEY);}catch{}});
-function renderFooterLangs(){$("footer-langs").replaceChildren(...I18n.languages.map(({code,name})=>{const b=document.createElement("button");b.type="button";b.className="footer-lang";b.lang=code;b.textContent=name;b.setAttribute("aria-pressed",String(code===I18n.locale));b.addEventListener("click",()=>{if(I18n.setLocale(code))applyLocale();});return b;}));}
+function renderFooterLangs(){const sel=$("footer-lang");if(!sel.options.length){sel.replaceChildren(...I18n.languages.map(({code,name})=>{const o=document.createElement("option");o.value=code;o.lang=code;o.textContent=name;return o;}));sel.addEventListener("change",e=>{if(I18n.setLocale(e.target.value))applyLocale();});}sel.value=I18n.locale;}
+// Menus de l'en-tête : chaque libellé prend la largeur de sa traduction la plus longue,
+// pour que les menus ne bougent pas quand on change de langue.
+function stabilizeNav(){const canvas=stabilizeNav.canvas??=document.createElement("canvas"),ctx=canvas.getContext("2d"),catalogs=Object.values(globalThis.KZAVO_LOCALES??{});const mobile=matchMedia("(max-width:720px)").matches;document.querySelectorAll("#main-nav a > span[data-i18n]").forEach(span=>{if(mobile){span.style.minWidth="";return;}const cs=getComputedStyle(span);ctx.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;const widths=catalogs.map(c=>c.strings?.[span.dataset.i18n]).filter(Boolean).map(text=>ctx.measureText(text).width);span.style.minWidth=widths.length?`${Math.ceil(Math.max(...widths))+1}px`:"";});}
 function applyLocale(){
  I18n.apply();
  $("language-code").textContent=I18n.locale.toUpperCase();
- $("language-select").value=I18n.locale;renderFooterLangs();
+ $("language-select").value=I18n.locale;renderFooterLangs();stabilizeNav();
  $("menu-toggle").setAttribute("aria-label",t($("main-nav").classList.contains("open")?"nav.closeMenu":"nav.openMenu"));
  questionSets=localizedQuestionSets();
  renderCategories();renderCards($("popular-grid"),games.slice(0,6));renderCatalog();renderFavorites();renderIdeas();syncControls();
@@ -197,3 +200,4 @@ function applyLocale(){
 $("language-select").replaceChildren(...I18n.languages.map(({code,name})=>{const option=document.createElement("option");option.value=code;option.lang=code;option.textContent=name;return option;}));
 $("language-select").addEventListener("change",e=>{if(I18n.setLocale(e.target.value))applyLocale();});
 hydrateIcons();applyLocale();route();
+document.fonts?.ready.then(stabilizeNav);document.fonts?.addEventListener?.("loadingdone",stabilizeNav);{let t;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(stabilizeNav,150);});}
