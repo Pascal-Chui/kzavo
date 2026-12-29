@@ -1,0 +1,28 @@
+/* Créer un quiz : reprend styles.css et play.css ; seulement la mise en page des blocs. */
+.qm-main { max-width: 980px; min-width: 0; }
+.qm-main > * { min-width: 0; }
+.qm-form { display: grid; gap: 12px; margin-bottom: 16px; }
+.qm-label { font-family: var(--font-display); font-weight: 760; font-size: 18px; }
+.qm-request { display: grid; gap: 10px; grid-template-columns: 1fr auto; align-items: start; }
+.qm-request textarea { width: 100%; min-height: 120px; resize: vertical; line-height: 1.5; font-size: 16px; padding: 12px; border: 1px solid #d6d6de; border-radius: 12px; }
+.qm-mic::before { display: none; }
+.qm-mic .ico { width: 18px; height: 18px; }
+.kz-tool.qm-mic > span { display: inline-block; }
+.qm-mic[aria-pressed="true"] { background: #c81d36; border-color: #c81d36; color: #fff; }
+.qm-form > .button { justify-self: start; }
+.qm-signin { display: grid; gap: 8px; justify-items: start; }
+.qm-result { display: grid; gap: 12px; margin-bottom: 16px; }
+.qm-result h2, .qm-saved h2 { font-family: var(--font-display); font-size: 22px; margin: 0; letter-spacing: -.02em; }
+.qm-items { margin: 0; padding-left: 22px; display: grid; gap: 14px; }
+.qm-items li { line-height: 1.45; }
+.qm-q { font-family: var(--font-display); font-weight: 700; font-size: 17px; margin: 0 0 4px; }
+.qm-clues { margin: 4px 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+.qm-choices { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 6px 0 0; }
+.qm-choices li { border: 1px solid #d6d6de; border-radius: 10px; padding: 4px 10px; font-size: 15px; }
+.qm-choices li.ok { border-color: #1f8a4c; background: #e8f5ee; font-weight: 700; }
+.qm-actions { gap: 10px; flex-wrap: wrap; }
+.qm-saved { display: grid; gap: 10px; }
+.qm-saved-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.qm-saved-list li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; border: 1px solid #d6d6de; border-radius: 12px; padding: 10px 12px; background: #fff; }
+.qm-saved-name { font-family: var(--font-display); font-weight: 700; }
+@media (max-width: 720px) { .qm-request { grid-template-columns: minmax(0, 1fr); } .qm-mic { justify-self: start; } }

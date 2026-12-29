@@ -20,6 +20,8 @@ import { askConfirm, inProgress } from "../ui/confirm.js";
 import { fitBoard, stageHeight, watchResize } from "../ui/fit.js";
 import { renderField, summarize, teamsValue } from "../ui/settings-panel.js";
 import { listenPresenter } from "../ui/presenter.js";
+import { quizOverrides } from "../schema/quiz.js";
+import { quizFromLocation } from "../ui/quiz-store.js";
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -71,7 +73,8 @@ function applyStatic() {
   else { $("back-link").href = `../../${query}#jeux`; backLabel.dataset.i18n = "play.back"; }
   backLabel.textContent = tr.t(backLabel.dataset.i18n);
   if (info) {
-    const { name, description } = tr.game(info.id);
+    const { description } = tr.game(info.id);
+    const name = customQuiz?.title ?? tr.game(info.id).name;
     $("game-title").textContent = name;
     $("game-desc").textContent = description;
     document.title = `${name} — KZAVO`;
@@ -208,7 +211,7 @@ function guardLink(link) {
 // Salle ouverte (hôte) ou rejointe (page ouverte avec ?room=…).
 const inRoom = () => Boolean(room || normalizeCode(params.get("room")));
 // Page du jeu, sans salle, dans la langue choisie.
-const gameUrl = () => `?game=${encodeURIComponent(gameId)}&lang=${encodeURIComponent(tr.lang)}`;
+const gameUrl = () => `?game=${encodeURIComponent(gameId)}&lang=${encodeURIComponent(tr.lang)}${params.get("quiz") ? `&quiz=${encodeURIComponent(params.get("quiz"))}` : ""}${location.hash}`;
 // Quitter la salle pour revenir au jeu (confirmation si une salle est ouverte ou rejointe).
 async function leaveRoom() {
   const ok = await askConfirm($("confirm"), { text: tr.t(room?.role === "host" ? "room.confirmClose" : "room.confirmLeave"), ok: tr.t("room.leaveYes"), cancel: tr.t("room.stay") });
@@ -225,6 +228,7 @@ function readFavorites() {
   try { const v = JSON.parse(localStorage.getItem(FAV_KEY)); return Array.isArray(v) ? v : []; } catch { return []; }
 }
 function syncFavorite() {
+  $("favorite").hidden = !globalThis.KZAVO_FACTORY?.games?.some((g) => g.factory === gameId);
   const on = readFavorites().includes(siteId());
   const btn = $("favorite");
   btn.setAttribute("aria-pressed", String(on));
@@ -246,8 +250,21 @@ function leave(href) {
 }
 
 // Réglages choisis par les joueurs, limités à ce que le jeu autorise (factory : settings).
+// Quiz créé par un joueur (jeu « quiz-perso ») : ses textes sont ajoutés aux catalogues
+// de toutes les langues sous leurs identifiants propres (qp-1, qp-2…).
+let customQuiz = null;
+function registerQuizTexts(over) {
+  for (const item of over?.questions?.bank ?? []) if (item?.text) for (const cat of Object.values(registry.locales)) (cat.questions ??= {})[item.id] = item.text;
+}
+// Partie créée à partir des réglages reçus d'un hôte de salle (quiz compris).
+function createFromSetup(setup) {
+  registerQuizTexts(setup.overrides);
+  return registry.create(setup.game, { players: setup.players, seed: setup.seed, now: setup.now, lang: setup.lang, difficulty: setup.difficulty ?? undefined, overrides: setup.overrides });
+}
+
 function overrides() {
   const out = {};
+  if (customQuiz) Object.assign(out, quizOverrides(customQuiz));
   const setting = wordSettings();
   if (setting) {
     const words = {};
@@ -337,6 +354,12 @@ async function boot() {
   recordPending();
   const code = normalizeCode(params.get("room"));
   if (code) { joinRoom(code); return; }
+  if (gameId === "quiz-perso") {
+    customQuiz = await quizFromLocation();
+    if (!customQuiz) { showLoadError("quiz.missing"); return; }
+    registerQuizTexts(quizOverrides(customQuiz));
+    applyStatic();
+  }
   // Un jeu sans mode solo se joue d'abord à plusieurs sur le même appareil.
   $("mode").value = info.modes.includes("solo") ? "ai" : "local";
   $("mode-field").hidden = !info.modes.includes("solo");
@@ -653,7 +676,7 @@ function hostRoom() {
     transport,
     code,
     game: info.id,
-    createGame: (setup) => registry.create(setup.game, { players: setup.players, seed: setup.seed, now: setup.now, lang: setup.lang, difficulty: setup.difficulty ?? undefined, overrides: setup.overrides }),
+    createGame: createFromSetup,
     onChange: () => renderRoom(),
   });
   room = { role: "host", api, transport };
@@ -778,7 +801,7 @@ function joinRoom(code) {
       code,
       profile,
       restore: (setup, entries) => {
-        const g = registry.create(setup.game, { players: setup.players, seed: setup.seed, now: setup.now, lang: setup.lang, difficulty: setup.difficulty ?? undefined, overrides: setup.overrides });
+        const g = createFromSetup(setup);
         for (const e of entries) g.dispatch(e);
         return g;
       },

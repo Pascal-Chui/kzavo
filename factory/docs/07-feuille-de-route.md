@@ -61,6 +61,7 @@ Règles à écrire en parallèle, par ordre de popularité : Mot mystère, Sudok
 | **Téléphone sur le front** : incliner vers l'avant ou l'arrière, ou glisser à gauche ou à droite, pour valider ou passer | À faire. Il faut une brique « mouvement » : capteur d'orientation, avec permission sur iPhone, et repli sur le glissement du doigt. Passe-mots et Devine qui en profiteront |
 | **Plein écran** | Livré en vague 5. Revu pour tous les jeux : plein écran sans défilement, plateau agrandi, panneau de réglages, confirmation avant de quitter ([18](18-ecran-et-mot-de-passe.md)) |
 | **Passe-mots** (thèmes, chrono réglable et visible, diapositives par équipe) | Livré en vague 5. Puis : 50 s, 5 séries par équipe, 5 niveaux, équipes et joueurs nommés, pause, scores, mode présentation au clavier et à la télécommande ([18](18-ecran-et-mot-de-passe.md)). Banques de mots enrichies : 17 thèmes, au moins 40 mots simples par niveau (jamais de mot composé), dans les cinq langues |
+| **Quiz créés avec l'IA** (texte ou dictée, énigmes à 10 indices ou questions à choix) | Livré ([19](19-quiz-ia.md)) : page `factory/quiz/`, jeu `quiz-perso`, partage par lien, quiz biblique écrit à la main. La création appelle OpenAI par la passerelle Supabase ; jouer reste gratuit. Mise en ligne : voir [12](12-deploiement.md) |
 | **Drapeaux et visuels** | Provisoires (vague 8) ; les visuels définitifs seront fournis par l'utilisateur |
 
 ## Chantiers transversaux

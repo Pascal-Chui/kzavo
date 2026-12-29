@@ -98,13 +98,18 @@ export default {
     "ai.choose"(ctx, player, actions, settings = {}) {
       const s = ctx.slice;
       const item = s.done ? null : s.deck[s.index];
-      if (!ctx.options.clueScoring || !item?.clues) return undefined;
+      if (!item) return undefined;
       const accuracy = settings.accuracy ?? 0.6;
+      const random = settings.random;
+      // Question simple : même comportement que la stratégie « skill ».
+      if (!ctx.options.clueScoring || !item.clues) {
+        if (!random) return undefined;
+        return random.float() < accuracy ? actions.find((a) => a.payload.choice === item.answer) ?? undefined : random.pick(actions);
+      }
       let h = s.index * 31;
       for (const ch of player) h = (h * 33 + ch.charCodeAt(0)) % 9973;
       const wait = Math.min(item.clues, Math.max(2, Math.round(9 - accuracy * 6)) + (h % 3));
       if (revealed(ctx, item) < wait) return false;
-      const random = settings.random;
       if (!random || random.float() < accuracy) return actions.find((a) => a.payload.choice === item.answer) ?? undefined;
       return random.pick(actions);
     },
