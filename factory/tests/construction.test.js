@@ -12,16 +12,16 @@ test("catalogue du site : jeux prêts ouverts, les autres en construction", () =
   vm.runInNewContext(buildSiteCatalog(), sandbox);
   const { games, building } = sandbox.KZAVO_FACTORY;
   const ready = games.filter((g) => !g.building).map((g) => g.factory).sort();
-  assert.equal(ready.join(","), "alignement-4,awale,bataille,bataille-corse,blocs,code-secret,dames,echecs,fusion-tuiles,gemmes,go,gomoku,huit-americain,mahjong-solitaire,paires,passe-mots,reversi,speed,taquin");
-  assert.equal(building("pendu"), true);
+  assert.equal(ready.join(","), "alignement-4,anagrammes,awale,bataille,bataille-corse,blocs,code-secret,dames,echecs,fusion-tuiles,gemmes,go,gomoku,groupes-mots,huit-americain,mahjong-solitaire,mot-mystere,mots-meles,paires,passe-mots,pendu,reversi,speed,taquin");
+  assert.equal(building("quiz-eclair"), true);
   assert.equal(building("taquin"), false);
   assert.equal(building("bataille"), false);
   assert.equal(building("echecs"), false);
   assert.equal(building("dames"), false);
   assert.equal(building("gemmes"), false);
   // Une fiche du site reliée à un jeu en construction garde le voile après merge().
-  const merged = sandbox.KZAVO_FACTORY.merge([{ id: "pendu", categories: [] }]);
-  assert.equal(merged.find((g) => g.id === "pendu").building, true);
+  const merged = sandbox.KZAVO_FACTORY.merge([{ id: "quiz-eclair", categories: [] }]);
+  assert.equal(merged.find((g) => g.id === "quiz-eclair").building, true);
 });
 
 test("textes du voile dans les cinq langues, et blocage sur la page de jeu", () => {

@@ -854,3 +854,39 @@ html, body { touch-action: manipulation; }
   .kz-statusbar .kz-tools { gap: 4px; }
   .kz-tools .kz-tool { min-width: 40px; padding: 6px 8px; }
 }
+/* Jeux de mots (Pendu, Mot mystère, Anagrammes, Mots mêlés, Groupes de mots) : lettres en
+   relief, comme des jetons de bois clair. Le relief est le biseau en image (tiles/bevel.svg)
+   posé sur la couleur de la lettre, jamais un dégradé CSS. Mêmes couleurs dans les deux thèmes. */
+.kz-board .kz-keys.text .kz-key, .kz-board .kz-slot, .kz-board .kz-tryrow .kz-tile, .kz-board .kz-letter,
+.kz-board .kz-groups .kz-word, .kz-board .kz-letters, .kz-board .kz-letters .kz-cell { color-scheme: only light; }
+.kz-board .kz-keys.text .kz-key, .kz-board .kz-slot.filled, .kz-board .kz-tryrow .kz-tile:not(:empty), .kz-board .kz-letter.shown,
+.kz-board .kz-groups .kz-word {
+  border: 0; border-radius: 8px; color: #3b2a14;
+  background: url("./tiles/bevel.svg") center / 100% 100% no-repeat, #f3e6c6;
+  box-shadow: 0 2px 0 #b59c6c, 0 3px 6px rgb(0 0 0 / .18);
+}
+.kz-board .kz-keys.text .kz-key:not(:disabled):hover, .kz-board .kz-groups .kz-word:not(:disabled):hover { background-color: #f8eed6; }
+.kz-board .kz-keys.text .kz-key:disabled { color: #3b2a1499; }
+.kz-board .kz-keys.text .kz-key.correct, .kz-board .kz-tryrow .kz-tile.correct { background-color: #3f9a4e; color: #fff; box-shadow: 0 2px 0 #2a6b35, 0 3px 6px rgb(0 0 0 / .18); }
+.kz-board .kz-keys.text .kz-key.present, .kz-board .kz-tryrow .kz-tile.present { background-color: #d9a21b; color: #fff; box-shadow: 0 2px 0 #9b7210, 0 3px 6px rgb(0 0 0 / .18); }
+.kz-board .kz-keys.text .kz-key.absent, .kz-board .kz-tryrow .kz-tile.absent { background-color: #858892; color: #fff; box-shadow: 0 2px 0 #5d6068, 0 3px 6px rgb(0 0 0 / .18); }
+/* Cases encore vides : un creux en pointillés. */
+.kz-board .kz-slot:not(.filled), .kz-board .kz-tryrow .kz-tile:empty, .kz-board .kz-letter:not(.shown) { border: 2px dashed #b9ad92; background: rgb(185 173 146 / .12); box-shadow: none; }
+.kz-board .kz-slot { border-radius: 8px; font-family: var(--font-display); }
+.kz-board .kz-tryrow .kz-tile { font-family: var(--font-display); text-transform: uppercase; }
+/* Pendu : le mot en lettres. */
+.kz-board .kz-hangword { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 6px 0 10px; }
+.kz-board .kz-letter { display: grid; place-items: center; width: clamp(30px, 9vw, 44px); aspect-ratio: 5 / 6; border-radius: 8px; font-family: var(--font-display); font-size: clamp(18px, 5.4vw, 26px); font-weight: 800; text-transform: uppercase; }
+/* Mots mêlés : une feuille claire, les mots trouvés surlignés à la couleur du joueur. */
+.kz-board .kz-letters { gap: 0; padding: 6px; border-radius: 12px; background: #fbf6e9; border: 2px solid #d9ccae; min-width: min(100%, calc(var(--cols) * 32px)); margin-inline: auto; }
+.kz-board .kz-letters .kz-cell { font-size: clamp(13px, 4.2vw, 20px); }
+.kz-board .kz-letters .kz-cell { border: 0; border-radius: 8px; background: transparent; color: #2b2112; font-family: var(--font-display); }
+.kz-board .kz-letters .kz-cell:not(:disabled):hover { background: #efe5cd; }
+.kz-board .kz-letters .kz-cell.found[data-owner="0"], .kz-board .kz-letters .kz-cell.found[data-owner="-1"] { background: #bfe3c9; }
+.kz-board .kz-letters .kz-cell.anchor { background: #2b2112; color: #fff; }
+.kz-board .kz-letters .kz-cell.miss { outline: 2px solid #c8333d; outline-offset: -2px; }
+/* Groupes de mots : jetons de mots ; un mot choisi passe en sombre. */
+.kz-board .kz-groups .kz-word { font-family: var(--font-display); font-weight: 700; font-size: clamp(10px, 3.1vw, 15px); letter-spacing: -.01em; }
+.kz-board .kz-groups .kz-word.selected { background-color: #2b2112; color: #fff; box-shadow: 0 2px 0 #000, 0 3px 6px rgb(0 0 0 / .25); }
+.kz-board .kz-band { color-scheme: only light; color: #2b2112; }
+.kz-board .kz-groups .kz-word.long { font-size: clamp(9px, 2.5vw, 13px); letter-spacing: -.02em; }

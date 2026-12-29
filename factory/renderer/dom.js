@@ -3,6 +3,7 @@
 // Aucun texte n'est écrit ici : tout vient de factory/locales via le traducteur.
 import { renderBoards } from "./boards.js";
 import { stoneImage, stoneLook, gobanImage, animateStones } from "./stones.js";
+import { animateDraft, animateFound, animateKeys, animateTries, animateWord } from "./letters.js";
 import { dressCard, cardSpan, noteCards, moveCards } from "./cards.js";
 import { renderPuzzles } from "./puzzles.js";
 import { renderRealtime } from "./realtime.js";
@@ -156,15 +157,19 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
       const slots = data.length ?? Math.max(data.draft.length, 1);
       const labelOf = (key) => keyLabel(data, key, tr);
       const shown = data.kind === "list" && data.keys.some((k) => k.key.length > 1 && !k.label) ? "colors" : "text";
-      const draft = el("div", { className: `kz-draft ${shown}`, ariaLabel: tr.t("entry.draft", { value: data.draft.map(labelOf).join(" ") || "-" }) },
-        Array.from({ length: data.length ? slots : data.draft.length || 1 }, (_, i) => {
-          const key = data.draft[i];
-          return el("span", { className: `kz-slot${key ? " filled" : ""}`, dataset: shown === "colors" && key ? { color: key } : {}, textContent: key && shown !== "colors" ? labelOf(key) : "" });
-        }));
-      const keys = el("div", { className: `kz-keys ${shown}` }, data.keys.map((k) => {
+      const slotNodes = Array.from({ length: data.length ? slots : data.draft.length || 1 }, (_, i) => {
+        const key = data.draft[i];
+        return el("span", { className: `kz-slot${key ? " filled" : ""}`, dataset: shown === "colors" && key ? { color: key } : {}, textContent: key && shown !== "colors" ? labelOf(key) : "" });
+      });
+      const draft = el("div", { className: `kz-draft ${shown}`, ariaLabel: tr.t("entry.draft", { value: data.draft.map(labelOf).join(" ") || "-" }) }, slotNodes);
+      const keyNodes = data.keys.map((k) => {
         const action = find((a) => a.type === `${id}.key` && a.payload.key === k.key);
         return button(shown === "colors" ? "" : labelOf(k.key), action, { className: `kz-key${k.state ? ` ${k.state}` : ""}`, dataset: shown === "colors" ? { color: k.key } : {}, ariaLabel: tr.t(k.state ? "entry.keyState" : "entry.key", { key: labelOf(k.key), state: k.state ? tr.t(`mark.${k.state}`) : "" }) });
-      }));
+      });
+      const keys = el("div", { className: `kz-keys ${shown}` }, keyNodes);
+      // Lettre tapée qui apparaît, nouvelles lettres (anagramme suivante) qui arrivent.
+      if (!data.autoSubmit) animateDraft(`${id}:draft`, slotNodes, data.draft.length);
+      animateKeys(`${id}:keys`, keyNodes, data.keys.map((k) => k.key).join("|"));
       const tools = el("div", { className: "kz-row kz-entry-tools" },
         !data.autoSubmit && button(tr.t("entry.erase"), find((a) => a.type === `${id}.erase`)),
         !data.autoSubmit && button(tr.t("entry.submit"), find((a) => a.type === `${id}.submit`), { className: "kz-submit" }));
@@ -173,11 +178,15 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
     } else if (type === "rule.hangman") {
       const block = el("section", { className: "kz-block" });
       if (data.pattern.length) block.append(line(tr.t("hangman.word", { round: tr.number(data.round), rounds: tr.number(data.rounds), theme: themeText(tr, data.theme) })));
-      if (data.pattern.length) block.append(el("p", { className: "kz-word", ariaLabel: data.pattern.map((l) => l ?? "_").join(" "), textContent: data.pattern.map((l) => l ?? "_").join(" ") }));
+      // Le mot : une lettre en relief par case, vide tant qu'elle n'est pas trouvée.
+      const letters = data.pattern.map((l) => el("span", { className: `kz-letter${l ? " shown" : ""}`, textContent: l ?? "" }));
+      if (data.pattern.length) block.append(el("p", { className: "kz-hangword", role: "img", ariaLabel: data.pattern.map((l) => l ?? "_").join(" ") }, letters));
       // Dessin qui se complète à chaque erreur (le texte des erreurs reste pour le lecteur d'écran).
       const info = el("div", { className: "kz-hang-info" }, line(tr.t("hangman.errors", { errors: tr.number(data.errors), max: tr.number(data.maxErrors) })));
       if (data.missed.length) info.append(line(tr.t("hangman.missed", { letters: data.missed.join(" ") })));
-      block.append(el("div", { className: "kz-hang" }, gallows(data.errors, data.maxErrors), info));
+      const hang = el("div", { className: "kz-hang" }, gallows(data.errors, data.maxErrors), info);
+      block.append(hang);
+      if (data.pattern.length) animateWord(`${id}:${data.round}`, letters, data.pattern, data.errors, hang);
       if (data.last) block.append(line(data.last.solved ? tr.t("hangman.solved", { word: data.last.text, player: name(data.last.player) }) : tr.t("hangman.failed", { word: data.last.text }), "kz-note"));
       nodes.push(block);
     } else if (type === "rule.mystery-word") {
@@ -185,7 +194,8 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
         const t = data.tries[r];
         return el("div", { className: "kz-tryrow" }, Array.from({ length: data.length }, (_, i) => el("span", { className: `kz-tile ${t ? t.marks[i] : ""}`, textContent: t ? t.word[i] : "", ariaLabel: t ? `${t.word[i]} : ${tr.t(`mark.${t.marks[i]}`)}` : tr.t("ui.emptyCell") })));
       });
-      nodes.push(el("section", { className: "kz-block" },
+      animateTries(`${id}:tries`, rows, data.tries.length);
+      nodes.push(el("section", { className: "kz-block kz-mystery" },
         line(tr.t("mystery.tries", { n: tr.number(Math.min(data.tries.length + 1, data.maxTries)), max: tr.number(data.maxTries) })),
         el("div", { className: "kz-tries" }, rows),
         data.solution && line(tr.t("mystery.solution", { word: data.solution }), "kz-note")));
@@ -200,11 +210,15 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
       grid.style.setProperty("--cols", data.cols);
       const found = new Map();
       data.words.forEach((w) => w.cells?.forEach((c) => found.set(c, view.players.findIndex((p) => p.id === w.by))));
-      data.letters.forEach((letter, i) => {
+      const letterNodes = data.letters.map((letter, i) => {
         const row = Math.floor(i / data.cols), col = i % data.cols;
         const cls = ["kz-cell", "letter", found.has(i) ? "found" : "", data.anchor === i ? "anchor" : "", data.miss?.includes(i) ? "miss" : ""].filter(Boolean).join(" ");
-        grid.append(button(letter, find((a) => a.type === `${id}.tap` && a.payload.row === row && a.payload.col === col), { className: cls, dataset: found.has(i) ? { owner: String(found.get(i)) } : {}, ariaLabel: `${tr.t("ui.cell", { row: row + 1, col: col + 1 })} : ${letter}` }));
+        const node = button(letter, find((a) => a.type === `${id}.tap` && a.payload.row === row && a.payload.col === col), { className: cls, dataset: found.has(i) ? { owner: String(found.get(i)) } : {}, ariaLabel: `${tr.t("ui.cell", { row: row + 1, col: col + 1 })} : ${letter}` });
+        grid.append(node);
+        return node;
       });
+      // Mot trouvé : ses lettres se soulèvent l'une après l'autre.
+      animateFound(`${id}:${data.rows}x${data.cols}`, letterNodes, data.words.flatMap((w) => (w.by ? w.cells ?? [] : [])));
       const done = data.words.filter((w) => w.by).length;
       nodes.push(el("section", { className: "kz-block kz-wordsearch" },
         line(data.anchor === null ? tr.t("search.help") : tr.t("search.anchor"), "kz-help"),
