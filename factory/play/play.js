@@ -859,8 +859,7 @@ function celebrateWin() {
   const { winners = [], draw } = game.view(viewer()).result ?? {};
   if (draw || !winners.length) return;
   const mine = room?.role === "host" || (room?.role === "client" ? winners.includes(room.api.seat) : winners.some((w) => humans.has(w)));
-  // La carte de victoire reprend le message de fin (« Tu as gagné ! » ou le nom du gagnant).
-  if (mine) celebrate({ title: $("status").textContent || tr.t("result.youWin") });
+  if (mine) celebrate();
 }
 const auth = globalThis.KZAVO_AUTH;
 function showAccount(key, withButton = false) {
