@@ -223,3 +223,18 @@ html.kz-scroll{scrollbar-width:none}html.kz-scroll::-webkit-scrollbar{display:no
 .footer-lang{border-radius:10px}
 .kz-select-btn{border-radius:12px}
 .language-control{border-radius:12px}
+
+/* ===== Pied de page sombre (règles : DESIGN.md) : même noir que la barre du haut, accent doré. */
+.footer{background:#10121b;border-top:0;color:#b9bcc7}
+.footer-brand,.footer-brand .footer-word{color:#fff}
+.footer-brand .brand-accent{color:var(--gold)}
+.footer-about p{color:#b9bcc7}
+.footer-col h2{color:#8a8ea0}
+.footer-col a,.footer-link{color:#f3f3f6}
+.footer-col a:hover,.footer-link:hover{color:var(--gold);text-decoration:none}
+.footer-line{border-top-color:#2a2d3a;color:#8a8ea0}
+.footer-langs{background:#1b1d26;border-color:#3a3c48;color:#fff}
+.footer-langs .ico{color:#c9cad1}
+.footer-langs:focus-within{outline-color:var(--gold)}
+.footer a:focus-visible,.footer button:focus-visible{outline-color:var(--gold)}
+.footer-langs .kz-select-btn{color:#fff}.footer-langs .kz-select-chevron{color:#c9cad1}
