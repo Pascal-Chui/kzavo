@@ -3,7 +3,9 @@
 // Aucun texte n'est écrit ici : tout vient de factory/locales via le traducteur.
 import { renderBoards } from "./boards.js";
 import { stoneImage, stoneLook, gobanImage, animateStones } from "./stones.js";
-import { animateDraft, animateFound, animateKeys, animateQuestion, animateTries, animateWord } from "./letters.js";
+import { animateCells, animateDraft, animateFound, animateKeys, animateQuestion, animateTries, animateWord } from "./letters.js";
+// Icônes des jeux de logique et du morpion (mine, drapeau, X, O), en images SVG.
+const logicIcon = (name) => el("img", { className: "kz-icon", src: new URL(`../play/logic/${name}.svg`, import.meta.url).href, alt: "", draggable: false });
 import { dressCard, cardSpan, noteCards, moveCards } from "./cards.js";
 import { renderPuzzles } from "./puzzles.js";
 import { renderRealtime } from "./realtime.js";
@@ -89,16 +91,20 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
         const action = find((a) => a.type.startsWith(`${id}.`) && a.payload.col === col && (a.payload.row === undefined || a.payload.row === row))
           || find((a) => a.type.endsWith(".flip") && a.payload.row === row && a.payload.col === col);
         const owner = cell && !cell.hidden && !cell.card ? view.players.findIndex((p) => p.id === cell.owner) : -1;
-        const label = cell === null || cell.hidden ? "" : cell.card ? cardLabel(cell.card, tr) : stones ? "" : MARKS[owner];
-        const spoken = cell?.hidden ? tr.t("ui.hiddenCard") : stones && owner >= 0 ? tr.t(`${look === "frame" ? "disc" : "stone"}.${owner}`) : label || tr.t("ui.emptyCell");
+        // Morpion : X et O dessinés en images ; les marques des joueurs suivants restent en texte.
+        const markImage = !stones && cell && !cell.hidden && !cell.card && (owner === 0 || owner === 1);
+        const label = cell === null || cell.hidden ? "" : cell.card ? cardLabel(cell.card, tr) : stones || markImage ? "" : MARKS[owner];
+        const spoken = cell?.hidden ? tr.t("ui.hiddenCard") : stones && owner >= 0 ? tr.t(`${look === "frame" ? "disc" : "stone"}.${owner}`) : markImage ? MARKS[owner] : label || tr.t("ui.emptyCell");
         const state = cell === null ? "empty" : cell.hidden ? "hidden" : cell.card ? "card" : "mark";
         const node = button(label, action, { className: `kz-cell ${state}`, dataset: { owner: String(owner) }, ariaLabel: `${tr.t("ui.cell", { row: row + 1, col: col + 1 })} : ${spoken}` });
         if (stones && owner >= 0) node.append(stoneImage(owner, look));
+        if (markImage) node.append(logicIcon(owner === 0 ? "mark-x" : "mark-o"));
         if (cell && (cell.hidden || cell.card)) dressCard(node, cell.hidden ? { hidden: true } : cell.card, tr, { key: `cell-${i}` });
         grid.append(node);
         return node;
       });
       if (stones) animateStones(`${id}:${data.rows}x${data.cols}`, cells, data, view);
+      else if (!data.cells.some((c) => c?.card || c?.hidden)) animateCells(`${id}:${data.rows}x${data.cols}`, cells, data.cells.map((c) => c?.owner ?? ""));
       nodes.push(el("section", { className: "kz-block" }, grid));
     } else if (type === "cards" && data.inUse) {
       const hand = Array.isArray(data.hands[viewer]) ? data.hands[viewer] : [];
@@ -288,13 +294,18 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
       const grid = el("div", { className: "kz-grid kz-mines" });
       grid.style.gridTemplateColumns = `repeat(${data.cols}, minmax(0, 1fr))`;
       grid.style.setProperty("--cols", data.cols);
-      data.cells.forEach((c, i) => {
+      // Mine et drapeau en images (play/logic/), jamais en symboles.
+      const mineNodes = data.cells.map((c, i) => {
         const row = Math.floor(i / data.cols), col = i % data.cols;
         const action = find((a) => (a.type === `${id}.reveal` || a.type === `${id}.flag`) && a.payload.row === row && a.payload.col === col);
-        const label = c.open ? (c.count ? String(c.count) : "") : c.mine ? "✹" : c.flag ? "⚑" : "";
+        const label = c.open ? (c.count ? String(c.count) : "") : "";
         const spoken = c.open ? tr.t("mines.count", { count: c.count }) : c.mine ? tr.t("mines.mine") : c.flag ? tr.t("mines.flag") : tr.t("mines.hidden");
-        grid.append(button(label, action, { className: `kz-cell mine-cell${c.open ? " open" : ""}${c.mine ? " mine" : ""}${c.boom ? " boom" : ""}${c.flag ? " flag" : ""}`, dataset: c.open ? { n: String(c.count) } : {}, ariaLabel: `${tr.t("ui.cell", { row: row + 1, col: col + 1 })} : ${spoken}` }));
+        const node = button(label, action, { className: `kz-cell mine-cell${c.open ? " open" : ""}${c.mine ? " mine" : ""}${c.boom ? " boom" : ""}${c.flag ? " flag" : ""}`, dataset: c.open ? { n: String(c.count) } : {}, ariaLabel: `${tr.t("ui.cell", { row: row + 1, col: col + 1 })} : ${spoken}` });
+        if (!c.open && (c.mine || c.flag)) node.append(logicIcon(c.mine ? "mine" : "flag"));
+        grid.append(node);
+        return node;
       });
+      animateCells(`${id}:${data.rows}x${data.cols}`, mineNodes, data.cells.map((c) => (c.open ? `o${c.count}` : c.mine ? "m" : c.flag ? "f" : "")));
       nodes.push(el("section", { className: "kz-block" },
         el("div", { className: "kz-row kz-spread" },
           line(tr.t("mines.left", { mines: tr.number(data.mines), flags: tr.number(data.flags) })),
