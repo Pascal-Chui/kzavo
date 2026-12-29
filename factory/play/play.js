@@ -289,6 +289,7 @@ async function boot() {
   $("room-join").onclick = () => { const c = normalizeCode($("room-code").value); if (c) location.search = `?game=${encodeURIComponent(gameId)}&room=${c}&lang=${tr.lang}`; };
   applyStatic();
   $("start").onclick = restart;
+  $("pause").onclick = () => (pauseReason === "pause" ? resumeGame() : pauseGame("pause"));
   $("apply").onclick = () => confirmLoss("restart").then((ok) => { if (ok) start(); });
   ["mode", "players", "difficulty", "theme", "custom"].forEach((id) => { $(id).onchange = settingsChanged; });
   $("quit").onclick = () => confirmLoss("quit").then((ok) => { if (ok) leave($("back-link").href); });
@@ -300,6 +301,31 @@ async function boot() {
   start();
 }
 
+// Horloge de la partie : l'heure réelle moins le temps passé en pause. Les jeux chronométrés
+// (chrono ou temps réel, hors salle) démarrent en pause sur l'écran « Prêt ? » : on a le temps
+// de lire la règle ; le bouton Pause arrête le chrono et masque le plateau.
+let pausedAt = null, pausedTotal = 0, pauseReason = null; // pauseReason : "ready" | "pause" | null
+const gameNow = () => (pausedAt ?? Date.now()) - pausedTotal;
+const timed = () => Boolean(!room && game && !game.def.modules.some((m) => m.type === "pause")
+  && (realtimeOf(game) || game.def.modules.some((m) => m.type === "timer")));
+function pauseGame(reason) {
+  if (!game || game.status !== "playing") return;
+  if (pausedAt === null) pausedAt = Date.now();
+  pauseReason = reason;
+  clearTimeout(aiTimer);
+  aiTimer = null;
+  lastKey = null;
+  render();
+}
+function resumeGame() {
+  if (pausedAt !== null) { pausedTotal += Date.now() - pausedAt; pausedAt = null; }
+  pauseReason = null;
+  lastKey = null;
+  if (game?.status === "playing") game.tick(gameNow());
+  render();
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden && timed() && !pauseReason) pauseGame("pause"); });
+
 // Jeux en temps réel : la page envoie des tops d'horloge rapprochés et fait jouer l'IA à chaque top.
 const realtimeOf = (g) => g?.def.modules.find((m) => m.type === "realtime") ?? null;
 
@@ -309,18 +335,18 @@ function startClock() {
   const rt = realtimeOf(game);
   if (rt) {
     clock = setInterval(() => {
-      if (game.status !== "playing") return;
-      game.tick(Date.now());
+      if (game.status !== "playing" || pauseReason) return;
+      game.tick(gameNow());
       for (const p of game.players) {
         if (humans.has(p) || game.status !== "playing") continue;
         const action = chooseAction(game, p);
-        if (action) game.dispatch({ ...action, at: Date.now() });
+        if (action) game.dispatch({ ...action, at: gameNow() });
       }
       render();
     }, rt.options.tick);
   } else if (game.def.modules.some((m) => m.type === "timer" || m.impl?.on?.clock)) {
     // Chrono ou règle qui réagit à l'horloge (fin de série de Passe-mots à 0 s…).
-    clock = setInterval(() => { game.tick(Date.now()); render(); }, 250);
+    clock = setInterval(() => { if (pauseReason) return; game.tick(gameNow()); render(); }, 250);
   }
 }
 
@@ -333,7 +359,8 @@ function start() {
   lastKey = null;
   $("error").hidden = true;
   const count = Number($("players").value);
-  const options = { players: playersFor(count), difficulty: $("difficulty").value || undefined, seed: Date.now() % 1e6, now: Date.now(), lang: tr.lang };
+  pausedAt = null; pausedTotal = 0; pauseReason = null;
+  const options = { players: playersFor(count), difficulty: $("difficulty").value || undefined, seed: Date.now() % 1e6, now: gameNow(), lang: tr.lang };
   try {
     game = registry.create(info.id, { ...options, overrides: overrides() });
   } catch {
@@ -347,7 +374,8 @@ function start() {
   updateSummary();
   game.subscribe(() => render());
   startClock();
-  render();
+  if (timed()) pauseGame("ready");
+  else render();
 }
 
 // L'humain qui regarde l'écran : en mode local, le joueur courant ou, quand tout le monde
@@ -370,7 +398,8 @@ let lastKey = null;
 
 function act(action) {
   if (room?.role === "client") { room.api.act(action); return; }
-  const res = game.dispatch({ ...action, at: Date.now() });
+  if (pauseReason) return;
+  const res = game.dispatch({ ...action, at: gameNow() });
   if (!res.ok) {
     $("error").textContent = tr.error(res.error);
     $("error").hidden = false;
@@ -380,7 +409,7 @@ function act(action) {
 }
 
 function scheduleAi() {
-  if (room || realtimeOf(game) || aiTimer || game.status !== "playing") return;
+  if (room || realtimeOf(game) || aiTimer || pauseReason || game.status !== "playing") return;
   const pending = (game.current ? [game.current] : game.players).filter((p) => !humans.has(p) && game.legalActions(p).length);
   if (!pending.length) return;
   aiTimer = setTimeout(() => {
@@ -411,8 +440,31 @@ function updateTimer(view) {
   } else node.textContent = t.text;
 }
 
+// Écran « Prêt ? » (avant le départ du chrono) ou écran de pause : le plateau est masqué.
+function renderGate() {
+  const ready = pauseReason === "ready";
+  const status = $("status");
+  status.textContent = tr.t(ready ? "play.readyStatus" : "play.pausedStatus");
+  status.classList.remove("turn", "ended");
+  delete status.dataset.owner;
+  $("board").replaceChildren(el("section", { className: "kz-block kz-gate" },
+    el("h2", { className: "kz-gate-title", textContent: tr.t(ready ? "play.readyTitle" : "play.pausedTitle") }),
+    el("p", { className: "kz-gate-text", textContent: ready ? tr.game(info.id).description : tr.t("play.pausedNote") }),
+    el("button", { type: "button", className: "button primary kz-gate-go", textContent: tr.t(ready ? "play.begin" : "play.resume"), onclick: resumeGame })));
+  fit();
+}
+function syncPauseButton() {
+  const button = $("pause");
+  const show = timed() && game.status === "playing" && pauseReason !== "ready";
+  button.hidden = !show;
+  button.classList.toggle("paused", pauseReason === "pause");
+  $("pause-label").textContent = tr.t(pauseReason === "pause" ? "play.resume" : "play.pause");
+}
+
 function render() {
   if (!game) return;
+  syncPauseButton();
+  if (pauseReason && game.status === "playing") { renderGate(); return; }
   const me = viewer();
   if (!room && humans.size > 1 && hasSecrets() && game.status === "playing" && game.current && revealedFor !== game.current) {
     lastKey = null;
