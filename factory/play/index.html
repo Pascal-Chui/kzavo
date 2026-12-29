@@ -7,7 +7,7 @@
 <title>KZAVO</title>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../styles.css?v=clean1">
-<link rel="stylesheet" href="./play.css?v=19">
+<link rel="stylesheet" href="./play.css?v=20">
 </head>
 <body class="kz-play">
 <!-- Aucun texte d'interface ici : les éléments data-i18n sont remplis depuis factory/locales. -->
@@ -53,6 +53,7 @@
     <p id="status" class="kz-status" role="status" aria-live="polite"></p>
     <div class="kz-tools">
      <button type="button" class="button kz-tool kz-pausebtn" id="pause" hidden><span id="pause-label" data-i18n="play.pause"></span></button>
+     <button type="button" class="button kz-tool kz-favbtn" id="favorite" aria-pressed="false"><span id="favorite-label" data-i18n="play.favorite"></span></button>
      <button type="button" class="button kz-tool kz-restart" id="start"><span data-i18n="ui.newGame"></span></button>
      <button type="button" class="button kz-tool kz-fullscreen" id="fullscreen" hidden><span id="fullscreen-label" data-i18n="play.fullscreen"></span></button>
      <button type="button" class="button kz-tool kz-quit" id="quit"><span data-i18n="play.quit"></span></button>
@@ -78,7 +79,8 @@
 <script src="../../select.js?v=1" defer></script>
 <script src="../../config.js?v=1"></script>
 <script src="../../auth.js?v=1"></script>
+<script src="../site/catalog.js?v=fav1"></script>
 <script src="../ui/profile-link.js?v=1" defer></script>
-<script type="module" src="./play.js?v=13"></script>
+<script type="module" src="./play.js?v=14"></script>
 </body>
 </html>

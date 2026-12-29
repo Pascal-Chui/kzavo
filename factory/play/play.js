@@ -207,6 +207,27 @@ async function leaveRoom() {
 }
 const leaveButton = () => el("button", { type: "button", className: "button kz-room-leave", textContent: tr.t("play.backToGame"), onclick: leaveRoom });
 
+// Favoris : mêmes données que l'accueil (localStorage « kzavo:favorites », identifiants du site).
+const FAV_KEY = "kzavo:favorites";
+const siteId = () => globalThis.KZAVO_FACTORY?.games?.find((g) => g.factory === gameId)?.id ?? gameId;
+function readFavorites() {
+  try { const v = JSON.parse(localStorage.getItem(FAV_KEY)); return Array.isArray(v) ? v : []; } catch { return []; }
+}
+function syncFavorite() {
+  const on = readFavorites().includes(siteId());
+  const btn = $("favorite");
+  btn.setAttribute("aria-pressed", String(on));
+  btn.setAttribute("aria-label", tr.t(on ? "play.favRemove" : "play.favAdd"));
+  btn.title = tr.t(on ? "play.favRemove" : "play.favAdd");
+}
+function toggleFavorite() {
+  const id = siteId();
+  const list = readFavorites();
+  const next = list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
+  try { localStorage.setItem(FAV_KEY, JSON.stringify(next)); } catch { /* stockage indisponible */ }
+  syncFavorite();
+}
+
 function leave(href) {
   leaving = true;
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -279,6 +300,7 @@ async function boot() {
       return;
     }
     applyStatic();
+    syncFavorite();
     // En salle : l'écran de la salle est redessiné dans la nouvelle langue.
     if (room) { renderRoom(); return; }
     const pendingCode = normalizeCode(params.get("room"));
@@ -312,6 +334,8 @@ async function boot() {
   $("room-join").onclick = () => { const c = normalizeCode($("room-code").value); if (c) location.search = `?game=${encodeURIComponent(gameId)}&room=${c}&lang=${tr.lang}`; };
   applyStatic();
   $("start").onclick = restart;
+  $("favorite").onclick = toggleFavorite;
+  syncFavorite();
   $("pause").onclick = () => (pauseReason === "pause" ? resumeGame() : pauseGame("pause"));
   $("apply").onclick = () => confirmLoss("restart").then((ok) => { if (ok) start(); });
   ["mode", "players", "difficulty", "theme", "custom"].forEach((id) => { $(id).onchange = settingsChanged; });
