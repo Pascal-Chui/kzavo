@@ -147,7 +147,7 @@ export function renderBoards(type, id, data, h) {
       const last = data.last && (data.last.from === i || data.last.to === i) ? " last" : "";
       const check = piece && data.check.includes(piece.owner) && data.royal.includes(piece.kind) ? " check" : "";
       const spoken = [tr.t("ui.cell", { row: row + 1, col: col + 1 }), floor && tr.t(`board.floor.${floor}`), piece ? pieceName(tr, view, piece) : !floor && tr.t("ui.emptyCell")].filter(Boolean).join(" : ");
-      // Pions des Dames : images en relief (stones.js) ; les autres pièces restent en symboles.
+      // Pions des Dames et pièces d'échecs : images en relief (stones.js) ; les autres pièces restent en symboles.
       const image = piece && IMAGE_PIECES.has(piece.kind);
       const node = el("button", { type: "button", className: `kz-cell piece-cell${shade}${floor ? ` floor-${floor}` : ""}${last}${check}`, dataset: { owner: String(owner), kind: piece?.kind ?? "" }, textContent: piece && !image ? PIECE_GLYPHS[piece.kind] ?? "?" : "", ariaLabel: spoken });
       if (image) node.append(pieceImage(piece, owner));
