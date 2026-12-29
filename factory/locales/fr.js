@@ -662,6 +662,8 @@ export default {
     "dir.right": "Vers la droite",
     "side.0": "Noirs",
     "side.1": "Blancs",
+    "stone.0": "pion noir",
+    "stone.1": "pion blanc",
     "flank.count": "{side} ({player}) : {count}",
     "flank.passed": "{player} ne peut pas jouer et passe son tour.",
     "error.flank.noFlip": "Ton pion doit encadrer au moins un pion adverse.",

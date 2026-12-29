@@ -662,6 +662,8 @@ export default {
     "dir.right": "Derecha",
     "side.0": "Negras",
     "side.1": "Blancas",
+    "stone.0": "ficha negra",
+    "stone.1": "ficha blanca",
     "flank.count": "{side} ({player}): {count}",
     "flank.passed": "{player} no puede jugar y pasa.",
     "error.flank.noFlip": "Tu ficha debe encerrar al menos una ficha rival.",

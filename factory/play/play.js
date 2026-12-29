@@ -12,6 +12,7 @@ import { chooseAction } from "../components/ai.js";
 import { builtinModules } from "../components/index.js";
 import { el, renderBoard } from "../renderer/dom.js";
 import { nameOf } from "../renderer/text.js";
+import { pieceSet } from "../renderer/stones.js";
 import { contentRefs } from "../factory/factory.js";
 import { summarizeResult } from "../factory/result.js";
 import { encodeQR, qrSvgPath } from "../net/qr.js";
@@ -598,6 +599,9 @@ function render() {
   const turnIndex = turnOf ? view.players.findIndex((p) => p.id === turnOf) : -1;
   $("status").classList.toggle("turn", turnIndex >= 0);
   if (turnIndex >= 0) $("status").dataset.owner = String(turnIndex); else delete $("status").dataset.owner;
+  // Jeux à pièces noires et blanches : les pastilles du tour et des scores montrent la pièce.
+  const pieces = pieceSet(view);
+  if (pieces) document.body.dataset.pieces = pieces; else delete document.body.dataset.pieces;
   $("board").replaceChildren(...nodes);
   fit();
   closeSettingsOnPhone();

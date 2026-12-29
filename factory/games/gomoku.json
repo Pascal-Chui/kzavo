@@ -10,7 +10,7 @@
     {
       "id": "board",
       "type": "grid",
-      "options": {"rows": 15, "cols": 15, "lineLength": 5}
+      "options": {"rows": 15, "cols": 15, "lineLength": 5, "style": "stones"}
     },
     {
       "id": "victory",

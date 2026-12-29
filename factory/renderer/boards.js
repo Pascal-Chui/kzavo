@@ -5,6 +5,7 @@
 // Sélection en deux temps (pièce puis case d'arrivée, ou deux tuiles) : gérée dans le DOM,
 // sans action du moteur, pour que l'IA et les sauvegardes ne voient que des coups complets.
 import { el } from "./dom.js";
+import { IMAGE_PIECES, pieceImage, animatePieces } from "./stones.js";
 import { findMatches } from "../generators/boards.js";
 
 // Awalé : couleurs des graines et places dans un trou (centre de chaque graine, en % du trou ;
@@ -135,7 +136,8 @@ export function renderBoards(type, id, data, h) {
   const mark = (list) => { for (const a of list) used.add(a); return list; };
 
   if (type === "board") {
-    const grid = cellGrid(data.cols, "kz-pieces");
+    const checkers = data.cells.some((p) => p && IMAGE_PIECES.has(p.kind));
+    const grid = cellGrid(data.cols, "kz-pieces", ...(checkers ? ["kz-checkers"] : []));
     const nodes = new Map();
     data.cells.forEach((piece, i) => {
       const row = Math.floor(i / data.cols), col = i % data.cols;
@@ -145,10 +147,14 @@ export function renderBoards(type, id, data, h) {
       const last = data.last && (data.last.from === i || data.last.to === i) ? " last" : "";
       const check = piece && data.check.includes(piece.owner) && data.royal.includes(piece.kind) ? " check" : "";
       const spoken = [tr.t("ui.cell", { row: row + 1, col: col + 1 }), floor && tr.t(`board.floor.${floor}`), piece ? pieceName(tr, view, piece) : !floor && tr.t("ui.emptyCell")].filter(Boolean).join(" : ");
-      const node = el("button", { type: "button", className: `kz-cell piece-cell${shade}${floor ? ` floor-${floor}` : ""}${last}${check}`, dataset: { owner: String(owner), kind: piece?.kind ?? "" }, textContent: piece ? PIECE_GLYPHS[piece.kind] ?? "?" : "", ariaLabel: spoken });
+      // Pions des Dames : images en relief (stones.js) ; les autres pièces restent en symboles.
+      const image = piece && IMAGE_PIECES.has(piece.kind);
+      const node = el("button", { type: "button", className: `kz-cell piece-cell${shade}${floor ? ` floor-${floor}` : ""}${last}${check}`, dataset: { owner: String(owner), kind: piece?.kind ?? "" }, textContent: piece && !image ? PIECE_GLYPHS[piece.kind] ?? "?" : "", ariaLabel: spoken });
+      if (image) node.append(pieceImage(piece, owner));
       grid.append(node);
       nodes.set(i, node);
     });
+    if (checkers) animatePieces(`${id}:${data.rows}x${data.cols}`, nodes, data, view);
     const moves = mark(mine("move")).map((action) => ({ a: action.payload.from, b: action.payload.to, action }));
     const choices = el("div", { className: "kz-row kz-promote", hidden: true });
     if (moves.length) twoStep(nodes, moves, onAct, { choices, tr, describe });

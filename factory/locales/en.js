@@ -662,6 +662,8 @@ export default {
     "dir.right": "Right",
     "side.0": "Black",
     "side.1": "White",
+    "stone.0": "black piece",
+    "stone.1": "white piece",
     "flank.count": "{side} ({player}): {count}",
     "flank.passed": "{player} cannot move and passes.",
     "error.flank.noFlip": "Your disc must trap at least one of your opponent's.",

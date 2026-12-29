@@ -662,6 +662,8 @@ export default {
     "dir.right": "Destra",
     "side.0": "Neri",
     "side.1": "Bianchi",
+    "stone.0": "pedina nera",
+    "stone.1": "pedina bianca",
     "flank.count": "{side} ({player}): {count}",
     "flank.passed": "{player} non può muovere e passa.",
     "error.flank.noFlip": "La tua pedina deve chiudere almeno una pedina avversaria.",
