@@ -1,11 +1,8 @@
 // Rendu texte et descriptions des jeux de la vague 4 : grilles logiques, chemins de couleurs,
 // calculs, groupes de mots, quiz à paliers, frise. Aucun texte en dur : tout passe par le
 // traducteur (les contenus de déduction et de groupes sont écrits dans chaque langue).
-const nameOf = (view, id, tr) => {
-  const index = view.players.findIndex((p) => p.id === id);
-  const player = view.players[index];
-  return player?.name || tr.t("player.default", { n: index + 1 });
-};
+import { playerLabel } from "./names.js";
+const nameOf = (view, id, tr) => playerLabel(view, id, tr) ?? tr.t("player.default", { n: 0 });
 const cellName = (tr, i, cols) => tr.t("ui.cell", { row: Math.floor(i / cols) + 1, col: (i % cols) + 1 });
 
 // ── Grilles logiques ──

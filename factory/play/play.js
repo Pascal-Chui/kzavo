@@ -59,6 +59,7 @@ document.fonts?.ready.then(() => reserveText());
 function applyStatic() {
   document.documentElement.lang = tr.lang;
   document.documentElement.dir = tr.dir;
+  $("language-code").textContent = tr.lang.toUpperCase();
   document.querySelectorAll("[data-i18n]").forEach((node) => { node.textContent = tr.t(node.dataset.i18n); });
   document.querySelectorAll("[data-i18n-aria-label]").forEach((node) => node.setAttribute("aria-label", tr.t(node.dataset.i18nAriaLabel)));
   document.querySelectorAll("[data-i18n-placeholder]").forEach((node) => node.setAttribute("placeholder", tr.t(node.dataset.i18nPlaceholder)));
@@ -78,10 +79,7 @@ function applyStatic() {
     const difficulty = $("difficulty").value;
     $("difficulty").replaceChildren(...info.difficulties.map((d) => el("option", { value: d, textContent: tr.t(`difficulty.${d}`) })));
     $("difficulty").value = difficulty || registry.get(info.id).difficulty?.default || info.difficulties[0] || "";
-    const players = $("players").value;
-    const most = Math.min(info.players.max, room ? info.players.max : 8);
-    $("players").replaceChildren(...Array.from({ length: Math.max(0, most - info.players.min + 1) }, (_, i) => info.players.min + i).map((n) => el("option", { value: String(n), textContent: tr.number(n) })));
-    $("players").value = players || String(Math.max(info.players.min, Math.min(2, info.players.max)));
+    syncPlayers();
     syncThemes();
     buildExtraSettings();
     updateSummary();
@@ -92,6 +90,19 @@ function applyStatic() {
   if (accountKey) $("account-text").textContent = tr.t(accountKey);
   if (room) renderRoom();
   syncFullscreenLabel();
+}
+
+// Contre l'ordinateur, on compte les adversaires (le joueur n'est pas un « Joueur 1 » parmi
+// d'autres) ; à plusieurs sur l'appareil, les joueurs. La valeur reste le nombre total de joueurs.
+const vsComputer = () => !room && $("mode").value === "ai";
+function syncPlayers() {
+  if (!info) return;
+  const players = $("players").value;
+  const most = Math.min(info.players.max, room ? info.players.max : 8);
+  const opponents = vsComputer();
+  $("players-label").textContent = tr.t(opponents ? "ui.opponents" : "ui.players");
+  $("players").replaceChildren(...Array.from({ length: Math.max(0, most - info.players.min + 1) }, (_, i) => info.players.min + i).map((n) => el("option", { value: String(n), textContent: tr.number(opponents ? n - 1 : n) })));
+  $("players").value = players || String(Math.max(info.players.min, Math.min(2, info.players.max)));
 }
 
 // Réglages « thème » et « tes propres mots » des jeux qui utilisent le générateur de mots.
@@ -162,7 +173,7 @@ function updateSummary() {
   const parts = [];
   const label = (id) => $(id).selectedOptions?.[0]?.textContent ?? "";
   if (!$("mode-field").hidden) parts.push(label("mode"));
-  if (!$("players-field").hidden) parts.push(tr.t("play.summaryItem", { label: tr.t("ui.players"), value: label("players") }));
+  if (!$("players-field").hidden) parts.push(tr.t("play.summaryItem", { label: $("players-label").textContent, value: label("players") }));
   if (!$("difficulty-field").hidden && $("difficulty").value) parts.push(label("difficulty"));
   if (!$("theme-field").hidden && $("theme").value) parts.push(label("theme"));
   parts.push(...summarize(extraFields(), extraValues, tr));
@@ -269,7 +280,10 @@ function playersFor(count) {
   }
   const config = registry.get(info.id);
   const named = [...config.components, ...(config.rules || [])].map((e) => builtinModules[e.type]?.playerNames).find(Boolean);
-  return named ? Array.from({ length: count }, (_, i) => ({ id: `p${i + 1}`, nameKey: named[i % named.length] })) : count;
+  if (named) return Array.from({ length: count }, (_, i) => ({ id: `p${i + 1}`, nameKey: named[i % named.length] }));
+  // Contre l'ordinateur : « Toi » et « Ordinateur » (« Ordinateur 2 »… s'ils sont plusieurs).
+  if (vsComputer()) return Array.from({ length: count }, (_, i) => ({ id: `p${i + 1}`, ...(i === 0 ? { nameKey: "player.you" } : count > 2 ? { nameKey: "player.computerN", nameParams: { n: i } } : { nameKey: "player.computer" }) }));
+  return count;
 }
 
 // Charge les contenus du jeu dans la langue voulue (banques de mots par langue).
@@ -327,6 +341,8 @@ async function boot() {
   $("mode-field").hidden = !info.modes.includes("solo");
   $("players-field").hidden = info.players.min === info.players.max || Boolean(teamsField());
   $("difficulty-field").hidden = info.difficulties.length === 0;
+  // Sur téléphone, le jeu passe d'abord : réglages repliés (leur résumé reste visible).
+  if (narrow()) $("settings").open = false;
   $("settings").hidden = false;
   $("game-area").hidden = false;
   $("room-entry").hidden = !info.modes.includes("online");
@@ -338,7 +354,8 @@ async function boot() {
   syncFavorite();
   $("pause").onclick = () => (pauseReason === "pause" ? resumeGame() : pauseGame("pause"));
   $("apply").onclick = () => confirmLoss("restart").then((ok) => { if (ok) start(); });
-  ["mode", "players", "difficulty", "theme", "custom"].forEach((id) => { $(id).onchange = settingsChanged; });
+  ["players", "difficulty", "theme", "custom"].forEach((id) => { $(id).onchange = settingsChanged; });
+  $("mode").onchange = () => { syncPlayers(); settingsChanged(); };
   $("quit").onclick = () => confirmLoss("quit").then((ok) => { if (ok) leave($("back-link").href); });
   guardLink($("back-link"));
   guardLink($("home-link"));
@@ -535,7 +552,7 @@ function render() {
   const shown = room?.role === "host" ? new Set() : room?.role === "client" ? new Set(room.api.seat ? [room.api.seat] : []) : humans;
   const { status, nodes } = renderBoard(game, { tr, viewer: me, humans: shown, onAct: act });
   const sharedTurn = !room && humans.size > 1 && game.status === "playing" && !game.current && game.legalActions(me).length;
-  $("status").textContent = sharedTurn ? tr.t("status.turn", { player: nameOf(game.view(me), me, tr) }) : status;
+  $("status").textContent = sharedTurn ? tr.t("status.turn", { player: nameOf(game.view(me), me, tr) }) : (computerStatus(view) ?? status);
   $("status").classList.toggle("ended", game.status !== "playing");
   // Bannière du tour : la couleur du joueur dont c'est le tour (même couleur que sa pastille de score).
   const turnOf = game.status === "playing" ? (sharedTurn ? me : view.current) : null;
@@ -548,6 +565,23 @@ function render() {
   updateTimer(view);
   if (game.status === "ended") keepResult();
   scheduleAi();
+}
+
+// Contre l'ordinateur : phrases à la deuxième personne (« À toi de jouer », « Tu as gagné »)
+// plutôt que « Au tour de Toi ». null : la ligne d'état du rendu convient.
+function computerStatus(view) {
+  if (room || humans.size !== 1 || !humans.has("p1") || view.players[0]?.nameKey !== "player.you") return null;
+  const single = view.players.length === 2;
+  if (view.status === "playing") {
+    if (view.current === "p1") return tr.t("status.solo");
+    if (view.current && single) return tr.t("status.computerTurn");
+    return null;
+  }
+  const { winners = [], draw } = view.result ?? {};
+  if (draw || !winners.length) return null;
+  if (winners.length === 1 && winners[0] === "p1") return tr.t("result.youWin");
+  if (!winners.includes("p1") && single) return tr.t("result.computerWins");
+  return null;
 }
 
 // ── Pilotage au clavier ou à la télécommande (règles qui déclarent presenterKeys) ──

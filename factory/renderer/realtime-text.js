@@ -1,14 +1,11 @@
 // Rendu texte et descriptions des jeux de la vague 5 (temps réel, cartes de rapidité,
 // séries de mots). Aucun texte en dur : tout passe par le traducteur.
 import { DIR_ARROWS, SHAPES } from "./symbols.js";
+import { playerLabel } from "./names.js";
 
 // Nom affiché : nom donné par l'hôte, clé de nom (équipes), sinon « Joueur n ».
 export function playerName(view, id, tr) {
-  const index = view.players.findIndex((p) => p.id === id);
-  const player = view.players[index];
-  if (player?.name) return player.name;
-  if (player?.nameKey) return tr.t(player.nameKey);
-  return tr.t("player.default", { n: index + 1 });
+  return playerLabel(view, id, tr) ?? tr.t("player.default", { n: 0 });
 }
 
 const RANKS = { A: "A", J: "J", Q: "Q", K: "K" };

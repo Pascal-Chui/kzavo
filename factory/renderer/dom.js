@@ -8,6 +8,39 @@ import { cardLabel, describeAction, nameOf, statusText, questionText, choiceText
 
 const MARKS = ["X", "O", "△", "□", "◇", "☆"];
 
+// Pendu : potence et personnage dessinés en traits, une partie de plus par erreur.
+// Le nombre d'erreurs permises varie (5, 7, 9…) : les parties sont réparties sur ce nombre,
+// et tout est dessiné à la dernière erreur.
+export const GALLOWS_PARTS = [
+  ["line", { x1: 10, y1: 112, x2: 70, y2: 112 }, "frame"],
+  ["line", { x1: 28, y1: 112, x2: 28, y2: 10 }, "frame"],
+  ["line", { x1: 28, y1: 10, x2: 74, y2: 10 }, "frame"],
+  ["line", { x1: 28, y1: 30, x2: 46, y2: 10 }, "frame"],
+  ["line", { x1: 74, y1: 10, x2: 74, y2: 24 }, "frame"],
+  ["circle", { cx: 74, cy: 33, r: 9 }, "figure"],
+  ["line", { x1: 74, y1: 42, x2: 74, y2: 72 }, "figure"],
+  ["line", { x1: 74, y1: 50, x2: 61, y2: 62 }, "figure"],
+  ["line", { x1: 74, y1: 50, x2: 87, y2: 62 }, "figure"],
+  ["line", { x1: 74, y1: 72, x2: 63, y2: 92 }, "figure"],
+  ["line", { x1: 74, y1: 72, x2: 85, y2: 92 }, "figure"],
+];
+export const gallowsShown = (errors, max) => (max > 0 ? Math.min(GALLOWS_PARTS.length, Math.round((Math.max(0, errors) / max) * GALLOWS_PARTS.length)) : 0);
+const SVG_NS = "http://www.w3.org/2000/svg";
+function gallows(errors, max) {
+  const shown = gallowsShown(errors, max);
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("viewBox", "0 0 100 120");
+  svg.setAttribute("class", `kz-gallows${errors >= max ? " lost" : ""}`);
+  svg.setAttribute("aria-hidden", "true");
+  GALLOWS_PARTS.forEach(([tag, attrs, kind], i) => {
+    const part = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) part.setAttribute(k, String(v));
+    part.setAttribute("class", `${kind}${i < shown ? " on" : ""}`);
+    svg.append(part);
+  });
+  return svg;
+}
+
 export function el(tag, props = {}, ...children) {
   const { dataset, ...rest } = props;
   const node = Object.assign(document.createElement(tag), rest);
@@ -119,9 +152,10 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
       const block = el("section", { className: "kz-block" });
       if (data.pattern.length) block.append(line(tr.t("hangman.word", { round: tr.number(data.round), rounds: tr.number(data.rounds), theme: themeText(tr, data.theme) })));
       if (data.pattern.length) block.append(el("p", { className: "kz-word", ariaLabel: data.pattern.map((l) => l ?? "_").join(" "), textContent: data.pattern.map((l) => l ?? "_").join(" ") }));
-      block.append(el("div", { className: "kz-gauge", ariaHidden: "true" }, Array.from({ length: data.maxErrors }, (_, i) => el("span", { className: i < data.errors ? "on" : "" }))));
-      block.append(line(tr.t("hangman.errors", { errors: tr.number(data.errors), max: tr.number(data.maxErrors) })));
-      if (data.missed.length) block.append(line(tr.t("hangman.missed", { letters: data.missed.join(" ") })));
+      // Dessin qui se complète à chaque erreur (le texte des erreurs reste pour le lecteur d'écran).
+      const info = el("div", { className: "kz-hang-info" }, line(tr.t("hangman.errors", { errors: tr.number(data.errors), max: tr.number(data.maxErrors) })));
+      if (data.missed.length) info.append(line(tr.t("hangman.missed", { letters: data.missed.join(" ") })));
+      block.append(el("div", { className: "kz-hang" }, gallows(data.errors, data.maxErrors), info));
       if (data.last) block.append(line(data.last.solved ? tr.t("hangman.solved", { word: data.last.text, player: name(data.last.player) }) : tr.t("hangman.failed", { word: data.last.text }), "kz-note"));
       nodes.push(block);
     } else if (type === "rule.mystery-word") {

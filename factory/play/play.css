@@ -61,9 +61,6 @@
 .kz-board .kz-keys.colors .kz-key, .kz-draft.colors .kz-slot.filled, .kz-peg { background: var(--swatch); }
 .kz-board .kz-keys.colors .kz-key:not(:disabled) { border: 2px solid #1b1d26; }
 .kz-word { font-size: clamp(24px, 8vw, 40px); font-weight: 900; letter-spacing: .12em; text-align: center; word-break: break-all; }
-.kz-gauge { display: flex; gap: 4px; margin-bottom: 8px; }
-.kz-gauge span { flex: 1; height: 8px; border-radius: 4px; background: var(--line); }
-.kz-gauge span.on { background: var(--red); }
 .kz-tries { display: grid; gap: 5px; justify-content: center; }
 .kz-tryrow { display: flex; gap: 5px; }
 .kz-tile { display: grid; place-items: center; width: clamp(40px, 13vw, 54px); aspect-ratio: 1; border: 2px solid var(--line); border-radius: 8px; font-size: clamp(20px, 6vw, 28px); font-weight: 900; }
@@ -477,8 +474,7 @@ p.kz-slide-team.blue { background: #1654cc; } p.kz-slide-team.red { background: 
 }
 @media (min-width: 1500px) { .kz-main.kz-layout { grid-template-columns: 340px minmax(0, 1fr); } }
 @media (max-width: 959px) {
-  .kz-desc { display: none; }
-  .kz-panel h1 { font-size: clamp(24px, 6vw, 34px); margin-bottom: 8px; }
+  .kz-panel h1 { font-size: clamp(24px, 6vw, 34px); margin-bottom: 0; }
   .kz-settings { margin-bottom: 0; }
 }
 @media (max-width: 520px) {
@@ -550,7 +546,6 @@ html:has(body.kz-is-immersive), body.kz-is-immersive { overflow: hidden; }
   .kz-wordsearch > .kz-wordside { grid-area: side; margin-top: 0; }
   .kz-wordsearch .kz-wordlist { flex-direction: column; align-items: stretch; }
 }
-@media (max-width: 959px) { .kz-howto { display: none; } }
 @media (max-width: 520px) { .kz-back { padding: 8px 12px 8px 10px; font-size: 13px; } .kz-statusbar .kz-status { font-size: 16px; } }
 
 /* Listes déroulantes (select.js) : sélecteur de langue sombre de l'en-tête des pages de jeu. */
@@ -640,7 +635,7 @@ body.kz-play { background: #f3f3f6; }
 .kz-status:empty { visibility: hidden; }
 
 /* Bouton profil de l'en-tête (même icône que l'accueil, ou photo du compte Google). */
-.kz-head .kz-lang { margin-left: auto; }
+.kz-head .kz-lang, .kz-head .language-control { margin-left: auto; }
 .kz-profile { flex: none; }
 .kz-profile-icon { width: 38px; height: 38px; --size: 930.909% 564.706%; --pos: 3.939% 47.117%; }
 .kz-profile-avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 2px solid #4a4c58; }
@@ -650,3 +645,36 @@ body.kz-play { background: #f3f3f6; }
 .kz-favbtn::before { --ico: var(--i-star); }
 .kz-favbtn[aria-pressed="true"]::before { --ico: var(--i-star-fill); color: #e0a21b; }
 .kz-favbtn[aria-pressed="true"] { border-color: #f4c15b; }
+
+/* ===== Téléphone et tablette : le jeu se voit dès l'arrivée (DESIGN.md, « Page de jeu ») =====
+   Le panneau se fond dans la colonne : titre, réglages repliés (play.js), puis le jeu ;
+   « Comment jouer » et l'entrée des salles viennent sous le jeu. */
+@media (max-width: 959px) {
+  .kz-play:not(.kz-studio) .kz-panel { display: contents; }
+  .kz-play:not(.kz-studio) .kz-stagecol { order: 1; }
+  .kz-play:not(.kz-studio) .kz-howto { order: 2; margin: 4px 0 0; }
+  .kz-play:not(.kz-studio) .kz-room-entry { order: 3; }
+  .kz-howto .kz-desc { font-size: 16px; }
+}
+
+/* En-tête des pages de jeu : même sélecteur de langue compact que le site (code « FR »),
+   bouton retour sur une seule ligne. */
+.kz-head { gap: 8px; }
+.kz-head .language-control { border-radius: 12px; }
+.kz-back { white-space: nowrap; min-width: 0; flex: 0 1 auto; overflow: hidden; }
+.kz-back > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.kz-back .ico { flex: none; }
+@media (max-width: 720px) { .kz-head { gap: 6px; } }
+
+/* Échecs et pièces : contour sombre plein autour des pièces blanches, lisibles sur les cases claires. */
+.kz-pieces .kz-cell[data-owner="0"] { color: #fff; font-variant-emoji: text; text-shadow: .045em 0 #15161c, -.045em 0 #15161c, 0 .045em #15161c, 0 -.045em #15161c, .032em .032em #15161c, -.032em -.032em #15161c, .032em -.032em #15161c, -.032em .032em #15161c; }
+.kz-pieces .kz-cell[data-owner="1"] { font-variant-emoji: text; }
+
+/* Pendu : dessin à gauche, erreurs et lettres absentes à droite. */
+.kz-hang { display: flex; align-items: center; gap: 16px; margin: 4px 0 8px; }
+.kz-hang-info { min-width: 0; }
+.kz-gallows { width: clamp(84px, 24vw, 128px); height: auto; flex: none; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.kz-gallows .frame, .kz-gallows .figure { stroke-width: 4; stroke: #e2e2e8; }
+.kz-gallows .frame.on { stroke: #8a8b94; }
+.kz-gallows .figure.on { stroke: var(--ink); }
+.kz-gallows.lost .figure.on { stroke: var(--red); }
