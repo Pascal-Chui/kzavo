@@ -69,6 +69,8 @@ Toujours utiliser les variables de `styles.css` plutôt que de nouvelles couleur
 - **Comment jouer** : sous le titre du jeu, un bloc « Comment jouer » dont la hauteur est réservée pour la plus longue des cinq langues (`reserveText()` dans `play.js`) : changer de langue ne fait pas bouger les réglages.
 - **Taille des éléments de jeu** : les consignes font au moins 17 px, les listes à trouver (mots, objets) sont des pastilles de 17 px placées à côté du plateau sur grand écran, jamais une ligne de petit texte sous la grille.
 - **Listes déroulantes** : jamais le menu natif du système sur ordinateur. `select.js` (chargé par toutes les pages) remplace l'affichage de chaque `<select>` par un bouton au style du site et un menu blanc arrondi (coche sur le choix actif, survol gris, clavier complet). Le `<select>` reste dans la page : le code continue d'utiliser `value` et l'événement `change`. Sur écran tactile, le sélecteur du téléphone est gardé. Une liste qui doit rester native porte `data-native-select` sur un parent.
+- **Pièces en relief** (billes de Code secret, ballons et confettis) : jamais en dégradé CSS, que les modes sombres recolorent (le reflet blanc devient une tache noire). Chaque pièce est une petite image SVG (`factory/play/marbles/`, `factory/play/celebrate/`) affichée avec `color-scheme: only light`. Couleurs franches et assez foncées, reflet net en haut à gauche, ombre portée légère. Testé en thème clair et sombre.
+- **Fête de victoire** : quand un joueur de l'appareil gagne, des ballons montent et des confettis tombent pendant environ 4 secondes (`factory/ui/celebrate.js`), sans bloquer les clics, une seule fois par partie, et rien si l'utilisateur limite les animations.
 - **Écrans projetés** (Mot de passe, quiz) : très grands caractères, contraste fort, une information principale par écran, commandes clavier indiquées discrètement.
 
 ## 7. Téléphone et accessibilité (obligatoire)
@@ -88,4 +90,6 @@ Avant une pull request qui touche l'affichage, regarder la page en largeur ordin
   --window-size=390,844 --virtual-time-budget=5000 --screenshot=capture.png "http://localhost:8765/index.html"
 ```
 
-Vérifier : rien ne déborde, rien ne se chevauche, aucun emoji, aucun texte dans une autre langue que celle choisie, un seul bouton principal par zone.
+**Thème clair et thème sombre (obligatoire)** : le site est clair, mais beaucoup de téléphones et d'extensions forcent un mode sombre qui recolore la page. Toute modification d'affichage se regarde dans les deux thèmes. Le thème sombre forcé se simule en ajoutant à la commande ci-dessus `--force-dark-mode --enable-features=WebContentsForceDark`.
+
+Vérifier : rien ne déborde, rien ne se chevauche, aucun emoji, aucun texte dans une autre langue que celle choisie, un seul bouton principal par zone, et dans le thème sombre : textes lisibles, pièces et icônes qui gardent leur sens (une bille noire ne doit pas devenir blanche).

@@ -62,6 +62,7 @@ Règles à écrire en parallèle, par ordre de popularité : Mot mystère, Sudok
 | **Plein écran** | Livré en vague 5. Revu pour tous les jeux : plein écran sans défilement, plateau agrandi, panneau de réglages, confirmation avant de quitter ([18](18-ecran-et-mot-de-passe.md)) |
 | **Passe-mots** (thèmes, chrono réglable et visible, diapositives par équipe) | Livré en vague 5. Puis : 50 s, 5 séries par équipe, 5 niveaux, équipes et joueurs nommés, pause, scores, mode présentation au clavier et à la télécommande ([18](18-ecran-et-mot-de-passe.md)). Banques de mots enrichies : 17 thèmes, au moins 40 mots simples par niveau (jamais de mot composé), dans les cinq langues |
 | **Quiz créés avec l'IA** (texte ou dictée, énigmes à 10 indices ou questions à choix) | Livré ([19](19-quiz-ia.md)) : page `factory/quiz/`, jeu `quiz-perso`, partage par lien, quiz biblique écrit à la main. La création appelle OpenAI par la passerelle Supabase ; jouer reste gratuit. Mise en ligne : voir [12](12-deploiement.md) |
+| **Billes 3D, ballons et confettis** | Livré pour Code secret (billes de couleur) et la fête de victoire de tous les jeux. À planifier : **billes 3D noires et blanches** pour les jeux de pions bicolores (Dames, Reversi, Go, Gomoku, Alignement de 4, Awalé), même matière brillante en images SVG, validées en thème clair et sombre ; puis les autres jeux à couleurs (Relier les couleurs, Gemmes) |
 | **Drapeaux et visuels** | Provisoires (vague 8) ; les visuels définitifs seront fournis par l'utilisateur |
 
 ## Chantiers transversaux
