@@ -865,7 +865,7 @@ html, body { touch-action: manipulation; }
   background: url("./tiles/bevel.svg") center / 100% 100% no-repeat, #f3e6c6;
   box-shadow: 0 2px 0 #b59c6c, 0 3px 6px rgb(0 0 0 / .18);
 }
-.kz-board .kz-keys.text .kz-key:not(:disabled):hover, .kz-board .kz-groups .kz-word:not(:disabled):hover { background-color: #f8eed6; }
+.kz-board .kz-keys.text .kz-key:not(:disabled):not(.correct):not(.present):not(.absent):hover, .kz-board .kz-groups .kz-word:not(:disabled):not(.selected):hover { background-color: #f8eed6; }
 .kz-board .kz-keys.text .kz-key:disabled { color: #3b2a1499; }
 .kz-board .kz-keys.text .kz-key.correct, .kz-board .kz-tryrow .kz-tile.correct { background-color: #3f9a4e; color: #fff; box-shadow: 0 2px 0 #2a6b35, 0 3px 6px rgb(0 0 0 / .18); }
 .kz-board .kz-keys.text .kz-key.present, .kz-board .kz-tryrow .kz-tile.present { background-color: #d9a21b; color: #fff; box-shadow: 0 2px 0 #9b7210, 0 3px 6px rgb(0 0 0 / .18); }
