@@ -7,6 +7,7 @@
 import { EASE, EASE_IN, MS, VANISH } from "./motion.js";
 import { el } from "./dom.js";
 import { IMAGE_PIECES, pieceImage, animatePieces } from "./stones.js";
+import { mahjongArt, tileArtName, blockTint, animateTilt, animateBlocks, animatePairs } from "./tiles.js";
 import { findMatches } from "../generators/boards.js";
 
 // Awalé : couleurs des graines et places dans un trou (centre de chaque graine, en % du trou ;
@@ -273,7 +274,11 @@ export function renderBoards(type, id, data, h) {
   if (type === "rule.tilt") {
     const slides = mark(mine("slide"));
     const grid = cellGrid(data.size, "kz-tilt");
-    data.cells.forEach((v, i) => grid.append(el("span", { className: "kz-cell tile", dataset: { v: String(v) }, textContent: v ? tr.number(v) : "", ariaLabel: v ? tr.number(v) : tr.t("ui.emptyCell") })));
+    // Chaque case est un emplacement ; la tuile en relief est un enfant, qui peut glisser.
+    const makeTile = (v) => el("span", { className: "kz-tile2", dataset: { v: String(v) }, textContent: tr.number(v), ariaHidden: "true" });
+    const cells = data.cells.map((v) => el("span", { className: "kz-cell slot", ariaLabel: v ? tr.number(v) : tr.t("ui.emptyCell") }, v ? makeTile(v) : null));
+    grid.append(...cells);
+    animateTilt(`${id}:${data.size}`, cells, data, makeTile);
     swipe(grid, (dir) => { const a = slides.find((x) => x.payload.dir === dir); if (a) onAct(a); });
     const pad = el("div", { className: "kz-pad" }, ["up", "left", "right", "down"].map((d) => button(ARROWS[d], slides.find((a) => a.payload.dir === d), { className: `kz-arrow ${d}`, ariaLabel: tr.t(`dir.${d}`) })));
     return [el("section", { className: "kz-block" }, line(tiltLine(data, view, tr)), grid, pad)];
@@ -342,17 +347,19 @@ export function renderBoards(type, id, data, h) {
     const places = mark(mine("place"));
     const grid = cellGrid(n, "kz-blocks");
     const nodes = new Map();
-    data.cells.forEach((v, i) => {
-      const node = el("button", { type: "button", className: `kz-cell block${v ? " filled" : ""}`, dataset: { shape: v ?? "" }, ariaLabel: `${tr.t("ui.cell", { row: Math.floor(i / n) + 1, col: (i % n) + 1 })} : ${tr.t(v ? "blocks.filled" : "ui.emptyCell")}` });
+    const cellNodes = data.cells.map((v, i) => {
+      const node = el("button", { type: "button", className: `kz-cell block${v ? " filled" : ""}`, dataset: { shape: v ?? "", tint: blockTint(v) }, ariaLabel: `${tr.t("ui.cell", { row: Math.floor(i / n) + 1, col: (i % n) + 1 })} : ${tr.t(v ? "blocks.filled" : "ui.emptyCell")}` });
       grid.append(node);
       nodes.set(`c${i}`, node);
+      return node;
     });
+    animateBlocks(`${id}:${n}`, cellNodes, data, (v) => el("span", { className: "kz-block-ghost", dataset: { tint: blockTint(v) } }));
     const tray = el("div", { className: "kz-tray" });
     data.tray.forEach((shape, slot) => {
       const node = el("button", { type: "button", className: "kz-shape", ariaLabel: shape ? tr.t("blocks.shape", { n: slot + 1, count: shape.cells.length }) : tr.t("blocks.used") });
       if (shape) {
         const h = Math.max(...shape.cells.map(([r]) => r)) + 1, w = Math.max(...shape.cells.map(([, c]) => c)) + 1;
-        const mini = el("span", { className: "kz-mini" });
+        const mini = el("span", { className: "kz-mini", dataset: { tint: blockTint(shape.id) } });
         mini.style.gridTemplateColumns = `repeat(${w}, 1fr)`;
         for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) mini.append(el("span", { className: shape.cells.some(([y, x]) => y === r && x === c) ? "on" : "" }));
         node.append(mini);
@@ -367,12 +374,17 @@ export function renderBoards(type, id, data, h) {
   if (type === "rule.tile-pairs") {
     const grid = cellGrid(data.cols, "kz-tiles");
     const nodes = new Map();
-    data.tiles.forEach((t, i) => {
-      const node = el("button", { type: "button", className: `kz-cell tile-stack${t ? ` h${Math.min(t.height, 4)}` : " gone"}${t?.free ? " free" : ""}`, textContent: t ? TILE_GLYPHS[t.symbol % TILE_GLYPHS.length] : "", dataset: { symbol: t ? String(t.symbol) : "" }, ariaLabel: `${tr.t("ui.cell", { row: Math.floor(i / data.cols) + 1, col: (i % data.cols) + 1 })} : ${t ? tr.t(t.free ? "tiles.free" : "tiles.blocked", { symbol: TILE_GLYPHS[t.symbol % TILE_GLYPHS.length], height: t.height }) : tr.t("ui.emptyCell")}` });
+    // Symbole de la tuile : un dessin (tiles.js) ou, au-delà des dessins prévus, le symbole texte.
+    const face = (symbol) => mahjongArt(symbol) ?? el("span", { className: "kz-tile-glyph", ariaHidden: "true", textContent: TILE_GLYPHS[symbol % TILE_GLYPHS.length] });
+    const list = data.tiles.map((t, i) => {
+      const node = el("button", { type: "button", className: `kz-cell tile-stack${t ? ` h${Math.min(t.height, 4)}` : " gone"}${t?.free ? " free" : ""}`, dataset: { symbol: t ? String(t.symbol) : "" }, ariaLabel: `${tr.t("ui.cell", { row: Math.floor(i / data.cols) + 1, col: (i % data.cols) + 1 })} : ${t ? tr.t(t.free ? "tiles.free" : "tiles.blocked", { symbol: tileArtName(t.symbol, tr) ?? TILE_GLYPHS[t.symbol % TILE_GLYPHS.length], height: t.height }) : tr.t("ui.emptyCell")}` });
+      if (t) node.append(face(t.symbol));
       if (t && t.height > 1) node.append(el("span", { className: "kz-height", ariaHidden: "true", textContent: String(t.height) }));
       grid.append(node);
       nodes.set(i, node);
+      return node;
     });
+    animatePairs(`${id}:${data.rows}x${data.cols}`, list, data, (symbol) => el("span", { className: "kz-tile-face" }, face(symbol)));
     const pairs = mark(mine("pair"));
     twoStep(nodes, pairs.flatMap((action) => [{ a: action.payload.a, b: action.payload.b, action }, { a: action.payload.b, b: action.payload.a, action }]), onAct);
     return [el("section", { className: "kz-block" }, line(tilesLine(data, view, tr)), grid)];

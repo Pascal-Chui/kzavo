@@ -93,9 +93,6 @@
 .kz-mines [data-n="4"] { color: #5a2fa0 !important; } .kz-mines [data-n="5"] { color: #8a4b00 !important; }
 .kz-board .kz-toggle.on { background: var(--red); border-color: var(--red); color: #fff; }
 .kz-sliding { max-width: min(100%, 320px); }
-.kz-board .kz-sliding .kz-cell.tile { background: #fff8e8; font-size: clamp(20px, 7vw, 32px); }
-.kz-board .kz-sliding .kz-cell.tile.home { background: #ccead9; }
-.kz-board .kz-sliding .kz-cell.blank { background: transparent; border-style: dashed; }
 @media (max-width: 720px) {
   .kz-slot { width: 36px; height: 42px; font-size: 19px; }
   .kz-board .kz-keys .kz-key { min-height: 44px; font-size: 15px; padding: 2px; }
@@ -184,12 +181,6 @@
 .kz-box[data-owner="0"] { background: #f5d7dc; } .kz-box[data-owner="1"] { background: #d6e2fb; }
 .kz-box[data-owner="2"] { background: #ccead9; } .kz-box[data-owner="3"] { background: #f9e2a8; }
 .kz-tilt { touch-action: none; }
-.kz-tilt .kz-cell { background: #eceaf0; border-radius: 8px; font-size: clamp(14px, 5.5vw, 28px); font-weight: 900; }
-.kz-tilt .kz-cell[data-v="2"] { background: #fff8e8; } .kz-tilt .kz-cell[data-v="4"] { background: #f9e2a8; }
-.kz-tilt .kz-cell[data-v="8"] { background: #f5c27a; } .kz-tilt .kz-cell[data-v="16"] { background: #f29a5c; color: #fff; }
-.kz-tilt .kz-cell[data-v="32"] { background: #ec7350; color: #fff; } .kz-tilt .kz-cell[data-v="64"] { background: #d6453c; color: #fff; }
-.kz-tilt .kz-cell[data-v="128"], .kz-tilt .kz-cell[data-v="256"], .kz-tilt .kz-cell[data-v="512"] { background: #2e7bd6; color: #fff; }
-.kz-tilt .kz-cell[data-v="1024"], .kz-tilt .kz-cell[data-v="2048"], .kz-tilt .kz-cell[data-v="4096"] { background: #1b1d26; color: #f5b800; }
 /* Gemmes : plateau sombre dans les deux thèmes, pierres en images (play/gems/). */
 .kz-board .kz-gems { --gap: 4px; gap: var(--gap); padding: 8px; max-width: min(100%, 600px); background: #17171b; border-radius: 16px; overflow: clip; color-scheme: only light; touch-action: none; user-select: none; }
 .kz-board .kz-gems .kz-cell { position: relative; overflow: visible; background: #212128; border: 0; border-radius: 10px; }
@@ -803,6 +794,56 @@ body.kz-play { background: #f3f3f6; }
 .kz-board .kz-grid .kz-cell.kz-pc.card { background-color: #fff; }
 @media (prefers-reduced-motion: reduce) { .kz-board button.kz-pc { transition: none; } }
 
+/* Puzzles (Taquin, Fusion de tuiles, Blocs, Mahjong) : tuiles en relief, un biseau en image
+   SVG (play/tiles/bevel.svg) posé sur la couleur de la tuile ; symboles du Mahjong en images
+   (renderer/tiles.js). Plateaux et tuiles gardent leurs couleurs dans les deux thèmes. */
+.kz-sliding, .kz-tilt, .kz-blocks, .kz-tiles, .kz-tray { color-scheme: only light; }
+/* Taquin : tuiles en bois sur un cadre sombre. */
+.kz-board .kz-sliding { gap: 6px; padding: 6px; background: #5a3a1c; border-radius: 14px; }
+.kz-board .kz-sliding .kz-cell.tile { border: 0; border-radius: 8px; background: url("./tiles/bevel.svg") center / 100% 100% no-repeat, #e2b877; color: #4a2a0c; font-size: clamp(20px, 7vw, 34px); box-shadow: 0 3px 4px rgb(0 0 0 / .35); }
+.kz-board .kz-sliding .kz-cell.tile.home { background-color: #d9c27a; color: #2d5a17; }
+.kz-board .kz-sliding .kz-cell.tile:not(:disabled):hover { filter: brightness(1.06); }
+.kz-board .kz-sliding .kz-cell.tile:disabled { opacity: 1; color: #4a2a0c; }
+.kz-board .kz-sliding .kz-cell.tile.home:disabled { color: #2d5a17; }
+.kz-board .kz-sliding .kz-cell.blank { border: 0; background: #3e2712; box-shadow: inset 0 3px 6px rgb(0 0 0 / .45); }
+/* Fusion de tuiles : emplacements creusés, tuiles colorées selon leur valeur. */
+.kz-board .kz-tilt { gap: 8px; padding: 8px; background: #b9ad9f; border-radius: 14px; }
+.kz-board .kz-tilt .kz-cell.slot { position: relative; border: 0; border-radius: 8px; background: #cfc4b6; overflow: visible; }
+.kz-tile2 { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; border-radius: 8px; background: url("./tiles/bevel.svg") center / 100% 100% no-repeat, #fbf4e6; color: #4b3f33; font-family: var(--font-display); font-weight: 800; font-size: clamp(14px, 5.5vw, 30px); box-shadow: 0 2px 3px rgb(0 0 0 / .25); }
+.kz-tile-ghost { z-index: 2; }
+.kz-tile2[data-v="4"] { background-color: #f6e3b4; }
+.kz-tile2[data-v="8"] { background-color: #f3b27a; color: #fff; }
+.kz-tile2[data-v="16"] { background-color: #ef9258; color: #fff; }
+.kz-tile2[data-v="32"] { background-color: #ec7553; color: #fff; }
+.kz-tile2[data-v="64"] { background-color: #e0503a; color: #fff; }
+.kz-tile2[data-v="128"] { background-color: #e6c35a; color: #fff; }
+.kz-tile2[data-v="256"] { background-color: #e0b43c; color: #fff; }
+.kz-tile2[data-v="512"] { background-color: #2e7bd6; color: #fff; }
+.kz-tile2[data-v="1024"] { background-color: #1f5ea8; color: #fff; }
+.kz-tile2[data-v="2048"], .kz-tile2[data-v="4096"], .kz-tile2[data-v="8192"] { background-color: #1b1d26; color: #f5c043; }
+/* Blocs : grille creusée, blocs en relief colorés par famille de formes. */
+.kz-board .kz-blocks { gap: 3px; padding: 6px; background: #20232e; border-radius: 14px; }
+.kz-board .kz-blocks .kz-cell { position: relative; overflow: visible; border: 0; border-radius: 5px; background: #2c3040; }
+.kz-board .kz-blocks .kz-cell:not(:disabled):hover { background: #3a3f53; }
+.kz-board .kz-blocks .kz-cell:disabled { opacity: 1; }
+.kz-board .kz-blocks .kz-cell.filled, .kz-block-ghost, .kz-mini > span.on { background: url("./tiles/bevel.svg") center / 100% 100% no-repeat, var(--tint, #2e7bd6); }
+.kz-block-ghost { position: absolute; inset: 0; z-index: 2; border-radius: 5px; pointer-events: none; }
+[data-tint="0"] { --tint: #e0503a; } [data-tint="1"] { --tint: #2e7bd6; } [data-tint="2"] { --tint: #e6b422; }
+[data-tint="3"] { --tint: #2f9e5b; } [data-tint="4"] { --tint: #8e5bd6; } [data-tint="5"] { --tint: #ec7a2f; }
+/* Mahjong : tuiles ivoire en relief, symboles en images ; l'épaisseur montre la hauteur de la pile. */
+.kz-board .kz-tiles { gap: 6px; }
+.kz-board .kz-tiles .kz-cell { position: relative; overflow: visible; border: 1px solid #b9a678; border-radius: 8px; background: url("./tiles/ivory.svg") center / 100% 100% no-repeat, #fbf5e6; box-shadow: 0 2px 0 #2f7d52, 0 3px 3px rgb(0 0 0 / .25); }
+.kz-board .kz-tiles .kz-cell.h2 { box-shadow: 0 2px 0 #2f7d52, 2px 4px 0 #b9a678, 2px 5px 3px rgb(0 0 0 / .25); }
+.kz-board .kz-tiles .kz-cell.h3 { box-shadow: 0 2px 0 #2f7d52, 2px 4px 0 #b9a678, 4px 6px 0 #9c8a5e, 4px 7px 3px rgb(0 0 0 / .25); }
+.kz-board .kz-tiles .kz-cell.h4 { box-shadow: 0 2px 0 #2f7d52, 2px 4px 0 #b9a678, 4px 6px 0 #9c8a5e, 6px 8px 0 #7f6f47, 6px 9px 3px rgb(0 0 0 / .25); }
+.kz-board .kz-tiles .kz-cell.gone { border: 1px dashed #d6d6de; background: transparent; box-shadow: none; }
+.kz-board .kz-tiles .kz-cell:not(.free):not(.gone) .kz-tile-art { opacity: .45; filter: grayscale(.6); }
+.kz-board .kz-tiles .kz-cell.free:not(:disabled):hover { transform: translateY(-2px); }
+.kz-board .kz-tiles .kz-cell.selected { outline: 3px solid #ffc04d; outline-offset: -3px; }
+.kz-tile-art { position: absolute; inset: 14%; width: 72%; height: 72%; object-fit: contain; pointer-events: none; }
+.kz-tile-face { position: absolute; inset: 0; border-radius: 8px; background: url("./tiles/ivory.svg") center / 100% 100% no-repeat, #fbf5e6; pointer-events: none; }
+.kz-tile-face.kz-tile-ghost { z-index: 2; }
+.kz-height { z-index: 1; }
 /* Toucher : un double tap ne zoome plus sur les pages de jeu (on tape souvent deux fois de
    suite en jouant) ; le zoom à deux doigts reste possible. */
 html, body { touch-action: manipulation; }

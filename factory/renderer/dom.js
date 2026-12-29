@@ -301,7 +301,12 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
       const grid = el("div", { className: "kz-grid kz-sliding" });
       grid.style.gridTemplateColumns = `repeat(${data.size}, minmax(0, 1fr))`;
       grid.style.setProperty("--cols", data.size);
-      data.tiles.forEach((t, i) => grid.append(button(t ? String(t) : "", find((a) => a.type === `${id}.move` && a.payload.index === i), { className: `kz-cell tile${t ? "" : " blank"}${t === i + 1 ? " home" : ""}`, ariaLabel: t ? tr.t("sliding.tile", { n: t }) : tr.t("sliding.blank") })));
+      // Tuiles en bois numérotées ; chaque tuile garde son identité (data-card) pour glisser.
+      data.tiles.forEach((t, i) => {
+        const node = button(t ? String(t) : "", find((a) => a.type === `${id}.move` && a.payload.index === i), { className: `kz-cell tile${t ? "" : " blank"}${t === i + 1 ? " home" : ""}`, ariaLabel: t ? tr.t("sliding.tile", { n: t }) : tr.t("sliding.blank") });
+        if (t) node.dataset.card = `tile-${t}`;
+        grid.append(node);
+      });
       nodes.push(el("section", { className: "kz-block" }, line(tr.t("sliding.moves", { moves: tr.number(data.moves) })), grid));
     } else {
       // Plateaux de la vague 3 (pièces, pierres, tas, trous, flottes, tuiles…) : renderer/boards.js.
