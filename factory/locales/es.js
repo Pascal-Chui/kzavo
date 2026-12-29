@@ -1159,135 +1159,351 @@ export default {
   "games": {
     "quiz-perso": {
       "name": "Mi quiz",
-      "description": "Un quiz creado por ti o por un amigo con ayuda de la IA: preguntas con opciones o adivinanzas con pistas."
+      "description": "Un quiz creado por ti o por un amigo con ayuda de la IA: preguntas con opciones o adivinanzas con pistas.",
+      "goal": "sumar más puntos en el cuestionario creado por ti o por un amigo.",
+      "rules": [
+        "Las preguntas son de opción múltiple, o enigmas cuyas pistas aparecen una a una.",
+        "Una respuesta correcta da puntos; cuanto antes respondas, o con menos pistas, más sumas.",
+        "Tras la última pregunta, gana quien tenga más puntos."
+      ]
     },
     "bible-qui-suis-je": {
       "name": "Biblia: ¿quién soy?",
-      "description": "Un personaje, un lugar o un objeto de la Biblia se esconde tras diez pistas, de la más difícil a la más fácil. Cuanto antes aciertes, más puntos."
+      "description": "Un personaje, un lugar o un objeto de la Biblia se esconde tras diez pistas, de la más difícil a la más fácil. Cuanto antes aciertes, más puntos.",
+      "goal": "reconocer el personaje, el lugar o el objeto de la Biblia lo antes posible, para sumar más puntos.",
+      "rules": [
+        "Cada enigma tiene 10 pistas, de la más difícil a la más fácil; aparece una nueva cada 6 segundos.",
+        "Elige tu respuesta entre las propuestas en cuanto creas saberla: cuanto antes respondas, más puntos da.",
+        "La partida tiene 10 enigmas; gana quien tenga más puntos."
+      ]
     },
     "bible-versets": {
       "name": "Biblia: ¿dónde está escrito?",
-      "description": "Aparece un versículo: encuentra el libro, el capítulo y el versículo. Responde rápido para ganar un bonus."
+      "description": "Aparece un versículo: encuentra el libro, el capítulo y el versículo. Responde rápido para ganar un bonus.",
+      "goal": "encontrar la referencia de cada versículo, para sumar más puntos en 10 preguntas.",
+      "rules": [
+        "Aparece un versículo de la Biblia con varias referencias posibles (libro, capítulo y versículo).",
+        "Elige la referencia correcta; una respuesta rápida da un bonus.",
+        "Tras 10 versículos, gana quien tenga más puntos."
+      ]
     },
     "quiz-eclair": {
       "name": "Quiz relámpago",
-      "description": "Diez preguntas de cultura general, quince segundos cada una. Responder rápido da un bonus."
+      "description": "Diez preguntas de cultura general, quince segundos cada una. Responder rápido da un bonus.",
+      "goal": "sumar más puntos en 10 preguntas.",
+      "rules": [
+        "Cada pregunta ofrece varias respuestas; tienes 15 segundos para elegir.",
+        "Una respuesta correcta da 10 puntos, más un bonus si respondes rápido.",
+        "Entre varios, todos responden; tras 10 preguntas, gana quien tenga más puntos."
+      ]
     },
     "alignement-4": {
       "name": "Cuatro en línea",
-      "description": "Deja caer tus fichas en las columnas y alinea cuatro antes que tu rival."
+      "description": "Deja caer tus fichas en las columnas y alinea cuatro antes que tu rival.",
+      "goal": "ser el primero en alinear 4 fichas de tu color, en fila, en columna o en diagonal.",
+      "rules": [
+        "La cuadrícula tiene 7 columnas y 6 filas. En tu turno, elige una columna: tu ficha cae hasta la primera casilla libre.",
+        "El primero que alinea 4 fichas gana.",
+        "Si la cuadrícula se llena sin ninguna línea, es empate."
+      ]
     },
     "huit-americain": {
       "name": "Ocho loco",
-      "description": "Juega una carta del mismo palo o valor. El 8 cambia el palo. Vacía tu mano primero."
+      "description": "Juega una carta del mismo palo o valor. El 8 cambia el palo. Vacía tu mano primero.",
+      "goal": "ser el primero en jugar todas las cartas de tu mano.",
+      "rules": [
+        "Cada jugador recibe 7 cartas si son dos, 5 si son más. Se destapa una carta en el centro.",
+        "Juega una carta del mismo palo o del mismo valor que la de arriba.",
+        "El 8 se puede jugar sobre cualquier carta y te deja elegir el palo siguiente.",
+        "Si no puedes jugar, roba una carta; después puedes pasar.",
+        "El primero que vacía su mano gana."
+      ]
     },
     "cochon": {
       "name": "Cerdito",
-      "description": "Lanza el dado y suma puntos, pero un 1 te hace perderlo todo. Plántate a tiempo: gana quien llegue a 100."
+      "description": "Lanza el dado y suma puntos, pero un 1 te hace perderlo todo. Plántate a tiempo: gana quien llegue a 100.",
+      "goal": "ser el primero en llegar a 100 puntos.",
+      "rules": [
+        "En tu turno, tira el dado las veces que quieras: cada tirada se suma al total del turno.",
+        "Si sacas un 1, pierdes todo el total del turno y pasa el turno.",
+        "Plántate cuando quieras: el total del turno se suma a tu puntuación y pasa el turno.",
+        "El primero en llegar a 100 puntos gana."
+      ]
     },
     "paires": {
       "name": "Parejas",
-      "description": "Voltea dos cartas: si son iguales, te las quedas y vuelves a jugar."
+      "description": "Voltea dos cartas: si son iguales, te las quedas y vuelves a jugar.",
+      "goal": "encontrar más parejas que los demás; solo, encontrarlas todas.",
+      "rules": [
+        "Se colocan boca abajo 16 cartas, es decir, 8 parejas.",
+        "En tu turno, destapa dos cartas. Si son iguales, te quedas la pareja y vuelves a jugar.",
+        "Si no, se vuelven a tapar: recuerda dónde están. Juega el siguiente.",
+        "Cuando todas las parejas están encontradas, gana quien tenga más."
+      ]
     },
     "morpion": {
       "name": "Tres en raya",
-      "description": "Alinea tres símbolos en una cuadrícula de tres por tres."
+      "description": "Alinea tres símbolos en una cuadrícula de tres por tres.",
+      "goal": "ser el primero en alinear 3 de tus símbolos, en fila, en columna o en diagonal.",
+      "rules": [
+        "La cuadrícula es de 3 por 3. Cada jugador coloca su símbolo por turnos en una casilla vacía.",
+        "El primero que alinea 3 símbolos gana.",
+        "Si la cuadrícula se llena sin ninguna línea, es empate."
+      ]
     },
     "capitales-equipes": {
       "name": "Capitales por equipos",
-      "description": "Dos equipos responden por turnos sobre las capitales del mundo. Los puntos son para el equipo."
+      "description": "Dos equipos responden por turnos sobre las capitales del mundo. Los puntos son para el equipo.",
+      "goal": "hacer que tu equipo gane más puntos que el otro.",
+      "rules": [
+        "Los jugadores forman equipos, que responden por turnos.",
+        "Aparece una pregunta sobre una capital del mundo; el equipo tiene 20 segundos para responder.",
+        "Una respuesta correcta da 1 punto al equipo. Cuando se han hecho todas las preguntas, gana el equipo con más puntos."
+      ]
     },
     "gomoku": {
       "name": "Cinco en línea",
-      "description": "En una cuadrícula grande, alinea cinco piedras antes que tu rival."
+      "description": "En una cuadrícula grande, alinea cinco piedras antes que tu rival.",
+      "goal": "ser el primero en alinear 5 piedras de tu color, en fila, en columna o en diagonal.",
+      "rules": [
+        "El tablero es de 15 por 15. Cada jugador coloca por turnos una piedra en una casilla vacía.",
+        "Una piedra colocada ya no se mueve ni se captura.",
+        "El primero que alinea 5 piedras gana; si el tablero se llena, es empate."
+      ]
     },
     "pendu": {
       "name": "Ahorcado",
-      "description": "Adivina la palabra letra a letra antes de cometer siete errores. Elige un tema o juega con tus propias palabras."
+      "description": "Adivina la palabra letra a letra antes de cometer siete errores. Elige un tema o juega con tus propias palabras.",
+      "goal": "encontrar las palabras letra a letra antes de cometer 7 errores; entre varios, sumar más puntos.",
+      "rules": [
+        "Propón una letra. Si está en la palabra, aparece en todos sus lugares y vuelves a jugar.",
+        "Una letra que no está cuenta como error; al séptimo, la palabra se pierde.",
+        "Entre varios, cada letra encontrada da un punto por cada aparición.",
+        "La partida tiene 3 palabras. Solo, ganas si encuentras la mayoría."
+      ]
     },
     "mot-mystere": {
       "name": "Palabra misteriosa",
-      "description": "Encuentra la palabra de cinco letras en seis intentos. Los colores indican las letras bien colocadas, mal colocadas o que no están."
+      "description": "Encuentra la palabra de cinco letras en seis intentos. Los colores indican las letras bien colocadas, mal colocadas o que no están.",
+      "goal": "encontrar la palabra misteriosa de 5 letras en 6 intentos como máximo.",
+      "rules": [
+        "Escribe una palabra de 5 letras y valídala.",
+        "Cada letra se colorea: bien colocada, presente en otro lugar de la palabra o ausente.",
+        "Usa esos colores para tu siguiente intento.",
+        "Entre dos, buscáis la misma palabra por turnos: gana el primero que la encuentra."
+      ]
     },
     "anagrammes": {
       "name": "Anagramas",
-      "description": "Ordena las letras desordenadas antes de que acabe el tiempo. Cuanto más rápido, más puntos."
+      "description": "Ordena las letras desordenadas antes de que acabe el tiempo. Cuanto más rápido, más puntos.",
+      "goal": "sumar más puntos encontrando palabras con las letras desordenadas.",
+      "rules": [
+        "En cada ronda aparecen desordenadas las letras de una palabra. Tienes 45 segundos para encontrarla.",
+        "Una palabra encontrada da 5 puntos, más un bonus si eres rápido.",
+        "La partida tiene 4 rondas; gana quien tenga más puntos."
+      ]
     },
     "mots-meles": {
       "name": "Sopa de letras",
-      "description": "Encuentra las palabras escondidas en la cuadrícula: toca la primera letra y luego la última."
+      "description": "Encuentra las palabras escondidas en la cuadrícula: toca la primera letra y luego la última.",
+      "goal": "encontrar las 8 palabras escondidas en la cuadrícula.",
+      "rules": [
+        "Las palabras están en línea recta: en horizontal, en vertical o en diagonal.",
+        "Toca la primera letra de una palabra y después la última.",
+        "Una palabra encontrada se tacha de la lista. La sopa está resuelta cuando encuentras todas."
+      ]
     },
     "fais-deviner": {
       "name": "Hazlo adivinar",
-      "description": "Por equipos: haz que tu equipo adivine el máximo de palabras en un minuto, sin decir nunca la palabra. Elige un tema o usa tus propias palabras."
+      "description": "Por equipos: haz que tu equipo adivine el máximo de palabras en un minuto, sin decir nunca la palabra. Elige un tema o usa tus propias palabras.",
+      "goal": "hacer que tu equipo adivine más palabras que el otro.",
+      "rules": [
+        "Los jugadores forman equipos. En tu turno tienes 60 segundos para que tu equipo adivine el máximo de palabras.",
+        "Describe la palabra con otras palabras, sin decirla nunca ni decir una parte.",
+        "Cada palabra adivinada da un punto. Puedes pasar una palabra.",
+        "Cada jugador juega 2 turnos; gana el equipo con más puntos."
+      ]
     },
     "qui-suis-je": {
       "name": "¿Quién soy?",
-      "description": "Ponte el dispositivo en la frente: los demás te dan pistas para adivinar el personaje o el objeto que aparece."
+      "description": "Ponte el dispositivo en la frente: los demás te dan pistas para adivinar el personaje o el objeto que aparece.",
+      "goal": "adivinar más personajes o cosas que los demás jugadores.",
+      "rules": [
+        "En tu turno, ponte el aparato en la frente sin mirar la pantalla: aparece un personaje, un animal o un oficio.",
+        "Los demás te dan pistas sin decir la palabra. Tienes 60 segundos para adivinar el máximo.",
+        "Cada palabra adivinada da un punto. Cada uno juega 2 veces; gana quien tenga más puntos."
+      ]
     },
     "intrus": {
       "name": "El intruso",
-      "description": "Todos reciben la misma palabra secreta, menos el intruso. Cada uno da una pista y luego se vota para descubrirlo."
+      "description": "Todos reciben la misma palabra secreta, menos el intruso. Cada uno da una pista y luego se vota para descubrirlo.",
+      "goal": "desenmascarar al intruso; si eres el intruso, que no te descubran.",
+      "rules": [
+        "Cada uno mira la pantalla a su turno, sin enseñarla: todos ven la misma palabra secreta, salvo el intruso, que solo ve el tema.",
+        "Por turnos, cada uno da una pista sobre la palabra, sin decirla.",
+        "Después, todos votan a quien creen que es el intruso.",
+        "Si el intruso recibe estrictamente más votos que nadie, ganan los demás. Si no, gana el intruso."
+      ]
     },
     "devinettes-indices": {
       "name": "Adivinanzas con pistas",
-      "description": "Cada ocho segundos aparece una pista nueva: encuentra la respuesta cuanto antes para sumar más puntos."
+      "description": "Cada ocho segundos aparece una pista nueva: encuentra la respuesta cuanto antes para sumar más puntos.",
+      "goal": "encontrar la respuesta de cada adivinanza lo antes posible, para sumar más puntos.",
+      "rules": [
+        "Cada adivinanza empieza con una pista; aparece una nueva cada 8 segundos.",
+        "Elige tu respuesta en cuanto creas saberla: cuantas más pistas haya, menos puntos da.",
+        "La partida tiene 10 adivinanzas; gana quien tenga más puntos."
+      ]
     },
     "calcul-mental": {
       "name": "Cálculo mental",
-      "description": "Cálculos siempre nuevos que resolver antes de que acabe el tiempo. Las tablas de multiplicar llegan en difícil."
+      "description": "Cálculos siempre nuevos que resolver antes de que acabe el tiempo. Las tablas de multiplicar llegan en difícil.",
+      "goal": "resolver bien el máximo de cálculos en 10 preguntas.",
+      "rules": [
+        "Cada cálculo aparece con varias respuestas; tienes 12 segundos para elegir.",
+        "En fácil, sumas y restas; en difícil llegan las tablas de multiplicar.",
+        "Una respuesta correcta da puntos, más un bonus si respondes rápido. Gana quien tenga más puntos."
+      ]
     },
     "suites-logiques": {
       "name": "Series lógicas",
-      "description": "Encuentra el número que continúa la serie. Cada partida se genera: nunca se repite."
+      "description": "Encuentra el número que continúa la serie. Cada partida se genera: nunca se repite.",
+      "goal": "encontrar el número que continúa la serie, en 10 series.",
+      "rules": [
+        "Aparece una serie de números: busca la regla que lleva de uno al siguiente.",
+        "Elige el número que viene después; tienes 20 segundos.",
+        "Una respuesta correcta da puntos, más un bonus si respondes rápido. Gana quien tenga más puntos."
+      ]
     },
     "plus-moins": {
       "name": "Mayor o menor",
-      "description": "Encuentra el número secreto entre 1 y 100. En cada intento sabrás si es mayor o menor."
+      "description": "Encuentra el número secreto entre 1 y 100. En cada intento sabrás si es mayor o menor.",
+      "goal": "encontrar el número secreto entre 1 y 100.",
+      "rules": [
+        "Propón un número: el juego responde «más alto» o «más bajo».",
+        "Acota la búsqueda en cada intento.",
+        "Solo tienes 7 intentos. Entre dos, proponéis por turnos y ambos veis las pistas: gana el primero que acierta."
+      ]
     },
     "code-secret": {
       "name": "Código secreto",
-      "description": "Descubre la combinación de cuatro colores. Tras cada intento sabrás cuántos están bien colocados y cuántos mal colocados."
+      "description": "Descubre la combinación de cuatro colores. Tras cada intento sabrás cuántos están bien colocados y cuántos mal colocados.",
+      "goal": "descubrir la combinación secreta de 4 colores en 10 intentos como máximo.",
+      "rules": [
+        "El código tiene 4 canicas elegidas entre 6 colores; un color puede repetirse.",
+        "Coloca 4 canicas y valida tu intento.",
+        "Las canicas negras pequeñas cuentan los colores bien colocados; las blancas, los que están pero mal colocados.",
+        "Usa estas pistas para encontrar el código. Entre dos, buscáis el mismo código por turnos: gana el primero que lo encuentra."
+      ]
     },
     "demineur": {
       "name": "Buscaminas",
-      "description": "Descubre todas las casillas sin tocar ninguna mina. Cada número indica cuántas minas tocan la casilla."
+      "description": "Descubre todas las casillas sin tocar ninguna mina. Cada número indica cuántas minas tocan la casilla.",
+      "goal": "destapar todas las casillas sin mina.",
+      "rules": [
+        "La cuadrícula es de 9 por 9 y esconde 12 minas. La primera casilla que tocas nunca es una mina.",
+        "Una casilla destapada indica cuántas minas la tocan, diagonales incluidas. Una casilla con 0 destapa sus vecinas.",
+        "Activa el modo bandera para marcar una casilla que crees minada.",
+        "Destapar una mina hace perder la partida."
+      ]
     },
     "taquin": {
       "name": "Puzle deslizante",
-      "description": "Desliza las fichas hacia la casilla vacía para ponerlas en orden."
+      "description": "Desliza las fichas hacia la casilla vacía para ponerlas en orden.",
+      "goal": "volver a ordenar las fichas del 1 al 8, con el hueco abajo a la derecha.",
+      "rules": [
+        "El tablero es de 3 por 3: 8 fichas numeradas y un hueco.",
+        "Toca una ficha vecina del hueco para deslizarla dentro.",
+        "Intenta terminar con el menor número de movimientos."
+      ]
     },
     "course-cometes": {
       "name": "Carrera de cometas",
-      "description": "Tira dos dados y elige el que mueve tu cometa. Las casillas de impulso te lanzan hacia delante y los agujeros negros te hacen retroceder. ¡Gana quien llegue primero a la meta o reúna cuatro estrellas!"
+      "description": "Tira dos dados y elige el que mueve tu cometa. Las casillas de impulso te lanzan hacia delante y los agujeros negros te hacen retroceder. ¡Gana quien llegue primero a la meta o reúna cuatro estrellas!",
+      "goal": "llegar el primero al final del recorrido de 40 casillas, o reunir 4 estrellas.",
+      "rules": [
+        "En tu turno, tira los dos dados y elige cuál hace avanzar tu ficha.",
+        "Casillas especiales: unas hacen avanzar 4 casillas, otras retroceder 5 y otras dan una estrella.",
+        "Gana el primero que llega a la meta o que tiene 4 estrellas."
+      ]
     },
     "moisson-etoiles": {
       "name": "Cosecha de estrellas",
-      "description": "Recorre un circuito de veinte casillas para cosechar estrellas y esquiva los meteoritos que te las quitan. Gana quien llegue a doce estrellas o tenga más tras diez rondas."
+      "description": "Recorre un circuito de veinte casillas para cosechar estrellas y esquiva los meteoritos que te las quitan. Gana quien llegue a doce estrellas o tenga más tras diez rondas.",
+      "goal": "ser el primero en tener 12 estrellas, o tener más tras 10 rondas.",
+      "rules": [
+        "Las fichas dan vueltas a un circuito de 20 casillas.",
+        "En tu turno, tira los dos dados y elige cuál hace avanzar tu ficha.",
+        "Casillas especiales: unas dan 2 estrellas, otras quitan 3 y otras hacen avanzar 2 casillas.",
+        "Gana el primero con 12 estrellas; si no, tras 10 rondas gana quien tenga más."
+      ]
     },
     "dames": {
       "name": "Damas",
-      "description": "Damas en un tablero de 100 casillas: la captura es obligatoria, las capturas se encadenan y las damas vuelan en diagonal."
+      "description": "Damas en un tablero de 100 casillas: la captura es obligatoria, las capturas se encadenan y las damas vuelan en diagonal.",
+      "goal": "capturar todas las piezas del rival, o bloquearlo para que ya no pueda mover.",
+      "rules": [
+        "El tablero es de 10 por 10; cada jugador tiene 20 peones en las casillas oscuras. Un peón avanza una casilla en diagonal, hacia el rival.",
+        "Captura: un peón salta en diagonal por encima de una pieza rival vecina hasta la casilla libre de detrás, hacia delante o hacia atrás. La pieza saltada se retira.",
+        "Si se puede capturar, es obligatorio. Tras una captura, la misma pieza sigue mientras pueda capturar.",
+        "Un peón que llega a la última fila se convierte en dama: se mueve y captura en diagonal a cualquier distancia.",
+        "Si pasan 50 jugadas sin capturas ni movimientos de peón, la partida es tablas."
+      ]
     },
     "echecs": {
       "name": "Ajedrez",
-      "description": "Ajedrez completo: enroque, captura al paso, coronación, jaque mate o ahogado."
+      "description": "Ajedrez completo: enroque, captura al paso, coronación, jaque mate o ahogado.",
+      "goal": "dar jaque mate al rey rival: está atacado y no puede evitar la captura.",
+      "rules": [
+        "Cada pieza tiene su movimiento: el rey una casilla, la dama en línea y en diagonal, la torre en línea, el alfil en diagonal, el caballo en L (salta), el peón una casilla adelante (dos en su primera jugada) y captura en diagonal.",
+        "Se captura una pieza rival llegando a su casilla. Nunca puedes dejar a tu rey en jaque.",
+        "Jugadas especiales: el enroque (rey y torre que no se han movido), la captura al paso y la promoción del peón que llega al final a dama, torre, alfil o caballo.",
+        "Tablas: si quien mueve no puede hacerlo sin quedar en jaque (ahogado), si solo quedan los dos reyes, o tras 50 jugadas de cada jugador sin capturas ni movimientos de peón."
+      ]
     },
     "pousse-caisses": {
       "name": "Empuja cajas",
-      "description": "Empuja cada caja hasta un objetivo sin poder tirar de ella. Cada nivel se genera y siempre tiene solución."
+      "description": "Empuja cada caja hasta un objetivo sin poder tirar de ella. Cada nivel se genera y siempre tiene solución.",
+      "goal": "empujar todas las cajas hasta las casillas objetivo.",
+      "rules": [
+        "Mueve al personaje casilla a casilla, sin atravesar paredes.",
+        "Empuja una caja al caminar contra ella, si la casilla de detrás está libre. Nunca puede tirar de una caja ni empujar dos a la vez.",
+        "Una caja atascada en una esquina ya no puede salir: deshaz tu jugada o vuelve a empezar.",
+        "El nivel está superado cuando todas las cajas están en un objetivo, en 300 pasos como máximo."
+      ]
     },
     "reversi": {
       "name": "Reversi",
-      "description": "Encierra las fichas rivales entre las tuyas para darles la vuelta. Gana quien tenga más al final."
+      "description": "Encierra las fichas rivales entre las tuyas para darles la vuelta. Gana quien tenga más al final.",
+      "goal": "tener más fichas de tu color en el tablero al final.",
+      "rules": [
+        "El tablero es de 8 por 8 y empieza con 4 fichas en el centro.",
+        "Coloca tu ficha de modo que encierre en línea recta una o varias fichas rivales entre ella y otra tuya: cambian a tu color.",
+        "No se puede colocar una ficha que no encierre nada. Si no puedes jugar, pasas.",
+        "La partida termina cuando nadie puede jugar. Gana quien tenga más fichas."
+      ]
     },
     "go": {
       "name": "Go",
-      "description": "Coloca piedras para rodear territorio y capturar grupos rivales en un tablero de 9 × 9."
+      "description": "Coloca piedras para rodear territorio y capturar grupos rivales en un tablero de 9 × 9.",
+      "goal": "controlar más tablero que el rival: tus piedras en el tablero más las casillas vacías que rodeas tú solo.",
+      "rules": [
+        "El tablero tiene 9 por 9 líneas. Cada jugador coloca por turnos una piedra en una intersección vacía; una piedra ya no se mueve.",
+        "Un grupo de piedras sin ninguna casilla vacía vecina queda capturado y se retira.",
+        "Prohibido: colocar una piedra que sería capturada al instante, o repetir la posición de antes de la última jugada rival.",
+        "Se puede pasar. Dos pases seguidos terminan la partida.",
+        "Recuento: piedras en el tablero más territorio rodeado. El segundo jugador recibe 6,5 puntos de compensación."
+      ]
     },
     "nim": {
       "name": "Nim",
-      "description": "Quita los fósforos que quieras de un solo montón. Quien se lleva el último pierde."
+      "description": "Quita los fósforos que quieras de un solo montón. Quien se lleva el último pierde.",
+      "goal": "no coger el último objeto: quien lo coge pierde.",
+      "rules": [
+        "Hay tres montones de 3, 4 y 5 objetos.",
+        "En tu turno, quita los objetos que quieras, al menos uno, pero de un solo montón.",
+        "El jugador que coge el último objeto pierde."
+      ]
     },
     "awale": {
       "name": "Awalé",
@@ -1305,115 +1521,306 @@ export default {
     },
     "bataille-navale": {
       "name": "Batalla naval",
-      "description": "Tu flota está oculta y la del rival también. Disparad por turnos y hunde todos sus barcos primero."
+      "description": "Tu flota está oculta y la del rival también. Disparad por turnos y hunde todos sus barcos primero.",
+      "goal": "hundir todos los barcos del rival antes de que hunda los tuyos.",
+      "rules": [
+        "Cada jugador tiene una cuadrícula de 8 por 8 con 5 barcos ocultos (de 4, 3, 3, 2 y 2 casillas). Puedes pedir otra colocación antes de estar listo.",
+        "Por turnos, dispara a una casilla de la cuadrícula rival: «tocado» si hay un barco, «agua» si no.",
+        "Un barco con todas sus casillas tocadas queda hundido.",
+        "El primero que hunde toda la flota rival gana. Dos jugadores en el mismo aparato: pasadlo sin mirar la cuadrícula del otro."
+      ]
     },
     "pipopipette": {
       "name": "Timbiriche",
-      "description": "Traza una línea entre dos puntos. Cierra un cuadro para quedártelo y vuelve a jugar. Gana quien tenga más cuadros."
+      "description": "Traza una línea entre dos puntos. Cierra un cuadro para quedártelo y vuelve a jugar. Gana quien tenga más cuadros.",
+      "goal": "cerrar más cuadrados que tus rivales.",
+      "rules": [
+        "La cuadrícula tiene 3 por 3 cuadrados, marcados con puntos.",
+        "En tu turno, traza una línea entre dos puntos vecinos.",
+        "Si tu línea cierra un cuadrado, es tuyo y vuelves a jugar.",
+        "Cuando están todas las líneas, gana quien tenga más cuadrados."
+      ]
     },
     "fusion-tuiles": {
       "name": "Fusión de fichas",
-      "description": "Desliza todas las fichas a la vez: dos fichas iguales se fusionan. Llega a la ficha objetivo antes de quedarte bloqueado."
+      "description": "Desliza todas las fichas a la vez: dos fichas iguales se fusionan. Llega a la ficha objetivo antes de quedarte bloqueado.",
+      "goal": "crear una ficha de 2048 fusionando fichas, y sumar el máximo de puntos.",
+      "rules": [
+        "Desliza todas las fichas de la cuadrícula de 4 por 4 hacia arriba, abajo, la izquierda o la derecha.",
+        "Dos fichas del mismo valor que se encuentran se fusionan en una que vale su suma; la suma se añade a tu puntuación.",
+        "Tras cada movimiento aparece una ficha nueva.",
+        "La partida termina cuando ya no hay ningún movimiento posible."
+      ]
     },
     "gemmes": {
       "name": "Gemas en línea",
-      "description": "Intercambia dos gemas vecinas para alinear tres o más. Encadena reacciones para alcanzar el objetivo en pocos movimientos."
+      "description": "Intercambia dos gemas vecinas para alinear tres o más. Encadena reacciones para alcanzar el objetivo en pocos movimientos.",
+      "goal": "llegar a 1.800 puntos en 25 jugadas.",
+      "rules": [
+        "Intercambia dos gemas vecinas para formar una línea de al menos 3 gemas iguales, en horizontal o en vertical.",
+        "Las gemas alineadas desaparecen y dan puntos; las de arriba caen y llegan otras nuevas.",
+        "Las líneas que se forman al caer también dan puntos.",
+        "Un intercambio que no forma ninguna línea se rechaza. Tras 25 jugadas, la partida termina."
+      ]
     },
     "blocs": {
       "name": "Puzle de bloques",
-      "description": "Coloca las formas propuestas en la cuadrícula. Una fila o columna llena se borra. Aguanta todo lo que puedas."
+      "description": "Coloca las formas propuestas en la cuadrícula. Una fila o columna llena se borra. Aguanta todo lo que puedas.",
+      "goal": "sumar el máximo de puntos antes de quedarte bloqueado.",
+      "rules": [
+        "Recibes 3 formas para colocar en una cuadrícula de 8 por 8, en el orden que quieras. Las formas no giran.",
+        "Una fila o una columna llena desaparece y da puntos.",
+        "Cuando colocas las 3 formas, llegan 3 nuevas.",
+        "La partida termina cuando ninguna forma restante cabe en la cuadrícula."
+      ]
     },
     "mahjong-solitaire": {
       "name": "Solitario de fichas",
-      "description": "Retira las fichas iguales de dos en dos, siempre que estén libres. Vacía todo el tablero."
+      "description": "Retira las fichas iguales de dos en dos, siempre que estén libres. Vacía todo el tablero.",
+      "goal": "quitar todas las fichas del tablero, por parejas.",
+      "rules": [
+        "Toca dos fichas iguales y libres para quitarlas.",
+        "Una ficha está libre si no tiene ninguna encima y su lado izquierdo o derecho está despejado.",
+        "Si no queda ninguna pareja libre, puedes mezclar las fichas restantes, 2 veces como máximo.",
+        "Pierdes si te quedas bloqueado sin mezclas."
+      ]
     },
     "sudoku": {
       "name": "Sudoku",
-      "description": "Rellena la cuadrícula: cada fila, columna y bloque contiene cada cifra una sola vez."
+      "description": "Rellena la cuadrícula: cada fila, columna y bloque contiene cada cifra una sola vez.",
+      "goal": "completar toda la cuadrícula sin cometer 3 errores.",
+      "rules": [
+        "La cuadrícula es de 9 por 9, dividida en 9 cuadros de 3 por 3. Algunas cifras ya están puestas.",
+        "Cada fila, cada columna y cada cuadro debe contener una sola vez cada cifra del 1 al 9.",
+        "Una cifra equivocada cuenta como error; al tercero, se pierde la partida.",
+        "Tienes derecho a una pista."
+      ]
     },
     "calcudoku": {
       "name": "Calcudoku",
-      "description": "Cada fila y columna tiene cada cifra una vez, y cada jaula da su resultado con su operación."
+      "description": "Cada fila y columna tiene cada cifra una vez, y cada jaula da su resultado con su operación.",
+      "goal": "completar toda la cuadrícula sin cometer 3 errores.",
+      "rules": [
+        "La cuadrícula es de 5 por 5. Cada fila y cada columna contiene una sola vez cada cifra del 1 al 5.",
+        "Las casillas se agrupan en zonas marcadas. Cada zona muestra un resultado y una operación.",
+        "Las cifras de una zona, combinadas con esa operación, deben dar ese resultado.",
+        "Una cifra equivocada cuenta como error; al tercero, se pierde la partida."
+      ]
     },
     "nonogramme": {
       "name": "Nonograma",
-      "description": "Rellena casillas según los números de filas y columnas para descubrir un dibujo."
+      "description": "Rellena casillas según los números de filas y columnas para descubrir un dibujo.",
+      "goal": "rellenar todas las casillas correctas para descubrir el dibujo, sin cometer 3 errores.",
+      "rules": [
+        "La cuadrícula es de 8 por 8. Los números al extremo de cada fila y columna indican la longitud de los bloques de casillas que hay que rellenar, en orden.",
+        "Dos bloques de una misma línea están separados por al menos una casilla en blanco.",
+        "Rellena las casillas seguras y marca con una cruz las que quedan en blanco.",
+        "Una casilla rellenada por error cuenta como fallo; al tercero, se pierde la partida."
+      ]
     },
     "relier-couleurs": {
       "name": "Une los colores",
-      "description": "Une cada pareja de puntos del mismo color sin cruzar caminos y llenando toda la cuadrícula."
+      "description": "Une cada pareja de puntos del mismo color sin cruzar caminos y llenando toda la cuadrícula.",
+      "goal": "unir cada pareja de puntos del mismo color y llenar toda la cuadrícula.",
+      "rules": [
+        "La cuadrícula es de 6 por 6 y contiene parejas de puntos de color.",
+        "Traza un camino de un punto al otro del mismo color, de casilla en casilla vecina, sin diagonales.",
+        "Los caminos nunca se cruzan.",
+        "La cuadrícula está resuelta cuando todas las parejas están unidas y no queda ninguna casilla vacía."
+      ]
     },
     "enigmes-logiques": {
       "name": "¿Quién hace qué?",
-      "description": "Lee las pistas y descubre quién tiene qué mascota, bebida, deporte…"
+      "description": "Lee las pistas y descubre quién tiene qué mascota, bebida, deporte…",
+      "goal": "averiguar, con las pistas, qué corresponde a cada una de las 4 personas.",
+      "rules": [
+        "Cada persona tiene un solo elemento de cada categoría, y dos personas nunca comparten el mismo.",
+        "Lee las pistas y marca en la cuadrícula lo que es cierto (sí) o imposible (no).",
+        "Un «sí» descarta las demás casillas de su fila y su columna: deduce el resto.",
+        "Tienes derecho a una pista. El enigma está resuelto cuando encuentras todas las parejas."
+      ]
     },
     "atteindre-cible": {
       "name": "Caza del número",
-      "description": "Combina seis números con + − × ÷ para llegar al objetivo o acercarte lo más posible."
+      "description": "Combina seis números con + − × ÷ para llegar al objetivo o acercarte lo más posible.",
+      "goal": "llegar al número objetivo, o acercarte lo más posible, en cada una de las 3 rondas.",
+      "rules": [
+        "Tienes 6 números (uno grande y cinco pequeños) y 60 segundos por ronda.",
+        "Elige dos números y una operación (+ − × ÷): el resultado los sustituye. Repite cuanto quieras; cada número se usa una vez.",
+        "Objetivo exacto: 10 puntos. A 5 o menos: 7 puntos. A 10 o menos: 5 puntos.",
+        "Tras 3 rondas, gana quien tenga más puntos."
+      ]
     },
     "faire-24": {
       "name": "Objetivo 24",
-      "description": "Usa los cuatro números una vez cada uno, con + − × ÷, para conseguir 24."
+      "description": "Usa los cuatro números una vez cada uno, con + − × ÷, para conseguir 24.",
+      "goal": "obtener 24 con los cuatro números, en cada una de las 5 rondas.",
+      "rules": [
+        "Cada ronda da 4 números del 1 al 9.",
+        "Combínalos de dos en dos con + − × ÷. Debes usar cada número una vez, y los cuatro.",
+        "Un 24 conseguido da 10 puntos. Tras 5 rondas, gana quien tenga más puntos."
+      ]
     },
     "groupes-mots": {
       "name": "Cuatro por cuatro",
-      "description": "Dieciséis palabras, cuatro grupos ocultos. Encuéntralos antes del cuarto error."
+      "description": "Dieciséis palabras, cuatro grupos ocultos. Encuéntralos antes del cuarto error.",
+      "goal": "clasificar las 16 palabras en 4 grupos de 4 antes de cometer 4 errores.",
+      "rules": [
+        "Cada grupo reúne 4 palabras con algo en común.",
+        "Selecciona 4 palabras y valida. Si forman un grupo, se revela con su tema.",
+        "Una elección equivocada cuenta como error. Cuidado con las palabras que parecen ir en dos grupos.",
+        "Ganas al encontrar los 4 grupos; al cuarto error, se pierde la partida."
+      ]
     },
     "vrai-faux": {
       "name": "Verdadero o falso",
-      "description": "Una afirmación, unos segundos: ¿verdadero o falso? Hasta ocho jugadores."
+      "description": "Una afirmación, unos segundos: ¿verdadero o falso? Hasta ocho jugadores.",
+      "goal": "sumar más puntos en 12 afirmaciones.",
+      "rules": [
+        "Aparece una afirmación: tienes 10 segundos para decir si es verdadera o falsa.",
+        "Una respuesta correcta da puntos, más un bonus si respondes rápido.",
+        "Responden hasta 8 jugadores; tras 12 afirmaciones, gana quien tenga más puntos."
+      ]
     },
     "quiz-paliers": {
       "name": "La gran escalera",
-      "description": "Doce preguntas cada vez más difíciles. Dos comodines, escalones seguros y puedes plantarte cuando quieras."
+      "description": "Doce preguntas cada vez más difíciles. Dos comodines, escalones seguros y puedes plantarte cuando quieras.",
+      "goal": "subir los 12 escalones respondiendo bien, o plantarte a tiempo con tus ganancias.",
+      "rules": [
+        "Las preguntas son cada vez más difíciles; cada respuesta correcta aumenta tus ganancias.",
+        "Los escalones 50 y 300 son seguros: una vez alcanzados, ya no puedes bajar de ellos.",
+        "Dos comodines: uno quita la mitad de las respuestas falsas y el otro cambia la pregunta.",
+        "Puedes plantarte antes de responder y quedarte las ganancias. Un error te devuelve al último escalón seguro."
+      ]
     },
     "frise": {
       "name": "Hilo del tiempo",
-      "description": "Coloca cada acontecimiento en su sitio en tu línea del tiempo. Gana el primero que reúna seis."
+      "description": "Coloca cada acontecimiento en su sitio en tu línea del tiempo. Gana el primero que reúna seis.",
+      "goal": "ser el primero en colocar 6 acontecimientos en tu línea del tiempo.",
+      "rules": [
+        "Aparece un acontecimiento histórico, sin su fecha.",
+        "Colócalo en su sitio en tu línea del tiempo, entre los que ya tienes: antes, después o entre dos.",
+        "Si está bien colocado, se queda en tu línea con su fecha. Si no, se pierde; solo tienes 2 vidas.",
+        "El primero con 6 acontecimientos gana."
+      ]
     },
     "reflexes": {
       "name": "Reflejo relámpago",
-      "description": "¡Toca en cuanto se encienda la señal, no antes! Cuidado con las señales trampa y las salidas en falso."
+      "description": "¡Toca en cuanto se encienda la señal, no antes! Cuidado con las señales trampa y las salidas en falso.",
+      "goal": "reaccionar más rápido a la señal durante 8 rondas y sumar más puntos.",
+      "rules": [
+        "Espera a que se encienda la señal y toca lo más rápido posible.",
+        "Tocar antes de la señal (salida en falso) o con una señal trampa cuesta 5 puntos.",
+        "En cada ronda, el más rápido gana un bonus. Tras 8 rondas, gana quien tenga más puntos."
+      ]
     },
     "serpent": {
       "name": "Serpiente glotona",
-      "description": "Lleva tu serpiente hacia la fruta sin chocar con los muros ni con tu cola. Solo o en grupo: gana la última que siga viva."
+      "description": "Lleva tu serpiente hacia la fruta sin chocar con los muros ni con tu cola. Solo o en grupo: gana la última que siga viva.",
+      "goal": "crecer lo máximo posible; entre varios, ser la última serpiente viva.",
+      "rules": [
+        "Tu serpiente avanza sola por una cuadrícula de 15 por 15; tú eliges su dirección.",
+        "Cada fruta que come la hace crecer una casilla.",
+        "Chocar con una pared, otra serpiente o tu propia cola te elimina.",
+        "Solo, la partida termina cuando tu serpiente queda eliminada. Entre varios, gana la última viva."
+      ]
     },
     "sequence": {
       "name": "Eco de colores",
-      "description": "Mira cómo se encienden las teclas y repite la secuencia en el mismo orden. Se alarga con cada acierto."
+      "description": "Mira cómo se encienden las teclas y repite la secuencia en el mismo orden. Se alarga con cada acierto.",
+      "goal": "repetir la serie más larga posible sin equivocarte.",
+      "rules": [
+        "Mira cómo se encienden las 4 teclas una tras otra.",
+        "Repite la serie en el mismo orden. Si aciertas, se alarga una tecla.",
+        "Solo, la partida termina al primer error. Entre varios, un error cuesta una vida; gana el último que sigue en juego."
+      ]
     },
     "course-frappe": {
       "name": "Carrera de tecleo",
-      "description": "Escribe todas las palabras que puedas antes de que acabe el tiempo. Cada letra correcta suma un punto."
+      "description": "Escribe todas las palabras que puedas antes de que acabe el tiempo. Cada letra correcta suma un punto.",
+      "goal": "escribir el máximo de letras correctas en 30 segundos.",
+      "rules": [
+        "Aparece una palabra: escríbela lo más rápido posible. Las tildes no son obligatorias.",
+        "Cada letra de una palabra bien escrita da un punto. Puedes saltarte una palabra demasiado difícil.",
+        "Entre varios, cada uno juega por turnos; gana quien tenga más puntos."
+      ]
     },
     "bataille": {
       "name": "Guerra",
-      "description": "Dad la vuelta a vuestras cartas a la vez: la más alta gana la baza. ¿Empate? ¡Guerra!"
+      "description": "Dad la vuelta a vuestras cartas a la vez: la más alta gana la baza. ¿Empate? ¡Guerra!",
+      "goal": "ganar todas las cartas, o tener más tras 120 bazas.",
+      "rules": [
+        "Las cartas se reparten en dos mazos. Los dos jugadores destapan a la vez la carta de arriba.",
+        "La carta más alta gana las cartas jugadas.",
+        "Si empatan, hay batalla: cada uno pone una carta boca abajo y destapa otra; la más alta se lo lleva todo.",
+        "Quien se queda sin cartas pierde. Tras 120 bazas, gana quien tenga más cartas."
+      ]
     },
     "bataille-corse": {
       "name": "Batalla de palmadas",
-      "description": "Echad cartas por turnos y dad una palmada a la pila en el momento justo (doble, sándwich) para llevárosla. ¡Las figuras retan!"
+      "description": "Echad cartas por turnos y dad una palmada a la pila en el momento justo (doble, sándwich) para llevárosla. ¡Las figuras retan!",
+      "goal": "reunir todas las cartas, o tener más tras 400 cartas destapadas.",
+      "rules": [
+        "Por turnos, cada jugador destapa la carta de arriba de su mazo sobre el montón central.",
+        "Golpea el montón si hay una pareja (dos cartas del mismo valor seguidas) o un sándwich (mismo valor con una carta en medio): te llevas todo el montón. Un golpe equivocado te cuesta una carta.",
+        "Figura o as: el siguiente jugador tiene 1 intento para una sota, 2 para una reina, 3 para un rey y 4 para un as para sacar a su vez una figura. Si no, quien puso la figura se lleva el montón.",
+        "Quien se queda sin cartas queda eliminado."
+      ]
     },
     "attrape-totem": {
       "name": "Atrapa el tótem",
-      "description": "Dad la vuelta a las cartas; cuando aparezcan dos formas iguales, atrapad el tótem el primero para libraros de vuestras cartas."
+      "description": "Dad la vuelta a las cartas; cuando aparezcan dos formas iguales, atrapad el tótem el primero para libraros de vuestras cartas.",
+      "goal": "ser el primero sin cartas, o tener menos tras 500 cartas destapadas.",
+      "rules": [
+        "Por turnos, cada jugador destapa una carta sobre su propio montón, delante de él.",
+        "Si dos cartas visibles tienen la misma forma, esos dos jugadores van a por el tótem: el más rápido le da su montón visible al otro.",
+        "Coger el tótem por error te obliga a llevarte todos los montones visibles.",
+        "Con una carta «todos», todo el mundo se lanza a por el tótem."
+      ]
     },
     "speed": {
       "name": "Cartas veloces",
-      "description": "Sin turnos: pon lo más rápido posible una carta vecina (una más o una menos) en las pilas del centro. Gana quien lo coloque todo."
+      "description": "Sin turnos: pon lo más rápido posible una carta vecina (una más o una menos) en las pilas del centro. Gana quien lo coloque todo.",
+      "goal": "ser el primero en vaciar tu mano y tu mazo.",
+      "rules": [
+        "Cada jugador tiene una mano de 5 cartas y un mazo. Hay dos montones en el centro.",
+        "Sin esperar turno, pon una carta que valga uno más o uno menos que la de arriba de un montón (el as toca al rey) y completa tu mano.",
+        "Cuando nadie puede jugar, se destapan dos cartas nuevas en el centro.",
+        "Gana el primero que no tiene cartas en la mano ni en el mazo."
+      ]
     },
     "symbole-commun": {
       "name": "Símbolo común",
-      "description": "Tu carta y la del centro siempre tienen un único símbolo en común. Encuéntralo antes que los demás para ganar la carta."
+      "description": "Tu carta y la del centro siempre tienen un único símbolo en común. Encuéntralo antes que los demás para ganar la carta.",
+      "goal": "ganar más cartas encontrando el símbolo común antes que los demás.",
+      "rules": [
+        "Tu carta y la del centro siempre tienen exactamente un símbolo en común.",
+        "Encuéntralo y tócalo en tu carta: el más rápido gana la carta del centro y aparece otra.",
+        "Un símbolo equivocado te bloquea un momento.",
+        "Cuando se han jugado las 30 cartas, gana quien tenga más."
+      ]
     },
     "quiz-direct": {
       "name": "Quiz en directo",
-      "description": "Una pantalla hace las preguntas y cada uno responde en su móvil: únete a la sala con código QR, enlace o código. La rapidez da un extra."
+      "description": "Una pantalla hace las preguntas y cada uno responde en su móvil: únete a la sala con código QR, enlace o código. La rapidez da un extra.",
+      "goal": "sumar más puntos respondiendo bien y rápido en tu teléfono.",
+      "rules": [
+        "Una pantalla grande muestra la sala: cada jugador entra desde su teléfono con el código QR, el enlace o el código.",
+        "Las 12 preguntas aparecen en la pantalla grande; cada uno responde en su teléfono en 20 segundos.",
+        "Una respuesta correcta da puntos, más un bonus de rapidez.",
+        "Tras la última pregunta, gana quien tenga más puntos."
+      ]
     },
     "passe-mots": {
       "name": "Contraseña",
-      "description": "Por equipos: haced adivinar 5 palabras sin decirlas, una a una, con el cronómetro a la vista. Elegid temas y tiempo."
+      "description": "Por equipos: haced adivinar 5 palabras sin decirlas, una a una, con el cronómetro a la vista. Elegid temas y tiempo.",
+      "goal": "hacer adivinar más palabras que el equipo rival en el conjunto de las series.",
+      "rules": [
+        "Los jugadores forman equipos. En cada serie, un jugador hace adivinar 5 palabras a su equipo, sin decirlas nunca.",
+        "El tiempo de la serie se puede ajustar (50 segundos por defecto). Una palabra pasada vuelve mientras quede tiempo.",
+        "Cada palabra adivinada da puntos al equipo. Cada equipo juega sus series (5 por defecto).",
+        "Al terminar las series, gana el equipo con más puntos."
+      ]
     }
   },
   "questions": {

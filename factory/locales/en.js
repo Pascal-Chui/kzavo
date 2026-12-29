@@ -1159,135 +1159,351 @@ export default {
   "games": {
     "quiz-perso": {
       "name": "My quiz",
-      "description": "A quiz made by you or a friend with the help of AI: multiple-choice questions or riddles with clues."
+      "description": "A quiz made by you or a friend with the help of AI: multiple-choice questions or riddles with clues.",
+      "goal": "score the most points in the quiz made by you or a friend.",
+      "rules": [
+        "Questions are multiple choice, or riddles whose clues appear one by one.",
+        "A right answer scores points; the faster you answer, or the fewer clues you need, the more you score.",
+        "After the last question, the most points wins."
+      ]
     },
     "bible-qui-suis-je": {
       "name": "Bible: who am I?",
-      "description": "A person, place or object from the Bible hides behind ten clues, from hardest to easiest. The sooner you find it, the more you score."
+      "description": "A person, place or object from the Bible hides behind ten clues, from hardest to easiest. The sooner you find it, the more you score.",
+      "goal": "recognise the Bible character, place or object as early as possible, to score the most points.",
+      "rules": [
+        "Each riddle has 10 clues, from hardest to easiest; a new clue appears every 6 seconds.",
+        "Pick your answer from the choices as soon as you think you know: the earlier you answer, the more it scores.",
+        "The game has 10 riddles; the most points wins."
+      ]
     },
     "bible-versets": {
       "name": "Bible: where is it written?",
-      "description": "A verse appears: find the book, chapter and verse. Answer fast for a bonus."
+      "description": "A verse appears: find the book, chapter and verse. Answer fast for a bonus.",
+      "goal": "find the reference of each verse, to score the most points in 10 questions.",
+      "rules": [
+        "A Bible verse appears with several possible references (book, chapter and verse).",
+        "Choose the right reference; a quick answer earns a bonus.",
+        "After 10 verses, the most points wins."
+      ]
     },
     "quiz-eclair": {
       "name": "Lightning quiz",
-      "description": "Ten general-knowledge questions, fifteen seconds each. Fast answers earn a bonus."
+      "description": "Ten general-knowledge questions, fifteen seconds each. Fast answers earn a bonus.",
+      "goal": "score the most points in 10 questions.",
+      "rules": [
+        "Each question offers several answers; you have 15 seconds to choose.",
+        "A right answer scores 10 points, plus a bonus if you answer quickly.",
+        "With several players, everyone answers; after 10 questions, the most points wins."
+      ]
     },
     "alignement-4": {
       "name": "Four in a row",
-      "description": "Drop your tokens into the columns and line up four before your opponent."
+      "description": "Drop your tokens into the columns and line up four before your opponent.",
+      "goal": "be the first to line up 4 discs of your colour, in a row, a column or a diagonal.",
+      "rules": [
+        "The grid has 7 columns and 6 rows. On your turn, pick a column: your disc drops to the lowest free space.",
+        "The first to line up 4 discs wins.",
+        "If the grid is full with no line, it is a draw."
+      ]
     },
     "huit-americain": {
       "name": "Crazy eights",
-      "description": "Play a card of the same suit or rank. Eights change the suit. Empty your hand first."
+      "description": "Play a card of the same suit or rank. Eights change the suit. Empty your hand first.",
+      "goal": "be the first to play every card in your hand.",
+      "rules": [
+        "Each player gets 7 cards with two players, 5 cards with more. One card is turned face up in the middle.",
+        "Play a card of the same suit or the same rank as the top card.",
+        "An 8 can go on anything and lets you choose the next suit.",
+        "If you cannot play, draw a card; you may then pass.",
+        "The first to empty their hand wins."
+      ]
     },
     "cochon": {
       "name": "Pig",
-      "description": "Roll and pile up points, but a 1 wipes your turn. Bank at the right moment: first to 100 wins."
+      "description": "Roll and pile up points, but a 1 wipes your turn. Bank at the right moment: first to 100 wins.",
+      "goal": "be the first to reach 100 points.",
+      "rules": [
+        "On your turn, roll the die as many times as you like: each roll adds to your turn total.",
+        "If you roll a 1, you lose the whole turn total and play passes on.",
+        "Bank whenever you like: the turn total is added to your score and play passes on.",
+        "The first to 100 points wins."
+      ]
     },
     "paires": {
       "name": "Pairs",
-      "description": "Flip two cards: if they match, keep them and play again."
+      "description": "Flip two cards: if they match, keep them and play again.",
+      "goal": "find more pairs than the other players; alone, find them all.",
+      "rules": [
+        "16 cards, making 8 pairs, are laid face down.",
+        "On your turn, turn over two cards. If they match, you keep the pair and play again.",
+        "If not, they turn back over: remember where they are. The next player plays.",
+        "When every pair is found, the most pairs wins."
+      ]
     },
     "morpion": {
       "name": "Tic-tac-toe",
-      "description": "Get three in a row on a three-by-three grid."
+      "description": "Get three in a row on a three-by-three grid.",
+      "goal": "be the first to line up 3 of your symbols, in a row, a column or a diagonal.",
+      "rules": [
+        "The grid is 3 by 3. Players take turns placing their symbol on an empty square.",
+        "The first to line up 3 symbols wins.",
+        "If the grid is full with no line, it is a draw."
+      ]
     },
     "capitales-equipes": {
       "name": "Capitals team quiz",
-      "description": "Two teams take turns answering questions about world capitals. Points go to the team."
+      "description": "Two teams take turns answering questions about world capitals. Points go to the team.",
+      "goal": "win your team more points than the other team.",
+      "rules": [
+        "Players form teams, which answer in turn.",
+        "A question about a world capital appears; the team has 20 seconds to answer.",
+        "A right answer scores 1 point for the team. When every question has been asked, the team with the most points wins."
+      ]
     },
     "gomoku": {
       "name": "Five in a row",
-      "description": "On a large grid, line up five stones before your opponent."
+      "description": "On a large grid, line up five stones before your opponent.",
+      "goal": "be the first to line up 5 stones of your colour, in a row, a column or a diagonal.",
+      "rules": [
+        "The board is 15 by 15. Players take turns placing a stone on an empty point.",
+        "A stone never moves and is never captured.",
+        "The first to line up 5 stones wins; if the board is full, it is a draw."
+      ]
     },
     "pendu": {
       "name": "Hangman",
-      "description": "Guess the word letter by letter before you make seven mistakes. Pick a theme or play with your own words."
+      "description": "Guess the word letter by letter before you make seven mistakes. Pick a theme or play with your own words.",
+      "goal": "find the words letter by letter before making 7 mistakes; with others, score the most points.",
+      "rules": [
+        "Guess a letter. If it is in the word, it appears everywhere it occurs and you play again.",
+        "A letter not in the word counts as a mistake; at the seventh, the word is lost.",
+        "With several players, each letter found scores one point per occurrence.",
+        "The game has 3 words. Alone, you win if you find most of the words."
+      ]
     },
     "mot-mystere": {
       "name": "Mystery Word",
-      "description": "Find the five-letter word in six tries. Colours show which letters are in the right spot, the wrong spot or not in the word."
+      "description": "Find the five-letter word in six tries. Colours show which letters are in the right spot, the wrong spot or not in the word.",
+      "goal": "find the 5-letter mystery word in 6 tries or fewer.",
+      "rules": [
+        "Type a 5-letter word and submit it.",
+        "Each letter is coloured: in the right place, somewhere else in the word, or not in the word.",
+        "Use these colours for your next try.",
+        "With two players, you take turns on the same word: the first to find it wins."
+      ]
     },
     "anagrammes": {
       "name": "Anagrams",
-      "description": "Put the jumbled letters back in order before time runs out. The faster you are, the more you score."
+      "description": "Put the jumbled letters back in order before time runs out. The faster you are, the more you score.",
+      "goal": "score the most points by finding words whose letters are jumbled.",
+      "rules": [
+        "Each round, the letters of a word appear in a jumble. You have 45 seconds to find it.",
+        "A word found scores 5 points, plus a bonus if you are quick.",
+        "The game has 4 rounds; the most points wins."
+      ]
     },
     "mots-meles": {
       "name": "Word Search",
-      "description": "Find the words hidden in the grid: tap the first letter, then the last one."
+      "description": "Find the words hidden in the grid: tap the first letter, then the last one.",
+      "goal": "find the 8 words hidden in the grid.",
+      "rules": [
+        "Words run in straight lines: across, down or diagonally.",
+        "Tap the first letter of a word, then the last.",
+        "A word found is crossed off the list. The grid is done when every word is found."
+      ]
     },
     "fais-deviner": {
       "name": "Guess My Word",
-      "description": "In teams: get your team to guess as many words as possible in one minute, without ever saying the word. Pick a theme or use your own words."
+      "description": "In teams: get your team to guess as many words as possible in one minute, without ever saying the word. Pick a theme or use your own words.",
+      "goal": "get your team to guess more words than the other team.",
+      "rules": [
+        "Players form teams. On your turn, you have 60 seconds to get your team to guess as many words as possible.",
+        "Describe the word with other words, without ever saying it or part of it.",
+        "Each word guessed scores a point. You can skip a word.",
+        "Each player has 2 turns; the team with the most points wins."
+      ]
     },
     "qui-suis-je": {
       "name": "Who Am I?",
-      "description": "Hold the device on your forehead: the others give you clues to find the character or thing on the screen."
+      "description": "Hold the device on your forehead: the others give you clues to find the character or thing on the screen.",
+      "goal": "guess more characters or things than the other players.",
+      "rules": [
+        "On your turn, hold the device on your forehead without looking at the screen: a character, an animal or a job appears.",
+        "The others give you clues without saying the word. You have 60 seconds to guess as many as you can.",
+        "Each word guessed scores a point. Everyone plays twice; the most points wins."
+      ]
     },
     "intrus": {
       "name": "The Impostor",
-      "description": "Everyone gets the same secret word, except the impostor. Each player gives a clue, then you vote to unmask them."
+      "description": "Everyone gets the same secret word, except the impostor. Each player gives a clue, then you vote to unmask them.",
+      "goal": "unmask the odd one out; if you are the odd one out, do not get spotted.",
+      "rules": [
+        "Everyone looks at the screen in turn, without showing it: all see the same secret word, except the odd one out, who sees only the theme.",
+        "Taking turns, each player gives a clue about the word without saying it.",
+        "Then everyone votes for the person they think is the odd one out.",
+        "If the odd one out gets strictly the most votes, the others win. Otherwise, the odd one out wins."
+      ]
     },
     "devinettes-indices": {
       "name": "Clue Riddles",
-      "description": "A new clue appears every eight seconds: find the answer as early as you can to score more points."
+      "description": "A new clue appears every eight seconds: find the answer as early as you can to score more points.",
+      "goal": "find the answer to each riddle as early as possible, to score the most points.",
+      "rules": [
+        "Each riddle starts with one clue; a new clue appears every 8 seconds.",
+        "Choose your answer as soon as you think you know: the more clues shown, the less it scores.",
+        "The game has 10 riddles; the most points wins."
+      ]
     },
     "calcul-mental": {
       "name": "Mental Math",
-      "description": "Always-new sums to solve before time runs out. Times tables join in on hard."
+      "description": "Always-new sums to solve before time runs out. Times tables join in on hard.",
+      "goal": "solve as many sums correctly as you can in 10 questions.",
+      "rules": [
+        "Each sum appears with several answers; you have 12 seconds to choose.",
+        "On easy, additions and subtractions; on hard, times tables come in.",
+        "A right answer scores points, plus a bonus if you answer quickly. The most points wins."
+      ]
     },
     "suites-logiques": {
       "name": "Number Sequences",
-      "description": "Find the number that continues the sequence. Every game is generated, so it's never the same twice."
+      "description": "Find the number that continues the sequence. Every game is generated, so it's never the same twice.",
+      "goal": "find the number that continues the sequence, for 10 sequences.",
+      "rules": [
+        "A sequence of numbers appears: look for the rule that leads from one to the next.",
+        "Choose the number that comes next; you have 20 seconds.",
+        "A right answer scores points, plus a bonus if you answer quickly. The most points wins."
+      ]
     },
     "plus-moins": {
       "name": "Higher or Lower",
-      "description": "Find the secret number between 1 and 100. After each try, you learn whether it's higher or lower."
+      "description": "Find the secret number between 1 and 100. After each try, you learn whether it's higher or lower.",
+      "goal": "find the secret number between 1 and 100.",
+      "rules": [
+        "Guess a number: the game answers \"higher\" or \"lower\".",
+        "Narrow your search with each try.",
+        "Alone, you have 7 tries. With two players, you take turns and both see the clues: the first to find it wins."
+      ]
     },
     "code-secret": {
       "name": "Secret Code",
-      "description": "Crack the four-colour combination. After each try, you learn how many are in the right spot and how many are in the wrong spot."
+      "description": "Crack the four-colour combination. After each try, you learn how many are in the right spot and how many are in the wrong spot.",
+      "goal": "find the secret combination of 4 colours in 10 tries or fewer.",
+      "rules": [
+        "The code is made of 4 marbles chosen from 6 colours; a colour can appear more than once.",
+        "Place 4 marbles and submit your guess.",
+        "Small black marbles count colours in the right place, white ones count colours that are present but in the wrong place.",
+        "Use these clues to find the code. With two players, you take turns on the same code: the first to find it wins."
+      ]
     },
     "demineur": {
       "name": "Minesweeper",
-      "description": "Uncover every square without hitting a mine. Each number tells you how many mines touch that square."
+      "description": "Uncover every square without hitting a mine. Each number tells you how many mines touch that square.",
+      "goal": "uncover every square that has no mine.",
+      "rules": [
+        "The grid is 9 by 9 and hides 12 mines. The first square you touch is never a mine.",
+        "An uncovered square shows how many mines touch it, diagonals included. A 0 square uncovers its neighbours.",
+        "Switch to flag mode to mark a square you think hides a mine.",
+        "Uncovering a mine loses the game."
+      ]
     },
     "taquin": {
       "name": "Sliding Puzzle",
-      "description": "Slide the tiles into the empty square to put them back in order."
+      "description": "Slide the tiles into the empty square to put them back in order.",
+      "goal": "put the tiles back in order, from 1 to 8, with the empty space at the bottom right.",
+      "rules": [
+        "The board is 3 by 3: 8 numbered tiles and one empty space.",
+        "Tap a tile next to the empty space to slide it in.",
+        "Try to finish in as few moves as possible."
+      ]
     },
     "course-cometes": {
       "name": "Comet Race",
-      "description": "Roll two dice and pick the one that moves your comet. Boost squares launch you forward, black holes pull you back. First to the finish or first to four stars wins!"
+      "description": "Roll two dice and pick the one that moves your comet. Boost squares launch you forward, black holes pull you back. First to the finish or first to four stars wins!",
+      "goal": "be first to reach the end of the 40-space track, or collect 4 stars.",
+      "rules": [
+        "On your turn, roll both dice and choose which one moves your token.",
+        "Special spaces: some move you 4 spaces forward, others 5 back, others give you a star.",
+        "The first to reach the finish or hold 4 stars wins."
+      ]
     },
     "moisson-etoiles": {
       "name": "Star Harvest",
-      "description": "Travel around a twenty-square circuit to harvest stars while dodging the meteors that knock some away. Twelve stars, or the best total after ten rounds, wins."
+      "description": "Travel around a twenty-square circuit to harvest stars while dodging the meteors that knock some away. Twelve stars, or the best total after ten rounds, wins.",
+      "goal": "be the first to 12 stars, or have the most after 10 rounds.",
+      "rules": [
+        "Tokens go round a circuit of 20 spaces.",
+        "On your turn, roll both dice and choose which one moves your token.",
+        "Special spaces: some give 2 stars, others take 3 away, others move you 2 spaces forward.",
+        "The first to 12 stars wins; otherwise, after 10 rounds, the most stars wins."
+      ]
     },
     "dames": {
       "name": "Draughts",
-      "description": "Draughts on a 10×10 board: captures are compulsory, jumps chain together and crowned pieces fly along diagonals."
+      "description": "Draughts on a 10×10 board: captures are compulsory, jumps chain together and crowned pieces fly along diagonals.",
+      "goal": "capture all your opponent's pieces, or block them so they cannot move.",
+      "rules": [
+        "The board is 10 by 10; each player has 20 pieces on the dark squares. A man moves one square diagonally, towards the opponent.",
+        "Capture: a man jumps over an adjacent enemy piece, diagonally, to the empty square just behind it, forwards or backwards. The jumped piece is removed.",
+        "If a capture is possible, it is compulsory. After a capture, the same piece keeps going as long as it can capture.",
+        "A man that reaches the far row becomes a king: it moves and captures diagonally over any distance.",
+        "With no capture and no man moved for 50 moves, the game is a draw."
+      ]
     },
     "echecs": {
       "name": "Chess",
-      "description": "Full chess: castling, en passant, promotion, checkmate or stalemate."
+      "description": "Full chess: castling, en passant, promotion, checkmate or stalemate.",
+      "goal": "checkmate the opposing king: it is attacked and cannot escape capture.",
+      "rules": [
+        "Each piece has its own move: the king one square, the queen along lines and diagonals, the rook along lines, the bishop along diagonals, the knight in an L (it jumps), the pawn one square forward (two on its first move) and it captures diagonally.",
+        "You capture an enemy piece by moving onto its square. You may never leave your own king under attack.",
+        "Special moves: castling (king and rook that have not moved), en passant capture, and promotion of a pawn that reaches the end into a queen, rook, bishop or knight.",
+        "Draw: if the player to move cannot move without being in check (stalemate), if only the two kings are left, or after 50 moves by each player with no capture and no pawn move."
+      ]
     },
     "pousse-caisses": {
       "name": "Crate Pusher",
-      "description": "Push every crate onto a target, never pulling one back. Every level is generated and always solvable."
+      "description": "Push every crate onto a target, never pulling one back. Every level is generated and always solvable.",
+      "goal": "push every crate onto a target square.",
+      "rules": [
+        "Move the character square by square, without going through walls.",
+        "It pushes a crate by walking into it, if the square behind it is free. It can never pull a crate, or push two at once.",
+        "A crate stuck in a corner cannot get out again: undo your move or start over.",
+        "The level is solved when every crate is on a target, in 300 steps or fewer."
+      ]
     },
     "reversi": {
       "name": "Reversi",
-      "description": "Trap your opponent's discs between yours to flip them. Most discs at the end wins."
+      "description": "Trap your opponent's discs between yours to flip them. Most discs at the end wins.",
+      "goal": "have the most discs of your colour on the board at the end.",
+      "rules": [
+        "The board is 8 by 8 and starts with 4 discs in the centre.",
+        "Place a disc so that one or more enemy discs lie in a straight line between it and one of your discs: they flip to your colour.",
+        "A move that flips nothing is not allowed. With no possible move, you pass.",
+        "The game ends when nobody can move. The most discs wins."
+      ]
     },
     "go": {
       "name": "Go",
-      "description": "Place stones to surround territory and capture enemy groups on a 9 × 9 board."
+      "description": "Place stones to surround territory and capture enemy groups on a 9 × 9 board.",
+      "goal": "control more of the board than your opponent: your stones on the board plus the empty points you surround alone.",
+      "rules": [
+        "The board has 9 by 9 lines. Players take turns placing a stone on an empty intersection; a stone never moves.",
+        "A group of stones with no empty neighbouring point left is captured and removed.",
+        "Forbidden: placing a stone that would be captured at once, or recreating the position from before your opponent's last move.",
+        "You may pass. Two passes in a row end the game.",
+        "Scoring: stones on the board plus surrounded territory. The second player receives 6.5 points of compensation."
+      ]
     },
     "nim": {
       "name": "Nim",
-      "description": "Take as many matches as you like from a single pile. Whoever takes the last one loses."
+      "description": "Take as many matches as you like from a single pile. Whoever takes the last one loses.",
+      "goal": "avoid taking the last object: whoever takes it loses.",
+      "rules": [
+        "There are three heaps of 3, 4 and 5 objects.",
+        "On your turn, remove as many objects as you like, at least one, but from a single heap.",
+        "The player who takes the last object loses."
+      ]
     },
     "awale": {
       "name": "Oware",
@@ -1305,115 +1521,306 @@ export default {
     },
     "bataille-navale": {
       "name": "Sea Battle",
-      "description": "Your fleet is hidden, and so is your opponent's. Take turns firing and sink all their ships first."
+      "description": "Your fleet is hidden, and so is your opponent's. Take turns firing and sink all their ships first.",
+      "goal": "sink all your opponent's ships before they sink yours.",
+      "rules": [
+        "Each player has an 8 by 8 grid with 5 hidden ships (lengths 4, 3, 3, 2 and 2). You can draw another layout before saying you are ready.",
+        "Take turns firing at a square of the enemy grid: \"hit\" if a ship is there, \"miss\" otherwise.",
+        "A ship with every square hit is sunk.",
+        "The first to sink the whole enemy fleet wins. Two players on one device: pass it without looking at the other grid."
+      ]
     },
     "pipopipette": {
       "name": "Dots and Boxes",
-      "description": "Draw a line between two dots. Close a box to claim it and play again. Most boxes wins."
+      "description": "Draw a line between two dots. Close a box to claim it and play again. Most boxes wins.",
+      "goal": "close more boxes than your opponents.",
+      "rules": [
+        "The grid has 3 by 3 boxes, marked by dots.",
+        "On your turn, draw a line between two neighbouring dots.",
+        "If your line closes a box, it is yours and you play again.",
+        "When every line is drawn, the most boxes wins."
+      ]
     },
     "fusion-tuiles": {
       "name": "Tile Merge",
-      "description": "Slide every tile at once: two equal tiles merge. Reach the target tile before you get stuck."
+      "description": "Slide every tile at once: two equal tiles merge. Reach the target tile before you get stuck.",
+      "goal": "make a 2048 tile by merging tiles, and score as many points as you can.",
+      "rules": [
+        "Slide every tile on the 4 by 4 grid up, down, left or right.",
+        "Two tiles of the same value that meet merge into one tile worth their sum; the sum is added to your score.",
+        "After each move, a new tile appears.",
+        "The game ends when no move is possible."
+      ]
     },
     "gemmes": {
       "name": "Gem Lines",
-      "description": "Swap two neighbouring gems to line up three or more. Chain reactions to reach the goal in few moves."
+      "description": "Swap two neighbouring gems to line up three or more. Chain reactions to reach the goal in few moves.",
+      "goal": "reach 1,800 points in 25 moves.",
+      "rules": [
+        "Swap two neighbouring gems to make a line of at least 3 identical gems, across or down.",
+        "Lined-up gems disappear and score points; the gems above fall and new ones arrive.",
+        "Lines made by the falling gems score too.",
+        "A swap that makes no line is refused. After 25 moves, the game stops."
+      ]
     },
     "blocs": {
       "name": "Block Puzzle",
-      "description": "Place the offered shapes on the grid. A full row or column clears. Last as long as you can."
+      "description": "Place the offered shapes on the grid. A full row or column clears. Last as long as you can.",
+      "goal": "score as many points as you can before you are stuck.",
+      "rules": [
+        "You get 3 shapes to place on an 8 by 8 grid, in any order. Shapes do not rotate.",
+        "A completely filled row or column disappears and scores points.",
+        "When all 3 shapes are placed, 3 new ones arrive.",
+        "The game ends when none of the remaining shapes fits on the grid."
+      ]
     },
     "mahjong-solitaire": {
       "name": "Tile Solitaire",
-      "description": "Remove matching tiles two at a time, as long as both are free. Clear the whole board."
+      "description": "Remove matching tiles two at a time, as long as both are free. Clear the whole board.",
+      "goal": "clear every tile from the board, in pairs.",
+      "rules": [
+        "Tap two identical free tiles to remove them.",
+        "A tile is free if no tile lies on top of it and its left or right side is open.",
+        "If no free pair is left, you can shuffle the remaining tiles, up to 2 times.",
+        "The game is lost if you are stuck with no shuffles left."
+      ]
     },
     "sudoku": {
       "name": "Sudoku",
-      "description": "Fill the grid so that every row, column and box contains each digit exactly once."
+      "description": "Fill the grid so that every row, column and box contains each digit exactly once.",
+      "goal": "fill the whole grid without making 3 mistakes.",
+      "rules": [
+        "The grid is 9 by 9, split into 9 boxes of 3 by 3. Some digits are already placed.",
+        "Each row, each column and each box must hold every digit from 1 to 9 exactly once.",
+        "A wrong digit counts as a mistake; at the third, the game is lost.",
+        "You get one hint."
+      ]
     },
     "calcudoku": {
       "name": "Calcudoku",
-      "description": "Every row and column holds each digit once, and each cage must reach its total with its operation."
+      "description": "Every row and column holds each digit once, and each cage must reach its total with its operation.",
+      "goal": "fill the whole grid without making 3 mistakes.",
+      "rules": [
+        "The grid is 5 by 5. Each row and each column holds every digit from 1 to 5 exactly once.",
+        "Squares are grouped into outlined cages. Each cage shows a result and an operation.",
+        "The digits in a cage, combined with that operation, must give that result.",
+        "A wrong digit counts as a mistake; at the third, the game is lost."
+      ]
     },
     "nonogramme": {
       "name": "Nonogram",
-      "description": "Fill in cells using the row and column numbers to reveal a pattern."
+      "description": "Fill in cells using the row and column numbers to reveal a pattern.",
+      "goal": "fill in all the right squares to reveal the picture, without making 3 mistakes.",
+      "rules": [
+        "The grid is 8 by 8. The numbers at the end of each row and column give the lengths of the blocks of filled squares, in order.",
+        "Two blocks on the same line are separated by at least one empty square.",
+        "Fill in the squares you are sure of, and cross out the ones that stay empty.",
+        "A square filled by mistake counts as an error; at the third, the game is lost."
+      ]
     },
     "relier-couleurs": {
       "name": "Colour Links",
-      "description": "Link each pair of same-coloured dots without crossing paths, filling the whole grid."
+      "description": "Link each pair of same-coloured dots without crossing paths, filling the whole grid.",
+      "goal": "connect every pair of same-coloured dots and fill the whole grid.",
+      "rules": [
+        "The grid is 6 by 6 and holds pairs of coloured dots.",
+        "Draw a path from one dot to the other of the same colour, moving square by square, no diagonals.",
+        "Paths never cross.",
+        "The grid is solved when every pair is connected and no square is empty."
+      ]
     },
     "enigmes-logiques": {
       "name": "Who Does What?",
-      "description": "Read the clues and work out who has which pet, drink, sport…"
+      "description": "Read the clues and work out who has which pet, drink, sport…",
+      "goal": "use the clues to work out what goes with each of the 4 people.",
+      "rules": [
+        "Each person has exactly one item in each category, and no two people share one.",
+        "Read the clues and mark in the grid what is true (yes) or impossible (no).",
+        "A \"yes\" rules out the other squares in its row and column: deduce the rest.",
+        "You get one hint. The puzzle is solved when every match is found."
+      ]
     },
     "atteindre-cible": {
       "name": "Number Chase",
-      "description": "Combine six numbers with + − × ÷ to hit the target, or get as close as you can."
+      "description": "Combine six numbers with + − × ÷ to hit the target, or get as close as you can.",
+      "goal": "hit the target number, or get as close as you can, in each of the 3 rounds.",
+      "rules": [
+        "You have 6 numbers (one large and five small) and 60 seconds per round.",
+        "Pick two numbers and an operation (+ − × ÷): the result replaces them. Repeat as often as you like; each number is used once.",
+        "Exact target: 10 points. Within 5: 7 points. Within 10: 5 points.",
+        "After 3 rounds, the most points wins."
+      ]
     },
     "faire-24": {
       "name": "Target 24",
-      "description": "Use all four numbers once each, with + − × ÷, to make 24."
+      "description": "Use all four numbers once each, with + − × ÷, to make 24.",
+      "goal": "make 24 with the four numbers, in each of the 5 rounds.",
+      "rules": [
+        "Each round gives 4 numbers from 1 to 9.",
+        "Combine them two at a time with + − × ÷. You must use every number once, all four of them.",
+        "A 24 scores 10 points. After 5 rounds, the most points wins."
+      ]
     },
     "groupes-mots": {
       "name": "Four by Four",
-      "description": "Sixteen words, four hidden groups. Find them before your fourth mistake."
+      "description": "Sixteen words, four hidden groups. Find them before your fourth mistake.",
+      "goal": "sort the 16 words into 4 groups of 4 before making 4 mistakes.",
+      "rules": [
+        "Each group brings together 4 words that share something.",
+        "Select 4 words and submit. If they form a group, it is revealed with its theme.",
+        "A wrong guess counts as a mistake. Watch out for words that seem to fit two groups.",
+        "You win by finding all 4 groups; at the fourth mistake, the game is lost."
+      ]
     },
     "vrai-faux": {
       "name": "True or False",
-      "description": "One statement, a few seconds: true or false? Up to eight players."
+      "description": "One statement, a few seconds: true or false? Up to eight players.",
+      "goal": "score the most points over 12 statements.",
+      "rules": [
+        "A statement appears: you have 10 seconds to say whether it is true or false.",
+        "A right answer scores points, plus a bonus if you answer quickly.",
+        "Up to 8 players answer; after 12 statements, the most points wins."
+      ]
     },
     "quiz-paliers": {
       "name": "The Big Ladder",
-      "description": "Twelve ever-harder questions. Two lifelines, safe levels, and you can stop whenever you like."
+      "description": "Twelve ever-harder questions. Two lifelines, safe levels, and you can stop whenever you like.",
+      "goal": "climb all 12 levels by answering correctly, or stop in time and keep your winnings.",
+      "rules": [
+        "Questions get harder and harder; each right answer raises your winnings.",
+        "Levels 50 and 300 are safe levels: once reached, you cannot fall below them.",
+        "Two jokers: one removes half the wrong answers, the other swaps the question.",
+        "You can stop before answering and keep your winnings. A mistake drops you back to the last safe level."
+      ]
     },
     "frise": {
       "name": "Thread of Time",
-      "description": "Put each event in the right place on your timeline. First to six events wins."
+      "description": "Put each event in the right place on your timeline. First to six events wins.",
+      "goal": "be the first to place 6 events on your timeline.",
+      "rules": [
+        "A historical event appears, without its date.",
+        "Place it in the right spot on your timeline among the events you already have: before, after or between two.",
+        "Placed correctly, it stays on your timeline with its date. Placed wrongly, it is lost; alone, you only have 2 lives.",
+        "The first to 6 events wins."
+      ]
     },
     "reflexes": {
       "name": "Reflex Flash",
-      "description": "Tap as soon as the signal lights up, not before! Watch out for decoy signals and false starts."
+      "description": "Tap as soon as the signal lights up, not before! Watch out for decoy signals and false starts.",
+      "goal": "react to the signal fastest over 8 rounds and score the most points.",
+      "rules": [
+        "Wait for the signal to light up, then tap as fast as you can.",
+        "Tapping before the signal (false start) or on a decoy signal costs 5 points.",
+        "Each round, the fastest player earns a bonus. After 8 rounds, the most points wins."
+      ]
     },
     "serpent": {
       "name": "Hungry Snake",
-      "description": "Steer your snake to the fruit without hitting the walls or your own tail. Alone or together: the last one alive wins."
+      "description": "Steer your snake to the fruit without hitting the walls or your own tail. Alone or together: the last one alive wins.",
+      "goal": "grow as long as you can; with others, be the last snake alive.",
+      "rules": [
+        "Your snake moves on its own on a 15 by 15 grid; you choose its direction.",
+        "Each fruit eaten makes it one square longer.",
+        "Hitting a wall, another snake or your own tail knocks you out.",
+        "Alone, the game ends when your snake is out. With others, the last one alive wins."
+      ]
     },
     "sequence": {
       "name": "Color Echo",
-      "description": "Watch the pads light up, then play the sequence back in the same order. It grows longer with every success."
+      "description": "Watch the pads light up, then play the sequence back in the same order. It grows longer with every success.",
+      "goal": "repeat the longest sequence you can without a mistake.",
+      "rules": [
+        "Watch the 4 pads light up one after another.",
+        "Play the sequence back in the same order. If you succeed, it grows by one pad.",
+        "Alone, the game stops at the first mistake. With several players, a mistake costs a life; the last one in wins."
+      ]
     },
     "course-frappe": {
       "name": "Typing Race",
-      "description": "Type as many words as you can before the clock runs out. Every correct letter scores a point."
+      "description": "Type as many words as you can before the clock runs out. Every correct letter scores a point.",
+      "goal": "type as many correct letters as you can in 30 seconds.",
+      "rules": [
+        "A word appears: type it as fast as you can. Accents are optional.",
+        "Each letter of a word typed correctly scores a point. You can skip a word that is too hard.",
+        "With several players, each one takes a turn; the most points wins."
+      ]
     },
     "bataille": {
       "name": "War",
-      "description": "Flip your cards at the same time: the higher card takes the trick. A tie? That means war!"
+      "description": "Flip your cards at the same time: the higher card takes the trick. A tie? That means war!",
+      "goal": "win all the cards, or have the most after 120 tricks.",
+      "rules": [
+        "The cards are split into two piles. Both players turn over their top card at the same time.",
+        "The higher card wins the cards on the table.",
+        "A tie means war: each player lays one card face down, then turns over a new one; the higher card takes everything.",
+        "Whoever runs out of cards loses. After 120 tricks, the most cards wins."
+      ]
     },
     "bataille-corse": {
       "name": "Slap Pile",
-      "description": "Take turns playing cards and slap the pile at the right moment (double, sandwich) to win it. Face cards start a challenge!"
+      "description": "Take turns playing cards and slap the pile at the right moment (double, sandwich) to win it. Face cards start a challenge!",
+      "goal": "collect every card, or have the most after 400 cards turned over.",
+      "rules": [
+        "Players take turns turning their top card onto the centre pile.",
+        "Slap the pile when there is a double (two cards of the same rank in a row) or a sandwich (same rank with one card between): you take the whole pile. A wrong slap costs you a card.",
+        "Face card or ace: the next player has 1 try for a jack, 2 for a queen, 3 for a king, 4 for an ace to turn up a face card. Otherwise whoever played the face card takes the pile.",
+        "A player with no cards left is out."
+      ]
     },
     "attrape-totem": {
       "name": "Grab the Totem",
-      "description": "Flip your cards; when two matching shapes appear, grab the totem first to get rid of your cards."
+      "description": "Flip your cards; when two matching shapes appear, grab the totem first to get rid of your cards.",
+      "goal": "be the first with no cards left, or have the fewest after 500 cards turned over.",
+      "rules": [
+        "Players take turns turning a card onto their own pile in front of them.",
+        "If two visible cards show the same shape, those two players race for the totem: the faster one gives their visible pile to the other.",
+        "Grabbing the totem by mistake makes you pick up every visible pile.",
+        "On an \"everyone\" card, all players race for the totem."
+      ]
     },
     "speed": {
       "name": "Card Dash",
-      "description": "No turns: play a neighbouring card (one higher or lower) on the centre piles as fast as you can. First to play everything wins."
+      "description": "No turns: play a neighbouring card (one higher or lower) on the centre piles as fast as you can. First to play everything wins.",
+      "goal": "be the first to empty your hand and your draw pile.",
+      "rules": [
+        "Each player has a hand of 5 cards and a draw pile. Two piles sit in the middle.",
+        "Without waiting for your turn, play a card one higher or one lower than the top of a pile (ace touches king), then refill your hand.",
+        "When nobody can play, two new cards are turned over in the middle.",
+        "The first with no cards left in hand or draw pile wins."
+      ]
     },
     "symbole-commun": {
       "name": "Common Symbol",
-      "description": "Your card and the centre card always share exactly one symbol. Spot it before the others to win the card."
+      "description": "Your card and the centre card always share exactly one symbol. Spot it before the others to win the card.",
+      "goal": "win the most cards by spotting the shared symbol before the others.",
+      "rules": [
+        "Your card and the centre card always share exactly one symbol.",
+        "Find it and tap it on your card: the fastest player wins the centre card, and a new one appears.",
+        "A wrong symbol locks you out for a moment.",
+        "When all 30 cards are played, the most cards wins."
+      ]
     },
     "quiz-direct": {
       "name": "Live Quiz",
-      "description": "One screen asks the questions and everyone answers on their phone: join the room by QR code, link or code. Speed earns a bonus."
+      "description": "One screen asks the questions and everyone answers on their phone: join the room by QR code, link or code. Speed earns a bonus.",
+      "goal": "score the most points by answering correctly and quickly on your phone.",
+      "rules": [
+        "A big screen shows the room: each player joins it on their phone with the QR code, link or code.",
+        "The 12 questions appear on the big screen; everyone answers on their phone within 20 seconds.",
+        "A right answer scores points, plus a speed bonus.",
+        "After the last question, the most points wins."
+      ]
     },
     "passe-mots": {
       "name": "Password",
-      "description": "In teams: get your team to guess 5 words without saying them, one at a time, against a visible clock. Pick your themes and time."
+      "description": "In teams: get your team to guess 5 words without saying them, one at a time, against a visible clock. Pick your themes and time.",
+      "goal": "get more words guessed than the other team over all the series.",
+      "rules": [
+        "Players form teams. In each series, one player gets their team to guess 5 words, without ever saying them.",
+        "The series time can be set (50 seconds by default). A skipped word comes back while time remains.",
+        "Each word guessed scores points for the team. Each team plays its series (5 by default).",
+        "When the series are over, the team with the most points wins."
+      ]
     }
   },
   "questions": {
