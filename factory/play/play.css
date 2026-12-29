@@ -639,3 +639,12 @@ body.kz-play { background: #f3f3f6; }
 .kz-score-points { background: #ececf1; }
 #game-area.kz-immersive { background: #f3f3f6; }
 #game-area > .kz-statusbar { margin-bottom: 12px; }
+
+/* Salle : même police et mêmes bordures que le jeu ; bouton « Retour au jeu » à côté de l'action principale. */
+.kz-room { font-family: var(--font-display); border-color: #d6d6de; padding: 18px 20px; }
+.kz-room h2 { margin: 0 0 12px; font-size: clamp(20px, 2.2vw, 26px); }
+.kz-room-actions { align-items: center; gap: 10px; margin-top: 12px; }
+.kz-board .kz-room-leave, .kz-room .kz-room-leave { min-height: 44px; padding: 10px 16px; border: 1px solid #d8d8de; border-radius: 12px; background: #fff; color: var(--ink); font-family: var(--font-display); font-weight: 760; }
+.kz-room-players li { background: #ececf1; }
+/* Statut vide (salle en attente) : pas de pastille seule. */
+.kz-status:empty { visibility: hidden; }
