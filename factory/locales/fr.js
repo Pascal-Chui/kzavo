@@ -1159,135 +1159,351 @@ export default {
   "games": {
     "quiz-perso": {
       "name": "Mon quiz",
-      "description": "Un quiz créé par toi ou un ami, avec l'aide de l'IA : questions à choix ou énigmes à indices."
+      "description": "Un quiz créé par toi ou un ami, avec l'aide de l'IA : questions à choix ou énigmes à indices.",
+      "goal": "marquer le plus de points dans le quiz créé par toi ou un ami.",
+      "rules": [
+        "Les questions sont à choix multiples, ou ce sont des énigmes à indices qui apparaissent un par un.",
+        "Une bonne réponse rapporte des points ; plus tu réponds vite, ou avec peu d'indices, plus tu marques.",
+        "Après la dernière question, le plus de points gagne."
+      ]
     },
     "bible-qui-suis-je": {
       "name": "Bible : qui suis-je ?",
-      "description": "Un personnage, un lieu ou un objet de la Bible se cache derrière dix indices, du plus difficile au plus facile. Plus tu trouves tôt, plus tu marques."
+      "description": "Un personnage, un lieu ou un objet de la Bible se cache derrière dix indices, du plus difficile au plus facile. Plus tu trouves tôt, plus tu marques.",
+      "goal": "reconnaître le personnage, le lieu ou l'objet de la Bible le plus tôt possible, pour marquer le plus de points.",
+      "rules": [
+        "Chaque énigme a 10 indices, du plus difficile au plus facile ; un nouvel indice apparaît toutes les 6 secondes.",
+        "Choisis ta réponse parmi celles proposées dès que tu penses savoir : plus tu réponds tôt, plus elle rapporte.",
+        "La partie compte 10 énigmes ; le plus de points gagne."
+      ]
     },
     "bible-versets": {
       "name": "Bible : où est-ce écrit ?",
-      "description": "Un verset s'affiche : retrouve le livre, le chapitre et le verset. Réponds vite pour gagner un bonus."
+      "description": "Un verset s'affiche : retrouve le livre, le chapitre et le verset. Réponds vite pour gagner un bonus.",
+      "goal": "retrouver la référence de chaque verset, pour marquer le plus de points en 10 questions.",
+      "rules": [
+        "Un verset de la Bible s'affiche avec plusieurs références possibles (livre, chapitre et verset).",
+        "Choisis la bonne référence ; une réponse rapide rapporte un bonus.",
+        "Après 10 versets, le plus de points gagne."
+      ]
     },
     "quiz-eclair": {
       "name": "Quiz éclair",
-      "description": "Dix questions de culture générale, quinze secondes chacune. Répondre vite rapporte un bonus."
+      "description": "Dix questions de culture générale, quinze secondes chacune. Répondre vite rapporte un bonus.",
+      "goal": "marquer le plus de points en 10 questions.",
+      "rules": [
+        "Chaque question propose plusieurs réponses ; tu as 15 secondes pour choisir.",
+        "Une bonne réponse rapporte 10 points, plus un bonus si tu réponds vite.",
+        "À plusieurs, chacun répond ; après 10 questions, le plus de points gagne."
+      ]
     },
     "alignement-4": {
       "name": "Alignement 4",
-      "description": "Laisse tomber tes jetons dans les colonnes et aligne-en quatre avant ton adversaire."
+      "description": "Laisse tomber tes jetons dans les colonnes et aligne-en quatre avant ton adversaire.",
+      "goal": "être le premier à aligner 4 pions de ta couleur, en ligne, en colonne ou en diagonale.",
+      "rules": [
+        "La grille a 7 colonnes et 6 rangées. À ton tour, choisis une colonne : ton pion tombe tout en bas, sur la première case libre.",
+        "Le premier qui aligne 4 pions gagne.",
+        "Si la grille est pleine sans alignement, c'est match nul."
+      ]
     },
     "huit-americain": {
       "name": "Huit américain",
-      "description": "Pose une carte de même couleur ou de même valeur. Le 8 change la couleur. Vide ta main le premier."
+      "description": "Pose une carte de même couleur ou de même valeur. Le 8 change la couleur. Vide ta main le premier.",
+      "goal": "être le premier à poser toutes les cartes de ta main.",
+      "rules": [
+        "Chacun reçoit 7 cartes à deux joueurs, 5 cartes à plus. Une carte est retournée au centre.",
+        "Pose une carte de la même couleur ou de la même valeur que celle du dessus.",
+        "Le 8 se pose sur n'importe quoi et te laisse choisir la couleur suivante.",
+        "Si tu ne peux pas jouer, pioche une carte ; tu peux ensuite passer.",
+        "Le premier qui vide sa main gagne."
+      ]
     },
     "cochon": {
       "name": "Cochon",
-      "description": "Lance le dé et cumule les points, mais un 1 fait tout perdre. Encaisse au bon moment : premier à 100."
+      "description": "Lance le dé et cumule les points, mais un 1 fait tout perdre. Encaisse au bon moment : premier à 100.",
+      "goal": "être le premier à atteindre 100 points.",
+      "rules": [
+        "À ton tour, lance le dé autant de fois que tu veux : chaque lancer s'ajoute au total du tour.",
+        "Si tu fais 1, tu perds tout le total du tour et la main passe.",
+        "Encaisse quand tu veux : le total du tour s'ajoute à ton score et la main passe.",
+        "Le premier à 100 points gagne."
+      ]
     },
     "paires": {
       "name": "Paires",
-      "description": "Retourne deux cartes : si elles sont identiques, tu les gagnes et tu rejoues."
+      "description": "Retourne deux cartes : si elles sont identiques, tu les gagnes et tu rejoues.",
+      "goal": "trouver plus de paires que les autres joueurs ; seul, toutes les retrouver.",
+      "rules": [
+        "16 cartes, soit 8 paires, sont posées faces cachées.",
+        "À ton tour, retourne deux cartes. Si elles sont identiques, tu gardes la paire et tu rejoues.",
+        "Sinon, elles se retournent : retiens leur place. Le joueur suivant joue.",
+        "Quand toutes les paires sont trouvées, le plus de paires gagne."
+      ]
     },
     "morpion": {
       "name": "Morpion",
-      "description": "Aligne trois symboles sur une grille de trois cases sur trois."
+      "description": "Aligne trois symboles sur une grille de trois cases sur trois.",
+      "goal": "être le premier à aligner 3 de tes symboles, en ligne, en colonne ou en diagonale.",
+      "rules": [
+        "La grille a 3 cases sur 3. Chacun pose son symbole à tour de rôle sur une case vide.",
+        "Le premier qui aligne 3 symboles gagne.",
+        "Si la grille est pleine sans alignement, c'est match nul."
+      ]
     },
     "capitales-equipes": {
       "name": "Capitales en équipes",
-      "description": "Deux équipes répondent à tour de rôle sur les capitales du monde. Les points vont à l'équipe."
+      "description": "Deux équipes répondent à tour de rôle sur les capitales du monde. Les points vont à l'équipe.",
+      "goal": "faire gagner à ton équipe plus de points que l'autre équipe.",
+      "rules": [
+        "Les joueurs forment des équipes, qui répondent à tour de rôle.",
+        "Une question sur une capitale du monde s'affiche ; l'équipe a 20 secondes pour répondre.",
+        "Une bonne réponse rapporte 1 point à l'équipe. Quand toutes les questions sont posées, l'équipe qui a le plus de points gagne."
+      ]
     },
     "gomoku": {
       "name": "Cinq en ligne",
-      "description": "Sur une grande grille, aligne cinq pierres avant ton adversaire."
+      "description": "Sur une grande grille, aligne cinq pierres avant ton adversaire.",
+      "goal": "être le premier à aligner 5 pierres de ta couleur, en ligne, en colonne ou en diagonale.",
+      "rules": [
+        "Le plateau a 15 cases sur 15. Chacun pose une pierre à tour de rôle sur une case vide.",
+        "Une pierre posée ne bouge plus et n'est jamais prise.",
+        "Le premier qui aligne 5 pierres gagne ; si le plateau est plein, c'est match nul."
+      ]
     },
     "pendu": {
       "name": "Pendu",
-      "description": "Devine le mot lettre par lettre avant de faire sept erreurs. Choisis un thème ou joue avec tes propres mots."
+      "description": "Devine le mot lettre par lettre avant de faire sept erreurs. Choisis un thème ou joue avec tes propres mots.",
+      "goal": "trouver les mots lettre par lettre avant de faire 7 erreurs ; à plusieurs, marquer le plus de points.",
+      "rules": [
+        "Propose une lettre. Si elle est dans le mot, elle apparaît partout où elle se trouve et tu rejoues.",
+        "Une lettre absente compte comme une erreur ; à la septième, le mot est perdu.",
+        "À plusieurs, chaque lettre trouvée rapporte un point par apparition.",
+        "La partie compte 3 mots. Seul, tu gagnes si tu trouves la plupart des mots."
+      ]
     },
     "mot-mystere": {
       "name": "Mot mystère",
-      "description": "Trouve le mot de cinq lettres en six essais. Les couleurs indiquent les lettres bien placées, mal placées ou absentes."
+      "description": "Trouve le mot de cinq lettres en six essais. Les couleurs indiquent les lettres bien placées, mal placées ou absentes.",
+      "goal": "trouver le mot mystère de 5 lettres en 6 essais au plus.",
+      "rules": [
+        "Tape un mot de 5 lettres et valide.",
+        "Chaque lettre est colorée : bien placée, présente ailleurs dans le mot, ou absente.",
+        "Sers-toi de ces couleurs pour ton essai suivant.",
+        "À deux, vous cherchez le même mot à tour de rôle : le premier qui trouve gagne."
+      ]
     },
     "anagrammes": {
       "name": "Anagrammes",
-      "description": "Remets les lettres mélangées dans l'ordre avant la fin du chrono. Plus tu es rapide, plus tu marques."
+      "description": "Remets les lettres mélangées dans l'ordre avant la fin du chrono. Plus tu es rapide, plus tu marques.",
+      "goal": "marquer le plus de points en retrouvant les mots dont les lettres sont mélangées.",
+      "rules": [
+        "À chaque manche, les lettres d'un mot apparaissent dans le désordre. Tu as 45 secondes pour le retrouver.",
+        "Un mot trouvé rapporte 5 points, plus un bonus si tu es rapide.",
+        "La partie compte 4 manches ; le plus de points gagne."
+      ]
     },
     "mots-meles": {
       "name": "Mots mêlés",
-      "description": "Retrouve les mots cachés dans la grille : touche la première lettre, puis la dernière."
+      "description": "Retrouve les mots cachés dans la grille : touche la première lettre, puis la dernière.",
+      "goal": "retrouver les 8 mots cachés dans la grille.",
+      "rules": [
+        "Les mots sont écrits en ligne droite : à l'horizontale, à la verticale ou en diagonale.",
+        "Touche la première lettre d'un mot, puis la dernière.",
+        "Un mot trouvé est barré dans la liste. La grille est finie quand tous les mots sont trouvés."
+      ]
     },
     "fais-deviner": {
       "name": "Fais deviner",
-      "description": "En équipes : fais deviner un maximum de mots à ton équipe en une minute, sans jamais dire le mot. Thème au choix ou tes propres mots."
+      "description": "En équipes : fais deviner un maximum de mots à ton équipe en une minute, sans jamais dire le mot. Thème au choix ou tes propres mots.",
+      "goal": "faire deviner à ton équipe plus de mots que l'autre équipe.",
+      "rules": [
+        "Les joueurs forment des équipes. À ton tour, tu as 60 secondes pour faire deviner un maximum de mots à ton équipe.",
+        "Décris le mot avec d'autres mots, sans jamais le dire ni en dire une partie.",
+        "Chaque mot trouvé rapporte un point. Tu peux passer un mot.",
+        "Chaque joueur passe 2 fois ; l'équipe qui a le plus de points gagne."
+      ]
     },
     "qui-suis-je": {
       "name": "Qui suis-je ?",
-      "description": "Pose l'appareil sur ton front : les autres te donnent des indices pour trouver le personnage ou l'objet affiché."
+      "description": "Pose l'appareil sur ton front : les autres te donnent des indices pour trouver le personnage ou l'objet affiché.",
+      "goal": "trouver plus de personnages ou d'objets que les autres joueurs.",
+      "rules": [
+        "À ton tour, pose l'appareil sur ton front sans regarder l'écran : un personnage, un animal ou un métier s'affiche.",
+        "Les autres te donnent des indices sans dire le mot. Tu as 60 secondes pour en trouver le plus possible.",
+        "Chaque mot trouvé rapporte un point. Chacun joue 2 fois ; le plus de points gagne."
+      ]
     },
     "intrus": {
       "name": "L'intrus",
-      "description": "Tout le monde reçoit le même mot secret, sauf l'intrus. Chacun donne un indice, puis on vote pour le démasquer."
+      "description": "Tout le monde reçoit le même mot secret, sauf l'intrus. Chacun donne un indice, puis on vote pour le démasquer.",
+      "goal": "démasquer l'intrus ; si tu es l'intrus, ne pas te faire repérer.",
+      "rules": [
+        "Chacun regarde l'écran à son tour, sans le montrer : tout le monde voit le même mot secret, sauf l'intrus, qui ne voit que le thème.",
+        "À tour de rôle, chacun donne un indice sur le mot, sans le dire.",
+        "Ensuite, tout le monde vote pour la personne qu'il croit être l'intrus.",
+        "Si l'intrus reçoit strictement le plus de votes, les autres gagnent. Sinon, l'intrus gagne."
+      ]
     },
     "devinettes-indices": {
       "name": "Devinettes en indices",
-      "description": "Un nouvel indice apparaît toutes les huit secondes : trouve la réponse le plus tôt possible pour marquer plus de points."
+      "description": "Un nouvel indice apparaît toutes les huit secondes : trouve la réponse le plus tôt possible pour marquer plus de points.",
+      "goal": "trouver la réponse de chaque devinette le plus tôt possible, pour marquer le plus de points.",
+      "rules": [
+        "Chaque devinette commence par un indice ; un nouvel indice apparaît toutes les 8 secondes.",
+        "Choisis ta réponse dès que tu penses savoir : plus il y a d'indices affichés, moins elle rapporte.",
+        "La partie compte 10 devinettes ; le plus de points gagne."
+      ]
     },
     "calcul-mental": {
       "name": "Calcul mental",
-      "description": "Des calculs toujours nouveaux à résoudre avant la fin du chrono. Les tables de multiplication arrivent en difficile."
+      "description": "Des calculs toujours nouveaux à résoudre avant la fin du chrono. Les tables de multiplication arrivent en difficile.",
+      "goal": "résoudre le plus de calculs justes en 10 questions.",
+      "rules": [
+        "Chaque calcul s'affiche avec plusieurs réponses ; tu as 12 secondes pour choisir.",
+        "En facile, des additions et des soustractions ; en difficile, les tables de multiplication arrivent.",
+        "Une bonne réponse rapporte des points, plus un bonus si tu réponds vite. Le plus de points gagne."
+      ]
     },
     "suites-logiques": {
       "name": "Suites logiques",
-      "description": "Trouve le nombre qui continue la suite. Chaque partie est générée : jamais deux fois les mêmes."
+      "description": "Trouve le nombre qui continue la suite. Chaque partie est générée : jamais deux fois les mêmes.",
+      "goal": "trouver le nombre qui continue la suite, pour 10 suites.",
+      "rules": [
+        "Une suite de nombres s'affiche : cherche la règle qui passe de l'un au suivant.",
+        "Choisis le nombre qui vient ensuite ; tu as 20 secondes.",
+        "Une bonne réponse rapporte des points, plus un bonus si tu réponds vite. Le plus de points gagne."
+      ]
     },
     "plus-moins": {
       "name": "Plus ou moins",
-      "description": "Trouve le nombre secret entre 1 et 100. À chaque essai, tu sais si c'est plus grand ou plus petit."
+      "description": "Trouve le nombre secret entre 1 et 100. À chaque essai, tu sais si c'est plus grand ou plus petit.",
+      "goal": "trouver le nombre secret entre 1 et 100.",
+      "rules": [
+        "Propose un nombre : le jeu répond « plus grand » ou « plus petit ».",
+        "Resserre ta recherche à chaque essai.",
+        "Seul, tu as 7 essais. À deux, vous proposez à tour de rôle et chacun voit les indices : le premier qui trouve gagne."
+      ]
     },
     "code-secret": {
       "name": "Code secret",
-      "description": "Retrouve la combinaison de quatre couleurs. Après chaque essai, tu sais combien sont bien placées et combien sont mal placées."
+      "description": "Retrouve la combinaison de quatre couleurs. Après chaque essai, tu sais combien sont bien placées et combien sont mal placées.",
+      "goal": "retrouver la combinaison secrète de 4 couleurs en 10 essais au plus.",
+      "rules": [
+        "Le code est fait de 4 billes choisies parmi 6 couleurs ; une couleur peut revenir plusieurs fois.",
+        "Pose 4 billes et valide ton essai.",
+        "Les petites billes noires comptent les couleurs bien placées, les blanches les couleurs présentes mais mal placées.",
+        "Sers-toi de ces indices pour trouver le code. À deux, vous cherchez le même code à tour de rôle : le premier qui trouve gagne."
+      ]
     },
     "demineur": {
       "name": "Démineur",
-      "description": "Découvre toutes les cases sans toucher de mine. Chaque chiffre indique combien de mines touchent la case."
+      "description": "Découvre toutes les cases sans toucher de mine. Chaque chiffre indique combien de mines touchent la case.",
+      "goal": "découvrir toutes les cases sans mine.",
+      "rules": [
+        "La grille a 9 cases sur 9 et cache 12 mines. La première case touchée n'est jamais une mine.",
+        "Une case découverte indique combien de mines la touchent, diagonales comprises. Une case à 0 découvre ses voisines.",
+        "Passe en mode drapeau pour marquer une case que tu crois minée.",
+        "Découvrir une mine fait perdre la partie."
+      ]
     },
     "taquin": {
       "name": "Taquin",
-      "description": "Fais glisser les tuiles dans la case vide pour les remettre dans l'ordre."
+      "description": "Fais glisser les tuiles dans la case vide pour les remettre dans l'ordre.",
+      "goal": "remettre les tuiles dans l'ordre, de 1 à 8, avec la case vide en bas à droite.",
+      "rules": [
+        "Le plateau a 3 cases sur 3 : 8 tuiles numérotées et une case vide.",
+        "Touche une tuile voisine de la case vide pour la faire glisser dedans.",
+        "Essaie de finir avec le moins de coups possible."
+      ]
     },
     "course-cometes": {
       "name": "Course des comètes",
-      "description": "Lance deux dés et choisis celui qui fait avancer ta comète. Les cases d'accélération te propulsent, les trous noirs te renvoient en arrière. Premier à l'arrivée ou premier à quatre étoiles !"
+      "description": "Lance deux dés et choisis celui qui fait avancer ta comète. Les cases d'accélération te propulsent, les trous noirs te renvoient en arrière. Premier à l'arrivée ou premier à quatre étoiles !",
+      "goal": "arriver le premier au bout du parcours de 40 cases, ou ramasser 4 étoiles.",
+      "rules": [
+        "À ton tour, lance les deux dés et choisis celui qui fait avancer ton pion.",
+        "Cases spéciales : certaines font avancer de 4 cases, d'autres reculer de 5, d'autres donnent une étoile.",
+        "Le premier qui atteint l'arrivée ou qui a 4 étoiles gagne."
+      ]
     },
     "moisson-etoiles": {
       "name": "Moisson d'étoiles",
-      "description": "Fais le tour d'un circuit de vingt cases pour récolter des étoiles, en évitant les météores qui t'en font perdre. Douze étoiles ou le meilleur total après dix tours."
+      "description": "Fais le tour d'un circuit de vingt cases pour récolter des étoiles, en évitant les météores qui t'en font perdre. Douze étoiles ou le meilleur total après dix tours.",
+      "goal": "être le premier à 12 étoiles, ou en avoir le plus après 10 tours.",
+      "rules": [
+        "Les pions tournent sur un circuit de 20 cases.",
+        "À ton tour, lance les deux dés et choisis celui qui fait avancer ton pion.",
+        "Cases spéciales : certaines donnent 2 étoiles, d'autres en font perdre 3, d'autres font avancer de 2 cases.",
+        "Le premier à 12 étoiles gagne ; sinon, après 10 tours, le plus d'étoiles gagne."
+      ]
     },
     "dames": {
       "name": "Dames",
-      "description": "Le jeu de dames sur 100 cases : prise obligatoire, rafles en chaîne et dames qui volent en diagonale."
+      "description": "Le jeu de dames sur 100 cases : prise obligatoire, rafles en chaîne et dames qui volent en diagonale.",
+      "goal": "prendre tous les pions de l'adversaire, ou le bloquer pour qu'il ne puisse plus jouer.",
+      "rules": [
+        "Le damier a 10 cases sur 10 ; chacun a 20 pions sur les cases foncées. Un pion avance d'une case en diagonale, vers l'adversaire.",
+        "Prise : un pion saute par-dessus un pion adverse voisin, en diagonale, vers une case libre juste derrière, en avant comme en arrière. Le pion sauté est retiré.",
+        "Si une prise est possible, elle est obligatoire. Après une prise, le même pion continue tant qu'il peut prendre.",
+        "Un pion qui atteint la dernière rangée devient une dame : elle se déplace et prend en diagonale sur toute la longueur.",
+        "Sans prise ni déplacement de pion pendant 50 coups, la partie est nulle."
+      ]
     },
     "echecs": {
       "name": "Échecs",
-      "description": "Les échecs complets : roque, prise en passant, promotion, échec et mat ou pat."
+      "description": "Les échecs complets : roque, prise en passant, promotion, échec et mat ou pat.",
+      "goal": "mettre le roi adverse échec et mat : il est attaqué et ne peut échapper à la prise.",
+      "rules": [
+        "Chaque pièce a son déplacement : le roi d'une case, la dame en ligne et en diagonale, la tour en ligne, le fou en diagonale, le cavalier en L (il saute), le pion d'une case en avant (deux au premier coup) et prend en diagonale.",
+        "On prend une pièce adverse en arrivant sur sa case. On n'a jamais le droit de laisser son roi en prise.",
+        "Coups spéciaux : le roque (roi et tour qui n'ont pas bougé), la prise en passant, et la promotion d'un pion arrivé au bout en dame, tour, fou ou cavalier.",
+        "Partie nulle : si le joueur au trait ne peut pas bouger sans être en échec (pat), s'il ne reste que les deux rois, ou après 50 coups de chaque joueur sans prise ni coup de pion."
+      ]
     },
     "pousse-caisses": {
       "name": "Pousse-caisses",
-      "description": "Pousse chaque caisse sur une cible, sans jamais pouvoir la tirer. Chaque niveau est généré et toujours soluble."
+      "description": "Pousse chaque caisse sur une cible, sans jamais pouvoir la tirer. Chaque niveau est généré et toujours soluble.",
+      "goal": "pousser toutes les caisses sur les cases cibles.",
+      "rules": [
+        "Déplace le personnage case par case, sans traverser les murs.",
+        "Il pousse une caisse en marchant dessus, si la case derrière elle est libre. Il ne peut jamais tirer une caisse, ni en pousser deux à la fois.",
+        "Une caisse coincée dans un coin ne peut plus ressortir : annule ton coup ou recommence.",
+        "Le niveau est réussi quand toutes les caisses sont sur une cible, en 300 pas au plus."
+      ]
     },
     "reversi": {
       "name": "Reversi",
-      "description": "Encadre les pions adverses pour les retourner à tes couleurs. Le plus de pions à la fin l'emporte."
+      "description": "Encadre les pions adverses pour les retourner à tes couleurs. Le plus de pions à la fin l'emporte.",
+      "goal": "avoir le plus de pions de ta couleur sur le plateau à la fin.",
+      "rules": [
+        "Le plateau a 8 cases sur 8 et commence avec 4 pions au centre.",
+        "Pose ton pion de façon à encadrer, en ligne droite, un ou plusieurs pions adverses entre lui et un de tes pions : ils changent de couleur.",
+        "Une pose qui n'encadre rien est interdite. Sans pose possible, tu passes ton tour.",
+        "La partie finit quand plus personne ne peut poser. Le plus de pions gagne."
+      ]
     },
     "go": {
       "name": "Go",
-      "description": "Pose tes pierres pour entourer du territoire et capturer les groupes adverses, sur un goban de 9 × 9."
+      "description": "Pose tes pierres pour entourer du territoire et capturer les groupes adverses, sur un goban de 9 × 9.",
+      "goal": "contrôler plus de terrain que l'adversaire : tes pierres sur le plateau plus les cases vides que tu entoures seul.",
+      "rules": [
+        "Le plateau a 9 lignes sur 9. Chacun pose une pierre à tour de rôle sur une intersection vide ; une pierre ne bouge plus.",
+        "Un groupe de pierres qui n'a plus aucune case vide voisine est capturé et retiré du plateau.",
+        "Interdit : poser une pierre qui se ferait capturer aussitôt, ou recréer la position d'avant le dernier coup adverse.",
+        "On peut passer son tour. Deux passes de suite terminent la partie.",
+        "Décompte : pierres posées plus territoire entouré. Le second joueur reçoit 6,5 points de compensation."
+      ]
     },
     "nim": {
       "name": "Nim",
-      "description": "Retire autant d'allumettes que tu veux d'un seul tas. Celui qui prend la dernière a perdu."
+      "description": "Retire autant d'allumettes que tu veux d'un seul tas. Celui qui prend la dernière a perdu.",
+      "goal": "ne pas prendre le dernier objet : celui qui le prend perd.",
+      "rules": [
+        "Il y a trois tas de 3, 4 et 5 objets.",
+        "À ton tour, retire autant d'objets que tu veux, au moins un, mais dans un seul tas.",
+        "Le joueur qui prend le dernier objet perd la partie."
+      ]
     },
     "awale": {
       "name": "Awalé",
@@ -1305,115 +1521,306 @@ export default {
     },
     "bataille-navale": {
       "name": "Bataille navale",
-      "description": "Ta flotte est cachée, celle de l'adversaire aussi. Tire à tour de rôle et coule tous ses navires en premier."
+      "description": "Ta flotte est cachée, celle de l'adversaire aussi. Tire à tour de rôle et coule tous ses navires en premier.",
+      "goal": "couler tous les navires de l'adversaire avant qu'il ne coule les tiens.",
+      "rules": [
+        "Chacun a une grille de 8 cases sur 8 avec 5 navires cachés (longueurs 4, 3, 3, 2 et 2). Tu peux tirer une autre disposition avant de te déclarer prêt.",
+        "À tour de rôle, tire sur une case de la grille adverse : « touché » si un navire s'y trouve, « à l'eau » sinon.",
+        "Un navire dont toutes les cases sont touchées est coulé.",
+        "Le premier qui coule toute la flotte adverse gagne. À deux sur le même appareil, passez-le sans regarder la grille de l'autre."
+      ]
     },
     "pipopipette": {
       "name": "Pipopipette",
-      "description": "Trace un trait entre deux points. Ferme un carré pour le marquer et rejouer. Le plus de carrés gagne."
+      "description": "Trace un trait entre deux points. Ferme un carré pour le marquer et rejouer. Le plus de carrés gagne.",
+      "goal": "fermer plus de carrés que tes adversaires.",
+      "rules": [
+        "La grille compte 3 carrés sur 3, dessinés par des points.",
+        "À ton tour, trace un trait entre deux points voisins.",
+        "Si ton trait ferme un carré, il est à toi et tu rejoues.",
+        "Quand tous les traits sont tracés, le plus de carrés gagne."
+      ]
     },
     "fusion-tuiles": {
       "name": "Fusion de tuiles",
-      "description": "Fais glisser toutes les tuiles : deux tuiles égales fusionnent. Atteins la tuile cible avant d'être bloqué."
+      "description": "Fais glisser toutes les tuiles : deux tuiles égales fusionnent. Atteins la tuile cible avant d'être bloqué.",
+      "goal": "créer une tuile 2048 en fusionnant les tuiles, et marquer le plus de points.",
+      "rules": [
+        "Fais glisser toutes les tuiles de la grille de 4 sur 4 vers le haut, le bas, la gauche ou la droite.",
+        "Deux tuiles de même valeur qui se rencontrent fusionnent en une tuile qui vaut leur somme ; la somme s'ajoute à ton score.",
+        "Après chaque mouvement, une nouvelle tuile apparaît.",
+        "La partie finit quand plus aucun mouvement n'est possible."
+      ]
     },
     "gemmes": {
       "name": "Alignement de gemmes",
-      "description": "Échange deux gemmes voisines pour en aligner trois ou plus. Enchaîne les réactions pour atteindre l'objectif en peu de coups."
+      "description": "Échange deux gemmes voisines pour en aligner trois ou plus. Enchaîne les réactions pour atteindre l'objectif en peu de coups.",
+      "goal": "atteindre 1 800 points en 25 coups.",
+      "rules": [
+        "Échange deux gemmes voisines pour former une ligne d'au moins 3 gemmes identiques, en ligne ou en colonne.",
+        "Les gemmes alignées disparaissent et rapportent des points ; celles du dessus tombent et de nouvelles arrivent.",
+        "Les lignes formées par la chute rapportent aussi des points.",
+        "Un échange qui ne forme aucune ligne est refusé. Après 25 coups, la partie s'arrête."
+      ]
     },
     "blocs": {
       "name": "Puzzle de blocs",
-      "description": "Pose les formes proposées sur la grille. Une rangée ou une colonne pleine s'efface. Tiens le plus longtemps possible."
+      "description": "Pose les formes proposées sur la grille. Une rangée ou une colonne pleine s'efface. Tiens le plus longtemps possible.",
+      "goal": "marquer le plus de points possible avant d'être bloqué.",
+      "rules": [
+        "Tu reçois 3 formes à placer sur une grille de 8 cases sur 8, dans l'ordre que tu veux. Les formes ne tournent pas.",
+        "Une rangée ou une colonne entièrement remplie disparaît et rapporte des points.",
+        "Quand les 3 formes sont posées, 3 nouvelles arrivent.",
+        "La partie finit quand aucune forme restante ne peut entrer dans la grille."
+      ]
     },
     "mahjong-solitaire": {
       "name": "Solitaire de tuiles",
-      "description": "Retire les tuiles identiques deux par deux, à condition qu'elles soient libres. Vide tout le plateau."
+      "description": "Retire les tuiles identiques deux par deux, à condition qu'elles soient libres. Vide tout le plateau.",
+      "goal": "retirer toutes les tuiles du plateau, par paires.",
+      "rules": [
+        "Touche deux tuiles identiques et libres pour les retirer.",
+        "Une tuile est libre si aucune tuile n'est posée dessus et si son côté gauche ou son côté droit est dégagé.",
+        "Si plus aucune paire n'est libre, tu peux mélanger les tuiles restantes, 2 fois au plus.",
+        "La partie est perdue si tu es bloqué sans mélange restant."
+      ]
     },
     "sudoku": {
       "name": "Sudoku",
-      "description": "Remplis la grille : chaque ligne, chaque colonne et chaque bloc contient chaque chiffre une seule fois."
+      "description": "Remplis la grille : chaque ligne, chaque colonne et chaque bloc contient chaque chiffre une seule fois.",
+      "goal": "remplir toute la grille sans faire 3 erreurs.",
+      "rules": [
+        "La grille a 9 cases sur 9, découpée en 9 carrés de 3 sur 3. Certains chiffres sont déjà placés.",
+        "Chaque rangée, chaque colonne et chaque carré doit contenir une seule fois chaque chiffre de 1 à 9.",
+        "Un chiffre faux compte comme une erreur ; à la troisième, la partie est perdue.",
+        "Tu as droit à un indice."
+      ]
     },
     "calcudoku": {
       "name": "Calcudoku",
-      "description": "Chaque ligne et chaque colonne contient chaque chiffre une fois, et chaque cage donne son résultat avec son opération."
+      "description": "Chaque ligne et chaque colonne contient chaque chiffre une fois, et chaque cage donne son résultat avec son opération.",
+      "goal": "remplir toute la grille sans faire 3 erreurs.",
+      "rules": [
+        "La grille a 5 cases sur 5. Chaque rangée et chaque colonne contient une seule fois chaque chiffre de 1 à 5.",
+        "Les cases sont groupées en zones encadrées. Chaque zone affiche un résultat et une opération.",
+        "Les chiffres d'une zone, combinés avec cette opération, doivent donner ce résultat.",
+        "Un chiffre faux compte comme une erreur ; à la troisième, la partie est perdue."
+      ]
     },
     "nonogramme": {
       "name": "Nonogramme",
-      "description": "Noircis les cases d'après les nombres des lignes et des colonnes pour révéler un motif."
+      "description": "Noircis les cases d'après les nombres des lignes et des colonnes pour révéler un motif.",
+      "goal": "noircir toutes les bonnes cases pour révéler le dessin, sans faire 3 erreurs.",
+      "rules": [
+        "La grille a 8 cases sur 8. Les nombres au bout de chaque rangée et de chaque colonne donnent la longueur des blocs de cases à noircir, dans l'ordre.",
+        "Deux blocs d'une même ligne sont séparés par au moins une case blanche.",
+        "Noircis les cases sûres, marque d'une croix celles qui restent blanches.",
+        "Une case noircie à tort compte comme une erreur ; à la troisième, la partie est perdue."
+      ]
     },
     "relier-couleurs": {
       "name": "Relie les couleurs",
-      "description": "Relie chaque paire de points de même couleur sans croiser les chemins, en remplissant toute la grille."
+      "description": "Relie chaque paire de points de même couleur sans croiser les chemins, en remplissant toute la grille.",
+      "goal": "relier chaque paire de points de même couleur et remplir toute la grille.",
+      "rules": [
+        "La grille a 6 cases sur 6 et contient des paires de points de couleur.",
+        "Trace un chemin d'un point à l'autre de la même couleur, en passant d'une case à une case voisine, sans diagonale.",
+        "Les chemins ne se croisent jamais.",
+        "La grille est réussie quand toutes les paires sont reliées et qu'aucune case n'est vide."
+      ]
     },
     "enigmes-logiques": {
       "name": "Qui fait quoi ?",
-      "description": "Lis les indices et retrouve qui a quel animal, quelle boisson, quel sport…"
+      "description": "Lis les indices et retrouve qui a quel animal, quelle boisson, quel sport…",
+      "goal": "retrouver, grâce aux indices, ce qui va avec chacune des 4 personnes.",
+      "rules": [
+        "Chaque personne a un seul élément dans chaque catégorie, et deux personnes n'ont jamais le même.",
+        "Lis les indices et marque dans la grille ce qui est vrai (oui) ou impossible (non).",
+        "Un « oui » exclut les autres cases de sa rangée et de sa colonne : déduis la suite.",
+        "Tu as droit à un indice. L'énigme est résolue quand toutes les associations sont trouvées."
+      ]
     },
     "atteindre-cible": {
       "name": "Chasse au nombre",
-      "description": "Combine six nombres avec + − × ÷ pour atteindre la cible, ou t'en approcher au plus près."
+      "description": "Combine six nombres avec + − × ÷ pour atteindre la cible, ou t'en approcher au plus près.",
+      "goal": "atteindre le nombre cible, ou t'en approcher le plus, à chacune des 3 manches.",
+      "rules": [
+        "Tu as 6 nombres (un grand et cinq petits) et 60 secondes par manche.",
+        "Choisis deux nombres et une opération (+ − × ÷) : le résultat les remplace. Recommence autant que tu veux ; chaque nombre ne sert qu'une fois.",
+        "Cible exacte : 10 points. À 5 près : 7 points. À 10 près : 5 points.",
+        "Après 3 manches, le plus de points gagne."
+      ]
     },
     "faire-24": {
       "name": "Objectif 24",
-      "description": "Utilise les quatre nombres une fois chacun, avec + − × ÷, pour obtenir 24."
+      "description": "Utilise les quatre nombres une fois chacun, avec + − × ÷, pour obtenir 24.",
+      "goal": "obtenir 24 avec les quatre nombres, à chacune des 5 manches.",
+      "rules": [
+        "Chaque manche donne 4 nombres de 1 à 9.",
+        "Combine-les deux par deux avec + − × ÷. Tu dois utiliser chaque nombre une fois, et les quatre.",
+        "Un 24 réussi rapporte 10 points. Après 5 manches, le plus de points gagne."
+      ]
     },
     "groupes-mots": {
       "name": "Quatre par quatre",
-      "description": "Seize mots, quatre groupes cachés. Trouve-les avant la quatrième erreur."
+      "description": "Seize mots, quatre groupes cachés. Trouve-les avant la quatrième erreur.",
+      "goal": "trier les 16 mots en 4 groupes de 4 avant de faire 4 erreurs.",
+      "rules": [
+        "Chaque groupe réunit 4 mots qui ont un point commun.",
+        "Sélectionne 4 mots et valide. S'ils forment un groupe, il est révélé avec son thème.",
+        "Un mauvais choix compte comme une erreur. Attention aux mots qui semblent aller dans deux groupes.",
+        "Tu gagnes en trouvant les 4 groupes ; à la quatrième erreur, la partie est perdue."
+      ]
     },
     "vrai-faux": {
       "name": "Vrai ou faux",
-      "description": "Une affirmation, quelques secondes : vrai ou faux ? Jusqu'à huit joueurs."
+      "description": "Une affirmation, quelques secondes : vrai ou faux ? Jusqu'à huit joueurs.",
+      "goal": "marquer le plus de points en 12 affirmations.",
+      "rules": [
+        "Une affirmation s'affiche : tu as 10 secondes pour dire si elle est vraie ou fausse.",
+        "Une bonne réponse rapporte des points, plus un bonus si tu réponds vite.",
+        "Jusqu'à 8 joueurs répondent ; après 12 affirmations, le plus de points gagne."
+      ]
     },
     "quiz-paliers": {
       "name": "La grande échelle",
-      "description": "Douze questions de plus en plus dures. Deux jokers, des paliers, et tu peux t'arrêter quand tu veux."
+      "description": "Douze questions de plus en plus dures. Deux jokers, des paliers, et tu peux t'arrêter quand tu veux.",
+      "goal": "monter les 12 paliers en répondant juste, ou t'arrêter à temps avec tes gains.",
+      "rules": [
+        "Les questions deviennent de plus en plus difficiles ; chaque bonne réponse fait monter tes gains.",
+        "Les paliers 50 et 300 sont des paliers sûrs : une fois atteints, tu ne peux plus descendre en dessous.",
+        "Deux jokers : l'un retire la moitié des mauvaises réponses, l'autre change de question.",
+        "Tu peux t'arrêter avant de répondre et garder tes gains. Une erreur te ramène au dernier palier sûr."
+      ]
     },
     "frise": {
       "name": "Fil du temps",
-      "description": "Place chaque événement au bon endroit sur ta frise. Le premier à six événements gagne."
+      "description": "Place chaque événement au bon endroit sur ta frise. Le premier à six événements gagne.",
+      "goal": "être le premier à placer 6 événements sur ta frise.",
+      "rules": [
+        "Un événement historique s'affiche, sans sa date.",
+        "Place-le au bon endroit sur ta frise, entre les événements que tu as déjà : avant, après ou entre deux.",
+        "Bien placé, il reste sur ta frise avec sa date. Mal placé, il est perdu ; seul, tu n'as que 2 vies.",
+        "Le premier à 6 événements gagne."
+      ]
     },
     "reflexes": {
       "name": "Éclair réflexe",
-      "description": "Touche dès que le signal s'allume, pas avant ! Gare aux signaux pièges et aux faux départs."
+      "description": "Touche dès que le signal s'allume, pas avant ! Gare aux signaux pièges et aux faux départs.",
+      "goal": "réagir le plus vite au signal pendant 8 manches et marquer le plus de points.",
+      "rules": [
+        "Attends que le signal s'allume, puis touche le plus vite possible.",
+        "Toucher avant le signal (faux départ) ou sur un signal piège coûte 5 points.",
+        "À chaque manche, le plus rapide gagne un bonus. Après 8 manches, le plus de points gagne."
+      ]
     },
     "serpent": {
       "name": "Serpent gourmand",
-      "description": "Guide ton serpent vers les fruits sans toucher les murs ni ta queue. Seul ou à plusieurs : le dernier en vie gagne."
+      "description": "Guide ton serpent vers les fruits sans toucher les murs ni ta queue. Seul ou à plusieurs : le dernier en vie gagne.",
+      "goal": "grandir le plus possible ; à plusieurs, être le dernier serpent en vie.",
+      "rules": [
+        "Ton serpent avance tout seul sur une grille de 15 cases sur 15 ; tu choisis sa direction.",
+        "Chaque fruit mangé le fait grandir d'une case.",
+        "Toucher un mur, un autre serpent ou ta propre queue t'élimine.",
+        "Seul, la partie finit quand ton serpent est éliminé. À plusieurs, le dernier en vie gagne."
+      ]
     },
     "sequence": {
       "name": "Écho des couleurs",
-      "description": "Regarde les touches s'allumer, puis rejoue la suite dans le même ordre. Elle s'allonge à chaque réussite."
+      "description": "Regarde les touches s'allumer, puis rejoue la suite dans le même ordre. Elle s'allonge à chaque réussite.",
+      "goal": "rejouer la plus longue suite possible sans te tromper.",
+      "rules": [
+        "Regarde les 4 touches s'allumer l'une après l'autre.",
+        "Rejoue la suite dans le même ordre. Si tu réussis, elle s'allonge d'une touche.",
+        "Seul, la partie s'arrête à la première erreur. À plusieurs, une erreur coûte une vie ; le dernier en jeu gagne."
+      ]
     },
     "course-frappe": {
       "name": "Course de frappe",
-      "description": "Tape le plus de mots possible avant la fin du chrono. Chaque lettre juste rapporte un point."
+      "description": "Tape le plus de mots possible avant la fin du chrono. Chaque lettre juste rapporte un point.",
+      "goal": "taper le plus de lettres justes en 30 secondes.",
+      "rules": [
+        "Un mot s'affiche : tape-le le plus vite possible. Les accents ne sont pas obligatoires.",
+        "Chaque lettre d'un mot réussi rapporte un point. Tu peux passer un mot trop difficile.",
+        "À plusieurs, chacun joue à son tour ; le plus de points gagne."
+      ]
     },
     "bataille": {
       "name": "Bataille",
-      "description": "Retournez vos cartes en même temps : la plus forte remporte le pli. Égalité ? C'est la bataille !"
+      "description": "Retournez vos cartes en même temps : la plus forte remporte le pli. Égalité ? C'est la bataille !",
+      "goal": "gagner toutes les cartes, ou en avoir le plus après 120 plis.",
+      "rules": [
+        "Les cartes sont partagées en deux paquets. Chacun retourne en même temps la carte du dessus.",
+        "La carte la plus forte remporte les cartes posées.",
+        "Égalité : c'est la bataille. Chacun pose une carte face cachée puis en retourne une nouvelle ; la plus forte prend tout.",
+        "Celui qui n'a plus de carte perd. Après 120 plis, le plus de cartes gagne."
+      ]
     },
     "bataille-corse": {
       "name": "Bataille corse",
-      "description": "Posez à tour de rôle et tapez sur la pile au bon moment (doublé, sandwich) pour la ramasser. Figures : défi !"
+      "description": "Posez à tour de rôle et tapez sur la pile au bon moment (doublé, sandwich) pour la ramasser. Figures : défi !",
+      "goal": "ramasser toutes les cartes, ou en avoir le plus après 400 cartes retournées.",
+      "rules": [
+        "Chacun retourne à son tour la carte du dessus de son paquet sur la pile du centre.",
+        "Tape la pile dès qu'il y a un doublé (deux cartes de même valeur de suite) ou un sandwich (même valeur séparée par une carte) : tu ramasses toute la pile. Une tape à tort te coûte une carte.",
+        "Figure ou as : le joueur suivant a 1 essai pour un valet, 2 pour une dame, 3 pour un roi, 4 pour un as, pour sortir une figure à son tour. Sinon, celui qui a posé la figure ramasse la pile.",
+        "Celui qui n'a plus de carte est éliminé."
+      ]
     },
     "attrape-totem": {
       "name": "Attrape le totem",
-      "description": "Retournez vos cartes ; quand deux formes identiques apparaissent, attrapez le totem le premier pour vous débarrasser de vos cartes."
+      "description": "Retournez vos cartes ; quand deux formes identiques apparaissent, attrapez le totem le premier pour vous débarrasser de vos cartes.",
+      "goal": "être le premier à ne plus avoir de cartes, ou en avoir le moins après 500 cartes retournées.",
+      "rules": [
+        "Chacun retourne à son tour une carte sur sa pile, devant lui.",
+        "Si deux cartes visibles ont la même forme, les deux joueurs concernés foncent sur le totem : le plus rapide donne sa pile visible à l'autre.",
+        "Attraper le totem à tort fait ramasser toutes les piles visibles.",
+        "Avec une carte « tous », tout le monde se dispute le totem."
+      ]
     },
     "speed": {
       "name": "Cartes éclair",
-      "description": "Sans attendre son tour, pose au plus vite une carte voisine (une de plus ou de moins) sur les piles du centre. Le premier à tout poser gagne."
+      "description": "Sans attendre son tour, pose au plus vite une carte voisine (une de plus ou de moins) sur les piles du centre. Le premier à tout poser gagne.",
+      "goal": "être le premier à vider ta main et ta pioche.",
+      "rules": [
+        "Chacun a une main de 5 cartes et une pioche. Deux piles sont au centre.",
+        "Sans attendre ton tour, pose une carte qui vaut une de plus ou une de moins que le dessus d'une pile (l'as touche le roi), puis complète ta main.",
+        "Quand plus personne ne peut jouer, deux nouvelles cartes sont retournées au centre.",
+        "Le premier qui n'a plus de carte en main ni en pioche gagne."
+      ]
     },
     "symbole-commun": {
       "name": "Symbole commun",
-      "description": "Ta carte et celle du centre ont toujours un seul symbole en commun. Trouve-le avant les autres pour gagner la carte."
+      "description": "Ta carte et celle du centre ont toujours un seul symbole en commun. Trouve-le avant les autres pour gagner la carte.",
+      "goal": "gagner le plus de cartes en trouvant le symbole commun avant les autres.",
+      "rules": [
+        "Ta carte et la carte du centre ont toujours exactement un symbole en commun.",
+        "Trouve-le et touche-le sur ta carte : le plus rapide gagne la carte du centre, et une nouvelle apparaît.",
+        "Un mauvais symbole te bloque un court instant.",
+        "Quand les 30 cartes sont jouées, le plus de cartes gagne."
+      ]
     },
     "quiz-direct": {
       "name": "Quiz en direct",
-      "description": "Un écran pose les questions, chacun répond sur son téléphone : rejoins la salle par QR code, lien ou code. La rapidité rapporte un bonus."
+      "description": "Un écran pose les questions, chacun répond sur son téléphone : rejoins la salle par QR code, lien ou code. La rapidité rapporte un bonus.",
+      "goal": "marquer le plus de points en répondant juste et vite sur ton téléphone.",
+      "rules": [
+        "Un grand écran affiche la salle : chaque joueur la rejoint sur son téléphone par QR code, lien ou code.",
+        "Les 12 questions s'affichent sur le grand écran ; chacun répond sur son téléphone, en 20 secondes.",
+        "Une bonne réponse rapporte des points, plus un bonus de rapidité.",
+        "Après la dernière question, le plus de points gagne."
+      ]
     },
     "passe-mots": {
       "name": "Mot de passe",
-      "description": "Par équipes : faites deviner 5 mots sans les dire, dans le temps de la série. Un mot passé revient tant qu'il reste du temps. Choisissez vos thèmes et votre temps."
+      "description": "Par équipes : faites deviner 5 mots sans les dire, dans le temps de la série. Un mot passé revient tant qu'il reste du temps. Choisissez vos thèmes et votre temps.",
+      "goal": "faire deviner plus de mots que l'équipe adverse sur l'ensemble des séries.",
+      "rules": [
+        "Les joueurs forment des équipes. À chaque série, un joueur fait deviner 5 mots à son équipe, sans jamais les dire.",
+        "Le temps de la série est réglable (50 secondes par défaut). Un mot passé revient tant qu'il reste du temps.",
+        "Chaque mot trouvé rapporte des points à l'équipe. Les équipes jouent chacune leurs séries (5 par défaut).",
+        "À la fin des séries, l'équipe qui a le plus de points gagne."
+      ]
     }
   },
   "questions": {
