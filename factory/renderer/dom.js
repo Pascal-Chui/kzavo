@@ -130,7 +130,10 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
     } else if (type === "rule.shedding" && data.declaredSuit) {
       nodes.push(el("p", { className: "kz-line", textContent: tr.t("shedding.declared", { suit: suitText(tr, data.declaredSuit) }) }));
     } else if (type === "entry") {
-      if (view.status !== "playing" || !legal.some((a) => a.type.startsWith(`${id}.`))) continue;
+      // Le clavier reste affiché (touches désactivées) pendant le tour d'un autre joueur, par
+      // exemple l'ordinateur : il ne disparaît plus d'un coup pour revenir ensuite.
+      const othersTurn = humans.has(viewer) && view.current && view.current !== viewer;
+      if (view.status !== "playing" || (!othersTurn && !legal.some((a) => a.type.startsWith(`${id}.`)))) continue;
       const slots = data.length ?? Math.max(data.draft.length, 1);
       const labelOf = (key) => keyLabel(data, key, tr);
       const shown = data.kind === "list" && data.keys.some((k) => k.key.length > 1 && !k.label) ? "colors" : "text";

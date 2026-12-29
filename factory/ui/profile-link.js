@@ -20,6 +20,9 @@
   syncHref();
   document.addEventListener("change", function (e) { if (e.target && e.target.id === "lang") syncHref(); });
   link.addEventListener("pointerdown", syncHref);
+  // La page fixe sa langue après ce script (liste des langues remplie, langue enregistrée ou
+  // de l'adresse) : on suit l'attribut lang de la page pour que le lien garde la bonne langue.
+  if (typeof MutationObserver === "function") new MutationObserver(syncHref).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   link.addEventListener("focus", syncHref);
   var auth = globalThis.KZAVO_AUTH;
   if (auth && auth.configured) {
