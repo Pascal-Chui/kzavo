@@ -5,6 +5,17 @@
 // Sélection en deux temps (pièce puis case d'arrivée, ou deux tuiles) : gérée dans le DOM,
 // sans action du moteur, pour que l'IA et les sauvegardes ne voient que des coups complets.
 import { el } from "./dom.js";
+
+// Awalé : couleurs des graines et places dans un trou (centre de chaque graine, en % du trou ;
+// légère rotation pour un tas naturel). Au-delà de 12 graines, seul le nombre change.
+const SEED_COLORS = ["red", "orange", "cream"];
+const SEED_SLOTS = [[38, 38, -20], [62, 38, 15], [38, 62, 10], [62, 62, -25], [50, 22, 80], [78, 50, 5], [50, 78, -70], [22, 50, 30], [50, 50, 45], [30, 25, -40], [70, 75, 60], [72, 26, -10]];
+function seedSpots(count) {
+  if (count === 1) return [[50, 50, 10]];
+  if (count === 2) return [[38, 50, -15], [62, 50, 20]];
+  if (count === 3) return [[50, 36, 70], [37, 60, -20], [63, 60, 15]];
+  return SEED_SLOTS.slice(0, Math.min(count, SEED_SLOTS.length));
+}
 import { PIECE_GLYPHS, GEM_GLYPHS, TILE_GLYPHS, STONES, pieceName, heapsLine, sowingStores, fleetLine, tiltLine, matchLine, blocksLine, tilesLine, flankLine, surroundLine, dotsLine, boardLine } from "./boards-text.js";
 
 // Relie des cases cliquables : `moves` = [{ a, b, action }] (a : départ, b : arrivée).
@@ -128,7 +139,14 @@ export function renderBoards(type, id, data, h) {
 
   if (type === "rule.sowing") {
     const sows = mark(mine("sow"));
-    const pit = (i) => button(String(data.board[i]), sows.find((a) => a.payload.pit === i), { className: `kz-pit${data.last?.end === i ? " last" : ""}`, ariaLabel: tr.t("sowing.pit", { n: (i % data.pits) + 1, count: data.board[i] }) });
+    // Trou creusé dans le bois : les graines y sont dessinées (12 au plus), le nombre reste affiché.
+    const pit = (i) => {
+      const count = data.board[i];
+      const node = button("", sows.find((a) => a.payload.pit === i), { className: `kz-pit${data.last?.end === i ? " last" : ""}`, ariaLabel: tr.t("sowing.pit", { n: (i % data.pits) + 1, count }) });
+      node.append(...seedSpots(count).map(([x, y, turn], k) => el("i", { className: `kz-seed ${SEED_COLORS[(i * 5 + k * 7) % SEED_COLORS.length]}`, ariaHidden: "true", style: `left:${x}%;top:${y}%;--turn:${turn}deg` })),
+        el("span", { className: "kz-seed-count", ariaHidden: "true", textContent: String(count) }));
+      return node;
+    };
     const top = el("div", { className: "kz-pits top" }, Array.from({ length: data.pits }, (_, k) => pit(2 * data.pits - 1 - k)));
     const bottom = el("div", { className: "kz-pits" }, Array.from({ length: data.pits }, (_, k) => pit(k)));
     return [el("section", { className: "kz-block kz-sowing" }, line(sowingStores(data, view, tr, 1)), top, bottom, line(sowingStores(data, view, tr, 0)))];
