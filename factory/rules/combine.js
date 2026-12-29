@@ -82,8 +82,9 @@ export default {
         const out = [];
         for (const x of list) for (const y of list) {
           if (x.id === y.id) continue;
+          // Les deux ordres sont jouables : 24 × 2 comme 2 × 24 (l'ordre de sélection compte
+          // pour − et ÷ seulement, mais le joueur peut toucher les nombres dans n'importe quel ordre).
           for (const op of OPS) {
-            if ((op === "+" || op === "×") && x.id > y.id) continue;
             const v = apply(op, x.value, y.value);
             if (v !== null && v > 0) out.push({ a: x.id, b: y.id, op });
           }

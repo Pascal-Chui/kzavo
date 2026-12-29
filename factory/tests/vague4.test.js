@@ -420,3 +420,19 @@ test("renderer DOM : les 11 jeux se dessinent et un toucher (ou deux) déclenche
     delete globalThis.document;
   }
 });
+
+test("Objectif 24 : + et × se jouent dans les deux ordres (24 × 2 comme 2 × 24)", () => {
+  const game = registry.create("faire-24", { players: 1, seed: 2 });
+  const s = () => game.state.c.combine;
+  // Un nombre créé par un calcul (id élevé) multiplié par un nombre de départ (id bas).
+  play(game, [{ type: "combine.combine", player: "p1", payload: { a: 0, b: 1, op: "+" } }]);
+  const made = s().puzzle.tiles.at(-1).id;
+  const legal = game.legalActions("p1").filter((a) => a.type === "combine.combine");
+  for (const op of ["+", "×"]) {
+    assert.ok(legal.some((a) => a.payload.a === made && a.payload.b === 2 && a.payload.op === op), `${op} : nouveau nombre en premier`);
+    assert.ok(legal.some((a) => a.payload.a === 2 && a.payload.b === made && a.payload.op === op), `${op} : nouveau nombre en second`);
+  }
+  const before = s().puzzle.tiles[made].value * s().puzzle.tiles[2].value;
+  play(game, [{ type: "combine.combine", player: "p1", payload: { a: made, b: 2, op: "×" } }]);
+  assert.equal(s().puzzle.tiles.at(-1).value, before);
+});

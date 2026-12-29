@@ -396,7 +396,19 @@ function timerText(view) {
   const timer = Object.values(view.modules).find((m) => m.type === "timer" && m.data.deadline !== null);
   if (!timer) return null;
   const remaining = room?.role === "client" ? Math.max(0, timer.data.deadline - room.api.hostNow()) : timer.data.remaining;
-  return tr.t("timer.left", { seconds: tr.number(Math.ceil(remaining / 1000)) });
+  return { text: tr.t("timer.left", { seconds: tr.number(Math.ceil(remaining / 1000)) }), left: Math.max(0, Math.min(1, remaining / timer.data.ms)), low: remaining <= Math.min(10000, timer.data.ms * 0.25) };
+}
+// Met à jour le chrono affiché (texte, barre, alerte des dernières secondes).
+function updateTimer(view) {
+  const t = timerText(view);
+  const node = $("board").querySelector(".kz-timer");
+  if (!t || !node || node.querySelector("[data-until]")) return;
+  const label = node.querySelector(".kz-timer-text");
+  if (label) {
+    label.textContent = t.text;
+    node.style.setProperty("--left", String(t.left));
+    node.classList.toggle("low", t.low);
+  } else node.textContent = t.text;
 }
 
 function render() {
@@ -415,9 +427,7 @@ function render() {
   const view = game.view(me);
   const key = boardKey(view);
   if (key === lastKey) {
-    const text = timerText(view);
-    const line = $("board").querySelector(".kz-timer");
-    if (text && line && !line.querySelector("[data-until]")) line.textContent = text;
+    updateTimer(view);
     scheduleAi();
     return;
   }
@@ -435,9 +445,7 @@ function render() {
   $("board").replaceChildren(...nodes);
   fit();
   closeSettingsOnPhone();
-  const text = timerText(view);
-  const line = $("board").querySelector(".kz-timer");
-  if (text && line && !line.querySelector("[data-until]")) line.textContent = text;
+  updateTimer(view);
   if (game.status === "ended") keepResult();
   scheduleAi();
 }
