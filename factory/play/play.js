@@ -871,8 +871,9 @@ function celebrateWin() {
     title: $("status").textContent || tr.t("result.youWin"),
     stars,
     labels: { replay: tr.t("win.replay"), quit: tr.t("play.quit"), stars: tr.t("win.stars", { count: stars }) },
-    onReplay: () => $("start").click(),
-    onQuit: () => $("quit").click(),
+    // En salle, la partie ne se relance pas d'ici : seul Quitter est proposé, et il quitte la salle (avec confirmation).
+    onReplay: room ? null : () => $("start").click(),
+    onQuit: room ? leaveRoom : () => $("quit").click(),
   });
 }
 const auth = globalThis.KZAVO_AUTH;

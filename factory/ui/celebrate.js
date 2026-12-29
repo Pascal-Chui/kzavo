@@ -97,15 +97,18 @@ export function celebrate({ root = document.body, random = Math.random, reduced 
     actions.append(b);
     return b;
   };
-  const replay = action(labels.replay ?? "", "button", onReplay);
-  replay.classList.add("primary");
-  action(labels.quit ?? "", "button", onQuit).classList.add("light-btn");
+  // Sans `onReplay` (partie en salle), seul Quitter est proposé.
+  const replay = onReplay ? action(labels.replay ?? "", "button", onReplay) : null;
+  replay?.classList.add("primary");
+  const quit = action(labels.quit ?? "", "button", onQuit);
+  quit.classList.add(replay ? "light-btn" : "primary");
+  if (!replay) actions.classList.add("single");
   card.append(cup, head, row, actions);
   layer.append(card);
   back.addEventListener("click", close);
   const onKey = (e) => { if (e.key === "Escape") close(); };
   addEventListener("keydown", onKey);
-  replay.focus({ preventScroll: true });
+  (replay ?? quit).focus({ preventScroll: true });
 
   if (!can(card)) {
     back.style.opacity = "0.6";

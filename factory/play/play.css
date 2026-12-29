@@ -688,6 +688,7 @@ body.kz-play { background: #f3f3f6; }
 .kz-party .kz-win-stars img { width: clamp(30px, 9vw, 38px); height: auto; }
 .kz-party .kz-win-stars img.on { filter: drop-shadow(0 2px 3px rgb(201 151 15 / .45)); }
 .kz-party .kz-win-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin-top: 4px; }
+.kz-party .kz-win-actions.single { grid-template-columns: 1fr; }
 .kz-party .kz-win-actions .button { font-family: var(--font-display); }
 /* Awalé : plateau en bois, trous creusés et graines (images SVG de play/awale/, que les
    modes sombres ne recolorent pas). */
