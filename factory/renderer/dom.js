@@ -77,7 +77,13 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
         data.previous && el("p", { className: "kz-note", textContent: tr.t("questions.previous", { answer: choiceText(tr, data.previous, data.previous.choices[data.previous.answer]) }) }),
       ));
     } else if (type === "score") {
-      nodes.push(el("p", { className: "kz-line", textContent: tr.t("score.line", { scores: Object.entries(data.scores).map(([k, v]) => tr.t("score.entry", { name: name(k), points: tr.number(v) })).join(" · ") }) }));
+      // Pastilles de score : une par joueur, à sa couleur ; celle du joueur dont c'est le tour est mise en avant.
+      const ids = view.players.map((p) => p.id);
+      nodes.push(el("ul", { className: "kz-scores", ariaLabel: tr.t("score.title") }, Object.entries(data.scores).map(([k, v]) => el("li", {
+        className: `kz-score${view.status === "playing" && view.current === k ? " current" : ""}`,
+        dataset: { owner: String(ids.indexOf(k)) },
+        ariaLabel: tr.t("score.entry", { name: name(k), points: tr.number(v) }),
+      }, el("span", { className: "kz-score-name", textContent: name(k), ariaHidden: "true" }), el("strong", { className: "kz-score-points", textContent: tr.number(v), ariaHidden: "true" })))));
     } else if (type === "timer" && data.deadline !== null) {
       nodes.push(el("p", { className: "kz-line kz-timer", textContent: tr.t("timer.left", { seconds: tr.number(Math.ceil(data.remaining / 1000)) }) }));
     } else if (type === "rule.push-your-luck") {
@@ -138,11 +144,12 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
         grid.append(button(letter, find((a) => a.type === `${id}.tap` && a.payload.row === row && a.payload.col === col), { className: cls, dataset: found.has(i) ? { owner: String(found.get(i)) } : {}, ariaLabel: `${tr.t("ui.cell", { row: row + 1, col: col + 1 })} : ${letter}` }));
       });
       const done = data.words.filter((w) => w.by).length;
-      nodes.push(el("section", { className: "kz-block" },
-        line(data.anchor === null ? tr.t("search.help") : tr.t("search.anchor"), "kz-line"),
+      nodes.push(el("section", { className: "kz-block kz-wordsearch" },
+        line(data.anchor === null ? tr.t("search.help") : tr.t("search.anchor"), "kz-help"),
         grid,
-        line(tr.t("search.words", { found: tr.number(done), total: tr.number(data.words.length) })),
-        el("ul", { className: "kz-wordlist" }, data.words.map((w) => el("li", { className: w.by ? "done" : "", textContent: w.text })))));
+        el("div", { className: "kz-wordside" },
+          line(tr.t("search.words", { found: tr.number(done), total: tr.number(data.words.length) }), "kz-wordcount"),
+          el("ul", { className: "kz-wordlist" }, data.words.map((w) => el("li", { className: w.by ? "done" : "", textContent: w.text }))))));
     } else if (type === "rule.clue-rounds") {
       const block = el("section", { className: "kz-block kz-clues" });
       const who = view.current ? name(view.current) : "";

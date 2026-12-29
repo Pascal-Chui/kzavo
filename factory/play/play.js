@@ -32,6 +32,30 @@ let info = null, game = null, humans = new Set(), aiTimer = null, clock = null, 
 // Salle : room = { role: "host" | "client", api, transport }.
 let room = null;
 
+// Le titre et la règle gardent la même hauteur dans les cinq langues : changer de langue
+// ne fait plus bouger le panneau de réglages.
+function reserveText() {
+  if (!info) return;
+  for (const [id, field] of [["game-title", "name"], ["game-desc", "description"]]) {
+    const node = $(id);
+    node.style.minHeight = "";
+    if (!node.offsetWidth) continue;
+    const probe = node.cloneNode(false);
+    probe.removeAttribute("id");
+    Object.assign(probe.style, { position: "absolute", visibility: "hidden", left: "-9999px", top: "0", width: `${node.offsetWidth}px`, minHeight: "0" });
+    node.parentNode.append(probe);
+    let tallest = 0;
+    for (const lang of Object.keys(registry.locales)) {
+      probe.textContent = registry.translator(lang).game(info.id)[field];
+      tallest = Math.max(tallest, probe.offsetHeight);
+    }
+    probe.remove();
+    node.style.minHeight = `${tallest}px`;
+  }
+}
+addEventListener("resize", () => { clearTimeout(reserveText.timer); reserveText.timer = setTimeout(reserveText, 150); });
+document.fonts?.ready.then(() => reserveText());
+
 function applyStatic() {
   document.documentElement.lang = tr.lang;
   document.documentElement.dir = tr.dir;
@@ -46,6 +70,7 @@ function applyStatic() {
     $("game-title").textContent = name;
     $("game-desc").textContent = description;
     document.title = `${name} — KZAVO`;
+    reserveText();
     const difficulty = $("difficulty").value;
     $("difficulty").replaceChildren(...info.difficulties.map((d) => el("option", { value: d, textContent: tr.t(`difficulty.${d}`) })));
     $("difficulty").value = difficulty || registry.get(info.id).difficulty?.default || info.difficulties[0] || "";
@@ -402,6 +427,11 @@ function render() {
   const sharedTurn = !room && humans.size > 1 && game.status === "playing" && !game.current && game.legalActions(me).length;
   $("status").textContent = sharedTurn ? tr.t("status.turn", { player: nameOf(game.view(me), me, tr) }) : status;
   $("status").classList.toggle("ended", game.status !== "playing");
+  // Bannière du tour : la couleur du joueur dont c'est le tour (même couleur que sa pastille de score).
+  const turnOf = game.status === "playing" ? (sharedTurn ? me : view.current) : null;
+  const turnIndex = turnOf ? view.players.findIndex((p) => p.id === turnOf) : -1;
+  $("status").classList.toggle("turn", turnIndex >= 0);
+  if (turnIndex >= 0) $("status").dataset.owner = String(turnIndex); else delete $("status").dataset.owner;
   $("board").replaceChildren(...nodes);
   fit();
   closeSettingsOnPhone();

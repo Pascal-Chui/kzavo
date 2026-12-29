@@ -104,6 +104,8 @@ export default {
     "shedding.declared": "Seme richiesto: {suit}",
     "dice.values": "Dadi: {values}",
     "dice.none": "non ancora lanciati",
+    "play.howTo": "Come si gioca",
+    "score.title": "Punteggi",
     "score.line": "Punteggio: {scores}",
     "score.entry": "{name} {points}",
     "timer.left": "Tempo: {seconds} s",
