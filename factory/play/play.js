@@ -24,6 +24,7 @@ import { listenPresenter } from "../ui/presenter.js";
 import { quizOverrides } from "../schema/quiz.js";
 import { quizFromLocation } from "../ui/quiz-store.js";
 import { celebrate } from "../ui/celebrate.js";
+import { rateWin } from "../ui/rating.js";
 // Données des jeux : le navigateur demande au serveur si le fichier a changé (cache de GitHub Pages).
 const FRESH = { cache: "no-cache" };
 
@@ -409,6 +410,7 @@ async function boot() {
 // (chrono ou temps réel, hors salle) démarrent en pause sur l'écran « Prêt ? » : on a le temps
 // de lire la règle ; le bouton Pause arrête le chrono et masque le plateau.
 let pausedAt = null, pausedTotal = 0, pauseReason = null; // pauseReason : "ready" | "pause" | null
+let startedAt = 0; // début de la partie locale (temps de jeu, pauses retirées), pour les étoiles
 const gameNow = () => (pausedAt ?? Date.now()) - pausedTotal;
 const timed = () => Boolean(!room && game && !game.def.modules.some((m) => m.type === "pause")
   && (realtimeOf(game) || game.def.modules.some((m) => m.type === "timer")));
@@ -464,6 +466,7 @@ function start() {
   $("error").hidden = true;
   const count = Number($("players").value);
   pausedAt = null; pausedTotal = 0; pauseReason = null;
+  startedAt = gameNow();
   const options = { players: playersFor(count), difficulty: $("difficulty").value || undefined, seed: Date.now() % 1e6, now: gameNow(), lang: tr.lang };
   try {
     game = registry.create(info.id, { ...options, overrides: overrides() });
@@ -859,7 +862,19 @@ function celebrateWin() {
   const { winners = [], draw } = game.view(viewer()).result ?? {};
   if (draw || !winners.length) return;
   const mine = room?.role === "host" || (room?.role === "client" ? winners.includes(room.api.seat) : winners.some((w) => humans.has(w)));
-  if (mine) celebrate();
+  if (!mine) return;
+  // Carte de victoire : titre du message de fin, étoiles de la qualité de la victoire, Rejouer, Quitter.
+  const winner = room?.role === "client" ? room.api.seat : winners.find((w) => humans.has(w)) ?? winners[0];
+  const time = globalThis.KZAVO_FACTORY?.games?.find((g) => g.factory === gameId)?.time;
+  const stars = rateWin(game.view(viewer()), winner, { seconds: startedAt ? (gameNow() - startedAt) / 1000 : undefined, time });
+  celebrate({
+    title: $("status").textContent || tr.t("result.youWin"),
+    stars,
+    labels: { replay: tr.t("win.replay"), quit: tr.t("play.quit"), stars: tr.t("win.stars", { count: stars }) },
+    // En salle, la partie ne se relance pas d'ici : seul Quitter est proposé, et il quitte la salle (avec confirmation).
+    onReplay: room ? null : () => $("start").click(),
+    onQuit: room ? leaveRoom : () => $("quit").click(),
+  });
 }
 const auth = globalThis.KZAVO_AUTH;
 function showAccount(key, withButton = false) {
