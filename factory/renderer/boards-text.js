@@ -1,17 +1,14 @@
 // Textes et symboles des plateaux de la vague 3, partagés par le renderer texte et le
 // renderer DOM. Aucun texte en dur : symboles graphiques seulement, le reste vient du
 // traducteur. Les symboles sont des marqueurs provisoires, faciles à remplacer par des images.
+import { playerLabel } from "./names.js";
 const MARKS = ["X", "O", "△", "□", "◇", "☆"];
 export const STONES = ["●", "○"];
 export const PIECE_GLYPHS = { pawn: "♟", knight: "♞", bishop: "♝", rook: "♜", queen: "♛", king: "♚", checker: "●", crowned: "◉", keeper: "☻", crate: "▣" };
 export const GEM_GLYPHS = ["◆", "●", "▲", "■", "★", "♥", "✚"];
 export const TILE_GLYPHS = ["☀", "☁", "☂", "☃", "★", "☘", "♠", "♣", "♥", "♦", "♪", "♫", "✚", "✈", "✿", "❄", "☯", "⚑", "✦", "☾", "⌂", "✂", "✎", "⚙", "✧", "♤", "♞", "♜", "☄", "⚘", "✉", "✱", "☎", "✪", "❀", "☼"];
 
-const nameOf = (view, id, tr) => {
-  const index = view.players.findIndex((p) => p.id === id);
-  if (index >= 0) return view.players[index].name || tr.t("player.default", { n: index + 1 });
-  return tr.t(`team.${id}`);
-};
+const nameOf = (view, id, tr) => playerLabel(view, id, tr) ?? tr.t(`team.${id}`);
 const ownerIndex = (view, id) => view.players.findIndex((p) => p.id === id);
 // Couleur d'un camp (noirs/blancs) pour les jeux à deux couleurs.
 const side = (tr, view, id) => tr.t(`side.${ownerIndex(view, id)}`);

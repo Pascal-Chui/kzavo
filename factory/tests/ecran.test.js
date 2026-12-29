@@ -34,7 +34,7 @@ function fakeDocument() {
     }
     *walk() { yield this; for (const c of this.children) if (c instanceof Node) yield* c.walk(); }
   }
-  return { createElement: (tag) => new Node(tag), addEventListener() {}, removeEventListener() {}, querySelectorAll: () => [], Node };
+  return { createElement: (tag) => new Node(tag), createElementNS: (ns, tag) => new Node(tag), addEventListener() {}, removeEventListener() {}, querySelectorAll: () => [], Node };
 }
 const el = (tag, props = {}, ...children) => {
   const { dataset, ...rest } = props;
@@ -147,4 +147,66 @@ test("page de jeu : sortie à l'écart du plateau, confirmation, plein écran sa
   assert.match(js, /beforeunload/);
   // Un changement de réglage ne relance plus une partie en cours.
   assert.match(js, /if \(inProgress\(game\)\) \{ \$\("settings-pending"\)\.hidden = false; return; \}/);
+});
+
+test("pages de jeu sur téléphone : jeu visible dès l'arrivée, Comment jouer affiché, en-tête compact", () => {
+  const js = read("play/play.js");
+  // Réglages repliés à l'arrivée sur téléphone (le résumé reste visible).
+  assert.match(js, /if \(narrow\(\)\) \$\("settings"\)\.open = false;/);
+  const css = read("play/play.css");
+  // Plus de règle qui cache « Comment jouer » ou sa description sur téléphone.
+  assert.doesNotMatch(css, /\.kz-howto \{ display: none; \}/);
+  assert.doesNotMatch(css, /\.kz-desc \{ display: none; \}/);
+  // Le jeu passe avant « Comment jouer » dans la colonne du téléphone.
+  assert.match(css, /\.kz-stagecol \{ order: 1; \}/);
+  assert.match(css, /\.kz-howto \{ order: 2;/);
+  // En-tête : sélecteur de langue compact du site (code de langue), retour sur une ligne.
+  const html = read("play/index.html");
+  assert.match(html, /class="language-control"[\s\S]*id="language-code"[\s\S]*<select id="lang" class="language-select" data-i18n-aria-label="ui.language">/);
+  assert.match(js, /\$\("language-code"\)\.textContent = tr\.lang\.toUpperCase\(\)/);
+  assert.match(css, /\.kz-back \{ white-space: nowrap;/);
+});
+
+test("contre l'ordinateur : « Joueur » et « Ordinateur », mêmes mots que la fiche, dans les 5 langues", async () => {
+  const { playerLabel } = await import("../renderer/names.js");
+  const view = { players: [{ id: "p1", nameKey: "player.you" }, { id: "p2", nameKey: "player.computerN", nameParams: { n: 2 } }, { id: "p3" }] };
+  assert.equal(playerLabel(view, "p1", fr), "Joueur");
+  assert.equal(playerLabel(view, "p2", fr), "Ordinateur 2");
+  assert.equal(playerLabel(view, "p3", fr), "Joueur 3");
+  assert.equal(playerLabel(view, "zz", fr), null);
+  for (const lang of ["fr", "en", "es", "pt", "it"]) {
+    const tr = translatorFor(lang);
+    for (const key of ["player.you", "player.computer", "player.computerN", "ui.opponents", "status.computerTurn", "result.youWin", "result.computerWins"]) {
+      assert.ok(tr.has(key), `${lang} : ${key}`);
+    }
+    // « Contre l'ordinateur » partout, comme la fiche du jeu (site.playable), plus « IA ».
+    assert.doesNotMatch(tr.t("ui.modeAi"), /\bIA\b|\bAI\b/, `${lang} : ui.modeAi`);
+  }
+  // Le nom du rendu texte et DOM passe par le même helper (clé + paramètres).
+  const game = registry.create("echecs", { players: [{ id: "p1", nameKey: "player.you" }, { id: "p2", nameKey: "player.computer" }], seed: 1, now: 0, lang: "fr" });
+  const { nameOf } = await import("../renderer/text.js");
+  assert.equal(nameOf(game.view("p1"), "p2", fr), "Ordinateur");
+});
+
+test("Pendu : un dessin qui se complète à chaque erreur, entier à la dernière", async () => {
+  const { gallowsShown, GALLOWS_PARTS } = await import("../renderer/dom.js");
+  for (const max of [5, 7, 9]) {
+    assert.equal(gallowsShown(0, max), 0);
+    assert.equal(gallowsShown(max, max), GALLOWS_PARTS.length);
+    for (let e = 1; e <= max; e++) assert.ok(gallowsShown(e, max) > gallowsShown(e - 1, max), `${max} : chaque erreur ajoute une partie`);
+  }
+  globalThis.document = fakeDocument();
+  try {
+    const { renderBoard } = await import("../renderer/dom.js");
+    const game = registry.create("pendu", { players: 1, seed: 3, now: 0, lang: "fr" });
+    const { nodes } = renderBoard(game, { tr: fr, viewer: "p1", humans: new Set(["p1"]), onAct: () => {} });
+    const root = document.createElement("div");
+    root.append(...nodes);
+    const svg = [...root.walk()].find((n) => n.tagName === "svg");
+    assert.ok(svg, "dessin du pendu");
+    assert.equal(svg.attrs["aria-hidden"], "true");
+    assert.equal(svg.children.length, GALLOWS_PARTS.length);
+  } finally {
+    delete globalThis.document;
+  }
 });

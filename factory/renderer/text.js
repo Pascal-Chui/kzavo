@@ -6,6 +6,7 @@ import { locales } from "../locales/index.js";
 import { textRenderers, describeBoardAction, STONES } from "./boards-text.js";
 import { puzzleTextRenderers, describePuzzleAction } from "./puzzles-text.js";
 import { realtimeTextRenderers, describeRealtimeAction } from "./realtime-text.js";
+import { playerLabel } from "./names.js";
 
 const SUIT_SYMBOLS = { S: "♠", H: "♥", D: "♦", C: "♣" };
 const MARKS = ["X", "O", "△", "□", "◇", "☆"];
@@ -49,9 +50,7 @@ export const suitText = (tr, suit) => `${SUIT_SYMBOLS[suit]} ${tr.t(`suit.${suit
 
 // Nom affiché : nom fourni par l'hôte, sinon « Joueur n » traduit ; équipe : team.<id>.
 export function nameOf(view, id, tr) {
-  const index = view.players.findIndex((p) => p.id === id);
-  if (index >= 0) return view.players[index].name || (view.players[index].nameKey ? tr.t(view.players[index].nameKey) : tr.t("player.default", { n: index + 1 }));
-  return tr.t(`team.${id}`);
+  return playerLabel(view, id, tr) ?? tr.t(`team.${id}`);
 }
 
 export function statusText(view, tr) {
