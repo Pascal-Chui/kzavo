@@ -94,7 +94,7 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
         // Morpion : X et O dessinés en images ; les marques des joueurs suivants restent en texte.
         const markImage = !stones && cell && !cell.hidden && !cell.card && (owner === 0 || owner === 1);
         const label = cell === null || cell.hidden ? "" : cell.card ? cardLabel(cell.card, tr) : stones || markImage ? "" : MARKS[owner];
-        const spoken = cell?.hidden ? tr.t("ui.hiddenCard") : stones && owner >= 0 ? tr.t(`${look === "frame" ? "disc" : "stone"}.${owner}`) : label || tr.t("ui.emptyCell");
+        const spoken = cell?.hidden ? tr.t("ui.hiddenCard") : stones && owner >= 0 ? tr.t(`${look === "frame" ? "disc" : "stone"}.${owner}`) : markImage ? MARKS[owner] : label || tr.t("ui.emptyCell");
         const state = cell === null ? "empty" : cell.hidden ? "hidden" : cell.card ? "card" : "mark";
         const node = button(label, action, { className: `kz-cell ${state}`, dataset: { owner: String(owner) }, ariaLabel: `${tr.t("ui.cell", { row: row + 1, col: col + 1 })} : ${spoken}` });
         if (stones && owner >= 0) node.append(stoneImage(owner, look));
