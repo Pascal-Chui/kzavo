@@ -8,15 +8,20 @@ import { el } from "./dom.js";
 const src = (name) => new URL(`../play/stones/${name}.svg`, import.meta.url).href;
 // Pierres (grilles « stones ») : le premier joueur a les noirs, comme au Go.
 export const stoneSrc = (owner) => src(owner === 0 ? "black" : "white");
-// Pions des Dames : le premier joueur a les blancs, comme aux échecs.
-export const checkerSrc = (owner, kind) => src(`${kind === "crowned" ? "crowned" : "checker"}-${owner === 0 ? "white" : "black"}`);
-export const IMAGE_PIECES = new Set(["checker", "crowned"]);
+// Pions des Dames et pièces d'échecs : le premier joueur a les blancs.
+const CHESS = new Set(["pawn", "knight", "bishop", "rook", "queen", "king"]);
+export const checkerSrc = (owner, kind) => {
+  const color = owner === 0 ? "white" : "black";
+  if (CHESS.has(kind)) return new URL(`../play/chess/${kind}-${color}.svg`, import.meta.url).href;
+  return src(`${kind === "crowned" ? "crowned" : "checker"}-${color}`);
+};
+export const IMAGE_PIECES = new Set(["checker", "crowned", ...CHESS]);
 
 export const stoneImage = (owner, extra = "") => el("img", { className: `kz-stone${extra}`, src: stoneSrc(owner), alt: "", draggable: false });
 export const pieceImage = (piece, owner, extra = "") => el("img", { className: `kz-stone${extra}`, src: checkerSrc(owner, piece.kind), alt: "", draggable: false });
 
 // Jeu de pièces de la partie, pour les pastilles du tour et des scores (play.js) :
-// "stones" (premier joueur noir), "checkers" (premier joueur blanc) ou null.
+// "stones" (premier joueur noir), "checkers" (premier joueur blanc : Dames, échecs) ou null.
 export function pieceSet(view) {
   for (const { type, data } of Object.values(view.modules)) {
     if (type === "grid" && data.style === "stones") return "stones";
@@ -104,8 +109,9 @@ export function animateStones(key, nodes, data, view) {
   });
 }
 
-// Plateau à pièces (Dames) : la pièce glisse de sa case de départ, les pièces prises gonflent
-// puis disparaissent au passage. Les autres pièces (échecs, pousse-caisses) restent en texte.
+// Plateau à pièces (Dames, échecs) : la pièce glisse de sa case de départ, les pièces prises
+// gonflent puis disparaissent au passage ; au roque, la tour glisse aussi. Les autres pièces
+// (pousse-caisses) restent en texte.
 export function animatePieces(key, nodes, data, view) {
   const now = data.cells.map((p) => (p ? `${p.owner}:${p.kind}` : ""));
   const before = memory.get(key);
@@ -120,6 +126,14 @@ export function animatePieces(key, nodes, data, view) {
   const steps = Math.max(Math.abs(dx), Math.abs(dy));
   const duration = 200 + steps * 30;
   img.animate([{ transform: shift(dx, dy, 0) }, { transform: "none" }], { duration, easing: "cubic-bezier(.3,.7,.4,1)", fill: "backwards" });
+  // Autre pièce déplacée par le même coup (la tour au roque) : elle glisse aussi.
+  const gone = before.map((p, i) => (p && !now[i] && i !== last.from ? i : -1)).filter((i) => i >= 0 && !(last.captured ?? []).includes(i));
+  for (const i of now.map((p, k) => (p && !before[k] && k !== last.to ? k : -1)).filter((k) => k >= 0)) {
+    const from = gone.find((g) => before[g] === now[i]);
+    const piece = from !== undefined && nodes.get(i).querySelector(".kz-stone");
+    if (!piece) continue;
+    piece.animate([{ transform: shift((from % data.cols) - (i % data.cols), Math.floor(from / data.cols) - Math.floor(i / data.cols), 0) }, { transform: "none" }], { duration, easing: "cubic-bezier(.3,.7,.4,1)", fill: "backwards" });
+  }
   for (const c of last.captured ?? []) {
     const [ownerId, kind] = (before[c] || "").split(":");
     if (!kind || !IMAGE_PIECES.has(kind)) continue;

@@ -753,6 +753,8 @@ body.kz-play { background: #f3f3f6; }
 .kz-board .kz-stones.look-frame .kz-stone { padding: 2%; }
 /* Dames : pions et dames en images sur le damier en bois. */
 .kz-board .kz-checkers .kz-stone { padding: 8%; }
+/* Échecs : les pièces occupent presque toute la case. */
+.kz-board .kz-checkers .kz-cell:not([data-kind="checker"]):not([data-kind="crowned"]) .kz-stone { padding: 3%; filter: drop-shadow(0 2px 1.5px rgb(0 0 0 / .35)); }
 .kz-board .kz-checkers .kz-cell.target::after { z-index: 1; }
 /* Pastilles du tour et des scores : la pièce du joueur plutôt qu'une couleur. Aux Dames et aux
    échecs, le premier joueur a les blancs ; aux jeux de pierres, les noirs. */

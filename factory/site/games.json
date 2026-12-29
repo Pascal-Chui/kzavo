@@ -26,7 +26,7 @@
     {"game": "course-cometes", "categories": ["societe", "groupe"], "time": [5, 15], "icon": "dice"},
     {"game": "moisson-etoiles", "categories": ["strategie", "societe"], "time": [10, 20], "icon": "trophy"},
     {"game": "dames", "ready": true, "site": "dames"},
-    {"game": "echecs", "site": "echecs"},
+    {"game": "echecs", "ready": true, "site": "echecs"},
     {"game": "reversi", "ready": true, "categories": ["strategie", "reflexion"], "time": [10, 20], "icon": "games"},
     {"game": "go", "ready": true, "categories": ["strategie", "reflexion"], "time": [15, 40], "icon": "layers"},
     {"game": "nim", "categories": ["strategie", "reflexion"], "time": [2, 5], "icon": "stats"},
