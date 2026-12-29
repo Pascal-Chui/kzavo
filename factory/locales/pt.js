@@ -728,7 +728,7 @@ export default {
     "gem.3": "quadrado",
     "gem.4": "estrela",
     "gem.5": "coração",
-    "gem.6": "cruz",
+    "gem.6": "pedra roxa",
     "match.target": "Pontos: {points} / {target}",
     "match.points": "Pontos: {points}",
     "match.left.one": "Resta {count} jogada",

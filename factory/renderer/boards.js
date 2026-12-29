@@ -5,6 +5,7 @@
 // Sélection en deux temps (pièce puis case d'arrivée, ou deux tuiles) : gérée dans le DOM,
 // sans action du moteur, pour que l'IA et les sauvegardes ne voient que des coups complets.
 import { el } from "./dom.js";
+import { findMatches } from "../generators/boards.js";
 
 // Awalé : couleurs des graines et places dans un trou (centre de chaque graine, en % du trou ;
 // légère rotation pour un tas naturel). Au-delà de 12 graines, seul le nombre change.
@@ -16,7 +17,58 @@ function seedSpots(count) {
   if (count === 3) return [[50, 36, 70], [37, 60, -20], [63, 60, 15]];
   return SEED_SLOTS.slice(0, Math.min(count, SEED_SLOTS.length));
 }
-import { PIECE_GLYPHS, GEM_GLYPHS, TILE_GLYPHS, STONES, pieceName, heapsLine, sowingStores, fleetLine, tiltLine, matchLine, blocksLine, tilesLine, flankLine, surroundLine, dotsLine, boardLine } from "./boards-text.js";
+import { PIECE_GLYPHS, TILE_GLYPHS, STONES, pieceName, heapsLine, sowingStores, fleetLine, tiltLine, matchLine, blocksLine, tilesLine, flankLine, surroundLine, dotsLine, boardLine } from "./boards-text.js";
+
+// Gemmes : images des pierres (play/gems/) et animations. On garde la grille du dernier
+// rendu pour animer l'échange, la disparition des pierres alignées et la chute des autres.
+const gemSrc = (k) => new URL(`../play/gems/gem-${k}.webp`, import.meta.url).href;
+const gemImage = (k) => el("img", { className: "kz-gem", src: gemSrc(k), alt: "", draggable: false });
+let gemMemory = null;
+const reducedMotion = () => Boolean(globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+const GEM_GAP = 4;
+const gemShift = (dx, dy) => `translate(calc(${dx} * (100% + ${GEM_GAP}px)), calc(${dy} * (100% + ${GEM_GAP}px)))`;
+function gemSlide(nodes, a, b, cols, refused) {
+  const dx = (b % cols) - (a % cols), dy = Math.floor(b / cols) - Math.floor(a / cols);
+  if (reducedMotion() || typeof nodes[a].animate !== "function") return null;
+  const move = (node, x, y) => {
+    const img = node.querySelector(".kz-gem");
+    const frames = refused
+      ? [{ transform: "none" }, { transform: gemShift(x * 0.55, y * 0.55), offset: 0.45 }, { transform: gemShift(x * 0.45, y * 0.45), offset: 0.55 }, { transform: "none" }]
+      : [{ transform: "none" }, { transform: gemShift(x, y) }];
+    const anim = img.animate(frames, { duration: refused ? 380 : 220, easing: "cubic-bezier(.3,.7,.4,1)", fill: refused ? "none" : "forwards" });
+    return anim.finished;
+  };
+  const done = Promise.all([move(nodes[a], dx, dy), move(nodes[b], -dx, -dy)]);
+  if (refused) for (const i of [a, b]) nodes[i].animate([{ transform: "none" }, { transform: "translateX(-3px)" }, { transform: "translateX(3px)" }, { transform: "none" }], { duration: 160, delay: 380 });
+  return done.catch(() => {});
+}
+function gemCascade(nodes, before, data) {
+  const { rows, cols, cells } = data;
+  const old = before.cells.slice();
+  [old[before.swap.a], old[before.swap.b]] = [old[before.swap.b], old[before.swap.a]];
+  const hits = findMatches(old, rows, cols);
+  // Les pierres alignées gonflent puis s'effacent.
+  for (const i of hits) {
+    const ghost = el("img", { className: "kz-gem kz-gem-pop", src: gemSrc(old[i]), alt: "", draggable: false });
+    nodes[i].append(ghost);
+    ghost.animate([{ transform: "scale(1)", opacity: 1 }, { transform: "scale(1.35)", opacity: 0.9, offset: 0.4 }, { transform: "scale(.2)", opacity: 0 }], { duration: 260, easing: "ease-in", fill: "forwards" }).finished.then(() => ghost.remove(), () => ghost.remove());
+  }
+  // Puis chaque colonne tombe d'autant de cases qu'elle a perdu de pierres.
+  for (let c = 0; c < cols; c++) {
+    let drop = 0, low = -1;
+    for (let r = 0; r < rows; r++) {
+      const i = r * cols + c;
+      if (hits.has(i)) drop++;
+      if (cells[i] !== old[i] || hits.has(i)) low = r;
+    }
+    if (low < 0) continue;
+    drop = Math.max(drop, 1);
+    for (let r = 0; r <= low; r++) {
+      const img = nodes[r * cols + c].querySelector(".kz-gem:not(.kz-gem-pop)");
+      img.animate([{ transform: gemShift(0, -drop) }, { transform: "none", offset: 0.85 }, { transform: gemShift(0, 0.06) }, { transform: "none" }], { duration: 280 + drop * 70, delay: 200, easing: "cubic-bezier(.5,0,.75,.4)", fill: "backwards" });
+    }
+  }
+}
 
 // Relie des cases cliquables : `moves` = [{ a, b, action }] (a : départ, b : arrivée).
 // Une seule pièce jouable : ses arrivées sont directement cliquables.
@@ -210,15 +262,60 @@ export function renderBoards(type, id, data, h) {
   }
 
   if (type === "rule.match") {
-    const grid = cellGrid(data.cols, "kz-gems");
-    const nodes = new Map();
-    data.cells.forEach((k, i) => {
-      const node = el("button", { type: "button", className: "kz-cell gem", dataset: { kind: String(k) }, textContent: GEM_GLYPHS[k], ariaLabel: `${tr.t("ui.cell", { row: Math.floor(i / data.cols) + 1, col: (i % data.cols) + 1 })} : ${tr.t(`gem.${k}`)}` });
+    const { rows, cols } = data;
+    const grid = cellGrid(cols, "kz-gems");
+    const nodes = data.cells.map((k, i) => {
+      const node = el("button", { type: "button", className: "kz-cell gem", dataset: { kind: String(k) }, ariaLabel: `${tr.t("ui.cell", { row: Math.floor(i / cols) + 1, col: (i % cols) + 1 })} : ${tr.t(`gem.${k}`)}` }, gemImage(k));
       grid.append(node);
-      nodes.set(i, node);
+      return node;
     });
     const swaps = mark(mine("swap"));
-    twoStep(nodes, swaps.flatMap((action) => [{ a: action.payload.a, b: action.payload.b, action }, { a: action.payload.b, b: action.payload.a, action }]), onAct);
+    const legalSwaps = new Map();
+    for (const a of swaps) { legalSwaps.set(`${a.payload.a}-${a.payload.b}`, a); legalSwaps.set(`${a.payload.b}-${a.payload.a}`, a); }
+    const before = gemMemory;
+    gemMemory = { cells: data.cells.slice(), left: data.left, swap: null };
+    if (before?.swap && data.last && data.left === before.left - 1 && !reducedMotion()) gemCascade(nodes, before, data);
+
+    let selected = null, busy = false, swiped = false;
+    const select = (i) => { nodes[selected]?.classList.toggle("selected", false); selected = i; nodes[i]?.classList.toggle("selected", true); };
+    const neighbours = (a, b) => (Math.abs(a - b) === 1 && Math.floor(a / cols) === Math.floor(b / cols)) || Math.abs(a - b) === cols;
+    const attempt = (a, b) => {
+      select(null);
+      const action = legalSwaps.get(`${a}-${b}`);
+      const play = () => { if (action) { gemMemory.swap = { a, b }; onAct(action); } else busy = false; };
+      // Échange refusé : les deux pierres se croisent puis reviennent à leur place.
+      const moving = gemSlide(nodes, a, b, cols, !action);
+      busy = true;
+      if (moving) moving.then(play); else play();
+    };
+    nodes.forEach((node, i) => {
+      node.disabled = !swaps.length;
+      node.onclick = () => {
+        if (busy || swiped) { swiped = false; return; }
+        if (selected === null) return select(i);
+        if (selected === i) return select(null);
+        if (!neighbours(selected, i)) return select(i);
+        attempt(selected, i);
+      };
+    });
+    // Glisser une pierre vers sa voisine (téléphone et souris).
+    let start = null;
+    grid.addEventListener("pointerdown", (e) => {
+      const i = nodes.indexOf(e.target.closest(".gem"));
+      start = i >= 0 && swaps.length && !busy ? { i, x: e.clientX, y: e.clientY } : null;
+    });
+    grid.addEventListener("pointerup", (e) => {
+      if (!start) return;
+      const dx = e.clientX - start.x, dy = e.clientY - start.y, { i } = start;
+      start = null;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
+      const col = i % cols;
+      const j = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? (col < cols - 1 ? i + 1 : -1) : (col > 0 ? i - 1 : -1)) : (dy > 0 ? i + cols : i - cols);
+      if (j < 0 || j >= nodes.length) return;
+      swiped = true;
+      setTimeout(() => { swiped = false; }, 0);
+      attempt(i, j);
+    });
     return [el("section", { className: "kz-block" }, line(matchLine(data, view, tr)), grid)];
   }
 

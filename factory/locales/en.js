@@ -728,7 +728,7 @@ export default {
     "gem.3": "square",
     "gem.4": "star",
     "gem.5": "heart",
-    "gem.6": "cross",
+    "gem.6": "purple stone",
     "match.target": "Points: {points} / {target}",
     "match.points": "Points: {points}",
     "match.left.one": "{count} move left",

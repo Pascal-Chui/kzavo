@@ -728,7 +728,7 @@ export default {
     "gem.3": "quadrato",
     "gem.4": "stella",
     "gem.5": "cuore",
-    "gem.6": "croce",
+    "gem.6": "pietra viola",
     "match.target": "Punti: {points} / {target}",
     "match.points": "Punti: {points}",
     "match.left.one": "Resta {count} mossa",

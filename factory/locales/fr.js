@@ -728,7 +728,7 @@ export default {
     "gem.3": "carré",
     "gem.4": "étoile",
     "gem.5": "cœur",
-    "gem.6": "croix",
+    "gem.6": "pierre violette",
     "match.target": "Points : {points} / {target}",
     "match.points": "Points : {points}",
     "match.left.one": "{count} coup restant",
