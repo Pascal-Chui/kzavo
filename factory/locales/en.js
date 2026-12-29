@@ -976,7 +976,7 @@ export default {
     "series.turnOf": "{team}'s turn",
     "series.number": "Series {series} of {total}",
     "series.start": "Ready!",
-    "series.found": "Got it ✓",
+    "series.found": "Got it",
     "series.pass": "Pass",
     "series.next": "Next team",
     "series.header": "{team} · Series {series} · Word {index}/{count} · {level}",

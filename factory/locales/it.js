@@ -976,7 +976,7 @@ export default {
     "series.turnOf": "Tocca alla {team}",
     "series.number": "Serie {series} di {total}",
     "series.start": "Pronti!",
-    "series.found": "Indovinata ✓",
+    "series.found": "Indovinata",
     "series.pass": "Passa",
     "series.next": "Squadra successiva",
     "series.header": "{team} · Serie {series} · Parola {index}/{count} · {level}",

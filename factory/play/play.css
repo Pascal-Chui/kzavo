@@ -393,17 +393,26 @@ p.kz-slide-team.blue { background: #1654cc; } p.kz-slide-team.red { background: 
 .kz-board .kz-slide button { min-height: max(56px, calc(var(--u) * 9)); font-size: clamp(18px, calc(var(--u) * 3.4), 36px); padding: .3em 1.1em; border-radius: 14px; border: 2px solid #fff; background: transparent; color: #fff; font-weight: 900; }
 .kz-board .kz-slide button.ok, .kz-board .kz-slide button.kz-go, .kz-board .kz-slide button.next { background: #fff; color: #10121b; }
 .kz-board .kz-slide button:disabled { opacity: .35; }
-.kz-board .kz-slide .kz-pass::before { content: "← "; }
-.kz-board .kz-slide .kz-pause::before { content: "⏸ "; }
-.kz-board .kz-slide .kz-resume::before { content: "▶ "; }
-.kz-board .kz-slide .kz-found::after, .kz-board .kz-slide .kz-go::after, .kz-board .kz-slide button.next::after { content: " →"; }
+/* Icônes SVG (variables --i-* de styles.css) : aucun emoji ni symbole Unicode. */
+.kz-board .kz-slide button { display: inline-flex; align-items: center; justify-content: center; gap: .45em; }
+.kz-board .kz-slide .kz-pass::before, .kz-board .kz-slide .kz-pause::before, .kz-board .kz-slide .kz-resume::before,
+.kz-board .kz-slide .kz-found::after, .kz-board .kz-slide .kz-go::after, .kz-board .kz-slide button.next::after,
+.kz-slide-summary li::before, .kz-tool::before, .kz-settings-title::before {
+  content: ""; display: inline-block; width: 1em; height: 1em; flex: none; background: currentColor;
+  -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat;
+}
+.kz-board .kz-slide .kz-pass::before { --ico: var(--i-arrow-left); }
+.kz-board .kz-slide .kz-pause::before { --ico: var(--i-pause); width: .85em; height: .85em; }
+.kz-board .kz-slide .kz-resume::before { --ico: var(--i-play); width: .85em; height: .85em; }
+.kz-board .kz-slide .kz-found::after, .kz-board .kz-slide .kz-go::after, .kz-board .kz-slide button.next::after { --ico: var(--i-arrow-right); }
 .kz-slide.end { background: #fff; color: #10121b; }
 .kz-board .kz-slide.end button.next { background: #10121b; color: #fff; border-color: #10121b; }
 .kz-slide-summary { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; width: min(100%, 640px); font-size: clamp(16px, calc(var(--u) * 3), 32px); }
 .kz-slide-summary li { padding: .3em .7em; border-radius: 10px; background: #f1eee9; font-weight: 800; text-align: left; }
-.kz-slide-summary li.found::before { content: "✓ "; color: #1f8a4c; }
-.kz-slide-summary li.passed::before { content: "→ "; color: #a86a00; }
-.kz-slide-summary li.timeout::before { content: "⏱ "; color: #c81d36; }
+.kz-slide-summary li { display: flex; align-items: center; gap: .5em; }
+.kz-slide-summary li.found::before { --ico: var(--i-check); color: #1f8a4c; }
+.kz-slide-summary li.passed::before { --ico: var(--i-arrow-right); color: #a86a00; }
+.kz-slide-summary li.timeout::before { --ico: var(--i-timer); color: #c81d36; }
 .kz-slide-gained { font-size: clamp(18px, calc(var(--u) * 4), 44px); font-weight: 900; color: #1f8a4c; }
 .kz-slide-ranking { list-style: none; padding: 0; margin: 0; display: grid; gap: .3em; width: min(100%, 720px); font-size: clamp(18px, calc(var(--u) * 4.2), 48px); font-weight: 850; }
 .kz-slide-ranking li { padding: .25em .7em; border-radius: 12px; background: #ffffff1a; text-align: left; }
@@ -431,7 +440,7 @@ p.kz-slide-team.blue { background: #1654cc; } p.kz-slide-team.red { background: 
 .kz-settings > summary { list-style: none; display: grid; gap: 2px; padding: 12px 16px; min-height: 52px; }
 .kz-settings > summary::-webkit-details-marker { display: none; }
 .kz-settings-title { display: flex; align-items: center; gap: 8px; }
-.kz-settings-title::before { content: "▸"; font-size: 13px; transition: transform .15s; }
+.kz-settings-title::before { --ico: var(--i-chevron-right); width: 15px; height: 15px; transition: transform .15s; }
 .kz-settings[open] .kz-settings-title::before { transform: rotate(90deg); }
 .kz-summary { font-size: 13px; font-weight: 650; color: var(--muted); line-height: 1.35; }
 .kz-settings[open] .kz-summary { display: none; }
@@ -446,9 +455,11 @@ p.kz-slide-team.blue { background: #1654cc; } p.kz-slide-team.red { background: 
 .kz-statusbar .kz-status { margin: 0; padding-top: 8px; min-width: 0; }
 .kz-tools { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; flex-shrink: 0; }
 .kz-tool { min-height: 42px; padding: 6px 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 13px; }
-.kz-restart::before { content: "↻"; font-size: 16px; }
-.kz-fullscreen::before { content: "⛶"; font-size: 16px; }
-.kz-quit::before { content: "✕"; font-size: 15px; }
+.kz-tool { display: inline-flex; align-items: center; gap: 6px; }
+.kz-tool::before { width: 16px; height: 16px; }
+.kz-restart::before { --ico: var(--i-restart); }
+.kz-fullscreen::before { --ico: var(--i-fullscreen); }
+.kz-quit::before { --ico: var(--i-close); }
 .kz-quit { display: none; }
 .kz-new { display: none; }
 /* Plateaux agrandis : les grilles prennent toute la largeur, fit.js les réduit à la hauteur. */

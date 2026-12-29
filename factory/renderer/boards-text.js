@@ -5,7 +5,7 @@ const MARKS = ["X", "O", "△", "□", "◇", "☆"];
 export const STONES = ["●", "○"];
 export const PIECE_GLYPHS = { pawn: "♟", knight: "♞", bishop: "♝", rook: "♜", queen: "♛", king: "♚", checker: "●", crowned: "◉", keeper: "☻", crate: "▣" };
 export const GEM_GLYPHS = ["◆", "●", "▲", "■", "★", "♥", "✚"];
-export const TILE_GLYPHS = ["☀", "☁", "☂", "☃", "★", "☘", "♠", "♣", "♥", "♦", "♪", "♫", "⚓", "✈", "✿", "❄", "☯", "⚑", "✦", "☾", "⌂", "✂", "✎", "⚙", "☕", "⛵", "♞", "♜", "☄", "⚘", "✉", "⌛", "☎", "✪", "❀", "☼"];
+export const TILE_GLYPHS = ["☀", "☁", "☂", "☃", "★", "☘", "♠", "♣", "♥", "♦", "♪", "♫", "✚", "✈", "✿", "❄", "☯", "⚑", "✦", "☾", "⌂", "✂", "✎", "⚙", "✧", "♤", "♞", "♜", "☄", "⚘", "✉", "✱", "☎", "✪", "❀", "☼"];
 
 const nameOf = (view, id, tr) => {
   const index = view.players.findIndex((p) => p.id === id);

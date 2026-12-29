@@ -67,8 +67,8 @@ const playUrl = "../factory/play/?game=paires&lang=" + encodeURIComponent(lang);
 document.getElementById("btn-skip").href = playUrl;
 document.getElementById("btn-start").href = playUrl;
 
-// Plateau fixe de la démo : 0★ 1☀ 2☾ 3⚡ / 4☁ 5★ 6❄ 7☾ / 8♥ 9☁ 10⚡ 11♣ / 12❄ 13♥ 14♣ 15☀
-const DECK = ["★","☀","☾","⚡","☁","★","❄","☾","♥","☁","⚡","♣","❄","♥","♣","☀"];
+// Plateau fixe de la démo : 0★ 1☀ 2☾ 3✦ / 4☁ 5★ 6❄ 7☾ / 8♥ 9☁ 10✦ 11♣ / 12❄ 13♥ 14♣ 15☀
+const DECK = ["★","☀","☾","✦","☁","★","❄","☾","♥","☁","✦","♣","❄","♥","♣","☀"];
 const board = document.getElementById("board");
 const cards = DECK.map((sym) => {
   const d = document.createElement("div");
