@@ -34,7 +34,7 @@
     {"game": "bataille-navale", "ready": true, "categories": ["strategie", "societe"], "time": [10, 20], "icon": "search"},
     {"game": "pipopipette", "categories": ["strategie", "groupe"], "time": [5, 15], "icon": "layers"},
     {"game": "fusion-tuiles", "ready": true, "categories": ["reflexion"], "time": [5, 20], "icon": "stats"},
-    {"game": "pousse-caisses", "categories": ["reflexion"], "time": [3, 15], "icon": "games"},
+    {"game": "pousse-caisses", "categories": ["reflexion"], "time": [3, 15], "icon": "games", "ready": true},
     {"game": "gemmes", "ready": true, "categories": ["reflexion"], "time": [3, 8], "icon": "trophy"},
     {"game": "blocs", "ready": true, "categories": ["reflexion"], "time": [5, 15], "icon": "layers"},
     {"game": "mahjong-solitaire", "ready": true, "categories": ["reflexion"], "time": [5, 15], "icon": "search"},

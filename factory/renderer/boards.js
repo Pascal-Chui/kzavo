@@ -7,7 +7,7 @@
 import { animateCells } from "./letters.js";
 import { EASE, EASE_IN, MS, VANISH } from "./motion.js";
 import { el } from "./dom.js";
-import { IMAGE_PIECES, pieceImage, animatePieces } from "./stones.js";
+import { IMAGE_PIECES, isPushPiece, pieceImage, animatePieces } from "./stones.js";
 import { mahjongArt, tileArtName, blockTint, animateTilt, animateBlocks, animatePairs } from "./tiles.js";
 import { findMatches } from "../generators/boards.js";
 
@@ -147,8 +147,9 @@ export function renderBoards(type, id, data, h) {
   const mark = (list) => { for (const a of list) used.add(a); return list; };
 
   if (type === "board") {
-    const checkers = data.cells.some((p) => p && IMAGE_PIECES.has(p.kind));
-    const grid = cellGrid(data.cols, "kz-pieces", ...(checkers ? ["kz-checkers"] : []));
+    const pictures = data.cells.some((p) => p && IMAGE_PIECES.has(p.kind));
+    const warehouse = data.cells.some((p) => p && isPushPiece(p.kind));
+    const grid = cellGrid(data.cols, "kz-pieces", ...(warehouse ? ["kz-warehouse"] : pictures ? ["kz-checkers"] : []));
     const nodes = new Map();
     data.cells.forEach((piece, i) => {
       const row = Math.floor(i / data.cols), col = i % data.cols;
@@ -158,14 +159,14 @@ export function renderBoards(type, id, data, h) {
       const last = data.last && (data.last.from === i || data.last.to === i) ? " last" : "";
       const check = piece && data.check.includes(piece.owner) && data.royal.includes(piece.kind) ? " check" : "";
       const spoken = [tr.t("ui.cell", { row: row + 1, col: col + 1 }), floor && tr.t(`board.floor.${floor}`), piece ? pieceName(tr, view, piece) : !floor && tr.t("ui.emptyCell")].filter(Boolean).join(" : ");
-      // Pions des Dames et pièces d'échecs : images en relief (stones.js) ; les autres pièces restent en symboles.
+      // Pions des Dames, pièces d'échecs, déménageur et caisses : images en relief (stones.js).
       const image = piece && IMAGE_PIECES.has(piece.kind);
       const node = el("button", { type: "button", className: `kz-cell piece-cell${shade}${floor ? ` floor-${floor}` : ""}${last}${check}`, dataset: { owner: String(owner), kind: piece?.kind ?? "" }, textContent: piece && !image ? PIECE_GLYPHS[piece.kind] ?? "?" : "", ariaLabel: spoken });
       if (image) node.append(pieceImage(piece, owner));
       grid.append(node);
       nodes.set(i, node);
     });
-    if (checkers) animatePieces(`${id}:${data.rows}x${data.cols}`, nodes, data, view);
+    if (pictures) animatePieces(`${id}:${data.rows}x${data.cols}`, nodes, data, view);
     const moves = mark(mine("move")).map((action) => ({ a: action.payload.from, b: action.payload.to, action }));
     const choices = el("div", { className: "kz-row kz-promote", hidden: true });
     // Promotion : chaque pièce proposée en image, avec son nom.
@@ -185,7 +186,21 @@ export function renderBoards(type, id, data, h) {
         const m = moves.find((x) => dir(x.b) === d);
         return button(ARROWS[d], m?.action, { className: `kz-arrow ${d}`, ariaLabel: tr.t(`dir.${d}`) });
       }));
-      if (data.goal) block.append(pad);
+      if (data.goal) {
+        block.append(pad);
+        // Au doigt : glisser sur le plateau (18 px au moins) pousse dans ce sens.
+        let start = null;
+        grid.addEventListener("pointerdown", (e) => { start = { x: e.clientX, y: e.clientY }; });
+        grid.addEventListener("pointerup", (e) => {
+          if (!start) return;
+          const dx = e.clientX - start.x, dy = e.clientY - start.y;
+          start = null;
+          if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
+          const d = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up");
+          const arrow = pad.querySelector(`.kz-arrow.${d}`);
+          if (arrow && !arrow.disabled) arrow.click();
+        });
+      }
     }
     block.append(line(boardLine(data, view, tr)));
     return [block];
