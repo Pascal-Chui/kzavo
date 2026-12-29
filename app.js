@@ -172,7 +172,7 @@ document.addEventListener("click",(event)=>{
 $("search-input").addEventListener("input",e=>{query=e.target.value;renderCatalog();updateFilterHash();});
 [["mode-filter",v=>mode=v],["duration-filter",v=>duration=v],["sort-filter",v=>sort=v]].forEach(([id,change])=>$(id).addEventListener("change",e=>{change(e.target.value);renderCatalog();updateFilterHash();}));
 $("clear-filters").addEventListener("click",resetFilters);$("empty-reset").addEventListener("click",resetFilters);
-$("random-game").addEventListener("click",()=>randomGame());$("catalog-random").addEventListener("click",()=>randomGame(filtered()));
+$("random-game").addEventListener("click",()=>randomGame());$("footer-random").addEventListener("click",()=>randomGame());$("catalog-random").addEventListener("click",()=>randomGame(filtered()));
 $("open-search").addEventListener("click",()=>{if(currentRoute!=="jeux"){location.hash="#jeux";route();}$("search-input").focus();});
 $("open-profile").addEventListener("click",()=>$("profile-dialog").showModal());
 $("menu-toggle").addEventListener("click",()=>{const open=$("main-nav").classList.toggle("open");$("menu-toggle").setAttribute("aria-expanded",String(open));$("menu-toggle").setAttribute("aria-label",t(open?"nav.closeMenu":"nav.openMenu"));});
@@ -183,10 +183,11 @@ window.addEventListener("hashchange",route);
 window.addEventListener("pagehide",rememberPosition);
 // Retour par le bouton du navigateur depuis le cache : la page est déjà à sa place.
 window.addEventListener("pageshow",e=>{if(e.persisted)try{sessionStorage.removeItem(RETURN_KEY);}catch{}});
+function renderFooterLangs(){$("footer-langs").replaceChildren(...I18n.languages.map(({code,name})=>{const b=document.createElement("button");b.type="button";b.className="footer-lang";b.lang=code;b.textContent=name;b.setAttribute("aria-pressed",String(code===I18n.locale));b.addEventListener("click",()=>{if(I18n.setLocale(code))applyLocale();});return b;}));}
 function applyLocale(){
  I18n.apply();
  $("language-code").textContent=I18n.locale.toUpperCase();
- $("language-select").value=I18n.locale;
+ $("language-select").value=I18n.locale;renderFooterLangs();
  $("menu-toggle").setAttribute("aria-label",t($("main-nav").classList.contains("open")?"nav.closeMenu":"nav.openMenu"));
  questionSets=localizedQuestionSets();
  renderCategories();renderCards($("popular-grid"),games.slice(0,6));renderCatalog();renderFavorites();renderIdeas();syncControls();
