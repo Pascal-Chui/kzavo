@@ -628,3 +628,14 @@ html:has(body.kz-is-immersive), body.kz-is-immersive { overflow: hidden; }
 .kz-board .kz-gate .kz-gate-go { min-height: 52px; padding: 12px 32px; font-size: 17px; border-radius: 12px; border: 1px solid #fd6a77; background: linear-gradient(180deg, #cb213a, #a9142b); color: #fff; }
 /* Une seule police pour le jeu : Space Grotesk sur tout le plateau, la barre d'état et les réglages. */
 .kz-board, .kz-statusbar, .kz-settings, .kz-room-entry { font-family: var(--font-display); }
+
+/* ===== Contrastes de la page de jeu (règles : DESIGN.md) =====
+   Fond gris très clair derrière, blocs blancs devant, bordures bien visibles. */
+body.kz-play { background: #f3f3f6; }
+.kz-block, .kz-settings, .kz-room-entry, .kz-timer, .kz-score, .kz-tool { border-color: #d6d6de; }
+.kz-block { box-shadow: 0 1px 2px #14151c0d; }
+.kz-stagecol { gap: 16px; }
+.kz-statusbar { padding-bottom: 4px; }
+.kz-score-points { background: #ececf1; }
+#game-area.kz-immersive { background: #f3f3f6; }
+#game-area > .kz-statusbar { margin-bottom: 12px; }

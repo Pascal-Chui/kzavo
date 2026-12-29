@@ -39,7 +39,8 @@ Toujours utiliser les variables de `styles.css` plutôt que de nouvelles couleur
 | Action principale | `--red` `#c81d36` (bouton `.button.primary`) |
 | Accent de marque | `--gold` `#ffc04d`, avec parcimonie |
 | Barre du haut, blocs sombres | `#10121b` / `#11121a` |
-| Fond du pied de page | `#f7f7f8` |
+| Fond du pied de page | `#10121b` (même noir que la barre du haut, liens blancs, survol doré) |
+| Fond de la page de jeu | `#f3f3f6` derrière des blocs blancs bordés `#d6d6de` |
 
 - Rayons (**obligatoire**) : rectangles aux coins arrondis, jamais de pilule ni d'ovale (`border-radius: 999px` interdit sur un bouton, une puce, un champ ou une bannière). 14–16 px pour les cartes et panneaux, 12 px pour les boutons, champs, listes et bannières, 10 px pour les puces de filtre. Seuls les points de couleur et boutons ronds de lecture sont des cercles, et les barres de progression ont des bouts arrondis.
 - Bordure fine `1px solid var(--line)` plutôt qu'une ombre. Pas d'ombre sur les cartes du catalogue.
@@ -56,7 +57,7 @@ Toujours utiliser les variables de `styles.css` plutôt que de nouvelles couleur
 
 - **Boutons** : `.button.primary` (rouge, action principale), `.button.dark` (sombre), `.button` simple à bordure fine (secondaire), `.kz-link` (lien texte). Hauteur minimale 44 px sur téléphone.
 - **Cartes de jeu** : image en haut ou en fond, nom en Space Grotesk, ligne joueurs et durée avec icônes `.ico-user` et `.ico-clock`, bouton de lecture rond.
-- **Pied de page** : pleine largeur sur `#f7f7f8`. À gauche : logo, phrase courte, choix de la langue dans **un seul sélecteur compact** (icône globe + nom de la langue), jamais une rangée de boutons. À droite : colonnes de liens avec un petit intitulé gris (Jouer, Ensemble, Créer). En bas : ligne légale séparée par un trait fin. Sur téléphone : liens sur deux colonnes.
+- **Pied de page** : pleine largeur sur fond noir `#10121b`, comme la barre du haut. À gauche : logo, phrase courte, choix de la langue dans **un seul sélecteur compact** (icône globe + nom de la langue), jamais une rangée de boutons. À droite : colonnes de liens avec un petit intitulé gris (Jouer, Ensemble, Créer). En bas : ligne légale séparée par un trait fin. Sur téléphone : liens sur deux colonnes.
 - **Page de jeu** : en-tête sombre avec retour au catalogue et langue ; panneau de réglages à gauche (repliable sur téléphone, avec un résumé des réglages) ; zone de jeu à droite qui prend toute la place ; outils (nouvelle partie, plein écran, quitter) en haut, loin de la zone où l'on touche pour jouer.
 - **Barre de navigation** : la position des menus ne change pas avec la langue. Chaque libellé prend la largeur de sa traduction la plus longue parmi les cinq langues (`stabilizeNav()` dans `app.js`). Un nouveau menu passe par le même mécanisme.
 - **Défilement** : la barre du navigateur est masquée sur la page (elle décalait le site). `scroll.js` affiche à la place un indicateur fin, sous l'en-tête, qui apparaît pendant le défilement ou au survol du bord droit et que l'on peut faire glisser. Toute nouvelle page charge `scroll.js`. Les zones internes qui défilent gardent une barre fine (6 px) et discrète ; jamais de grosse barre grise.
