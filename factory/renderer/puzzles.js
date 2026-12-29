@@ -3,6 +3,7 @@
 // Même principe que boards.js : il ne lit que la vue et les actions légales, et tout texte
 // vient du traducteur. Les choix en cours (case sélectionnée, outil, premier nombre) restent
 // dans le DOM : le moteur ne voit que des coups complets.
+import { animateGroups } from "./letters.js";
 import { el } from "./dom.js";
 import { valueLabel, cageText, cageOf, clueText, puzzleLine, flowLine, combineLast, groupsFeedback, ladderLine, ladderLast, eventText, yearText, slotText, timelineLast, timelineLine } from "./puzzles-text.js";
 
@@ -238,13 +239,15 @@ export function renderPuzzles(type, id, data, h) {
     const block = el("section", { className: "kz-block kz-groups" },
       line(`${tr.t("groups.mistakes", { count: tr.number(data.mistakes), max: tr.number(data.allowed) })} · ${groupsFeedback(data, tr)}`));
     const band = (g, k, missed) => el("div", { className: `kz-band level${g.level}${missed ? " missed" : ""}` }, el("strong", { textContent: g.label }), el("span", { textContent: g.words.join(" · ") }));
-    data.found.forEach((g, k) => block.append(band(g, k, false)));
+    const bands = data.found.map((g, k) => band(g, k, false));
+    block.append(...bands);
     const grid = cellGrid(4, "kz-words");
     for (const word of data.words) {
       const action = toggles.find((a) => a.payload.word === word);
-      grid.append(button(word, action, { className: `kz-word${data.selected.includes(word) ? " selected" : ""}`, ariaPressed: String(data.selected.includes(word)) }));
+      grid.append(button(word, action, { className: `kz-word${word.length > 9 ? " long" : ""}${data.selected.includes(word) ? " selected" : ""}`, ariaPressed: String(data.selected.includes(word)) }));
     }
     block.append(grid);
+    animateGroups(`${id}:groups`, bands, grid, data.mistakes);
     if (data.missed.length) {
       block.append(line(tr.t("groups.missed")));
       data.missed.forEach((g, k) => block.append(band(g, k, true)));
