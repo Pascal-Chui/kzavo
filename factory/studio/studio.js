@@ -87,10 +87,10 @@ async function saveToAccount() {
 
 // ── IA : analyse locale, passerelle distante seulement si configurée et active ──
 function gatewayUrl() {
-  const configured = globalThis.KZAVO_CONFIG?.aiGatewayUrl?.trim();
-  if (configured) return configured;
-  // Serveur de développement local (npm run dev) : il sert /api/ai sur la même origine.
-  return ["localhost", "127.0.0.1"].includes(location.hostname) ? "/api/ai" : null;
+  // En local (npm run dev), toujours le serveur de développement : la passerelle en ligne
+  // n'accepte que l'adresse du site publié.
+  if (["localhost", "127.0.0.1"].includes(location.hostname)) return "/api/ai";
+  return globalThis.KZAVO_CONFIG?.aiGatewayUrl?.trim() || null;
 }
 
 async function setupAI() {

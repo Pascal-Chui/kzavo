@@ -1,6 +1,7 @@
 // Quiz créé par l'IA : tâche serveur (mode simulé), format, et partie jouable.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { registry, autoplay } from "./helpers.js";
 import { TASKS } from "../ai/core/tasks.js";
 import { handleAIRequest, taskMockResponder } from "../ai/core/gateway.js";
@@ -49,4 +50,15 @@ test("quiz-perso : un quiz créé se joue jusqu'au bout, seul et à plusieurs", 
   assert.equal(game.state.c.questions.deck[0].clues, 10);
   autoplay(game);
   assert.equal(game.status, "ended");
+});
+
+test("en ligne : quiz.create ouvert aux comptes connectés, avec quota propre et plafond global", () => {
+  const sql = readFileSync(new URL("../../supabase/migrations/20261229000000_quiz_ouvert.sql", import.meta.url), "utf8");
+  assert.match(sql, /open_tasks text\[\] not null default '\{quiz\.create\}'/);
+  assert.match(sql, /elsif p_task = any \(s\.open_tasks\) then\s+cap := s\.open_daily_requests;/);
+  assert.match(sql, /if not s\.enabled then/);
+  assert.match(sql, /daily_budget_usd/);
+  assert.doesNotMatch(sql, /set enabled = true/);
+  const fn = readFileSync(new URL("../../supabase/functions/ai-gateway/index.ts", import.meta.url), "utf8");
+  assert.match(fn, /\(await openTasks\(\)\)\.includes\(body\.task\)/);
 });

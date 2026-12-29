@@ -3,7 +3,7 @@
 // Le site (GitHub Pages, statique) n'a jamais la clé OpenAI : il appelle cette fonction avec
 // le jeton de session de l'utilisateur. La fonction vérifie, dans l'ordre :
 //   origine autorisée → passerelle activée → utilisateur authentifié (Google) → liste
-//   blanche ou rôle créateur → requête valide → quota et plafond réservés en base → appel → sortie validée →
+//   blanche, rôle créateur ou tâche ouverte à tous (ai_settings.open_tasks) → requête valide → quota et plafond réservés en base → appel → sortie validée →
 //   usage enregistré.
 // Toute la logique est dans ../_shared/kzavo (copie générée de factory/, testée sous Node).
 //
@@ -55,6 +55,11 @@ const quota = {
   },
 };
 
+async function openTasks(): Promise<string[]> {
+  const { data } = await admin.from("ai_settings").select("open_tasks").eq("id", true).maybeSingle();
+  return Array.isArray(data?.open_tasks) ? data.open_tasks : [];
+}
+
 async function databaseEnabled() {
   const { data } = await admin.from("ai_settings").select("enabled").eq("id", true).maybeSingle();
   return data?.enabled === true;
@@ -88,7 +93,9 @@ Deno.serve(async (req) => {
       // Autorisé : inscrit sur la liste blanche, ou créateur de jeux (rôle attribué par le service).
       const { data: row } = await admin.from("ai_allowlist").select("user_id").eq("user_id", data.user.id).maybeSingle();
       const { data: profile } = row ? { data: null } : await admin.from("profiles").select("role").eq("id", data.user.id).maybeSingle();
-      user = { id: data.user.id, allowed: Boolean(row) || ["creator", "admin"].includes(profile?.role), logId: await pseudonym(data.user.id) };
+      // Tâches ouvertes à tout compte connecté (ex. quiz.create), avec leur propre quota par jour.
+      const open = !row && !["creator", "admin"].includes(profile?.role) && typeof body?.task === "string" && (await openTasks()).includes(body.task);
+      user = { id: data.user.id, allowed: Boolean(row) || ["creator", "admin"].includes(profile?.role) || open, logId: await pseudonym(data.user.id) };
     }
   }
 

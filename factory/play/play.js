@@ -661,13 +661,16 @@ function setupFullscreen() {
 }
 
 // ── Salle : hôte ──
-function transportFor(code) {
+// En ligne, la bibliothèque Supabase est chargée par auth.js : on l'attend avant d'ouvrir
+// le canal, sinon la salle retomberait sur le transport local (même navigateur seulement).
+async function transportFor(code) {
+  if (globalThis.KZAVO_CONFIG?.realtimeRooms) await globalThis.KZAVO_AUTH?.init?.().catch(() => null);
   return supabaseTransport(code) ?? localTransport(code);
 }
 
-function hostRoom() {
+async function hostRoom() {
   const code = makeRoomCode();
-  const transport = transportFor(code);
+  const transport = await transportFor(code);
   if (!transport) { showLoadError("room.unsupported"); return; }
   clearInterval(clock);
   clearTimeout(aiTimer);
@@ -781,9 +784,9 @@ function renderRoom() {
 }
 
 // ── Salle : joueur ──
-function joinRoom(code) {
+async function joinRoom(code) {
   const profile = guestProfile();
-  const transport = transportFor(code);
+  const transport = await transportFor(code);
   if (!transport) { showLoadError("room.unsupported"); return; }
   $("settings").hidden = true;
   $("room-entry").hidden = true;

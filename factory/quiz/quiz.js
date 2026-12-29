@@ -22,11 +22,12 @@ const PLAY = new URL("../play/", location.href).href;
 
 // Passerelle : configurée dans config.js (en ligne), sinon serveur local de développement.
 function gatewayUrl() {
-  const configured = globalThis.KZAVO_CONFIG?.aiGatewayUrl?.trim();
-  if (configured) return configured;
-  return ["localhost", "127.0.0.1"].includes(location.hostname) ? "/api/ai" : null;
+  // En local (npm run dev), toujours le serveur de développement : la passerelle en ligne
+  // n'accepte que l'adresse du site publié.
+  if (["localhost", "127.0.0.1"].includes(location.hostname)) return "/api/ai";
+  return globalThis.KZAVO_CONFIG?.aiGatewayUrl?.trim() || null;
 }
-const online = () => Boolean(globalThis.KZAVO_CONFIG?.aiGatewayUrl?.trim());
+const online = () => Boolean(gatewayUrl()) && gatewayUrl() !== "/api/ai";
 const gateway = createGatewayProvider({ url: gatewayUrl(), getToken: async () => globalThis.kzavoSession?.accessToken ?? null, timeoutMs: 90000 });
 
 const show = (id, key, params) => { const n = $(id); n.hidden = !key; if (key) n.textContent = tr.t(key, params); };
