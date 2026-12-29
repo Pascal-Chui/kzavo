@@ -23,6 +23,8 @@ import { listenPresenter } from "../ui/presenter.js";
 import { quizOverrides } from "../schema/quiz.js";
 import { quizFromLocation } from "../ui/quiz-store.js";
 import { celebrate } from "../ui/celebrate.js";
+// Données des jeux : le navigateur demande au serveur si le fichier a changé (cache de GitHub Pages).
+const FRESH = { cache: "no-cache" };
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -313,7 +315,7 @@ function playersFor(count) {
 // Charge les contenus du jeu dans la langue voulue (banques de mots par langue).
 async function ensureContent(lang) {
   for (const id of contentRefs(registry.get(gameId), lang, manifest.content)) {
-    if (!registry.content[id]) registry.registerContent(id, await (await fetch(`../content/${id}.json`)).json());
+    if (!registry.content[id]) registry.registerContent(id, await (await fetch(`../content/${id}.json`, FRESH)).json());
   }
 }
 
@@ -347,9 +349,9 @@ async function boot() {
   };
   applyStatic();
   try {
-    manifest = await (await fetch("../games/manifest.json")).json();
+    manifest = await (await fetch("../games/manifest.json", FRESH)).json();
     if (!manifest.games.includes(gameId)) { showLoadError("play.unknown"); return; }
-    registry.register(await (await fetch(`../games/${gameId}.json`)).json());
+    registry.register(await (await fetch(`../games/${gameId}.json`, FRESH)).json());
     await ensureContent(tr.lang);
   } catch {
     showLoadError("play.loadError");
