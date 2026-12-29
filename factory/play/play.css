@@ -952,3 +952,14 @@ html, body { touch-action: manipulation; }
 .kz-board .kz-sea .kz-cell.miss .kz-icon { inset: 6%; width: 88%; height: 88%; }
 .kz-board .kz-sea.target { min-width: min(100%, calc(var(--cols) * 38px)); margin-inline: auto; }
 .kz-board .kz-sea.own { min-width: min(70%, calc(var(--cols) * 26px)); margin-inline: auto; }
+/* Pousse-caisses : entrepôt en images (play/push/) : sol en dalles claires, murs de briques,
+   cibles marquées, caisses en bois et déménageur. Les mêmes couleurs dans les deux thèmes. */
+.kz-board .kz-warehouse { color-scheme: only light; background: #2a2c36; border-color: #1b1d26; touch-action: pinch-zoom; }
+.kz-board .kz-warehouse .kz-cell:not(.floor-wall):not(.floor-target) { background: url("./push/floor.svg") center / 100% 100% no-repeat, #efe6d2; }
+.kz-board .kz-warehouse .kz-cell { position: relative; overflow: visible; background: url("./push/floor.svg") center / 100% 100% no-repeat, #efe6d2; color-scheme: only light; }
+.kz-board .kz-warehouse .kz-cell.floor-wall { background: url("./push/wall.svg") center / 100% 100% no-repeat, #3c3f4c; }
+.kz-board .kz-warehouse .kz-cell.floor-target { background: url("./push/target.svg") center / 100% 100% no-repeat, #efe6d2; box-shadow: none; }
+.kz-board .kz-warehouse .kz-cell.last { box-shadow: none; }
+.kz-board .kz-warehouse .kz-stone { padding: 4%; }
+.kz-board .kz-warehouse .kz-cell[data-kind="keeper"] .kz-stone { padding: 1%; }
+.kz-board .kz-warehouse .kz-cell.floor-target[data-kind="crate"] .kz-stone { filter: drop-shadow(0 0 5px #3fd06a) drop-shadow(0 2px 1.5px rgb(0 0 0 / .4)); }

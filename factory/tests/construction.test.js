@@ -12,7 +12,7 @@ test("catalogue du site : jeux prêts ouverts, les autres en construction", () =
   vm.runInNewContext(buildSiteCatalog(), sandbox);
   const { games, building } = sandbox.KZAVO_FACTORY;
   const ready = games.filter((g) => !g.building).map((g) => g.factory).sort();
-  assert.equal(ready.join(","), "alignement-4,anagrammes,awale,bataille,bataille-corse,bataille-navale,bible-qui-suis-je,bible-versets,blocs,calcudoku,calcul-mental,capitales-equipes,code-secret,dames,demineur,devinettes-indices,echecs,fusion-tuiles,gemmes,go,gomoku,groupes-mots,huit-americain,mahjong-solitaire,morpion,mot-mystere,mots-meles,nonogramme,paires,passe-mots,pendu,quiz-direct,quiz-eclair,reversi,speed,sudoku,suites-logiques,taquin,vrai-faux");
+  assert.equal(ready.join(","), "alignement-4,anagrammes,awale,bataille,bataille-corse,bataille-navale,bible-qui-suis-je,bible-versets,blocs,calcudoku,calcul-mental,capitales-equipes,code-secret,dames,demineur,devinettes-indices,echecs,fusion-tuiles,gemmes,go,gomoku,groupes-mots,huit-americain,mahjong-solitaire,morpion,mot-mystere,mots-meles,nonogramme,paires,passe-mots,pendu,pousse-caisses,quiz-direct,quiz-eclair,reversi,speed,sudoku,suites-logiques,taquin,vrai-faux");
   assert.equal(building("serpent"), true);
   assert.equal(building("taquin"), false);
   assert.equal(building("bataille"), false);
