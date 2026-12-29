@@ -167,6 +167,8 @@ export default {
     "quiz.items.other": "{count} questions",
     "quiz.missing": "This quiz cannot be found: open it from “My quizzes” or ask its creator for a new link.",
     "play.howTo": "How to play",
+    "play.goal": "To win:",
+    "play.rules": "Full rules",
     "score.title": "Scores",
     "score.line": "Score: {scores}",
     "score.entry": "{name} {points}",
@@ -1289,7 +1291,17 @@ export default {
     },
     "awale": {
       "name": "Oware",
-      "description": "Sow your seeds from pit to pit and harvest your opponent's when you make 2 or 3. Never starve them."
+      "description": "Sow your seeds from pit to pit and harvest your opponent's when you make 2 or 3. Never starve them.",
+      "goal": "have more seeds than your opponent in your store. The first player to pass 24 seeds (half of the 48) wins.",
+      "rules": [
+        "The board has two rows of 6 pits, with 4 seeds in each pit. Your row is the bottom one, your opponent's is the top one.",
+        "On your turn, tap one of your pits that has seeds. They are sown one by one into the next pits: to the right along your row, then to the left along your opponent's.",
+        "With 12 seeds or more, the sowing goes all the way around the board and skips the starting pit.",
+        "Capture: if your last seed lands on your opponent's side and that pit then holds 2 or 3 seeds, you take them. You also take the pits just before it, on their side, that hold 2 or 3 seeds, as long as they are next to each other.",
+        "If that capture would empty your opponent's whole row, you take nothing.",
+        "Never starve: if your opponent has no seeds left, you must play a move that gives them some.",
+        "End: as soon as a player passes 24 seeds, or when the player to move cannot play, each player puts the seeds on their side into their store. The bigger store wins; if they are equal, it is a draw."
+      ]
     },
     "bataille-navale": {
       "name": "Sea Battle",

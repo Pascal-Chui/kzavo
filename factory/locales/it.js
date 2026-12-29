@@ -167,6 +167,8 @@ export default {
     "quiz.items.other": "{count} domande",
     "quiz.missing": "Questo quiz non si trova: aprilo da «I miei quiz» o chiedi un nuovo link a chi l'ha creato.",
     "play.howTo": "Come si gioca",
+    "play.goal": "Per vincere:",
+    "play.rules": "Regole complete",
     "score.title": "Punteggi",
     "score.line": "Punteggio: {scores}",
     "score.entry": "{name} {points}",
@@ -1289,7 +1291,17 @@ export default {
     },
     "awale": {
       "name": "Awalé",
-      "description": "Semina i tuoi semi di buca in buca e raccogli quelli dell'avversario quando fai 2 o 3. Senza mai affamarlo."
+      "description": "Semina i tuoi semi di buca in buca e raccogli quelli dell'avversario quando fai 2 o 3. Senza mai affamarlo.",
+      "goal": "avere più semi dell'avversario nel tuo granaio. Il primo che supera i 24 semi (la metà dei 48) vince.",
+      "rules": [
+        "Il tavoliere ha due file di 6 buche, con 4 semi in ogni buca. La tua fila è quella in basso, quella dell'avversario è in alto.",
+        "Al tuo turno, tocca una delle tue buche con dei semi. Vengono seminati uno alla volta nelle buche successive: verso destra sulla tua fila, poi verso sinistra su quella dell'avversario.",
+        "Con 12 semi o più, la semina fa il giro del tavoliere e salta la buca di partenza.",
+        "Cattura: se il tuo ultimo seme cade dalla parte dell'avversario e quella buca ha allora 2 o 3 semi, li prendi. Prendi anche le buche subito prima, dalla sua parte, che hanno 2 o 3 semi, finché sono una dopo l'altra.",
+        "Se questa cattura svuotasse tutta la fila dell'avversario, non prendi nulla.",
+        "Mai affamare: se l'avversario non ha più semi, devi fare una mossa che gliene dia.",
+        "Fine: appena un giocatore supera i 24 semi, o quando chi deve giocare non può più muovere, ognuno mette nel proprio granaio i semi della sua parte. Vince il granaio più grande; in caso di parità, è pareggio."
+      ]
     },
     "bataille-navale": {
       "name": "Battaglia navale",

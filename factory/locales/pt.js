@@ -167,6 +167,8 @@ export default {
     "quiz.items.other": "{count} perguntas",
     "quiz.missing": "Este quiz não foi encontrado: abra-o em «Meus quizzes» ou peça um novo link a quem o criou.",
     "play.howTo": "Como jogar",
+    "play.goal": "Para ganhar:",
+    "play.rules": "Regras completas",
     "score.title": "Pontuações",
     "score.line": "Placar: {scores}",
     "score.entry": "{name} {points}",
@@ -1289,7 +1291,17 @@ export default {
     },
     "awale": {
       "name": "Ouri",
-      "description": "Semeia as tuas sementes de casa em casa e colhe as do adversário quando fizeres 2 ou 3. Sem nunca o deixar sem sementes."
+      "description": "Semeia as tuas sementes de casa em casa e colhe as do adversário quando fizeres 2 ou 3. Sem nunca o deixar sem sementes.",
+      "goal": "ter mais sementes do que o adversário no teu celeiro. O primeiro a passar de 24 sementes (metade das 48) ganha.",
+      "rules": [
+        "O tabuleiro tem duas filas de 6 casas, com 4 sementes em cada casa. A tua fila é a de baixo; a do adversário, a de cima.",
+        "Na tua vez, toca numa das tuas casas que tenha sementes. Elas são semeadas uma a uma nas casas seguintes: para a direita na tua fila e depois para a esquerda na do adversário.",
+        "Com 12 sementes ou mais, a semeadura dá a volta ao tabuleiro e salta a casa de partida.",
+        "Captura: se a tua última semente cair do lado do adversário e essa casa ficar com 2 ou 3 sementes, ficas com elas. Ficas também com as casas logo antes, do lado dele, que tenham 2 ou 3 sementes, desde que sejam seguidas.",
+        "Se essa captura esvaziasse toda a fila do adversário, não ficas com nada.",
+        "Nunca deixar sem sementes: se o adversário não tiver sementes, tens de jogar uma jogada que lhe dê algumas.",
+        "Fim: assim que um jogador passa de 24 sementes, ou quando quem tem de jogar já não pode, cada um guarda no seu celeiro as sementes do seu lado. Ganha o maior celeiro; se forem iguais, é empate."
+      ]
     },
     "bataille-navale": {
       "name": "Batalha naval",

@@ -167,6 +167,8 @@ export default {
     "quiz.items.other": "{count} questions",
     "quiz.missing": "Ce quiz est introuvable : ouvre-le depuis « Mes quiz » ou demande un nouveau lien à son créateur.",
     "play.howTo": "Comment jouer",
+    "play.goal": "Pour gagner :",
+    "play.rules": "Règles complètes",
     "score.title": "Scores",
     "score.line": "Score : {scores}",
     "score.entry": "{name} {points}",
@@ -1289,7 +1291,17 @@ export default {
     },
     "awale": {
       "name": "Awalé",
-      "description": "Sème tes graines de trou en trou et récolte celles de l'adversaire quand tu fais 2 ou 3. Sans jamais l'affamer."
+      "description": "Sème tes graines de trou en trou et récolte celles de l'adversaire quand tu fais 2 ou 3. Sans jamais l'affamer.",
+      "goal": "avoir plus de graines que l'adversaire dans ton grenier. Le premier qui dépasse 24 graines (la moitié des 48) gagne.",
+      "rules": [
+        "Le plateau a deux rangées de 6 trous, avec 4 graines par trou. Ta rangée est celle du bas, celle de l'adversaire celle du haut.",
+        "À ton tour, touche un de tes trous qui contient des graines. Elles sont semées une par une dans les trous suivants : vers la droite sur ta rangée, puis vers la gauche sur celle de l'adversaire.",
+        "Avec 12 graines ou plus, le semis fait le tour du plateau et saute le trou de départ.",
+        "Récolte : si ta dernière graine tombe chez l'adversaire et que ce trou contient alors 2 ou 3 graines, tu les prends. Tu prends aussi les trous juste avant, chez lui, qui ont 2 ou 3 graines, tant qu'ils se suivent.",
+        "Si cette récolte vidait toute la rangée de l'adversaire, tu ne prends rien.",
+        "Ne jamais affamer : si l'adversaire n'a plus de graines, tu dois jouer un coup qui lui en donne.",
+        "Fin : dès qu'un joueur dépasse 24 graines, ou quand celui qui doit jouer ne peut plus jouer, chacun range dans son grenier les graines de son côté. Le plus gros grenier gagne ; à égalité, match nul."
+      ]
     },
     "bataille-navale": {
       "name": "Bataille navale",

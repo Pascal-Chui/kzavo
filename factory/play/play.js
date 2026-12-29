@@ -74,10 +74,15 @@ function applyStatic() {
   else { $("back-link").href = `../../${query}#jeux`; backLabel.dataset.i18n = "play.back"; }
   backLabel.textContent = tr.t(backLabel.dataset.i18n);
   if (info) {
-    const { description } = tr.game(info.id);
+    const { description, goal, rules } = tr.game(info.id);
     const name = customQuiz?.title ?? tr.game(info.id).name;
     $("game-title").textContent = name;
     $("game-desc").textContent = description;
+    // Facultatif, par jeu : « Pour gagner » toujours visible et règles complètes à déplier.
+    $("game-goal-box").hidden = !goal;
+    $("game-goal").textContent = goal ?? "";
+    $("game-rules").hidden = !rules?.length;
+    $("game-rules-list").replaceChildren(...(rules ?? []).map((text) => el("li", { textContent: text })));
     document.title = `${name} — KZAVO`;
     reserveText();
     const difficulty = $("difficulty").value;

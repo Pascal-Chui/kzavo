@@ -167,6 +167,8 @@ export default {
     "quiz.items.other": "{count} preguntas",
     "quiz.missing": "No se encuentra este quiz: ábrelo desde «Mis quizzes» o pide un enlace nuevo a quien lo creó.",
     "play.howTo": "Cómo se juega",
+    "play.goal": "Para ganar:",
+    "play.rules": "Reglas completas",
     "score.title": "Puntuaciones",
     "score.line": "Puntuación: {scores}",
     "score.entry": "{name} {points}",
@@ -1289,7 +1291,17 @@ export default {
     },
     "awale": {
       "name": "Awalé",
-      "description": "Siembra tus semillas de hoyo en hoyo y cosecha las del rival cuando sumes 2 o 3. Nunca lo dejes sin semillas."
+      "description": "Siembra tus semillas de hoyo en hoyo y cosecha las del rival cuando sumes 2 o 3. Nunca lo dejes sin semillas.",
+      "goal": "tener más semillas que tu rival en tu granero. El primero que supera las 24 semillas (la mitad de las 48) gana.",
+      "rules": [
+        "El tablero tiene dos filas de 6 hoyos, con 4 semillas en cada hoyo. Tu fila es la de abajo; la del rival, la de arriba.",
+        "En tu turno, toca uno de tus hoyos que tenga semillas. Se siembran una a una en los hoyos siguientes: hacia la derecha en tu fila y luego hacia la izquierda en la del rival.",
+        "Con 12 semillas o más, la siembra da la vuelta al tablero y se salta el hoyo de salida.",
+        "Captura: si tu última semilla cae en el lado del rival y ese hoyo queda con 2 o 3 semillas, te las llevas. También te llevas los hoyos justo anteriores, en su lado, que tengan 2 o 3 semillas, mientras sean seguidos.",
+        "Si esa captura vaciara toda la fila del rival, no te llevas nada.",
+        "Nunca dejar sin semillas: si el rival no tiene semillas, debes jugar una jugada que le dé alguna.",
+        "Final: en cuanto un jugador supera las 24 semillas, o cuando quien debe jugar ya no puede, cada uno guarda en su granero las semillas de su lado. Gana el granero más grande; si son iguales, es empate."
+      ]
     },
     "bataille-navale": {
       "name": "Batalla naval",
