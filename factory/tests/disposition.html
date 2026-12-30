@@ -54,8 +54,9 @@ function open(id) {
       if (go) { go.click(); await wait(1200); }
       // &click=texte : clique d'abord sur le bouton du plateau qui porte ce texte (phase suivante).
       // Plusieurs clics à la suite : textes séparés par « | » (exemple : 5|Valider).
+      const norm = (t) => t.replace(/\s+/g, " ").replace(/[’']/g, "'").trim();
       for (const label of (q.get("click") || "").split("|").filter(Boolean)) {
-        const target = [...frame.contentDocument.querySelectorAll("#board button")].find((b) => b.textContent.trim() === label && !b.disabled);
+        const target = [...frame.contentDocument.querySelectorAll("#board button")].find((b) => norm(b.textContent) === norm(label) && !b.disabled);
         if (target) { target.click(); await wait(1500); }
       }
       resolve(frame.contentDocument);

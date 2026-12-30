@@ -289,7 +289,7 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
         block.append(line(Object.entries(count).map(([p, n]) => tr.t("role.voteLine", { player: name(p), count: tr.number(n) })).join(" · "), "kz-note"));
       } else if (data.phase === "reveal") {
         if (data.role) {
-          block.append(el("p", { className: "kz-question", textContent: data.role.intruder ? tr.t("role.intruder", { theme: themeText(tr, data.role.theme) }) : tr.t("role.word", { word: data.role.word }) }));
+          block.append(el("p", { className: "kz-question kz-secret", textContent: data.role.intruder ? tr.t("role.intruder", { theme: themeText(tr, data.role.theme) }) : tr.t("role.word", { word: data.role.word }) }));
           if (!data.role.intruder) block.append(line(tr.t("clues.theme", { theme: themeText(tr, data.role.theme) })));
         }
         block.append(button(tr.t("role.seen"), by("seen"), { className: "kz-submit kz-wide" }));
