@@ -138,7 +138,10 @@ test("page de jeu : sortie à l'écart du plateau, confirmation, plein écran sa
   assert.match(html, /id="apply"/);
   assert.match(html, /id="settings-summary"/);
   const css = read("play/play.css");
-  assert.match(css, /#game-area\.kz-immersive \{[^}]*100dvh[^}]*overflow: hidden/);
+  assert.match(css, /#shell\.kz-immersive \{[^}]*100dvh[^}]*overflow: hidden/);
+  // Ordinateur : colonne de gauche et scène fixe de la hauteur de l'écran.
+  assert.match(css, /#shell \{ grid-template-columns: 264px minmax\(0, 1fr\);[^}]*height: calc\(100dvh - 112px\)/);
+  assert.match(css, /align-content: safe center/);
   assert.match(css, /body\.kz-is-immersive \{ overflow: hidden; \}/);
   // Une seule colonne : le jeu prend toute la largeur, les fiches s'ouvrent par-dessus.
   assert.doesNotMatch(css, /grid-template-columns: 300px minmax\(0, 1fr\)/);

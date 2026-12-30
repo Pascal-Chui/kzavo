@@ -743,7 +743,7 @@ function presenterTarget() {
 }
 
 // ── Ajustement à l'écran et plein écran (tous les jeux) ──
-const immersive = () => $("game-area").classList.contains("kz-immersive");
+const immersive = () => $("shell").classList.contains("kz-immersive");
 // La taille du plateau est calculée une fois par partie et par largeur de fenêtre (et par
 // hauteur en plein écran), puis gardée : sur téléphone, la barre du navigateur qui apparaît
 // au défilement, ou une ligne de texte de plus sous la grille, ne font plus bouger le plateau.
@@ -761,7 +761,7 @@ function fit() {
 // Plein écran : l'API du navigateur quand elle existe, sinon un mode « immersif » qui couvre
 // la fenêtre (iPhone). Dans les deux cas, la page ne défile plus : tout tient à l'écran.
 function setImmersive(on) {
-  $("game-area").classList.toggle("kz-immersive", on);
+  $("shell").classList.toggle("kz-immersive", on);
   document.body.classList.toggle("kz-is-immersive", on);
   syncFullscreenLabel();
   fit();
@@ -771,7 +771,8 @@ function syncFullscreenLabel() {
   $("fullscreen").setAttribute("aria-pressed", String(immersive()));
 }
 function setupFullscreen() {
-  const area = $("game-area");
+  // Le plein écran prend toute la page de jeu : colonne de gauche et plateau.
+  const area = $("shell");
   const button = $("fullscreen");
   button.hidden = false;
   // En plein écran, le bouton est une croix qui en sort, y compris du mode immersif de repli
