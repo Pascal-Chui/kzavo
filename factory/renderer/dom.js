@@ -57,6 +57,21 @@ export function el(tag, props = {}, ...children) {
 // Dessine la partie vue par `viewer`. `humans` : joueurs contrôlés sur cet appareil.
 // `onAct(action)` est appelé quand un humain choisit une action légale.
 // Renvoie { status, nodes } : la ligne d'état et les blocs du plateau.
+// Un dé : face dessinée de 1 à 6, chiffre au-delà (dés à plus de six faces), vide avant le lancer.
+function dieFace(value, sides) {
+  if (value && (sides > 6 || value > 6)) return el("span", { className: "kz-die number", textContent: String(value) });
+  return el("img", { className: "kz-die", src: new URL(`../play/dice/die-${value || "blank"}.svg`, import.meta.url).href, alt: "", draggable: false });
+}
+// Un nouveau lancer fait rouler les dés une fois (rien si l'utilisateur limite les animations, play.css).
+const lastRolls = new Map();
+function rollDice(id, faces, values) {
+  const key = values.join(",");
+  const before = lastRolls.get(id);
+  lastRolls.set(id, key);
+  if (before === undefined || before === key || !values.length) return;
+  for (const f of faces) f.classList.add("rolled");
+}
+
 export function renderBoard(game, { tr, viewer, humans, onAct }) {
   const cardsBefore = noteCards(); // place des cartes avant ce rendu (animations, cards.js)
   const view = game.view(viewer);
@@ -124,7 +139,15 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
         el("p", { className: "kz-note", textContent: Object.entries(data.hands).filter(([p]) => p !== viewer).map(([p, n]) => tr.t("cards.hand", { player: name(p), cards: tr.t("cards.count", { count: n }) })).join(" · ") }),
       ));
     } else if (type === "dice") {
-      nodes.push(el("section", { className: "kz-block" }, el("p", { className: "kz-big", textContent: tr.t("dice.values", { values: data.values.join(" ") || tr.t("dice.none") }) })));
+      // Dés dessinés (play/dice/*.svg) ; avant le premier lancer, des dés vides en pointillés.
+      const options = game.def.modules.find((m) => m.id === id)?.options ?? {};
+      const count = Math.max(options.count ?? 1, data.values.length);
+      const caption = tr.t("dice.values", { values: data.values.join(" ") || tr.t("dice.none") });
+      const faces = Array.from({ length: count }, (_, i) => dieFace(data.values[i], options.sides ?? 6));
+      rollDice(id, faces, data.values);
+      nodes.push(el("section", { className: "kz-block kz-dice" },
+        el("div", { className: "kz-dice-row", role: "img", ariaLabel: caption }, faces),
+        el("p", { className: "kz-note", textContent: caption, ariaHidden: "true" })));
     } else if (type === "questions") {
       if (data.done) continue;
       const { choices } = data.current;
