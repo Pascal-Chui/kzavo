@@ -676,9 +676,8 @@ function syncPauseButton() {
   $("pause-label").textContent = tr.t(pauseReason === "pause" ? "play.resume" : "play.pause");
 }
 
-// Sur ordinateur, les scores et les lignes de décompte (« Noirs : 2 · Blancs : 2 ») passent dans
-// la colonne de gauche, sous la bannière du tour : le plateau garde toute la hauteur de la scène.
-const wideLayout = globalThis.matchMedia?.("(min-width: 960px)");
+// Les scores et les lignes de décompte (« Noirs : 2 · Blancs : 2 ») sortent du plateau : dans la
+// colonne de gauche sur ordinateur, au-dessus du plateau sur téléphone. Le plateau garde la place.
 // Une ligne de décompte faite de parties reliées par « · » (le moteur les joint ainsi) devient,
 // dans la colonne, une liste : une ligne par camp, au lieu d'une phrase qui se coupe n'importe où.
 function sideLine(node) {
@@ -688,13 +687,11 @@ function sideLine(node) {
   return el("ul", { className: "kz-side-lines" }, parts.map((text) => el("li", { textContent: text })));
 }
 function placeInfo(nodes) {
-  const info = wideLayout?.matches ? nodes.filter((n) => n?.matches?.("ul.kz-scores, p.kz-line")).map(sideLine) : [];
+  const info = nodes.filter((n) => n?.matches?.("ul.kz-scores, p.kz-line")).map(sideLine);
   for (const node of nodes) if (node?.matches?.("p.kz-line") && info.length) node.remove();
   $("side-info").replaceChildren(...info);
   $("side-info").hidden = info.length === 0;
 }
-// Passage ordinateur ↔ téléphone : on redessine pour remettre les scores au bon endroit.
-wideLayout?.addEventListener?.("change", () => { if (!game) return; lastKey = null; render(); });
 
 function render() {
   if (!game) return;
@@ -798,7 +795,9 @@ function syncFullscreenLabel() {
   button.setAttribute("aria-label", label);
   button.title = label;
   button.setAttribute("aria-pressed", String(immersive()));
-  button.firstElementChild.className = `ico ${immersive() ? "ico-close" : "ico-fullscreen"}`;
+  // L'icône est un SVG dans la page (tracés de styles.css) : contrairement aux icônes masquées,
+  // elle reste visible quand le téléphone force un thème sombre.
+  button.classList.toggle("is-on", immersive());
 }
 function setupFullscreen() {
   // Le plein écran prend toute la page de jeu : colonne de gauche et plateau.
