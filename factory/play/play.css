@@ -1022,7 +1022,13 @@ html, body { touch-action: manipulation; }
   #controls .kz-status { align-self: flex-start; max-width: 100%; }
   #controls .kz-status.turn, #controls .kz-status.ended { padding-top: 8px; }
   #controls .kz-tools { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 8px; }
-  #controls .kz-tool { width: 100%; justify-content: flex-start; }
+  #controls .kz-tool { width: 100%; justify-content: center; }
+  /* Scores et décomptes dans la colonne : une ligne par joueur, nom à gauche, points à droite. */
+  #side-info { display: grid; gap: 8px; }
+  #side-info .kz-scores { display: grid; gap: 8px; margin: 0; padding: 0; }
+  #side-info .kz-scores .kz-score { justify-content: flex-start; width: 100%; box-sizing: border-box; }
+  #side-info .kz-score-points { margin-left: auto; }
+  #side-info .kz-line { margin: 0; font-size: 15px; }
   .kz-stage { min-height: 0; }
   #game-area:not([hidden]) { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
   #game-area > * { flex: none; }
