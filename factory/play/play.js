@@ -870,7 +870,7 @@ function celebrateWin() {
   celebrate({
     title: $("status").textContent || tr.t("result.youWin"),
     stars,
-    labels: { replay: tr.t("win.replay"), quit: tr.t("play.quit"), stars: tr.t("win.stars", { count: stars }) },
+    labels: { replay: tr.t("win.replay"), quit: tr.t("play.quit"), close: tr.t("win.close"), stars: tr.t("win.stars", { count: stars }) },
     // En salle, la partie ne se relance pas d'ici : seul Quitter est proposé, et il quitte la salle (avec confirmation).
     onReplay: room ? null : () => $("start").click(),
     onQuit: room ? leaveRoom : () => $("quit").click(),

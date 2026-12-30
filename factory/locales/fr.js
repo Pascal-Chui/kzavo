@@ -63,6 +63,7 @@ export default {
     "play.fullscreenExit": "Quitter le plein écran",
     "play.quit": "Quitter",
     "win.replay": "Rejouer",
+    "win.close": "Fermer et voir le plateau",
     "win.stars.one": "{count} étoile sur 5",
     "win.stars.other": "{count} étoiles sur 5",
     "play.themesAll": "Tout cocher",

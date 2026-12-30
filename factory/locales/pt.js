@@ -63,6 +63,7 @@ export default {
     "play.fullscreenExit": "Sair do ecrã inteiro",
     "play.quit": "Sair",
     "win.replay": "Jogar de novo",
+    "win.close": "Fechar e ver o tabuleiro",
     "win.stars.one": "{count} estrela de 5",
     "win.stars.other": "{count} estrelas de 5",
     "play.themesAll": "Marcar todos",
