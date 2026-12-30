@@ -44,6 +44,12 @@ export function trackLines(data, view, tr) {
   return lines;
 }
 export function inventoryLine(data, view, tr) {
+  // Un seul type d'objet (étoiles) : le mot une fois, puis le compte de chaque joueur.
+  if (data.items.length === 1 && Object.values(data.bags).every((b) => typeof b !== "number")) {
+    const item = tr.t(`item.name.${data.items[0]}`);
+    const counts = Object.entries(data.bags).map(([p, bag]) => `${nameOf(view, p, tr)} ${tr.number(bag[data.items[0]])}`);
+    return tr.t("inventory.lineOf", { item: item.charAt(0).toLocaleUpperCase() + item.slice(1), entries: counts.join(" · ") });
+  }
   const entries = Object.entries(data.bags).map(([p, bag]) => (typeof bag === "number" ? tr.t("inventory.hidden", { player: nameOf(view, p, tr), count: bag }) : data.items.map((item) => tr.t("inventory.entry", { player: nameOf(view, p, tr), count: tr.number(bag[item]), item: tr.t(`item.${item}`) })).join(" ")));
   return tr.t("inventory.line", { entries: entries.join(" · ") });
 }
