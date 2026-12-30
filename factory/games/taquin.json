@@ -63,5 +63,187 @@
         }
       }
     }
-  }
+  },
+  "stages": [
+    {
+      "tier": "facile",
+      "seed": 35,
+      "rules": {
+        "puzzle": {
+          "options": {
+            "size": 3,
+            "moves": 30
+          }
+        }
+      }
+    },
+    {
+      "tier": "facile",
+      "seed": 142,
+      "rules": {
+        "puzzle": {
+          "options": {
+            "size": 3,
+            "moves": 40
+          }
+        }
+      }
+    },
+    {
+      "tier": "facile",
+      "seed": 181,
+      "rules": {
+        "puzzle": {
+          "options": {
+            "size": 3,
+            "moves": 50
+          }
+        }
+      }
+    },
+    {
+      "tier": "facile",
+      "seed": 188,
+      "rules": {
+        "puzzle": {
+          "options": {
+            "size": 3,
+            "moves": 60
+          }
+        }
+      }
+    },
+    {
+      "tier": "normal",
+      "seed": 197,
+      "rules": {
+        "puzzle": {
+          "options": {
+            "size": 3,
+            "moves": 80
+          }
+        }
+      }
+    },
+    {
+      "tier": "normal",
+      "seed": 201,
+      "rules": {
+        "puzzle": {
+          "options": {
+            "size": 3,
+            "moves": 100
+          }
+        }
+      }
+    },
+    {
+      "tier": "normal",
+      "seed": 203,
+      "rules": {
+        "puzzle": {
+          "options": {
+            "size": 3,
+            "moves": 120
+          }
+        }
+      }
+    },
+    {
+      "tier": "normal",
+      "seed": 206,
+      "rules": {
+        "puzzle": {
+          "options": {
+            "size": 4,
+            "moves": 40
+          }
+        }
+      }
+    },
+    {
+      "tier": "difficile",
+      "seed": 214,
+      "rules": {
+        "puzzle": {
+          "options": {
+            "size": 4,
+            "moves": 70
+          }
+        }
+      }
+    },
+    {
+      "tier": "difficile",
+      "seed": 215,
+      "rules": {
+        "puzzle": {
+          "options": {
+            "size": 4,
+            "moves": 100
+          }
+        }
+      }
+    },
+    {
+      "tier": "difficile",
+      "seed": 218,
+      "rules": {
+        "puzzle": {
+          "options": {
+            "size": 4,
+            "moves": 140
+          }
+        }
+      }
+    },
+    {
+      "tier": "difficile",
+      "seed": 219,
+      "rules": {
+        "puzzle": {
+          "options": {
+            "size": 4,
+            "moves": 200
+          }
+        }
+      }
+    },
+    {
+      "tier": "expert",
+      "seed": 223,
+      "rules": {
+        "puzzle": {
+          "options": {
+            "size": 5,
+            "moves": 80
+          }
+        }
+      }
+    },
+    {
+      "tier": "expert",
+      "seed": 236,
+      "rules": {
+        "puzzle": {
+          "options": {
+            "size": 5,
+            "moves": 150
+          }
+        }
+      }
+    },
+    {
+      "tier": "expert",
+      "seed": 240,
+      "rules": {
+        "puzzle": {
+          "options": {
+            "size": 5,
+            "moves": 250
+          }
+        }
+      }
+    }
+  ]
 }

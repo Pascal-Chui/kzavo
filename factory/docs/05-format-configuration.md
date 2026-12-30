@@ -42,6 +42,7 @@ Un jeu = un fichier JSON dans `games/`. Il décrit **quoi assembler** ; le code 
 | `rules` | non | Règles spécialisées (`type` commençant par `rule.`). |
 | `ai` | non | Réglages de l'IA (voir plus bas). |
 | `difficulty` | non | Niveaux qui modifient la configuration. |
+| `stages` | non | Niveaux à étapes, du plus facile au plus dur (voir plus bas). |
 
 Chaque entrée de `components` ou `rules` : `{ "id": "nomLocal", "type": "typeDuModule", "options": { … } }`. L'`id` sert à nommer les actions (`board.place`) et à relier les modules entre eux (`"grid": "board"`).
 
@@ -59,6 +60,33 @@ Un niveau est une **retouche** fusionnée avec la configuration, pas une copie :
   }
 }
 ```
+
+## Niveaux à étapes
+
+Les jeux qui se jouent niveau par niveau (Pousse-caisses, Relier les couleurs, Nonogramme,
+Taquin) ont une liste `stages` : chaque niveau est une retouche, comme un niveau de difficulté,
+avec en plus `tier` (palier affiché : `facile`, `normal`, `difficile`, `expert`) et `seed`
+(graine fixe : le niveau se rejoue toujours à l'identique). Un niveau à étapes **remplace** la
+difficulté : `registry.create(id, { stage: 3 })` joue le niveau 3 (`def.stage` vaut 3,
+`def.difficulty` vaut `null`).
+
+```json
+"stages": [
+  { "tier": "facile", "seed": 35, "rules": { "puzzle": { "options": { "size": 3, "moves": 30 } } } },
+  { "tier": "facile", "components": { "board": { "options": { "generator": null, "rows": 7, "cols": 7, "layout": ["…"], "floor": ["…"] } } } }
+]
+```
+
+La page de jeu affiche alors un choix « Niveau » à la place de la difficulté. Les niveaux réussis
+(meilleures étoiles) sont gardés sur l'appareil (`localStorage`, clé `kzavo:stages:<id>`) ; le
+niveau qui suit le plus haut réussi est ouvert, les suivants restent fermés. Après une victoire,
+la carte de victoire propose « Niveau suivant ».
+
+Les niveaux sont fabriqués et vérifiés par des scripts (rien n'est repris d'un recueil publié) :
+`scripts/stages-push.mjs` (pièces et caisses, recherche à l'envers depuis la solution),
+`scripts/stages-flow.mjs` (grilles à solution unique), `scripts/stages-nonogram.mjs` (dessins
+originaux résolus ligne par ligne), `scripts/stages-taquin.mjs` (mélanges de difficulté
+croissante). `tests/niveaux.test.js` rejoue chaque niveau.
 
 ## Contenus externes
 

@@ -48,6 +48,22 @@ export const gameSchema = {
           }
         }
       }
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "tier": { "$ref": "#/$defs/slug" },
+          "seed": { "type": "integer", "minimum": 0 },
+          "ai": { "$ref": "#/$defs/ai" },
+          "components": { "$ref": "#/$defs/patches" },
+          "rules": { "$ref": "#/$defs/patches" }
+        }
+      }
     }
   },
   "$defs": {

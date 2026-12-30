@@ -3,7 +3,8 @@
 // souvent une solution unique (vérifiée par un solveur) :
 // - sudoku     : grille pleine aléatoire, puis on retire des chiffres tant que la solution reste unique ;
 // - cages      : carré latin découpé en cages avec une opération (calcudoku), solution unique recherchée ;
-// - nonogram   : image aléatoire gardée seulement si elle se résout ligne par ligne ;
+// - nonogram   : image aléatoire gardée seulement si elle se résout ligne par ligne, ou image
+//                fixe (`picture`, niveaux à étapes : dessins originaux de games/nonogramme.json) ;
 // - flow       : grille couverte de chemins ; on ne garde que leurs extrémités ;
 // - deduction  : solution tirée au hasard, indices ajoutés jusqu'à l'unicité puis élagués.
 // Le résultat commun des grilles à remplir : { rows, cols, max, solution, givens, clues }
@@ -234,7 +235,15 @@ export function lineSolve(rowClues, colClues) {
   return known.includes(-1) ? null : known;
 }
 
-export function nonogram(rng, { rows = 8, cols = 8, density = 0.55, tries = 80 } = {}) {
+export function nonogram(rng, { rows = 8, cols = 8, density = 0.55, tries = 80, picture = null } = {}) {
+  // Image fixe (niveaux à étapes) : une chaîne par rangée, « # » = case noire.
+  if (picture) {
+    rows = picture.length;
+    cols = picture[0].length;
+    const solution = picture.flatMap((row) => [...row].map((ch) => (ch === "#" ? 1 : 0)));
+    const l = lines(solution, rows, cols);
+    return { rows, cols, max: 2, solution, givens: Array(rows * cols).fill(0), clues: { rowClues: l.rows.map(runs), colClues: l.cols.map(runs) } };
+  }
   let last = null;
   for (let attempt = 0; attempt < tries; attempt++) {
     const solution = range(rows * cols).map(() => (rng.float() < density ? 1 : 0));
@@ -294,6 +303,76 @@ export function flow(rng, { size = 6, minLen = 3, maxLen = 8, minPaths = 4, trie
     return { size: n, ends: sorted.map((p) => [p[0], p.at(-1)]), solution: sorted };
   }
   throw new Error("flow : aucune grille trouvée (réglages trop serrés)"); // message développeur
+}
+
+// Nombre de solutions d'une grille « relier les couleurs » (jusqu'à `limit`), par recherche en
+// profondeur : on prolonge la couleur qui a le moins de choix, en coupant dès qu'une case vide
+// n'a plus deux voisins utilisables ou qu'une zone vide ne peut plus être remplie. Sert à
+// choisir des niveaux à solution unique (scripts/stages-flow.mjs) et à les vérifier (tests).
+// Renvoie { count, complete, nodes } ; complete = false si la limite de nœuds a été atteinte.
+export function flowSolutions(size, ends, { limit = 2, nodes = 200000 } = {}) {
+  const N = size * size;
+  const owner = new Int8Array(N).fill(-1);
+  const K = ends.length;
+  const head = ends.map((e) => e[0]), tail = ends.map((e) => e[1]);
+  const done = Array(K).fill(false);
+  ends.forEach((e, k) => { owner[e[0]] = k; owner[e[1]] = k; });
+  const nb = [];
+  for (let i = 0; i < N; i++) { const r = (i / size) | 0, c = i % size; const l = []; if (r) l.push(i - size); if (r < size - 1) l.push(i + size); if (c) l.push(i - 1); if (c < size - 1) l.push(i + 1); nb.push(l); }
+  let count = 0, visited = 0;
+  const isOpenEnd = (j) => { const k = owner[j]; return k >= 0 && !done[k] && (head[k] === j || tail[k] === j); };
+  function ok() {
+    // cases vides : au moins 2 connexions possibles
+    for (let i = 0; i < N; i++) if (owner[i] < 0) {
+      let n = 0; for (const j of nb[i]) if (owner[j] < 0 || isOpenEnd(j)) n++;
+      if (n < 2) return false;
+    }
+    // régions vides : chaque couleur ouverte a tête et queue dans une même région (ou adjacentes) ; chaque région touchée par une couleur ouverte des deux côtés
+    const reg = new Int32Array(N).fill(-1); let R = 0;
+    for (let i = 0; i < N; i++) if (owner[i] < 0 && reg[i] < 0) { const st = [i]; reg[i] = R; while (st.length) { const x = st.pop(); for (const j of nb[x]) if (owner[j] < 0 && reg[j] < 0) { reg[j] = R; st.push(j); } } R++; }
+    const served = new Uint8Array(R);
+    for (let k = 0; k < K; k++) if (!done[k]) {
+      if (nb[head[k]].includes(tail[k])) { // peut finir directement
+        const a = new Set(nb[head[k]].filter((j) => owner[j] < 0).map((j) => reg[j]));
+        for (const j of nb[tail[k]]) if (owner[j] < 0 && a.has(reg[j])) served[reg[j]] = 1;
+        continue;
+      }
+      const a = new Set(nb[head[k]].filter((j) => owner[j] < 0).map((j) => reg[j]));
+      let shared = false;
+      for (const j of nb[tail[k]]) if (owner[j] < 0 && a.has(reg[j])) { shared = true; served[reg[j]] = 1; }
+      if (!shared) return false;
+    }
+    for (let r = 0; r < R; r++) if (!served[r]) return false;
+    return true;
+  }
+  function step() {
+    if (count >= limit || visited > nodes) return;
+    visited++;
+    // couleur ouverte avec le moins d'options
+    let best = -1, bestOpts = null;
+    for (let k = 0; k < K; k++) if (!done[k]) {
+      const opts = [];
+      for (const j of nb[head[k]]) if (owner[j] < 0 || j === tail[k]) opts.push(j);
+      if (!opts.length) return;
+      if (!bestOpts || opts.length < bestOpts.length) { best = k; bestOpts = opts; if (opts.length === 1) break; }
+    }
+    if (best < 0) { if (!owner.includes(-1)) count++; return; }
+    const k = best, h = head[k];
+    for (const j of bestOpts) {
+      if (j === tail[k]) {
+        done[k] = true;
+        if (ok()) step();
+        done[k] = false;
+      } else {
+        owner[j] = k; head[k] = j;
+        if (ok()) step();
+        owner[j] = -1; head[k] = h;
+      }
+      if (count >= limit || visited > nodes) return;
+    }
+  }
+  if (ok()) step();
+  return { count, complete: visited <= nodes, nodes: visited };
 }
 
 // ── Énigmes de déduction ─────────────────────────────────────────────────────
