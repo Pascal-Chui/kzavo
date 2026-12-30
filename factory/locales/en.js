@@ -1456,9 +1456,9 @@ export default {
     "taquin": {
       "name": "Sliding Puzzle",
       "description": "Slide the tiles into the empty square to put them back in order.",
-      "goal": "put the tiles back in order, from 1 to 8, with the empty space at the bottom right.",
+      "goal": "put the tiles back in increasing order, with the empty square at the bottom right.",
       "rules": [
-        "The board is 3 by 3: 8 numbered tiles and one empty space.",
+        "The board is 3, 4 or 5 squares wide: numbered tiles and one empty square.",
         "Tap a tile next to the empty space to slide it in.",
         "Try to finish in as few moves as possible."
       ]
@@ -1601,12 +1601,12 @@ export default {
     "gemmes": {
       "name": "Gem Lines",
       "description": "Swap two neighbouring gems to line up three or more. Chain reactions to reach the goal in few moves.",
-      "goal": "reach 1,800 points in 25 moves.",
+      "goal": "reach the target score, shown above the board, before you run out of moves.",
       "rules": [
         "Swap two neighbouring gems to make a line of at least 3 identical gems, across or down.",
         "Lined-up gems disappear and score points; the gems above fall and new ones arrive.",
         "Lines made by the falling gems score too.",
-        "A swap that makes no line is refused. After 25 moves, the game stops."
+        "A swap that makes no line is refused. When no moves are left, the game ends."
       ]
     },
     "blocs": {
@@ -1656,12 +1656,12 @@ export default {
     "nonogramme": {
       "name": "Nonogram",
       "description": "Fill in cells using the row and column numbers to reveal a pattern.",
-      "goal": "fill in all the right squares to reveal the picture, without making 3 mistakes.",
+      "goal": "fill in all the right squares to reveal the picture, without going over the allowed number of mistakes.",
       "rules": [
-        "The grid is 8 by 8. The numbers at the end of each row and column give the lengths of the blocks of filled squares, in order.",
+        "The numbers at the end of each row and column give the lengths of the blocks of squares to fill in, in order.",
         "Two blocks on the same line are separated by at least one empty square.",
         "Fill in the squares you are sure of, and cross out the ones that stay empty.",
-        "A square filled by mistake counts as an error; at the third, the game is lost."
+        "A square filled in by mistake counts as an error; past the allowed number (shown above the grid), the game is lost."
       ]
     },
     "relier-couleurs": {

@@ -1456,9 +1456,9 @@ export default {
     "taquin": {
       "name": "Taquin",
       "description": "Fais glisser les tuiles dans la case vide pour les remettre dans l'ordre.",
-      "goal": "remettre les tuiles dans l'ordre, de 1 à 8, avec la case vide en bas à droite.",
+      "goal": "remettre les tuiles dans l'ordre croissant, avec la case vide en bas à droite.",
       "rules": [
-        "Le plateau a 3 cases sur 3 : 8 tuiles numérotées et une case vide.",
+        "Le plateau a 3, 4 ou 5 cases de côté : des tuiles numérotées et une case vide.",
         "Touche une tuile voisine de la case vide pour la faire glisser dedans.",
         "Essaie de finir avec le moins de coups possible."
       ]
@@ -1601,12 +1601,12 @@ export default {
     "gemmes": {
       "name": "Alignement de gemmes",
       "description": "Échange deux gemmes voisines pour en aligner trois ou plus. Enchaîne les réactions pour atteindre l'objectif en peu de coups.",
-      "goal": "atteindre 1 800 points en 25 coups.",
+      "goal": "atteindre le score visé, affiché au-dessus du plateau, avant la fin des coups.",
       "rules": [
         "Échange deux gemmes voisines pour former une ligne d'au moins 3 gemmes identiques, en ligne ou en colonne.",
         "Les gemmes alignées disparaissent et rapportent des points ; celles du dessus tombent et de nouvelles arrivent.",
         "Les lignes formées par la chute rapportent aussi des points.",
-        "Un échange qui ne forme aucune ligne est refusé. Après 25 coups, la partie s'arrête."
+        "Un échange qui ne forme aucune ligne est refusé. Quand il ne reste plus de coups, la partie s'arrête."
       ]
     },
     "blocs": {
@@ -1656,12 +1656,12 @@ export default {
     "nonogramme": {
       "name": "Nonogramme",
       "description": "Noircis les cases d'après les nombres des lignes et des colonnes pour révéler un motif.",
-      "goal": "noircir toutes les bonnes cases pour révéler le dessin, sans faire 3 erreurs.",
+      "goal": "noircir toutes les bonnes cases pour révéler le dessin, sans dépasser le nombre d'erreurs permis.",
       "rules": [
-        "La grille a 8 cases sur 8. Les nombres au bout de chaque rangée et de chaque colonne donnent la longueur des blocs de cases à noircir, dans l'ordre.",
+        "Les nombres au bout de chaque rangée et de chaque colonne donnent la longueur des blocs de cases à noircir, dans l'ordre.",
         "Deux blocs d'une même ligne sont séparés par au moins une case blanche.",
         "Noircis les cases sûres, marque d'une croix celles qui restent blanches.",
-        "Une case noircie à tort compte comme une erreur ; à la troisième, la partie est perdue."
+        "Une case noircie à tort compte comme une erreur ; au-delà du nombre d'erreurs permis (affiché au-dessus de la grille), la partie est perdue."
       ]
     },
     "relier-couleurs": {

@@ -1456,9 +1456,9 @@ export default {
     "taquin": {
       "name": "Quebra-cabeça deslizante",
       "description": "Deslize as peças para a casa vazia até colocá-las em ordem.",
-      "goal": "voltar a pôr as peças por ordem, de 1 a 8, com a casa vazia em baixo à direita.",
+      "goal": "voltar a pôr as peças por ordem crescente, com a casa vazia em baixo à direita.",
       "rules": [
-        "O tabuleiro tem 3 por 3 casas: 8 peças numeradas e uma casa vazia.",
+        "O tabuleiro tem 3, 4 ou 5 casas de lado: peças numeradas e uma casa vazia.",
         "Toca numa peça vizinha da casa vazia para a fazer deslizar para lá.",
         "Tenta acabar com o menor número de jogadas."
       ]
@@ -1601,12 +1601,12 @@ export default {
     "gemmes": {
       "name": "Gemas em linha",
       "description": "Troca duas gemas vizinhas para alinhar três ou mais. Encadeia reações para atingir o objetivo em poucas jogadas.",
-      "goal": "chegar aos 1800 pontos em 25 jogadas.",
+      "goal": "chegar à pontuação-alvo, indicada acima do tabuleiro, antes de acabarem as jogadas.",
       "rules": [
         "Troca duas gemas vizinhas para formar uma linha de pelo menos 3 gemas iguais, na horizontal ou na vertical.",
         "As gemas alinhadas desaparecem e dão pontos; as de cima caem e chegam novas.",
         "As linhas formadas pela queda também dão pontos.",
-        "Uma troca que não forma nenhuma linha é recusada. Ao fim de 25 jogadas, a partida acaba."
+        "Uma troca que não forma nenhuma linha é recusada. Quando acabam as jogadas, a partida termina."
       ]
     },
     "blocs": {
@@ -1656,12 +1656,12 @@ export default {
     "nonogramme": {
       "name": "Nonograma",
       "description": "Pinta casas de acordo com os números das linhas e colunas para revelar um desenho.",
-      "goal": "pintar todas as casas certas para revelar o desenho, sem fazer 3 erros.",
+      "goal": "pintar todas as casas certas para revelar o desenho, sem passar do número de erros permitido.",
       "rules": [
-        "A grelha tem 8 por 8 casas. Os números no extremo de cada linha e coluna dão o comprimento dos blocos de casas a pintar, por ordem.",
+        "Os números no extremo de cada linha e coluna dão o comprimento dos blocos de casas a pintar, por ordem.",
         "Dois blocos da mesma linha estão separados por pelo menos uma casa em branco.",
         "Pinta as casas de que tens a certeza e marca com uma cruz as que ficam em branco.",
-        "Uma casa pintada por engano conta como erro; ao terceiro, perdes a partida."
+        "Uma casa pintada por engano conta como erro; além do número permitido (indicado acima da grelha), perdes a partida."
       ]
     },
     "relier-couleurs": {
