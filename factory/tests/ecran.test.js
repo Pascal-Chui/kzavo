@@ -285,3 +285,13 @@ test("disposition : un chiffre n'est jamais affiché comme un nom de couleur", a
   assert.equal(keyLabel({ keys: [{ key: "1" }] }, "1", tr), "1");
   assert.equal(keyLabel({ keys: [{ key: "red" }] }, "red", tr), "Rouge");
 });
+
+test("dés : six faces dessinées et un dé vide, affichés en images", () => {
+  for (const f of ["1", "2", "3", "4", "5", "6", "blank"]) {
+    const svg = read(`play/dice/die-${f}.svg`);
+    assert.match(svg, /^<svg /);
+    if (f !== "blank") assert.equal((svg.match(/<circle /g) || []).length, Number(f));
+  }
+  assert.match(read("renderer/dom.js"), /play\/dice\/die-\$\{value \|\| "blank"\}\.svg/);
+  assert.match(read("play/play.css"), /\.kz-die \{[^}]*color-scheme: only light/);
+});

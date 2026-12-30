@@ -1124,3 +1124,12 @@ html, body { touch-action: manipulation; }
   .kz-fleet.duel { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; align-items: start; }
   .kz-fleet.duel > .kz-note { grid-column: 1 / -1; }
 }
+/* Dés (Cochon, Course des comètes, Moisson d'étoiles) : images SVG (play/dice/), même
+   famille que les cartes : blanc, coins arrondis, bordure fine, points à l'encre du site. */
+.kz-dice { display: grid; justify-items: center; gap: 10px; }
+.kz-dice-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.kz-die { width: clamp(72px, 20vw, 96px); aspect-ratio: 1; color-scheme: only light; user-select: none; }
+.kz-die.number { display: grid; place-items: center; border: 2px solid #d6d6de; border-radius: 12px; background: #fff; color: #14151c; font: 800 34px/1 var(--font-display); }
+.kz-die.rolled { animation: kz-die-roll .32s ease-out; }
+@keyframes kz-die-roll { 0% { transform: rotate(-90deg) scale(.7); } 70% { transform: rotate(8deg) scale(1.04); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .kz-die.rolled { animation: none; } }
