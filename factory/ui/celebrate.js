@@ -111,7 +111,7 @@ export function celebrate({ root = document.body, random = Math.random, reduced 
   if (labels.close) { shut.setAttribute("aria-label", labels.close); shut.title = labels.close; }
   // Pictogramme « fermer » commun du site (styles.css, DESIGN.md §5).
   const cross = document.createElement("span");
-  cross.className = "ico ico-close";
+  cross.classList.add("ico", "ico-close");
   cross.setAttribute("aria-hidden", "true");
   shut.append(cross);
   shut.onclick = () => close();
