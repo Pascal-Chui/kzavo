@@ -191,8 +191,14 @@
 /* Échange : les deux pierres volent dans un calque au-dessus des cases (renderer/boards.js). */
 .kz-gems .kz-gem-layer { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
 .kz-gems .kz-gem-layer .kz-gem-fly { right: auto; bottom: auto; }
-/* Étincelles d'une réaction en chaîne (renderer/boards.js, gemSparkle) : petites, brèves. */
-.kz-gems .kz-spark { position: absolute; pointer-events: none; background: radial-gradient(circle, #fff 0 22%, #ffe9a8 40%, rgb(255 214 120 / 0) 70%); border-radius: 50%; }
+/* Réaction en chaîne rejouée sur une scène posée sur le plateau (renderer/boards.js, gemReplay) :
+   mêmes cases, fond transparent ; le vrai plateau (état final) est caché tant qu'elle joue. */
+.kz-board .kz-gems { position: relative; }
+.kz-gems .kz-gem-stage { position: absolute; inset: 0; padding: 8px; display: grid; gap: var(--gap); z-index: 5; pointer-events: none; }
+.kz-gems .kz-gem-slot { position: relative; min-width: 0; min-height: 0; }
+.kz-gems.kz-replaying > .kz-cell > .kz-gem { visibility: hidden; }
+/* Étincelles d'une réaction en chaîne : petites, brèves. */
+.kz-gems .kz-spark { position: absolute; left: 50%; top: 50%; width: 22%; height: 22%; pointer-events: none; background: radial-gradient(circle, #fff 0 22%, #ffe9a8 40%, rgb(255 214 120 / 0) 70%); border-radius: 50%; }
 .kz-board .kz-gems .kz-cell.selected .kz-gem { animation: kz-gem-pick 900ms ease-in-out infinite alternate; }
 @keyframes kz-gem-pick { to { transform: scale(1.1); } }
 @media (prefers-reduced-motion: reduce) { .kz-board .kz-gems .kz-cell.selected .kz-gem { animation: none; } }

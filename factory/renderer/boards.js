@@ -75,14 +75,13 @@ function gemSlide(grid, nodes, a, b, refused) {
 // nouvelles arrivent, et seulement quand tout est posé, les nouvelles lignes explosent à leur
 // tour. Deux lignes faites d'un seul échange : un éclair bref sur le plateau (coup rare).
 // Explosion après une chute (réaction en chaîne) : quelques étincelles.
+//
+// Sûreté : le vrai plateau montre TOUJOURS l'état final de la règle. L'animation se joue sur
+// une scène posée par-dessus (mêmes cases, fond transparent), avec des images neuves à chaque
+// étape. À la fin, en cas d'erreur, de nouveau dessin ou après un délai de secours, la scène
+// disparaît et le vrai plateau réapparaît : l'écran ne peut pas rester faux.
 let gemRun = 0, gemBusy = false;
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
-function setGem(node, k) {
-  const img = node.querySelector(".kz-gem");
-  img.getAnimations?.().forEach((a) => a.cancel());
-  if (node.dataset.kind !== String(k)) { img.src = gemSrc(k); node.dataset.kind = String(k); }
-  return img;
-}
 // Groupes de pierres alignées : pierres voisines de même sorte, parmi celles qui explosent.
 function gemGroups(cells, hits, cols) {
   const set = new Set(hits), seen = new Set();
@@ -104,82 +103,86 @@ function gemGroups(cells, hits, cols) {
   }
   return count;
 }
-// Étincelles au centre d'une pierre, dans un calque au-dessus des cases (sinon les cases
-// voisines les cachent).
-function gemSparkle(grid, node) {
-  let layer = grid.querySelector(".kz-spark-layer");
-  if (!layer) {
-    if (getComputedStyle(grid).position === "static") grid.style.position = "relative";
-    layer = el("div", { className: "kz-gem-layer kz-spark-layer" });
-    grid.append(layer);
-  }
-  const size = node.offsetWidth;
+function gemSparkle(cell) {
   for (let k = 0; k < 5; k++) {
     const spark = el("span", { className: "kz-spark" });
-    Object.assign(spark.style, { left: `${node.offsetLeft + size / 2}px`, top: `${node.offsetTop + node.offsetHeight / 2}px`, width: `${Math.round(size * 0.22)}px`, height: `${Math.round(size * 0.22)}px` });
-    layer.append(spark);
+    cell.append(spark);
     const angle = (k / 5) * 2 * Math.PI + 0.4;
-    const far = size * 0.55;
-    const to = (d, scale) => `translate(calc(-50% + ${Math.round(Math.cos(angle) * d)}px), calc(-50% + ${Math.round(Math.sin(angle) * d)}px)) scale(${scale})`;
+    const to = (d, scale) => `translate(calc(-50% + ${Math.round(Math.cos(angle) * d)}%), calc(-50% + ${Math.round(Math.sin(angle) * d)}%)) scale(${scale})`;
     spark.animate([
       { transform: to(0, 0.3), opacity: 1 },
-      { transform: to(far, 1), opacity: 0.9, offset: 0.6 },
-      { transform: to(far * 1.2, 0.2), opacity: 0 },
+      { transform: to(260, 1), opacity: 0.9, offset: 0.6 },
+      { transform: to(320, 0.2), opacity: 0 },
     ], { duration: 560, easing: EASE_OUT, fill: "forwards" }).finished.then(() => spark.remove(), () => spark.remove());
   }
 }
-async function gemReplay(grid, nodes, data) {
+// Durée prévue d'une étape (pour le délai de secours).
+const STEP_MS = 520 + MS.vanish + MS.fall + 10 * MS.fallStep + 200;
+function gemReplay(grid, data) {
   const token = ++gemRun;
   const { rows, cols } = data;
   const steps = data.last.steps;
+  const stage = el("div", { className: "kz-gem-stage" });
+  stage.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
+  stage.style.gridTemplateRows = `repeat(${rows}, minmax(0, 1fr))`;
+  const cells = Array.from({ length: rows * cols }, () => el("span", { className: "kz-gem-slot" }));
+  stage.append(...cells);
+  // Une image neuve par case et par étape : aucune trace d'une animation précédente.
+  const show = (grid2) => cells.map((cell, i) => { const img = gemImage(grid2[i]); cell.replaceChildren(img); return img; });
+  let imgs = show(steps[0].before);
+  grid.classList.add("kz-replaying");
+  grid.append(stage);
   gemBusy = true;
-  try {
+  let closed = false;
+  const close = () => {
+    if (closed) return;
+    closed = true;
+    clearTimeout(safety);
+    stage.remove();
+    grid.classList.remove("kz-replaying");
+    if (token === gemRun) gemBusy = false;
+  };
+  const safety = setTimeout(close, steps.length * STEP_MS + 1500);
+  const alive = () => !closed && token === gemRun && grid.isConnected !== false;
+  (async () => {
     for (const [k, step] of steps.entries()) {
-      step.before.forEach((v, i) => setGem(nodes[i], v));
-      const imgs = step.hits.map((i) => nodes[i].querySelector(".kz-gem"));
+      if (k) imgs = show(step.before);
+      const hit = step.hits.map((i) => imgs[i]);
       if (k === 0 && gemGroups(step.before, step.hits, cols) >= 2) {
         // Coup rare : deux lignes d'un coup. Le plateau s'éclaire et les pierres clignotent.
         grid.animate([{ boxShadow: "0 0 0 0 rgb(255 214 120 / 0)" }, { boxShadow: "0 0 0 4px rgb(255 214 120 / .9), 0 0 28px 6px rgb(255 214 120 / .55)", offset: 0.3 }, { boxShadow: "0 0 0 0 rgb(255 214 120 / 0)" }], { duration: 620, easing: "ease-out" });
-        imgs.forEach((img) => img.animate([{ filter: "brightness(1)" }, { filter: "brightness(2.1)" }, { filter: "brightness(1)" }, { filter: "brightness(2.1)" }, { filter: "brightness(1)" }], { duration: 520 }));
+        hit.forEach((img) => img.animate([{ filter: "brightness(1)" }, { filter: "brightness(1.8)" }, { filter: "brightness(1)" }, { filter: "brightness(1.8)" }, { filter: "brightness(1)" }], { duration: 520 }));
         await wait(520);
       } else {
-        imgs.forEach((img) => img.animate([{ filter: "brightness(1)" }, { filter: "brightness(1.9)" }], { duration: 160, fill: "forwards" }));
+        hit.forEach((img) => img.animate([{ filter: "brightness(1)" }, { filter: "brightness(1.6)" }, { filter: "brightness(1)" }], { duration: 200 }));
         await wait(160);
       }
-      if (token !== gemRun) return;
-      if (k > 0) step.hits.forEach((i) => gemSparkle(grid, nodes[i]));
-      imgs.forEach((img) => img.animate(VANISH, { duration: MS.vanish - 60, easing: EASE_IN, fill: "forwards" }));
+      if (!alive()) return;
+      if (k > 0) step.hits.forEach((i) => gemSparkle(cells[i]));
+      hit.forEach((img) => img.animate(VANISH, { duration: MS.vanish - 60, easing: EASE_IN, fill: "forwards" }));
       await wait(MS.vanish - 60);
-      if (token !== gemRun) return;
+      if (!alive()) return;
       // Chute : chaque pierre restante descend d'autant de cases vides qu'elle a sous elle ;
       // les nouvelles arrivent d'au-dessus du plateau.
-      const hit = new Set(step.hits);
+      imgs = show(step.after);
+      const gone = new Set(step.hits);
       let longest = 0;
       for (let c = 0; c < cols; c++) {
         const kept = [];
-        for (let r = rows - 1; r >= 0; r--) if (!hit.has(r * cols + c)) kept.push(r);
+        for (let r = rows - 1; r >= 0; r--) if (!gone.has(r * cols + c)) kept.push(r);
         for (let r = rows - 1, n = 0; r >= 0; r--, n++) {
-          const i = r * cols + c;
-          const img = setGem(nodes[i], step.after[i]);
           const from = n < kept.length ? kept[n] : -(n - kept.length + 1);
           const drop = r - from;
           if (drop <= 0) continue;
           const duration = MS.fall + drop * MS.fallStep;
           longest = Math.max(longest, duration);
-          img.animate([{ transform: gemShift(0, -drop) }, { transform: "none", offset: 0.8 }, { transform: gemShift(0, -0.07) }, { transform: "none" }], { duration, easing: EASE_IN, fill: "backwards" });
+          imgs[r * cols + c].animate([{ transform: gemShift(0, -drop) }, { transform: "none", offset: 0.8 }, { transform: gemShift(0, -0.07) }, { transform: "none" }], { duration, easing: EASE_IN, fill: "backwards" });
         }
       }
       await wait(longest + 70);
-      if (token !== gemRun) return;
+      if (!alive()) return;
     }
-    // Plateau mélangé de nouveau (plus aucun échange possible) : les pierres changent en douceur.
-    data.cells.forEach((v, i) => {
-      if (nodes[i].dataset.kind === String(v)) return;
-      setGem(nodes[i], v).animate([{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "none" }], { duration: MS.pose, easing: EASE_OUT });
-    });
-  } finally {
-    if (token === gemRun) gemBusy = false;
-  }
+  })().catch(() => {}).finally(close);
 }
 
 // Relie des cases cliquables : `moves` = [{ a, b, action }] (a : départ, b : arrivée).
@@ -454,7 +457,7 @@ export function renderBoards(type, id, data, h) {
     // Nouveau dessin du plateau : une animation en cours s'arrête (le plateau montre l'état réel).
     gemRun++;
     gemBusy = false;
-    if (before && data.last?.steps?.length && data.left === before.left - 1 && !reducedMotion() && typeof grid.animate === "function") gemReplay(grid, nodes, data);
+    if (before && data.last?.steps?.length && data.left === before.left - 1 && !reducedMotion() && typeof grid.animate === "function") gemReplay(grid, data);
 
     let selected = null, busy = false, swiped = false;
     const select = (i) => { nodes[selected]?.classList.toggle("selected", false); selected = i; nodes[i]?.classList.toggle("selected", true); };
