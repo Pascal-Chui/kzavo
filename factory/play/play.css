@@ -1029,6 +1029,7 @@ html, body { touch-action: manipulation; }
   #side-info .kz-scores .kz-score { justify-content: flex-start; width: 100%; box-sizing: border-box; }
   #side-info .kz-score-points { margin-left: auto; }
   #side-info .kz-line { margin: 0; font-size: 15px; }
+  #side-info .kz-side-lines { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-family: var(--font-display); font-size: 15px; font-weight: 650; color: var(--muted); line-height: 1.4; }
   .kz-stage { min-height: 0; }
   #game-area:not([hidden]) { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
   #game-area > * { flex: none; }
