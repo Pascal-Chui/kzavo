@@ -9,6 +9,10 @@
 .kz-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 10px; }
 .kz-fields label { display: grid; gap: 6px; font-weight: 700; color: var(--muted); }
 .kz-fields select { min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+/* Difficulté d'un jeu à niveaux : une information, pas un choix (elle suit le niveau). */
+.kz-tier { display: grid; gap: 6px; font-weight: 700; color: var(--muted); font-size: 14px; }
+.kz-tier > span { font-family: var(--font-display); }
+.kz-tier output { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 10px; background: #f3f3f6; color: var(--ink); font-family: var(--font-display); }
 .kz-status { font-size: 18px; font-weight: 800; margin: 0 0 12px; }
 .kz-status.ended { color: var(--red); }
 .kz-error { color: var(--red); font-weight: 700; margin: 0 0 12px; }
@@ -32,8 +36,6 @@
 .kz-grid .kz-cell.mark[data-owner="1"] { color: #a86a00; }
 .kz-grid .kz-cell.hidden { background: repeating-linear-gradient(45deg, #1b1d26 0 6px, #2b2e3a 6px 12px); border-color: #1b1d26; }
 .kz-grid .kz-cell.card { background: #fff8e8; }
-.kz-card { min-width: 52px; font-size: 18px; }
-.kz-card.suit-H, .kz-card.suit-D { color: var(--red); }
 .kz-handoff { display: grid; gap: 12px; justify-items: start; }
 .kz-new { margin-top: 16px; }
 
@@ -187,7 +189,6 @@
 .kz-board .kz-gems .kz-cell:hover:not(:disabled) { background: #2b2b34; }
 .kz-board .kz-gems .kz-cell.selected { outline: 3px solid #ffc04d; outline-offset: -3px; background: #2e2a22; }
 .kz-gems .kz-gem { position: absolute; inset: 0; width: 100%; height: 100%; padding: 6%; box-sizing: border-box; object-fit: contain; pointer-events: none; z-index: 1; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .45)); }
-.kz-gems .kz-gem-pop { z-index: 3; }
 /* Échange : les deux pierres volent dans un calque au-dessus des cases (renderer/boards.js). */
 .kz-gems .kz-gem-layer { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
 .kz-gems .kz-gem-layer .kz-gem-fly { right: auto; bottom: auto; }

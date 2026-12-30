@@ -9,6 +9,11 @@
 // - mcts    : Monte-Carlo (fins de partie simulées), pour les jeux de hasard.
 // - rule    : délègue à la règle du jeu (policy "ai.choose"), sinon greedy ; la règle peut
 //             répondre false pour attendre (jeux en temps réel).
+//
+// Erreurs dosées (greedy, minimax et plateaux) : `mistakes` est la probabilité, à chaque coup,
+// de ne pas jouer le meilleur coup mais l'un des `spread` coups suivants du classement. Avec
+// `safe` (par défaut), ce coup de remplacement ne perd jamais la partie tout de suite : l'IA
+// joue moins bien sans devenir absurde. Les niveaux faciles règlent `safe: false`.
 import { legalActions, step, evaluate, askPolicy } from "../engine/engine.js";
 import { rngApi } from "../engine/rng.js";
 import { monteCarloChoose } from "../ai/engines/montecarlo.js";
@@ -21,11 +26,14 @@ export function chooseAction(game, player, settings = {}) {
   const actions = legalActions(def, game.state, player);
   if (!actions.length) return null;
   const random = rngApi({ rng: (seed * 2654435761) | 0 });
+  // Hasard des erreurs dosées : la graine de la partie y entre, pour que l'IA ne se trompe
+  // pas aux mêmes coups d'une partie à l'autre.
+  const slips = rngApi({ rng: ((seed + (game.seed ?? 1) * 7919) * 2246822519) | 0 });
 
   if (strategy === "rule") {
     // La règle reçoit les réglages du jeu et un hasard local : elle ne doit jamais tirer
     // dans le générateur de la partie (l'état ne bouge pas pendant la réflexion de l'IA).
-    const chosen = askPolicy(def, game.state, "ai.choose", player, actions, { ...game.def.ai, ...settings, random });
+    const chosen = askPolicy(def, game.state, "ai.choose", player, actions, { ...game.def.ai, ...settings, random, slips });
     // `false` : la règle demande d’attendre (IA d’un jeu en temps réel qui n’a pas encore réagi).
     if (chosen === false) return null;
     if (chosen) return chosen;
@@ -33,14 +41,30 @@ export function chooseAction(game, player, settings = {}) {
   if (strategy === "random" || actions.length === 1) return random.pick(actions);
   if (strategy === "skill" && random.float() > accuracy) return random.pick(actions);
   if (strategy === "mcts") return monteCarloChoose(def, game.state, player, actions, { playouts, seed });
+  const levels = { ...game.def.ai, ...settings, slips };
   if (strategy === "minimax") {
-    return bestBy(actions, random, (a) => {
+    return pickRanked(actions.map((a) => {
       const next = after(def, game.state, a);
+      // Fenêtre pleine pour chaque coup : les valeurs servent aussi à classer les coups suivants.
       const value = negamax(def, next, depth - 1, -Infinity, Infinity, player, 1);
-      return next.meta.turn === player ? value : -value;
-    });
+      return { item: a, value: next.meta.turn === player ? value : -value };
+    }), random, levels, WIN);
   }
-  return bestBy(actions, random, (a) => score(def, after(def, game.state, a), player));
+  return pickRanked(actions.map((a) => ({ item: a, value: score(def, after(def, game.state, a), player) })), random, levels, WIN);
+}
+
+// Choix parmi des coups notés : le meilleur (au hasard entre ex aequo), ou, avec la probabilité
+// `mistakes`, l'un des `spread` coups suivants. `win` est la valeur d'une partie gagnée : avec
+// `safe`, un coup noté sous -win/2 (défaite forcée) n'est jamais choisi par erreur.
+export function pickRanked(scored, random, { mistakes = 0, spread = 3, safe = true, slips = random } = {}, win = WIN) {
+  const sorted = [...scored].sort((a, b) => b.value - a.value);
+  const top = sorted[0].value;
+  const best = sorted.filter((s) => s.value === top);
+  if (mistakes > 0 && slips.float() < mistakes) {
+    const others = sorted.filter((s) => s.value < top && (!safe || s.value > -win / 2)).slice(0, Math.max(1, spread));
+    if (others.length) return slips.pick(others).item;
+  }
+  return random.pick(best).item;
 }
 
 function after(def, state, action) {
@@ -76,14 +100,4 @@ function negamax(def, state, depth, alpha, beta, me, ply) {
     if (alpha >= beta) break;
   }
   return best === -Infinity ? sign * score(def, state, me) : best;
-}
-
-function bestBy(actions, random, valueOf) {
-  let best = [], bestValue = -Infinity;
-  for (const action of actions) {
-    const value = valueOf(action);
-    if (value > bestValue) { bestValue = value; best = [action]; }
-    else if (value === bestValue) best.push(action);
-  }
-  return random.pick(best);
 }

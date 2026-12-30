@@ -213,13 +213,32 @@
     "levels": {
       "facile": {
         "ai": {
-          "strategy": "rule",
           "depth": 1,
-          "noise": 0.25
+          "mistakes": 0.4,
+          "spread": 4,
+          "safe": false
         }
       },
-      "normal": {},
+      "moyen": {
+        "ai": {
+          "depth": 1,
+          "mistakes": 0.2,
+          "spread": 3
+        }
+      },
+      "normal": {
+        "ai": {
+          "depth": 2,
+          "mistakes": 0.25,
+          "spread": 3
+        }
+      },
       "difficile": {
+        "ai": {
+          "depth": 2
+        }
+      },
+      "avance": {
         "ai": {
           "depth": 3
         }

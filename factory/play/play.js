@@ -155,6 +155,14 @@ function syncStages() {
     return el("option", { value: String(n), disabled: n > open, textContent: tr.t(key, values) });
   }));
   $("stage").value = String(Math.min(current, open));
+  syncTier();
+}
+// Jeu à niveaux : la difficulté découle du niveau choisi. Elle s'affiche à part, sous son
+// propre intitulé « Difficulté », pour ne pas confondre le numéro du niveau et sa difficulté.
+function syncTier() {
+  const tier = stageCount() ? info.stages[currentStage() - 1] : null;
+  $("tier-field").hidden = !tier;
+  $("tier").textContent = tier ? tr.t(`difficulty.${tier}`) : "";
 }
 const stageStatus = (text) => (stageCount() && game?.def.stage ? tr.t("play.stageStatus", { n: tr.number(game.def.stage), count: tr.number(stageCount()), status: text }) : text);
 
@@ -229,6 +237,7 @@ function updateSummary() {
   if (!$("players-field").hidden) parts.push(tr.t("play.summaryItem", { label: $("players-label").textContent, value: label("players") }));
   if (!$("difficulty-field").hidden && $("difficulty").value) parts.push(label("difficulty"));
   if (!$("stage-field").hidden) parts.push(tr.t("play.stageSummary", { n: tr.number(currentStage()), count: tr.number(stageCount()) }));
+  if (!$("tier-field").hidden) parts.push($("tier").textContent);
   if (!$("theme-field").hidden && $("theme").value) parts.push(label("theme"));
   parts.push(...summarize(extraFields(), extraValues, tr));
   $("settings-summary").textContent = parts.join(" · ");
@@ -436,7 +445,8 @@ async function boot() {
   syncFavorite();
   $("pause").onclick = () => (pauseReason === "pause" ? resumeGame() : pauseGame("pause"));
   $("apply").onclick = () => confirmLoss("restart").then((ok) => { if (ok) start(); });
-  ["players", "difficulty", "stage", "theme", "custom"].forEach((id) => { $(id).onchange = settingsChanged; });
+  ["players", "difficulty", "theme", "custom"].forEach((id) => { $(id).onchange = settingsChanged; });
+  $("stage").onchange = () => { syncTier(); settingsChanged(); };
   $("mode").onchange = () => { syncPlayers(); settingsChanged(); };
   $("quit").onclick = () => confirmLoss("quit").then((ok) => { if (ok) leave($("back-link").href); });
   guardLink($("back-link"));
@@ -918,7 +928,7 @@ function celebrateWin() {
     updateSummary();
     const last = stage >= stageCount();
     title = tr.t(last ? "win.allStages" : "win.stageDone", { n: tr.number(stage) });
-    if (!last) onNext = () => { $("stage").value = String(stage + 1); updateSummary(); start(); };
+    if (!last) onNext = () => { $("stage").value = String(stage + 1); syncTier(); updateSummary(); start(); };
   }
   celebrate({
     title,

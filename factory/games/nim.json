@@ -55,7 +55,7 @@
     "levels": {
       "facile": {
         "ai": {
-          "noise": 0.6
+          "noise": 0.65
         },
         "rules": {
           "heaps": {
@@ -69,8 +69,34 @@
           }
         }
       },
-      "normal": {},
+      "moyen": {
+        "ai": {
+          "noise": 0.45
+        }
+      },
+      "normal": {
+        "ai": {
+          "noise": 0.3
+        }
+      },
       "difficile": {
+        "ai": {
+          "noise": 0.15
+        },
+        "rules": {
+          "heaps": {
+            "options": {
+              "heaps": [
+                2,
+                4,
+                6,
+                7
+              ]
+            }
+          }
+        }
+      },
+      "avance": {
         "ai": {
           "noise": 0
         },

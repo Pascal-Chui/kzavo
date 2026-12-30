@@ -55,11 +55,34 @@
     "levels": {
       "facile": {
         "ai": {
-          "strategy": "greedy"
+          "depth": 2,
+          "mistakes": 0.35,
+          "spread": 4,
+          "safe": false
         }
       },
-      "normal": {},
+      "moyen": {
+        "ai": {
+          "depth": 2,
+          "mistakes": 0.3,
+          "spread": 3
+        }
+      },
+      "normal": {
+        "ai": {
+          "depth": 2,
+          "mistakes": 0.25,
+          "spread": 2
+        }
+      },
       "difficile": {
+        "ai": {
+          "depth": 3,
+          "mistakes": 0.1,
+          "spread": 3
+        }
+      },
+      "avance": {
         "ai": {
           "depth": 5
         }
