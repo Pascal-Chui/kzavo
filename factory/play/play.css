@@ -462,11 +462,11 @@ p.kz-slide-team.blue { background: #1654cc; } p.kz-slide-team.red { background: 
 }
 /* Plein écran (API du navigateur ou mode immersif) */
 html:has(body.kz-is-immersive), body.kz-is-immersive { overflow: hidden; }
-#game-area.kz-immersive { position: fixed; inset: 0; z-index: 60; height: 100vh; height: 100dvh; display: flex; flex-direction: column; gap: 10px; padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); overflow: hidden; overscroll-behavior: none; }
-#game-area.kz-immersive > * { flex: none; }
-#game-area.kz-immersive .kz-board { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; align-content: center; }
-#game-area.kz-immersive .kz-account { margin: 0; }
-#game-area:fullscreen { width: 100%; height: 100%; }
+#shell.kz-immersive { position: fixed; inset: 0; z-index: 60; height: 100vh; height: 100dvh; display: flex; flex-direction: column; gap: 10px; padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); overflow: hidden; overscroll-behavior: none; }
+#shell.kz-immersive > * { flex: none; }
+#shell.kz-immersive .kz-board { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; align-content: safe center; }
+#shell.kz-immersive .kz-account { margin: 0; }
+#shell:fullscreen { width: 100%; height: 100%; }
 /* Clavier de lettres : les touches se partagent la largeur (jamais de chevauchement). */
 .kz-board .kz-keys .kz-key { min-width: 0; }
 /* Écran peu haut (téléphone couché) : outils réduits à leur icône, état sur une ligne. */
@@ -474,8 +474,8 @@ html:has(body.kz-is-immersive), body.kz-is-immersive { overflow: hidden; }
   .kz-tool > span { display: none; }
   .kz-tool { min-width: 44px; min-height: 40px; padding: 4px 10px; }
   .kz-tool::before { font-size: 18px; }
-  #game-area.kz-immersive { gap: 6px; padding-top: max(6px, env(safe-area-inset-top)); padding-bottom: max(6px, env(safe-area-inset-bottom)); }
-  #game-area.kz-immersive .kz-status { font-size: 15px; padding-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #shell.kz-immersive { gap: 6px; padding-top: max(6px, env(safe-area-inset-top)); padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+  #shell.kz-immersive .kz-status { font-size: 15px; padding-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
 /* Diapositives (Mot de passe…) : la diapo remplit exactement la hauteur disponible, avec les
    lignes d'information éventuelles au-dessus. */
@@ -484,7 +484,7 @@ html:has(body.kz-is-immersive), body.kz-is-immersive { overflow: hidden; }
 /* Mode présentation : rien d'autre que la diapo (les scores y sont déjà). */
 .kz-board:has(.kz-slide) > :not(.kz-slide) { display: none; }
 .kz-board.kz-fit:has(.kz-slide) > .kz-slide { flex: 1 1 auto; min-height: 0; }
-#game-area.kz-immersive .kz-board:has(.kz-slide) { height: auto; }
+#shell.kz-immersive .kz-board:has(.kz-slide) { height: auto; }
 
 /* ===== Lisibilité de la page de jeu (règles : DESIGN.md, « Page de jeu ») ===== */
 /* Couleurs des joueurs : bannière du tour, pastilles de score. */
@@ -562,8 +562,8 @@ html:has(body.kz-is-immersive), body.kz-is-immersive { overflow: hidden; }
 .kz-scores .kz-score { font-size: 16px; }
 /* Plein écran : le bouton plein écran devient une croix qui en sort seulement ; le bouton
    Quitter (qui quitte la partie) reste sur la page du jeu et disparaît en plein écran. */
-#game-area.kz-immersive .kz-quit { display: none; }
-#game-area.kz-immersive .kz-fullscreen::before { --ico: var(--i-close); }
+#shell.kz-immersive .kz-quit { display: none; }
+#shell.kz-immersive .kz-fullscreen::before { --ico: var(--i-close); }
 /* Objectif 24, Chasse au nombre : la cible est l'information principale. */
 .kz-board .kz-target { font-family: var(--font-display); font-size: clamp(26px, 3.2vw, 38px); font-weight: 800; color: var(--ink); text-align: center; margin: 4px 0 8px; }
 .kz-board .kz-tile { width: clamp(52px, 6vw, 72px); font-size: clamp(24px, 3vw, 32px); }
@@ -596,8 +596,7 @@ body.kz-play { background: #f3f3f6; }
 .kz-stagecol { gap: 16px; }
 .kz-statusbar { padding-bottom: 4px; }
 .kz-score-points { background: #ececf1; }
-#game-area.kz-immersive { background: #f3f3f6; }
-#game-area > .kz-statusbar { margin-bottom: 12px; }
+#shell.kz-immersive { background: #f3f3f6; }
 
 /* Salle : même police et mêmes bordures que le jeu ; bouton « Retour au jeu » à côté de l'action principale. */
 .kz-room { font-family: var(--font-display); border-color: #d6d6de; padding: 18px 20px; }
@@ -616,8 +615,7 @@ body.kz-play { background: #f3f3f6; }
 @media (max-width: 720px) { .kz-profile-icon { width: 34px; height: 34px; } }
 
 /* Favori : étoile vide, pleine et dorée quand le jeu est dans les favoris. */
-.kz-favbtn::before { --ico: var(--i-star); }
-.kz-favbtn[aria-pressed="true"]::before { --ico: var(--i-star-fill); color: #e0a21b; }
+.kz-favbtn[aria-pressed="true"] .ico { --ico: var(--i-star-fill); color: #e0a21b; }
 .kz-favbtn[aria-pressed="true"] { border-color: #f4c15b; }
 
 /* Pas de « Comment jouer » seul pendant le chargement du jeu. */
@@ -1005,3 +1003,38 @@ html, body { touch-action: manipulation; }
   .kz-sheet[open] { animation: kz-sheet-in .18s ease-out; }
 }
 @keyframes kz-sheet-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* ===== Disposition de la page de jeu (DESIGN.md, « Page de jeu ») =====
+   Ordinateur : colonne fixe à gauche (nom du jeu, réglages en cours, icônes Comment jouer,
+   Réglages, Salle et Favori, bannière du tour, outils empilés) ; à droite, la scène occupe
+   toute la hauteur de l'écran et ne bouge pas : le plateau s'y agrandit jusqu'à la remplir.
+   L'espace laissé de part et d'autre du plateau (selon ses proportions) reste vide et calme :
+   c'est l'emplacement prévu pour de futurs encarts (publicité), voir DESIGN.md.
+   Téléphone et tablette : une colonne, titre et icônes, puis tour et outils, puis le plateau. */
+.kz-side { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.kz-stage { min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+#controls[hidden], .kz-stagecol:has(#game-area[hidden]) #controls { display: none; }
+#shell.kz-immersive > .kz-stage, #shell.kz-immersive #game-area { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+#shell.kz-immersive #game-area > * { flex: none; }
+#shell.kz-immersive #game-area > .kz-board { flex: 1 1 auto; }
+@media (min-width: 960px) {
+  .kz-main.kz-layout { padding: 16px 24px; min-height: 0; }
+  #shell { grid-template-columns: 264px minmax(0, 1fr); gap: 0 24px; align-items: stretch; height: calc(100vh - 112px); height: calc(100dvh - 112px); }
+  #shell.kz-immersive { display: grid; height: 100vh; height: 100dvh; padding: 16px 24px; }
+  .kz-side { gap: 20px; min-height: 0; overflow: auto; scrollbar-width: thin; padding: 2px; }
+  .kz-gamehead { flex-direction: column; align-items: stretch; gap: 16px; }
+  .kz-gamehead h1 { font-size: clamp(28px, 2.3vw, 36px); }
+  .kz-sheets { gap: 8px; }
+  #controls { flex-direction: column; align-items: stretch; gap: 16px; padding: 16px 0 0; border-top: 1px solid #d6d6de; }
+  #controls .kz-status { align-self: flex-start; max-width: 100%; }
+  #controls .kz-status.turn, #controls .kz-status.ended { padding-top: 8px; }
+  #controls .kz-tools { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 8px; }
+  #controls .kz-tool { width: 100%; justify-content: flex-start; }
+  .kz-stage { min-height: 0; }
+  #game-area:not([hidden]) { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+  #game-area > * { flex: none; }
+  #game-area > .kz-board { flex: 1 1 auto; min-height: 0; align-content: safe center; overflow: auto; scrollbar-width: thin; }
+  /* En-tête aligné sur la colonne de gauche : la page de jeu utilise toute la largeur. */
+  .kz-play .kz-head { max-width: none; padding: 0 24px; }
+  .kz-room { overflow: auto; }
+}
