@@ -295,3 +295,16 @@ test("dés : six faces dessinées et un dé vide, affichés en images", () => {
   assert.match(read("renderer/dom.js"), /play\/dice\/die-\$\{value \|\| "blank"\}\.svg/);
   assert.match(read("play/play.css"), /\.kz-die \{[^}]*color-scheme: only light/);
 });
+
+test("parcours : icônes dessinées, pions ronds à la couleur du joueur, réserves en mots", async () => {
+  for (const k of ["boost", "back", "gain", "lose", "start", "finish"]) assert.match(read(`play/track/${k}.svg`), /^<svg /);
+  const dom = read("renderer/dom.js");
+  assert.match(dom, /play\/track\/\$\{kind\}\.svg/);
+  assert.doesNotMatch(dom, /"⚑"|"▶"|TRACK_SYMBOLS/);
+  assert.match(read("play/play.css"), /\.kz-pawn \{[^}]*background: var\(--pc\)/);
+  const { inventoryLine } = await import("../renderer/text.js");
+  const view = { players: [{ id: "p1" }, { id: "p2" }] };
+  const line = inventoryLine({ items: ["star"], bags: { p1: { star: 2 }, p2: { star: 0 } } }, view, translatorFor("fr"));
+  assert.match(line, /^Étoiles en réserve : /);
+  assert.doesNotMatch(line, /★/);
+});
