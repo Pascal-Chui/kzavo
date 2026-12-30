@@ -1481,7 +1481,7 @@ export default {
       "goal": "capturar todas as peças do adversário, ou bloqueá-lo para que já não possa jogar.",
       "rules": [
         "O tabuleiro tem 10 por 10 casas; cada jogador tem 20 peões nas casas escuras. Um peão avança uma casa na diagonal, em direção ao adversário.",
-        "Captura: um peão salta na diagonal por cima de uma peça adversária vizinha para a casa livre logo atrás, para a frente ou para trás. A peça saltada é retirada.",
+        "Captura: um peão salta na diagonal por cima de uma peça adversária vizinha para a casa livre logo atrás, para a frente ou para trás. A peça saltada é retirada no fim da jogada.",
         "Se houver captura possível, é obrigatória, e tens de escolher a que captura mais peças. A mesma peça continua enquanto puder capturar; as peças capturadas só saem no fim da jogada.",
         "Um peão que chega à última fila torna-se dama: move-se e captura na diagonal a qualquer distância.",
         "Se cada jogador fizer 25 jogadas sem capturas nem movimentos de peão, a partida é empate."
