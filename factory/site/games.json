@@ -42,7 +42,7 @@
     {"game": "calcudoku", "ready": true, "categories": ["reflexion"], "time": [5, 20], "icon": "stats"},
     {"game": "nonogramme", "ready": true, "categories": ["reflexion"], "time": [5, 20], "icon": "layers"},
     {"game": "relier-couleurs", "ready": true, "categories": ["reflexion"], "time": [2, 10], "icon": "games"},
-    {"game": "enigmes-logiques", "site": "enigmes"},
+    {"game": "enigmes-logiques", "ready": true, "site": "enigmes"},
     {"game": "atteindre-cible", "ready": true, "categories": ["reflexion", "groupe"], "time": [5, 15], "icon": "stats"},
     {"game": "faire-24", "ready": true, "categories": ["reflexion", "groupe"], "time": [5, 10], "icon": "stats"},
     {"game": "groupes-mots", "ready": true, "categories": ["mots", "reflexion"], "time": [5, 10], "icon": "search"},
