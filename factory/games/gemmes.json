@@ -74,5 +74,367 @@
         }
       }
     }
-  }
+  },
+  "stages": [
+    {
+      "tier": "facile",
+      "seed": 1000,
+      "rules": {
+        "match": {
+          "options": {
+            "rows": 6,
+            "cols": 6,
+            "kinds": 4,
+            "moves": 15,
+            "target": 1900
+          }
+        }
+      }
+    },
+    {
+      "tier": "facile",
+      "seed": 1001,
+      "rules": {
+        "match": {
+          "options": {
+            "rows": 6,
+            "cols": 6,
+            "kinds": 5,
+            "moves": 15,
+            "target": 1050
+          }
+        }
+      }
+    },
+    {
+      "tier": "facile",
+      "seed": 1002,
+      "rules": {
+        "match": {
+          "options": {
+            "rows": 7,
+            "cols": 7,
+            "kinds": 5,
+            "moves": 18,
+            "target": 1450
+          }
+        }
+      }
+    },
+    {
+      "tier": "facile",
+      "seed": 1003,
+      "rules": {
+        "match": {
+          "options": {
+            "rows": 7,
+            "cols": 7,
+            "kinds": 5,
+            "moves": 15,
+            "target": 1200
+          }
+        }
+      }
+    },
+    {
+      "tier": "facile",
+      "seed": 1004,
+      "rules": {
+        "match": {
+          "options": {
+            "rows": 8,
+            "cols": 8,
+            "kinds": 5,
+            "moves": 20,
+            "target": 2050
+          }
+        }
+      }
+    },
+    {
+      "tier": "facile",
+      "seed": 1005,
+      "rules": {
+        "match": {
+          "options": {
+            "rows": 8,
+            "cols": 8,
+            "kinds": 6,
+            "moves": 25,
+            "target": 1650
+          }
+        }
+      }
+    },
+    {
+      "tier": "normal",
+      "seed": 1006,
+      "rules": {
+        "match": {
+          "options": {
+            "rows": 7,
+            "cols": 7,
+            "kinds": 6,
+            "moves": 20,
+            "target": 1250
+          }
+        }
+      }
+    },
+    {
+      "tier": "normal",
+      "seed": 1007,
+      "rules": {
+        "match": {
+          "options": {
+            "rows": 8,
+            "cols": 8,
+            "kinds": 6,
+            "moves": 22,
+            "target": 1600
+          }
+        }
+      }
+    },
+    {
+      "tier": "normal",
+      "seed": 1010,
+      "rules": {
+        "match": {
+          "options": {
+            "rows": 6,
+            "cols": 8,
+            "kinds": 5,
+            "moves": 15,
+            "target": 1350
+          }
+        }
+      }
+    },
+    {
+      "tier": "normal",
+      "seed": 1011,
+      "rules": {
+        "match": {
+          "options": {
+            "rows": 8,
+            "cols": 8,
+            "kinds": 6,
+            "moves": 18,
+            "target": 1450
+          }
+        }
+      }
+    },
+    {
+      "tier": "normal",
+      "seed": 1012,
+      "rules": {
+        "match": {
+          "options": {
+            "rows": 7,
+            "cols": 9,
+            "kinds": 6,
+            "moves": 20,
+            "target": 1400
+          }
+        }
+      }
+    },
+    {
+      "tier": "normal",
+      "seed": 1013,
+      "rules": {
+        "match": {
+          "options": {
+            "rows": 8,
+            "cols": 8,
+            "kinds": 6,
+            "moves": 15,
+            "target": 1250
+          }
+        }
+      }
+    },
+    {
+      "tier": "difficile",
+      "seed": 1018,
+      "rules": {
+        "match": {
+          "options": {
+            "rows": 8,
+            "cols": 8,
+            "kinds": 7,
+            "moves": 25,
+            "target": 1400
+          }
+        }
+      }
+    },
+    {
+      "tier": "difficile",
+      "seed": 1020,
+      "rules": {
+        "match": {
+          "options": {
+            "rows": 7,
+            "cols": 7,
+            "kinds": 6,
+            "moves": 12,
+            "target": 900
+          }
+        }
+      }
+    },
+    {
+      "tier": "difficile",
+      "seed": 1021,
+      "rules": {
+        "match": {
+          "options": {
+            "rows": 9,
+            "cols": 9,
+            "kinds": 7,
+            "moves": 25,
+            "target": 1650
+          }
+        }
+      }
+    },
+    {
+      "tier": "difficile",
+      "seed": 1022,
+      "rules": {
+        "match": {
+          "options": {
+            "rows": 8,
+            "cols": 8,
+            "kinds": 7,
+            "moves": 20,
+            "target": 1200
+          }
+        }
+      }
+    },
+    {
+      "tier": "difficile",
+      "seed": 1025,
+      "rules": {
+        "match": {
+          "options": {
+            "rows": 6,
+            "cols": 6,
+            "kinds": 5,
+            "moves": 10,
+            "target": 1050
+          }
+        }
+      }
+    },
+    {
+      "tier": "difficile",
+      "seed": 1030,
+      "rules": {
+        "match": {
+          "options": {
+            "rows": 8,
+            "cols": 10,
+            "kinds": 7,
+            "moves": 22,
+            "target": 1500
+          }
+        }
+      }
+    },
+    {
+      "tier": "expert",
+      "seed": 1031,
+      "rules": {
+        "match": {
+          "options": {
+            "rows": 8,
+            "cols": 8,
+            "kinds": 7,
+            "moves": 15,
+            "target": 950
+          }
+        }
+      }
+    },
+    {
+      "tier": "expert",
+      "seed": 1032,
+      "rules": {
+        "match": {
+          "options": {
+            "rows": 9,
+            "cols": 9,
+            "kinds": 7,
+            "moves": 18,
+            "target": 1350
+          }
+        }
+      }
+    },
+    {
+      "tier": "expert",
+      "seed": 1038,
+      "rules": {
+        "match": {
+          "options": {
+            "rows": 7,
+            "cols": 7,
+            "kinds": 6,
+            "moves": 10,
+            "target": 900
+          }
+        }
+      }
+    },
+    {
+      "tier": "expert",
+      "seed": 1039,
+      "rules": {
+        "match": {
+          "options": {
+            "rows": 10,
+            "cols": 10,
+            "kinds": 7,
+            "moves": 25,
+            "target": 1850
+          }
+        }
+      }
+    },
+    {
+      "tier": "expert",
+      "seed": 1042,
+      "rules": {
+        "match": {
+          "options": {
+            "rows": 8,
+            "cols": 8,
+            "kinds": 7,
+            "moves": 12,
+            "target": 800
+          }
+        }
+      }
+    },
+    {
+      "tier": "expert",
+      "seed": 1044,
+      "rules": {
+        "match": {
+          "options": {
+            "rows": 10,
+            "cols": 10,
+            "kinds": 7,
+            "moves": 20,
+            "target": 1550
+          }
+        }
+      }
+    }
+  ]
 }

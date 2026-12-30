@@ -7,8 +7,9 @@ import { registry, play, autoplay } from "./helpers.js";
 import { validateConfig, createGame, resolveConfig } from "../factory/factory.js";
 import { flowSolutions, lineSolve, runs } from "../generators/logic.js";
 import { neighbours } from "../generators/index.js";
+import { chooseAction } from "../components/ai.js";
 
-const STAGED = ["pousse-caisses", "relier-couleurs", "nonogramme", "taquin"];
+const STAGED = ["pousse-caisses", "relier-couleurs", "nonogramme", "taquin", "gemmes"];
 
 test("niveaux : chaque jeu à niveaux en a une vraie progression, de facile à expert", () => {
   for (const id of STAGED) {
@@ -175,4 +176,19 @@ test("taquin : chaque niveau est un mélange soluble que l'IA remet en ordre", (
   // La grille grandit : 3×3 puis 4×4 puis 5×5.
   const sizes = stages.map((s) => s.rules.puzzle.options.size);
   assert.deepEqual([...new Set(sizes)], [3, 4, 5]);
+});
+
+test("gemmes : chaque niveau a son plateau fixe, et l'IA gagne ce plateau", () => {
+  registry.get("gemmes").stages.forEach((stage, i) => {
+    const { target, moves } = stage.rules.match.options;
+    assert.ok(Number.isInteger(stage.seed), `niveau ${i + 1} : graine fixe`);
+    assert.ok(target > 0 && moves > 0, `niveau ${i + 1} : objectif et coups`);
+    const a = registry.create("gemmes", { stage: i + 1, seed: 1 }).view("p1").modules.match.data.cells;
+    const b = registry.create("gemmes", { stage: i + 1, seed: 2 }).view("p1").modules.match.data.cells;
+    assert.deepEqual(a, b, `niveau ${i + 1} : même plateau de départ`);
+    // Même partie que scripts/stages-gems.mjs : l'IA du jeu joue chaque coup.
+    const g = registry.create("gemmes", { stage: i + 1 });
+    while (g.status === "playing") play(g, [chooseAction(g, "p1")]);
+    assert.deepEqual(g.result.winners, ["p1"], `niveau ${i + 1} : gagnable`);
+  });
 });

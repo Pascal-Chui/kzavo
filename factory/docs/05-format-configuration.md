@@ -64,7 +64,7 @@ Un niveau est une **retouche** fusionnée avec la configuration, pas une copie :
 ## Niveaux à étapes
 
 Les jeux qui se jouent niveau par niveau (Pousse-caisses, Relier les couleurs, Nonogramme,
-Taquin) ont une liste `stages` : chaque niveau est une retouche, comme un niveau de difficulté,
+Taquin, Gemmes) ont une liste `stages` : chaque niveau est une retouche, comme un niveau de difficulté,
 avec en plus `tier` (palier affiché : `facile`, `normal`, `difficile`, `expert`) et `seed`
 (graine fixe : le niveau se rejoue toujours à l'identique). Un niveau à étapes **remplace** la
 difficulté : `registry.create(id, { stage: 3 })` joue le niveau 3 (`def.stage` vaut 3,
@@ -86,7 +86,7 @@ Les niveaux sont fabriqués et vérifiés par des scripts (rien n'est repris d'u
 `scripts/stages-push.mjs` (pièces et caisses, recherche à l'envers depuis la solution),
 `scripts/stages-flow.mjs` (grilles à solution unique), `scripts/stages-nonogram.mjs` (dessins
 originaux résolus ligne par ligne), `scripts/stages-taquin.mjs` (mélanges de difficulté
-croissante). `tests/niveaux.test.js` rejoue chaque niveau.
+croissante), `scripts/stages-gems.mjs` (objectifs calibrés sur l'IA, plateau de départ gagnable). `tests/niveaux.test.js` rejoue chaque niveau.
 
 ## Contenus externes
 
