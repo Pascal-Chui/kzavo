@@ -118,7 +118,12 @@ export function renderRealtime(type, id, data, h) {
     const pads = (people.length ? people : []).map((p, i) => {
       const list = actionsOf(p);
       const pad = el("div", { className: `kz-dpad s${view.players.findIndex((q) => q.id === p)}` }, el("span", { className: "kz-dpad-name", textContent: name(p) }));
-      for (const dir of ["N", "W", "E", "S"]) pad.append(tapButton(DIR_ARROWS[dir], list.find((a) => a.payload.dir === dir), onAct, { className: `kz-dir ${dir}`, ariaLabel: tr.t("snake.turn", { dir: tr.t(`dir.${dir}`), arrow: DIR_ARROWS[dir] }) }));
+      // Flèches dessinées (icône du site, tournée), jamais un caractère.
+      for (const dir of ["N", "W", "E", "S"]) {
+        const b = tapButton("", list.find((a) => a.payload.dir === dir), onAct, { className: `kz-dir ${dir}`, ariaLabel: tr.t("snake.turn", { dir: tr.t(`dir.${dir}`), arrow: "" }).trim() });
+        b.append(el("span", { className: `ico ico-arrow-${dir === "E" ? "right" : "left"} kz-dir-ico`, ariaHidden: "true" }));
+        pad.append(b);
+      }
       return pad;
     });
     keyTarget = Object.assign((index, dir) => {
@@ -126,7 +131,7 @@ export function renderRealtime(type, id, data, h) {
       return p ? actionsOf(p).find((a) => a.payload.dir === dir) : null;
     }, { onAct });
     listenKeys();
-    return [el("section", { className: "kz-block kz-snake-block" }, line(snakeLine(view, data, tr)), data.waiting ? line(tr.t("snake.ready"), "kz-question") : null, grid, el("div", { className: "kz-row kz-dpads" }, pads), line(tr.t("snake.help"), "kz-note"))];
+    return [el("section", { className: "kz-block kz-snake-block" }, line(snakeLine(view, data, tr), "kz-line kz-snake-status"), data.waiting ? line(tr.t("snake.ready"), "kz-question") : null, grid, el("div", { className: "kz-row kz-dpads" }, pads), line(tr.t("snake.help"), "kz-note"))];
   }
 
   if (type === "rule.sequence") {

@@ -49,7 +49,7 @@
     {"game": "vrai-faux", "ready": true, "categories": ["culture", "groupe"], "time": [3, 6], "icon": "stats"},
     {"game": "quiz-paliers", "ready": true, "categories": ["culture"], "time": [5, 15], "icon": "trophy"},
     {"game": "frise", "ready": true, "categories": ["culture", "groupe"], "time": [10, 20], "icon": "history"},
-    {"game": "serpent", "categories": ["rapidite"], "time": [2, 10], "icon": "games"},
+    {"game": "serpent", "ready": true, "categories": ["rapidite"], "time": [2, 10], "icon": "games"},
     {"game": "reflexes", "ready": true, "categories": ["rapidite", "groupe"], "time": [1, 3], "icon": "stats"},
     {"game": "sequence", "ready": true, "categories": ["rapidite", "reflexion"], "time": [2, 10], "icon": "layers"},
     {"game": "course-frappe", "categories": ["rapidite", "mots", "groupe"], "time": [1, 5], "icon": "create"},
