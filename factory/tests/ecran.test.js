@@ -161,7 +161,7 @@ test("page de jeu : Comment jouer, Réglages et Salle en icônes qui ouvrent une
     const at = html.indexOf(`id="${button}"`);
     assert.ok(at > 0 && at < board, `${button} au-dessus du plateau`);
     assert.match(html, new RegExp(`id="${button}"[^>]*data-i18n-aria-label="[^"]+"[^>]*>\\s*<span class="ico ${icon}" aria-hidden="true">`));
-    assert.match(html, new RegExp(`<dialog id="${sheet}" class="kz-sheet[^"]*"[\\s\\S]*?data-sheet-close`));
+    assert.match(html, new RegExp(`<dialog id="${sheet}"[^>]*class="kz-sheet[^"]*"[\\s\\S]*?class="close-dialog kz-sheet-close" data-sheet-close`));
   }
   // La fiche des réglages se termine par « Sauvegarder » (plus de « Lancer la partie »).
   assert.match(html, /<dialog id="settings"[\s\S]*id="apply" data-i18n="play.save"[\s\S]*?<\/dialog>/);
@@ -169,6 +169,15 @@ test("page de jeu : Comment jouer, Réglages et Salle en icônes qui ouvrent une
   // Fermer sans sauvegarder rend les réglages d'avant.
   assert.match(js, /if \(sheet\.id === "settings" && settingsBefore\) restoreSettings\(settingsBefore\)/);
   for (const icon of ["rules", "gear", "users"]) assert.match(read("../styles.css"), new RegExp(`--i-${icon}:url`));
+  // Charte du site (AGENTS.md, 2 bis) : boutons du site, icône plein écran sans cadre, aucune couleur inventée.
+  assert.match(html, /class="button dark kz-tool kz-restart" id="start"/);
+  assert.match(html, /class="button primary kz-tool kz-quit" id="quit"/);
+  assert.match(html, /<button type="button" class="kz-fullscreen" id="fullscreen"/);
+  assert.match(html, /class="button dark" data-sheet-close data-i18n="play.cancel"/);
+  const css = read("play/play.css");
+  assert.doesNotMatch(css, /\.kz-tool\.kz-restart \{[^}]*background/);
+  assert.doesNotMatch(css, /\.kz-sheet-head \{[^}]*background/);
+  assert.doesNotMatch(css, /\.kz-sheet-btn:hover/);
 });
 
 test("pages de jeu sur téléphone : jeu visible dès l'arrivée, Comment jouer affiché, en-tête compact", () => {
