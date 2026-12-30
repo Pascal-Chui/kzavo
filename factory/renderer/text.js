@@ -39,7 +39,7 @@ export function keyLabel(data, key, tr) {
 export const TRACK_SYMBOLS = { boost: "»", back: "«", gain: "★", lose: "☄" };
 export function trackLines(data, view, tr) {
   const name = (id) => nameOf(view, id, tr);
-  const lines = Object.entries(data.positions).map(([p, cell]) => (data.loop ? `${tr.t("track.position", { player: name(p), cell: tr.number(cell), total: tr.number(data.length - 1) })} · ${tr.t("track.laps", { player: name(p), laps: tr.number(data.laps[p]) })}` : tr.t("track.position", { player: name(p), cell: tr.number(cell), total: tr.number(data.length - 1) })));
+  const lines = Object.entries(data.positions).map(([p, cell]) => (data.loop ? `${tr.t("track.position", { player: name(p), cell: tr.number(cell), total: tr.number(data.length - 1) })} · ${tr.t("track.lapCount", { count: data.laps[p] })}` : tr.t("track.position", { player: name(p), cell: tr.number(cell), total: tr.number(data.length - 1) })));
   if (data.last) lines.push([tr.t("track.last", { player: name(data.last.player), steps: tr.number(data.last.steps), to: tr.number(data.last.to) }), data.last.effect && tr.t(`track.effect.${data.last.effect}`)].filter(Boolean).join(" "));
   return lines;
 }
