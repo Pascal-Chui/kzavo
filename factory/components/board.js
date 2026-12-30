@@ -396,7 +396,10 @@ function noteRepetition(r, s, player) {
 
 function positionKey(r, pos, player) {
   const castle = r.castling ? [r.castling.king, r.castling.rook] : [];
-  return player + "|" + (pos.ep?.square ?? "") + "|" + pos.cells.map((p) => (p ? `${p.owner}${p.kind}${castle.includes(p.kind) && !p.moved ? "*" : ""}` : ".")).join(",");
+  // La case de prise en passant ne compte que si l'adversaire peut vraiment prendre en passant.
+  const owners = new Set(pos.cells.filter((p) => p && p.owner !== player).map((p) => p.owner));
+  const ep = pos.ep && [...owners].some((o) => legalMoves(r, pos, o).some((m) => m.to === pos.ep.square && m.captured?.includes(pos.ep.victim))) ? pos.ep.square : "";
+  return player + "|" + ep + "|" + pos.cells.map((p) => (p ? `${p.owner}${p.kind}${castle.includes(p.kind) && !p.moved ? "*" : ""}` : ".")).join(",");
 }
 
 // Fin de partie vue du joueur qui doit jouer : null si la partie continue.

@@ -397,3 +397,12 @@ test("échecs : roi et fou contre roi, roi et cavalier contre roi = nulle", () =
   board.layout = ["k.......", "........", "........", "........", "........", "........", "........", "....KR.."];
   assert.equal(createFromConfig(config).status, "playing", "roi et tour : la partie continue");
 });
+
+test("échecs : un double pas sans prise en passant possible n'empêche pas la répétition", () => {
+  const g = registry.create("echecs", { players: 2 });
+  play(g, [by("p1", move(sq("e2"), sq("e4")))]);
+  const cycle = [by("p2", move(sq("g8"), sq("f6"))), by("p1", move(sq("g1"), sq("f3"))), by("p2", move(sq("f6"), sq("g8"))), by("p1", move(sq("f3"), sq("g1")))];
+  play(g, [...cycle, ...cycle]);
+  assert.equal(g.status, "ended");
+  assert.equal(g.result.draw, true);
+});
