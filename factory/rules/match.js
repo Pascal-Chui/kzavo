@@ -34,10 +34,15 @@ export default {
         const cells = s.cells.slice();
         [cells[payload.a], cells[payload.b]] = [cells[payload.b], cells[payload.a]];
         let combo = 0, gained = 0, cleared = 0;
+        // Étapes de la réaction en chaîne, pour que l'écran les montre une à une : plateau
+        // avant l'explosion, pierres qui explosent, plateau après la chute et le remplissage.
+        const steps = [];
         for (let hits = findMatches(cells, rows, cols); hits.size; hits = findMatches(cells, rows, cols)) {
           combo++;
           gained += hits.size * 10 * combo;
           cleared += hits.size;
+          const step = { before: cells.slice(), hits: [...hits].sort((x, y) => x - y), after: null };
+          steps.push(step);
           for (const i of hits) cells[i] = null;
           // Chute puis remplissage par le haut.
           for (let c = 0; c < cols; c++) {
@@ -45,11 +50,12 @@ export default {
             for (let r = rows - 1; r >= 0; r--) if (cells[r * cols + c] !== null) column.push(cells[r * cols + c]);
             for (let r = rows - 1, k = 0; r >= 0; r--, k++) cells[r * cols + c] = k < column.length ? column[k] : ctx.rng.int(0, kinds - 1);
           }
+          step.after = cells.slice();
         }
         s.cells = findSwaps(cells, rows, cols).length ? cells : (s.reshuffled++, gemGrid(ctx.rng, ctx.options));
         s.left--;
         s.points += gained;
-        s.last = { a: payload.a, b: payload.b, combo, gained, cleared };
+        s.last = { a: payload.a, b: payload.b, combo, gained, cleared, steps };
         if (ctx.options.score) ctx.api(ctx.options.score).add(player, gained);
         ctx.emit("match.cleared", { player, combo, gained });
       },

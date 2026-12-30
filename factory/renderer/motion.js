@@ -5,6 +5,7 @@ export const EASE_OUT = "cubic-bezier(.22,1,.36,1)"; // apparition : arrive vite
 export const EASE_IN = "cubic-bezier(.5,0,.75,.35)"; // disparition, chute
 export const MS = {
   slide: 420, // une case ; chaque case de plus ajoute `step`
+  swap: 380, // gemmes : deux pierres qui échangent leur place
   step: 45,
   pose: 380, // pierre ou jeton posé
   flip: 230, // demi-retournement (une face se ferme, l'autre s'ouvre)
