@@ -661,6 +661,7 @@ function renderGate() {
   status.textContent = tr.t(ready ? "play.readyStatus" : "play.pausedStatus");
   status.classList.remove("turn", "ended");
   delete status.dataset.owner;
+  placeInfo([]);
   $("board").replaceChildren(el("section", { className: "kz-block kz-gate" },
     el("h2", { className: "kz-gate-title", textContent: tr.t(ready ? "play.readyTitle" : "play.pausedTitle") }),
     el("p", { className: "kz-gate-text", textContent: ready ? tr.game(info.id).description : tr.t("play.pausedNote") }),
@@ -675,6 +676,17 @@ function syncPauseButton() {
   $("pause-label").textContent = tr.t(pauseReason === "pause" ? "play.resume" : "play.pause");
 }
 
+// Sur ordinateur, les scores et les lignes de décompte (« Noirs : 2 · Blancs : 2 ») passent dans
+// la colonne de gauche, sous la bannière du tour : le plateau garde toute la hauteur de la scène.
+const wideLayout = globalThis.matchMedia?.("(min-width: 960px)");
+function placeInfo(nodes) {
+  const info = wideLayout?.matches ? nodes.filter((n) => n?.matches?.("ul.kz-scores, p.kz-line")) : [];
+  $("side-info").replaceChildren(...info);
+  $("side-info").hidden = info.length === 0;
+}
+// Passage ordinateur ↔ téléphone : on redessine pour remettre les scores au bon endroit.
+wideLayout?.addEventListener?.("change", () => { if (!game) return; lastKey = null; render(); });
+
 function render() {
   if (!game) return;
   syncPauseButton();
@@ -684,6 +696,7 @@ function render() {
     lastKey = null;
     const player = nameOf(game.view(me), game.current, tr);
     $("status").textContent = tr.t("play.handoff", { player });
+    placeInfo([]);
     $("board").replaceChildren(el("section", { className: "kz-block kz-handoff" },
       el("p", { textContent: tr.t("play.handoffNote") }),
       el("button", { type: "button", className: "button dark", textContent: tr.t("play.ready"), onclick: () => { revealedFor = game.current; render(); } }),
@@ -712,6 +725,7 @@ function render() {
   const pieces = pieceSet(view);
   if (pieces) document.body.dataset.pieces = pieces; else delete document.body.dataset.pieces;
   $("board").replaceChildren(...nodes);
+  placeInfo(nodes);
   fit();
   updateTimer(view);
   if (game.status === "ended") { celebrateWin(); keepResult(); }
