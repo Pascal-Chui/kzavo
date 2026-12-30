@@ -188,8 +188,11 @@
 .kz-board .kz-gems .kz-cell.selected { outline: 3px solid #ffc04d; outline-offset: -3px; background: #2e2a22; }
 .kz-gems .kz-gem { position: absolute; inset: 0; width: 100%; height: 100%; padding: 6%; box-sizing: border-box; object-fit: contain; pointer-events: none; z-index: 1; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .45)); }
 .kz-gems .kz-gem-pop { z-index: 3; }
+/* Échange : les deux pierres volent dans un calque au-dessus des cases (renderer/boards.js). */
+.kz-gems .kz-gem-layer { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.kz-gems .kz-gem-layer .kz-gem-fly { right: auto; bottom: auto; }
 /* Étincelles d'une réaction en chaîne (renderer/boards.js, gemSparkle) : petites, brèves. */
-.kz-gems .kz-spark { position: absolute; left: 50%; top: 50%; width: 22%; height: 22%; z-index: 4; pointer-events: none; background: radial-gradient(circle, #fff 0 22%, #ffe9a8 40%, rgb(255 214 120 / 0) 70%); border-radius: 50%; }
+.kz-gems .kz-spark { position: absolute; pointer-events: none; background: radial-gradient(circle, #fff 0 22%, #ffe9a8 40%, rgb(255 214 120 / 0) 70%); border-radius: 50%; }
 .kz-board .kz-gems .kz-cell.selected .kz-gem { animation: kz-gem-pick 900ms ease-in-out infinite alternate; }
 @keyframes kz-gem-pick { to { transform: scale(1.1); } }
 @media (prefers-reduced-motion: reduce) { .kz-board .kz-gems .kz-cell.selected .kz-gem { animation: none; } }

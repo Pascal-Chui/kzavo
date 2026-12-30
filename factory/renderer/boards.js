@@ -33,21 +33,41 @@ const GEM_GAP = 4;
 const gemShift = (dx, dy) => `translate(calc(${dx} * (100% + ${GEM_GAP}px)), calc(${dy} * (100% + ${GEM_GAP}px)))`;
 // Échange : les deux pierres se croisent franchement (celle qu'on déplace passe devant, un peu
 // soulevée) ; échange refusé : elles partent l'une vers l'autre puis reviennent.
-function gemSlide(nodes, a, b, cols, refused) {
-  const dx = (b % cols) - (a % cols), dy = Math.floor(b / cols) - Math.floor(a / cols);
-  if (reducedMotion() || typeof nodes[a].animate !== "function") return null;
-  nodes[a].style.zIndex = "3";
-  nodes[b].style.zIndex = "2";
-  const move = (node, x, y, lift) => {
-    const img = node.querySelector(".kz-gem");
-    const frames = refused
-      ? [{ transform: "none" }, { transform: `${gemShift(x * 0.5, y * 0.5)} scale(${lift})`, offset: 0.45 }, { transform: `${gemShift(x * 0.42, y * 0.42)} scale(${lift})`, offset: 0.55 }, { transform: "none" }]
-      : [{ transform: "none" }, { transform: `${gemShift(x * 0.5, y * 0.5)} scale(${lift})`, offset: 0.5 }, { transform: gemShift(x, y) }];
-    return img.animate(frames, { duration: refused ? MS.refused : MS.swap, easing: EASE, fill: refused ? "none" : "forwards" }).finished;
+// Les deux pierres volent dans un calque au-dessus du plateau : sans lui, le fond de la case
+// voisine passe devant la pierre qui y entre, et l'échange ne se voit presque pas.
+function gemSlide(grid, nodes, a, b, refused) {
+  if (reducedMotion() || typeof grid.animate !== "function") return null;
+  if (getComputedStyle(grid).position === "static") grid.style.position = "relative";
+  const layer = el("div", { className: "kz-gem-layer" });
+  grid.append(layer);
+  const fly = (i) => {
+    const node = nodes[i], img = node.querySelector(".kz-gem");
+    const clone = img.cloneNode();
+    clone.classList.add("kz-gem-fly");
+    Object.assign(clone.style, { left: `${node.offsetLeft}px`, top: `${node.offsetTop}px`, width: `${node.offsetWidth}px`, height: `${node.offsetHeight}px`, padding: `${Math.round(node.offsetWidth * 0.06)}px` });
+    img.style.visibility = "hidden";
+    return { node, img, clone };
   };
-  const done = Promise.all([move(nodes[a], dx, dy, 1.18), move(nodes[b], -dx, -dy, 0.9)]);
-  if (refused) for (const i of [a, b]) nodes[i].animate([{ transform: "none" }, { transform: "translateX(-3px)" }, { transform: "translateX(3px)" }, { transform: "none" }], { duration: 220, delay: MS.refused, easing: "ease-in-out" });
-  return done.then(() => { for (const i of [a, b]) nodes[i].style.zIndex = ""; }, () => {});
+  const A = fly(a), B = fly(b);
+  layer.append(B.clone, A.clone); // la pierre déplacée passe devant
+  const dx = B.node.offsetLeft - A.node.offsetLeft, dy = B.node.offsetTop - A.node.offsetTop;
+  const move = (clone, x, y, lift) => {
+    const at = (k, scale = 1) => `translate(${Math.round(x * k)}px, ${Math.round(y * k)}px) scale(${scale})`;
+    const frames = refused
+      ? [{ transform: at(0) }, { transform: at(0.5, lift), offset: 0.45 }, { transform: at(0.42, lift), offset: 0.55 }, { transform: at(0) }]
+      : [{ transform: at(0) }, { transform: at(0.5, lift), offset: 0.5 }, { transform: at(1) }];
+    return clone.animate(frames, { duration: refused ? MS.refused : MS.swap, easing: EASE, fill: "forwards" }).finished;
+  };
+  const done = Promise.all([move(A.clone, dx, dy, 1.18), move(B.clone, -dx, -dy, 0.9)]);
+  if (!refused) return done.catch(() => {});
+  // Refus : les pierres reprennent leur place, puis tremblent un peu.
+  return done.then(() => {
+    layer.remove();
+    for (const { node, img } of [A, B]) {
+      img.style.visibility = "";
+      node.animate([{ transform: "none" }, { transform: "translateX(-3px)" }, { transform: "translateX(3px)" }, { transform: "none" }], { duration: 220, easing: "ease-in-out" });
+    }
+  }, () => {});
 }
 
 // Réaction en chaîne rejouée étape par étape, avec les étapes enregistrées par la règle
@@ -84,16 +104,27 @@ function gemGroups(cells, hits, cols) {
   }
   return count;
 }
-function gemSparkle(node) {
+// Étincelles au centre d'une pierre, dans un calque au-dessus des cases (sinon les cases
+// voisines les cachent).
+function gemSparkle(grid, node) {
+  let layer = grid.querySelector(".kz-spark-layer");
+  if (!layer) {
+    if (getComputedStyle(grid).position === "static") grid.style.position = "relative";
+    layer = el("div", { className: "kz-gem-layer kz-spark-layer" });
+    grid.append(layer);
+  }
+  const size = node.offsetWidth;
   for (let k = 0; k < 5; k++) {
     const spark = el("span", { className: "kz-spark" });
-    node.append(spark);
+    Object.assign(spark.style, { left: `${node.offsetLeft + size / 2}px`, top: `${node.offsetTop + node.offsetHeight / 2}px`, width: `${Math.round(size * 0.22)}px`, height: `${Math.round(size * 0.22)}px` });
+    layer.append(spark);
     const angle = (k / 5) * 2 * Math.PI + 0.4;
-    const far = 70;
+    const far = size * 0.55;
+    const to = (d, scale) => `translate(calc(-50% + ${Math.round(Math.cos(angle) * d)}px), calc(-50% + ${Math.round(Math.sin(angle) * d)}px)) scale(${scale})`;
     spark.animate([
-      { transform: "translate(-50%, -50%) scale(.3)", opacity: 1 },
-      { transform: `translate(calc(-50% + ${Math.round(Math.cos(angle) * far)}%), calc(-50% + ${Math.round(Math.sin(angle) * far)}%)) scale(1)`, opacity: 0.9, offset: 0.6 },
-      { transform: `translate(calc(-50% + ${Math.round(Math.cos(angle) * far * 1.2)}%), calc(-50% + ${Math.round(Math.sin(angle) * far * 1.2)}%)) scale(.2)`, opacity: 0 },
+      { transform: to(0, 0.3), opacity: 1 },
+      { transform: to(far, 1), opacity: 0.9, offset: 0.6 },
+      { transform: to(far * 1.2, 0.2), opacity: 0 },
     ], { duration: 560, easing: EASE_OUT, fill: "forwards" }).finished.then(() => spark.remove(), () => spark.remove());
   }
 }
@@ -116,7 +147,7 @@ async function gemReplay(grid, nodes, data) {
         await wait(160);
       }
       if (token !== gemRun) return;
-      if (k > 0) step.hits.forEach((i) => gemSparkle(nodes[i]));
+      if (k > 0) step.hits.forEach((i) => gemSparkle(grid, nodes[i]));
       imgs.forEach((img) => img.animate(VANISH, { duration: MS.vanish - 60, easing: EASE_IN, fill: "forwards" }));
       await wait(MS.vanish - 60);
       if (token !== gemRun) return;
@@ -433,7 +464,7 @@ export function renderBoards(type, id, data, h) {
       const action = legalSwaps.get(`${a}-${b}`);
       const play = () => { if (action) { gemMemory.swap = { a, b }; onAct(action); } else busy = false; };
       // Échange refusé : les deux pierres se croisent puis reviennent à leur place.
-      const moving = gemSlide(nodes, a, b, cols, !action);
+      const moving = gemSlide(grid, nodes, a, b, !action);
       busy = true;
       if (moving) moving.then(play); else play();
     };
