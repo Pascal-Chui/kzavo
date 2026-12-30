@@ -438,7 +438,6 @@ p.kz-slide-team.blue { background: #1654cc; } p.kz-slide-team.red { background: 
 .kz-statusbar .kz-status { margin: 0; min-width: 0; }
 .kz-tools { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; flex-shrink: 0; }
 .kz-restart::before { --ico: var(--i-restart); }
-.kz-fullscreen::before { --ico: var(--i-fullscreen); }
 .kz-quit::before { --ico: var(--i-close); }
 .kz-new { display: none; }
 /* Plateaux agrandis : les grilles prennent toute la largeur, fit.js les réduit à la hauteur. */
@@ -563,7 +562,6 @@ html:has(body.kz-is-immersive), body.kz-is-immersive { overflow: hidden; }
 /* Plein écran : le bouton plein écran devient une croix qui en sort seulement ; le bouton
    Quitter (qui quitte la partie) reste sur la page du jeu et disparaît en plein écran. */
 #shell.kz-immersive .kz-quit { display: none; }
-#shell.kz-immersive .kz-fullscreen::before { --ico: var(--i-close); }
 /* Objectif 24, Chasse au nombre : la cible est l'information principale. */
 .kz-board .kz-target { font-family: var(--font-display); font-size: clamp(26px, 3.2vw, 38px); font-weight: 800; color: var(--ink); text-align: center; margin: 4px 0 8px; }
 .kz-board .kz-tile { width: clamp(52px, 6vw, 72px); font-size: clamp(24px, 3vw, 32px); }
@@ -1037,4 +1035,29 @@ html, body { touch-action: manipulation; }
   /* En-tête aligné sur la colonne de gauche : la page de jeu utilise toute la largeur. */
   .kz-play .kz-head { max-width: none; padding: 0 24px; }
   .kz-room { overflow: auto; }
+}
+
+/* ===== Boutons de partie et fiches aux couleurs du site (DESIGN.md, « Page de jeu ») =====
+   Plein écran : bouton-icône dans le coin haut droit de la zone de jeu ; en plein écran,
+   le même bouton devient une croix au même endroit. Nouvelle partie en vert, Quitter en rouge. */
+#game-area { position: relative; }
+#game-area > .kz-fullscreen { position: absolute; top: 12px; right: 12px; z-index: 3; width: 44px; height: 44px; }
+#game-area > .kz-fullscreen .ico { width: 20px; height: 20px; }
+#shell.kz-immersive #game-area > .kz-fullscreen { position: absolute; }
+.kz-tool.kz-restart { background: #1f8a4c; border-color: #1f8a4c; color: #fff; }
+.kz-tool.kz-restart:hover { background: #18703d; border-color: #18703d; }
+.kz-tool.kz-quit { background: var(--red); border-color: var(--red); color: #fff; }
+.kz-tool.kz-quit:hover { background: #a9142b; border-color: #a9142b; }
+/* Fiches : bandeau sombre en haut (le noir de l'en-tête du site), titre blanc, croix blanche ;
+   le contenu reste blanc. */
+.kz-sheet-head { background: #10121b; border-bottom-color: #10121b; color: #fff; }
+.kz-sheet-head h2 { color: #fff; }
+.kz-sheet-close { color: #fff; }
+.kz-sheet-close:hover { background: #2a2c37; }
+.kz-sheet-close:focus-visible { outline-color: var(--gold); }
+.kz-sheet .kz-howto .kz-goal { border-color: #f2c12e; background: #fffaeb; }
+/* Téléphone et tablette : le plateau prend toute la largeur ; le bouton plein écran passe sur
+   sa propre ligne, à droite au-dessus du plateau, pour ne jamais cacher une case. */
+@media (max-width: 959px) {
+  #game-area > .kz-fullscreen, #shell.kz-immersive #game-area > .kz-fullscreen { position: static; display: grid; margin: 0 0 8px auto; }
 }
