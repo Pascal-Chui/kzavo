@@ -1456,9 +1456,9 @@ export default {
     "taquin": {
       "name": "Puzle deslizante",
       "description": "Desliza las fichas hacia la casilla vacía para ponerlas en orden.",
-      "goal": "volver a ordenar las fichas del 1 al 8, con el hueco abajo a la derecha.",
+      "goal": "volver a ordenar las fichas de menor a mayor, con el hueco abajo a la derecha.",
       "rules": [
-        "El tablero es de 3 por 3: 8 fichas numeradas y un hueco.",
+        "El tablero tiene 3, 4 o 5 casillas de lado: fichas numeradas y un hueco.",
         "Toca una ficha vecina del hueco para deslizarla dentro.",
         "Intenta terminar con el menor número de movimientos."
       ]
@@ -1601,12 +1601,12 @@ export default {
     "gemmes": {
       "name": "Gemas en línea",
       "description": "Intercambia dos gemas vecinas para alinear tres o más. Encadena reacciones para alcanzar el objetivo en pocos movimientos.",
-      "goal": "llegar a 1.800 puntos en 25 jugadas.",
+      "goal": "llegar a la puntuación objetivo, indicada encima del tablero, antes de que se acaben las jugadas.",
       "rules": [
         "Intercambia dos gemas vecinas para formar una línea de al menos 3 gemas iguales, en horizontal o en vertical.",
         "Las gemas alineadas desaparecen y dan puntos; las de arriba caen y llegan otras nuevas.",
         "Las líneas que se forman al caer también dan puntos.",
-        "Un intercambio que no forma ninguna línea se rechaza. Tras 25 jugadas, la partida termina."
+        "Un intercambio que no forma ninguna línea se rechaza. Cuando no quedan jugadas, la partida termina."
       ]
     },
     "blocs": {
@@ -1656,12 +1656,12 @@ export default {
     "nonogramme": {
       "name": "Nonograma",
       "description": "Rellena casillas según los números de filas y columnas para descubrir un dibujo.",
-      "goal": "rellenar todas las casillas correctas para descubrir el dibujo, sin cometer 3 errores.",
+      "goal": "rellenar todas las casillas correctas para descubrir el dibujo, sin pasar del número de errores permitido.",
       "rules": [
-        "La cuadrícula es de 8 por 8. Los números al extremo de cada fila y columna indican la longitud de los bloques de casillas que hay que rellenar, en orden.",
+        "Los números al extremo de cada fila y columna indican la longitud de los bloques de casillas que hay que rellenar, en orden.",
         "Dos bloques de una misma línea están separados por al menos una casilla en blanco.",
         "Rellena las casillas seguras y marca con una cruz las que quedan en blanco.",
-        "Una casilla rellenada por error cuenta como fallo; al tercero, se pierde la partida."
+        "Una casilla rellenada por error cuenta como fallo; si se pasa del número permitido (indicado encima de la cuadrícula), se pierde la partida."
       ]
     },
     "relier-couleurs": {

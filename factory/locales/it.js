@@ -1456,9 +1456,9 @@ export default {
     "taquin": {
       "name": "Gioco dell'otto",
       "description": "Fai scorrere le tessere nella casella vuota per rimetterle in ordine.",
-      "goal": "rimettere in ordine le tessere da 1 a 8, con lo spazio vuoto in basso a destra.",
+      "goal": "rimettere in ordine crescente le tessere, con lo spazio vuoto in basso a destra.",
       "rules": [
-        "Il tavoliere è 3 per 3: 8 tessere numerate e uno spazio vuoto.",
+        "Il tavoliere ha 3, 4 o 5 caselle per lato: tessere numerate e uno spazio vuoto.",
         "Tocca una tessera vicina allo spazio vuoto per farla scivolare dentro.",
         "Cerca di finire con meno mosse possibile."
       ]
@@ -1601,12 +1601,12 @@ export default {
     "gemmes": {
       "name": "Gemme in fila",
       "description": "Scambia due gemme vicine per allinearne tre o più. Concatena le reazioni per raggiungere l'obiettivo in poche mosse.",
-      "goal": "arrivare a 1800 punti in 25 mosse.",
+      "goal": "raggiungere il punteggio obiettivo, indicato sopra il tabellone, prima che finiscano le mosse.",
       "rules": [
         "Scambia due gemme vicine per formare una fila di almeno 3 gemme uguali, in orizzontale o in verticale.",
         "Le gemme allineate spariscono e danno punti; quelle sopra cadono e ne arrivano di nuove.",
         "Anche le file formate dalla caduta danno punti.",
-        "Uno scambio che non forma nessuna fila viene rifiutato. Dopo 25 mosse la partita finisce."
+        "Uno scambio che non forma nessuna linea viene rifiutato. Quando non restano mosse, la partita finisce."
       ]
     },
     "blocs": {
@@ -1656,12 +1656,12 @@ export default {
     "nonogramme": {
       "name": "Nonogramma",
       "description": "Annerisci le caselle seguendo i numeri di righe e colonne per scoprire un disegno.",
-      "goal": "annerire tutte le caselle giuste per rivelare il disegno, senza fare 3 errori.",
+      "goal": "annerire tutte le caselle giuste per rivelare il disegno, senza superare il numero di errori consentito.",
       "rules": [
-        "La griglia è 8 per 8. I numeri in testa a ogni riga e colonna danno la lunghezza dei blocchi di caselle da annerire, in ordine.",
+        "I numeri in testa a ogni riga e colonna danno la lunghezza dei blocchi di caselle da annerire, in ordine.",
         "Due blocchi della stessa linea sono separati da almeno una casella bianca.",
         "Annerisci le caselle sicure e segna con una croce quelle che restano bianche.",
-        "Una casella annerita per errore conta come errore; al terzo, la partita è persa."
+        "Una casella annerita per errore conta come errore; oltre il numero consentito (indicato sopra la griglia), la partita è persa."
       ]
     },
     "relier-couleurs": {
