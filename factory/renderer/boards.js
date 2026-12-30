@@ -31,46 +31,123 @@ let gemMemory = null;
 const reducedMotion = () => Boolean(globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
 const GEM_GAP = 4;
 const gemShift = (dx, dy) => `translate(calc(${dx} * (100% + ${GEM_GAP}px)), calc(${dy} * (100% + ${GEM_GAP}px)))`;
+// Échange : les deux pierres se croisent franchement (celle qu'on déplace passe devant, un peu
+// soulevée) ; échange refusé : elles partent l'une vers l'autre puis reviennent.
 function gemSlide(nodes, a, b, cols, refused) {
   const dx = (b % cols) - (a % cols), dy = Math.floor(b / cols) - Math.floor(a / cols);
   if (reducedMotion() || typeof nodes[a].animate !== "function") return null;
-  const move = (node, x, y) => {
+  nodes[a].style.zIndex = "3";
+  nodes[b].style.zIndex = "2";
+  const move = (node, x, y, lift) => {
     const img = node.querySelector(".kz-gem");
     const frames = refused
-      ? [{ transform: "none" }, { transform: gemShift(x * 0.55, y * 0.55), offset: 0.45 }, { transform: gemShift(x * 0.45, y * 0.45), offset: 0.55 }, { transform: "none" }]
-      : [{ transform: "none" }, { transform: gemShift(x, y) }];
-    const anim = img.animate(frames, { duration: refused ? MS.refused : MS.slide - 60, easing: EASE, fill: refused ? "none" : "forwards" });
-    return anim.finished;
+      ? [{ transform: "none" }, { transform: `${gemShift(x * 0.5, y * 0.5)} scale(${lift})`, offset: 0.45 }, { transform: `${gemShift(x * 0.42, y * 0.42)} scale(${lift})`, offset: 0.55 }, { transform: "none" }]
+      : [{ transform: "none" }, { transform: `${gemShift(x * 0.5, y * 0.5)} scale(${lift})`, offset: 0.5 }, { transform: gemShift(x, y) }];
+    return img.animate(frames, { duration: refused ? MS.refused : MS.swap, easing: EASE, fill: refused ? "none" : "forwards" }).finished;
   };
-  const done = Promise.all([move(nodes[a], dx, dy), move(nodes[b], -dx, -dy)]);
+  const done = Promise.all([move(nodes[a], dx, dy, 1.18), move(nodes[b], -dx, -dy, 0.9)]);
   if (refused) for (const i of [a, b]) nodes[i].animate([{ transform: "none" }, { transform: "translateX(-3px)" }, { transform: "translateX(3px)" }, { transform: "none" }], { duration: 220, delay: MS.refused, easing: "ease-in-out" });
-  return done.catch(() => {});
+  return done.then(() => { for (const i of [a, b]) nodes[i].style.zIndex = ""; }, () => {});
 }
-function gemCascade(nodes, before, data) {
-  const { rows, cols, cells } = data;
-  const old = before.cells.slice();
-  [old[before.swap.a], old[before.swap.b]] = [old[before.swap.b], old[before.swap.a]];
-  const hits = findMatches(old, rows, cols);
-  // Les pierres alignées gonflent puis s'effacent.
-  for (const i of hits) {
-    const ghost = el("img", { className: "kz-gem kz-gem-pop", src: gemSrc(old[i]), alt: "", draggable: false });
-    nodes[i].append(ghost);
-    ghost.animate(VANISH, { duration: MS.vanish, easing: EASE_IN, fill: "forwards" }).finished.then(() => ghost.remove(), () => ghost.remove());
+
+// Réaction en chaîne rejouée étape par étape, avec les étapes enregistrées par la règle
+// (rules/match.js, last.steps) : les pierres alignées explosent, puis les autres tombent et de
+// nouvelles arrivent, et seulement quand tout est posé, les nouvelles lignes explosent à leur
+// tour. Deux lignes faites d'un seul échange : un éclair bref sur le plateau (coup rare).
+// Explosion après une chute (réaction en chaîne) : quelques étincelles.
+let gemRun = 0, gemBusy = false;
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+function setGem(node, k) {
+  const img = node.querySelector(".kz-gem");
+  img.getAnimations?.().forEach((a) => a.cancel());
+  if (node.dataset.kind !== String(k)) { img.src = gemSrc(k); node.dataset.kind = String(k); }
+  return img;
+}
+// Groupes de pierres alignées : pierres voisines de même sorte, parmi celles qui explosent.
+function gemGroups(cells, hits, cols) {
+  const set = new Set(hits), seen = new Set();
+  let count = 0;
+  for (const h of hits) {
+    if (seen.has(h)) continue;
+    count++;
+    seen.add(h);
+    const stack = [h];
+    while (stack.length) {
+      const i = stack.pop();
+      for (const j of [i - 1, i + 1, i - cols, i + cols]) {
+        if (!set.has(j) || seen.has(j) || cells[j] !== cells[i]) continue;
+        if (Math.abs(j - i) === 1 && Math.floor(j / cols) !== Math.floor(i / cols)) continue;
+        seen.add(j);
+        stack.push(j);
+      }
+    }
   }
-  // Puis chaque colonne tombe d'autant de cases qu'elle a perdu de pierres.
-  for (let c = 0; c < cols; c++) {
-    let drop = 0, low = -1;
-    for (let r = 0; r < rows; r++) {
-      const i = r * cols + c;
-      if (hits.has(i)) drop++;
-      if (cells[i] !== old[i] || hits.has(i)) low = r;
+  return count;
+}
+function gemSparkle(node) {
+  for (let k = 0; k < 5; k++) {
+    const spark = el("span", { className: "kz-spark" });
+    node.append(spark);
+    const angle = (k / 5) * 2 * Math.PI + 0.4;
+    const far = 70;
+    spark.animate([
+      { transform: "translate(-50%, -50%) scale(.3)", opacity: 1 },
+      { transform: `translate(calc(-50% + ${Math.round(Math.cos(angle) * far)}%), calc(-50% + ${Math.round(Math.sin(angle) * far)}%)) scale(1)`, opacity: 0.9, offset: 0.6 },
+      { transform: `translate(calc(-50% + ${Math.round(Math.cos(angle) * far * 1.2)}%), calc(-50% + ${Math.round(Math.sin(angle) * far * 1.2)}%)) scale(.2)`, opacity: 0 },
+    ], { duration: 560, easing: EASE_OUT, fill: "forwards" }).finished.then(() => spark.remove(), () => spark.remove());
+  }
+}
+async function gemReplay(grid, nodes, data) {
+  const token = ++gemRun;
+  const { rows, cols } = data;
+  const steps = data.last.steps;
+  gemBusy = true;
+  try {
+    for (const [k, step] of steps.entries()) {
+      step.before.forEach((v, i) => setGem(nodes[i], v));
+      const imgs = step.hits.map((i) => nodes[i].querySelector(".kz-gem"));
+      if (k === 0 && gemGroups(step.before, step.hits, cols) >= 2) {
+        // Coup rare : deux lignes d'un coup. Le plateau s'éclaire et les pierres clignotent.
+        grid.animate([{ boxShadow: "0 0 0 0 rgb(255 214 120 / 0)" }, { boxShadow: "0 0 0 4px rgb(255 214 120 / .9), 0 0 28px 6px rgb(255 214 120 / .55)", offset: 0.3 }, { boxShadow: "0 0 0 0 rgb(255 214 120 / 0)" }], { duration: 620, easing: "ease-out" });
+        imgs.forEach((img) => img.animate([{ filter: "brightness(1)" }, { filter: "brightness(2.1)" }, { filter: "brightness(1)" }, { filter: "brightness(2.1)" }, { filter: "brightness(1)" }], { duration: 520 }));
+        await wait(520);
+      } else {
+        imgs.forEach((img) => img.animate([{ filter: "brightness(1)" }, { filter: "brightness(1.9)" }], { duration: 160, fill: "forwards" }));
+        await wait(160);
+      }
+      if (token !== gemRun) return;
+      if (k > 0) step.hits.forEach((i) => gemSparkle(nodes[i]));
+      imgs.forEach((img) => img.animate(VANISH, { duration: MS.vanish - 60, easing: EASE_IN, fill: "forwards" }));
+      await wait(MS.vanish - 60);
+      if (token !== gemRun) return;
+      // Chute : chaque pierre restante descend d'autant de cases vides qu'elle a sous elle ;
+      // les nouvelles arrivent d'au-dessus du plateau.
+      const hit = new Set(step.hits);
+      let longest = 0;
+      for (let c = 0; c < cols; c++) {
+        const kept = [];
+        for (let r = rows - 1; r >= 0; r--) if (!hit.has(r * cols + c)) kept.push(r);
+        for (let r = rows - 1, n = 0; r >= 0; r--, n++) {
+          const i = r * cols + c;
+          const img = setGem(nodes[i], step.after[i]);
+          const from = n < kept.length ? kept[n] : -(n - kept.length + 1);
+          const drop = r - from;
+          if (drop <= 0) continue;
+          const duration = MS.fall + drop * MS.fallStep;
+          longest = Math.max(longest, duration);
+          img.animate([{ transform: gemShift(0, -drop) }, { transform: "none", offset: 0.8 }, { transform: gemShift(0, -0.07) }, { transform: "none" }], { duration, easing: EASE_IN, fill: "backwards" });
+        }
+      }
+      await wait(longest + 70);
+      if (token !== gemRun) return;
     }
-    if (low < 0) continue;
-    drop = Math.max(drop, 1);
-    for (let r = 0; r <= low; r++) {
-      const img = nodes[r * cols + c].querySelector(".kz-gem:not(.kz-gem-pop)");
-      img.animate([{ transform: gemShift(0, -drop) }, { transform: "none", offset: 0.85 }, { transform: gemShift(0, 0.04) }, { transform: "none" }], { duration: MS.fall + drop * MS.fallStep, delay: MS.vanish - 100, easing: EASE_IN, fill: "backwards" });
-    }
+    // Plateau mélangé de nouveau (plus aucun échange possible) : les pierres changent en douceur.
+    data.cells.forEach((v, i) => {
+      if (nodes[i].dataset.kind === String(v)) return;
+      setGem(nodes[i], v).animate([{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "none" }], { duration: MS.pose, easing: EASE_OUT });
+    });
+  } finally {
+    if (token === gemRun) gemBusy = false;
   }
 }
 
@@ -343,7 +420,10 @@ export function renderBoards(type, id, data, h) {
     for (const a of swaps) { legalSwaps.set(`${a.payload.a}-${a.payload.b}`, a); legalSwaps.set(`${a.payload.b}-${a.payload.a}`, a); }
     const before = gemMemory;
     gemMemory = { cells: data.cells.slice(), left: data.left, swap: null };
-    if (before?.swap && data.last && data.left === before.left - 1 && !reducedMotion()) gemCascade(nodes, before, data);
+    // Nouveau dessin du plateau : une animation en cours s'arrête (le plateau montre l'état réel).
+    gemRun++;
+    gemBusy = false;
+    if (before && data.last?.steps?.length && data.left === before.left - 1 && !reducedMotion() && typeof grid.animate === "function") gemReplay(grid, nodes, data);
 
     let selected = null, busy = false, swiped = false;
     const select = (i) => { nodes[selected]?.classList.toggle("selected", false); selected = i; nodes[i]?.classList.toggle("selected", true); };
@@ -360,7 +440,7 @@ export function renderBoards(type, id, data, h) {
     nodes.forEach((node, i) => {
       node.disabled = !swaps.length;
       node.onclick = () => {
-        if (busy || swiped) { swiped = false; return; }
+        if (busy || gemBusy || swiped) { swiped = false; return; }
         if (selected === null) return select(i);
         if (selected === i) return select(null);
         if (!neighbours(selected, i)) return select(i);
@@ -371,7 +451,7 @@ export function renderBoards(type, id, data, h) {
     let start = null;
     grid.addEventListener("pointerdown", (e) => {
       const i = nodes.indexOf(e.target.closest(".gem"));
-      start = i >= 0 && swaps.length && !busy ? { i, x: e.clientX, y: e.clientY } : null;
+      start = i >= 0 && swaps.length && !busy && !gemBusy ? { i, x: e.clientX, y: e.clientY } : null;
     });
     grid.addEventListener("pointerup", (e) => {
       if (!start) return;
