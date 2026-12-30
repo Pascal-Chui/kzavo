@@ -1481,7 +1481,7 @@ export default {
       "goal": "catturare tutti i pezzi dell'avversario, o bloccarlo in modo che non possa più muovere.",
       "rules": [
         "La scacchiera è 10 per 10; ognuno ha 20 pedine sulle caselle scure. Una pedina avanza di una casella in diagonale, verso l'avversario.",
-        "Presa: una pedina salta in diagonale un pezzo avversario vicino e atterra sulla casella libera subito dietro, in avanti o all'indietro. Il pezzo saltato viene tolto.",
+        "Presa: una pedina salta in diagonale un pezzo avversario vicino e atterra sulla casella libera subito dietro, in avanti o all'indietro. Il pezzo saltato viene tolto alla fine della mossa.",
         "Se una presa è possibile, è obbligatoria, e devi scegliere quella che prende più pezzi. Lo stesso pezzo continua finché può prendere; i pezzi presi si tolgono solo alla fine della mossa.",
         "Una pedina che raggiunge l'ultima riga diventa dama: si muove e prende in diagonale a qualsiasi distanza.",
         "Se ciascun giocatore fa 25 mosse senza prese né mosse di pedina, la partita è patta."

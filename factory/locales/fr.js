@@ -1481,7 +1481,7 @@ export default {
       "goal": "prendre tous les pions de l'adversaire, ou le bloquer pour qu'il ne puisse plus jouer.",
       "rules": [
         "Le damier a 10 cases sur 10 ; chacun a 20 pions sur les cases foncées. Un pion avance d'une case en diagonale, vers l'adversaire.",
-        "Prise : un pion saute par-dessus un pion adverse voisin, en diagonale, vers une case libre juste derrière, en avant comme en arrière. Le pion sauté est retiré.",
+        "Prise : un pion saute par-dessus un pion adverse voisin, en diagonale, vers une case libre juste derrière, en avant comme en arrière. Le pion sauté est retiré à la fin du coup.",
         "Si une prise est possible, elle est obligatoire, et tu dois choisir celle qui prend le plus de pièces. La même pièce continue tant qu'elle peut prendre ; les pièces prises ne sont retirées qu'à la fin de la rafle.",
         "Un pion qui atteint la dernière rangée devient une dame : elle se déplace et prend en diagonale sur toute la longueur.",
         "Si chaque joueur joue 25 coups sans prise ni déplacement de pion, la partie est nulle."

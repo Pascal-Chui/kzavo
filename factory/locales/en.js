@@ -1481,7 +1481,7 @@ export default {
       "goal": "capture all your opponent's pieces, or block them so they cannot move.",
       "rules": [
         "The board is 10 by 10; each player has 20 pieces on the dark squares. A man moves one square diagonally, towards the opponent.",
-        "Capture: a man jumps over an adjacent enemy piece, diagonally, to the empty square just behind it, forwards or backwards. The jumped piece is removed.",
+        "Capture: a man jumps over an adjacent enemy piece, diagonally, to the empty square just behind it, forwards or backwards. The jumped piece is removed at the end of the move.",
         "If a capture is possible, it is compulsory, and you must choose the one that takes the most pieces. The same piece keeps going as long as it can capture; captured pieces are removed only at the end of the sequence.",
         "A man that reaches the far row becomes a king: it moves and captures diagonally over any distance.",
         "If each player makes 25 moves with no capture and no man moved, the game is a draw."

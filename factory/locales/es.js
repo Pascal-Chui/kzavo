@@ -1481,7 +1481,7 @@ export default {
       "goal": "capturar todas las piezas del rival, o bloquearlo para que ya no pueda mover.",
       "rules": [
         "El tablero es de 10 por 10; cada jugador tiene 20 peones en las casillas oscuras. Un peón avanza una casilla en diagonal, hacia el rival.",
-        "Captura: un peón salta en diagonal por encima de una pieza rival vecina hasta la casilla libre de detrás, hacia delante o hacia atrás. La pieza saltada se retira.",
+        "Captura: un peón salta en diagonal por encima de una pieza rival vecina hasta la casilla libre de detrás, hacia delante o hacia atrás. La pieza saltada se retira al final de la jugada.",
         "Si se puede capturar, es obligatorio, y hay que elegir la captura que se lleva más piezas. La misma pieza sigue mientras pueda capturar; las piezas capturadas se retiran al final de la jugada.",
         "Un peón que llega a la última fila se convierte en dama: se mueve y captura en diagonal a cualquier distancia.",
         "Si cada jugador hace 25 jugadas sin capturas ni movimientos de peón, la partida es tablas."
