@@ -269,18 +269,21 @@ export function renderPuzzles(type, id, data, h) {
     const answers = mark(mine("answer"));
     const jokers = mark(mine("joker"));
     const [stop] = mark(mine("stop"));
-    const block = el("section", { className: "kz-block kz-ladder" }, line(ladderLine(data, tr)));
+    // Même présentation que les quiz : carte de question sombre, réponses en tuiles de couleur,
+    // jokers centrés dessous ; l'échelle des gains à côté sur ordinateur.
+    const main = el("div", { className: "kz-ladder-main" }, line(ladderLine(data, tr)));
     const last = ladderLast(data, tr);
-    if (last) block.append(line(last, "kz-note"));
+    if (last) main.append(line(last, "kz-note"));
     if (data.current) {
       const q = tr.question(data.current.id);
-      block.append(el("p", { className: "kz-question", textContent: q.q }));
-      block.append(el("div", { className: "kz-choices" }, data.current.choices.map((original, i) =>
-        data.removed.includes(i) ? el("span", { className: "kz-choice removed" }) : button(q.choices[original], answers.find((a) => a.payload.choice === i), { className: "kz-choice" }))));
+      main.append(el("div", { className: "kz-quiz-card" }, el("p", { className: "kz-question", textContent: q.q })));
+      main.append(el("div", { className: "kz-choices" }, data.current.choices.map((original, i) =>
+        data.removed.includes(i) ? el("span", { className: "kz-answer removed", ariaHidden: "true" }) : button(q.choices[original], answers.find((a) => a.payload.choice === i), { className: "kz-answer", dataset: { k: String(i % 4) } }))));
       const row = el("div", { className: "kz-row kz-actions" }, jokers.map((j) => button(tr.t(`ladder.joker.${j.payload.kind}`), j)));
       if (stop) row.append(button(tr.t("ladder.stop", { prize: tr.number(data.prizes[data.step - 1]) }), stop));
-      block.append(row);
+      main.append(row);
     }
+    const block = el("section", { className: "kz-block kz-quiz kz-ladder" }, main);
     // L'échelle des gains, de la plus haute marche à la plus basse.
     const steps = el("ol", { className: "kz-steps", reversed: true });
     for (let k = data.prizes.length - 1; k >= 0; k--) {

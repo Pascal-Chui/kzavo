@@ -267,11 +267,20 @@
 .kz-band { display: grid; gap: 2px; text-align: center; padding: 8px; border-radius: 10px; margin-bottom: 6px; }
 .kz-band.level1 { background: #f9e2a8; } .kz-band.level2 { background: #ccead9; } .kz-band.level3 { background: #d6e2fb; }
 .kz-band.missed { opacity: .7; }
-.kz-steps { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 2px; font-size: 13px; font-weight: 700; color: var(--muted); }
-.kz-steps li { padding: 2px 8px; border-radius: 6px; }
+/* La grande échelle : question et réponses comme les quiz, échelle des gains à droite sur ordinateur. */
+.kz-ladder { display: grid; gap: 16px; }
+.kz-ladder-main { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.kz-ladder-main .kz-quiz-card { margin: 0; }
+.kz-ladder .kz-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kz-board .kz-ladder .kz-answer.removed { min-height: 64px; border: 1px dashed #c9cad3; border-radius: 12px; }
+.kz-ladder .kz-actions { justify-content: center; }
+.kz-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; align-content: start; font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--muted); }
+.kz-steps li { padding: 3px 12px; border-radius: 8px; }
 .kz-steps li.safe { color: var(--ink); }
-.kz-steps li.done { color: #2e9e6b; }
-.kz-steps li.current { background: #f5b800; color: #1b1d26; }
+.kz-steps li.done { color: var(--ink); }
+.kz-steps li.current { background: var(--gold); color: var(--ink); }
+@media (min-width: 960px) { .kz-ladder { grid-template-columns: minmax(0, 1fr) 180px; } .kz-steps { border-left: 1px solid var(--line); padding-left: 12px; } }
+@media (max-width: 959px) { .kz-steps { display: none; } }
 .kz-choice.removed { visibility: hidden; }
 .kz-line-events { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
 .kz-line-events .kz-event { display: grid; grid-template-columns: 90px 1fr; gap: 8px; padding: 8px 10px; background: #f4f2f7; border-radius: 10px; }
