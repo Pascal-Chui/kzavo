@@ -252,6 +252,8 @@ function openSheet(id) {
   if (sheet.open) return;
   if (id === "settings") settingsBefore = snapshotSettings();
   sheet.showModal();
+  // Le focus va à la fiche elle-même, pas à la croix : aucun anneau ne s'allume à l'ouverture.
+  sheet.focus();
 }
 function closeSheet(sheet) {
   if (sheet.id === "settings" && settingsBefore) restoreSettings(settingsBefore);

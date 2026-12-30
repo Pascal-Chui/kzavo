@@ -23,6 +23,17 @@ Résumé ; le détail est dans [DESIGN.md](DESIGN.md).
 - Clarté avant décoration : de l'espace, une grille alignée, une seule action principale par zone. Pas de dégradés criards, de lueurs, de barres d'accent sur le bord des cartes, de soulignés décoratifs sous les titres.
 - Chaque écran fonctionne sur téléphone (largeur 390 px) et sur grand écran, sans défilement horizontal.
 
+## 2 bis. Charte visuelle : on ne fait rien hors du modèle du site (obligatoire)
+
+Le propriétaire l'exige : **toute nouvelle interface reprend le modèle existant du site**. On copie, on n'invente pas.
+
+- **Couleurs** : uniquement celles du tableau de [DESIGN.md](DESIGN.md) (section 4) et les variables de `styles.css`. Aucune nouvelle couleur d'interface : pas de vert, de bleu, de violet ou de teinte « pour signifier quelque chose » sur un bouton, un bandeau ou un cadre. Les couleurs des joueurs (`--pc`) et des pièces ne servent que dans le plateau.
+- **Boutons** : uniquement les classes du site, sans les retoucher : `.button.primary` (rouge en dégradé, action principale ou action qui détruit, comme « Quitter »), `.button.dark` (noir), `.button` simple bordé, `.kz-link`. Même forme partout : rayon 12 px, hauteur 44–47 px, Space Grotesk gras. Une icône seule (plein écran, fermer dans le plateau) est affichée **sans cadre** ; les boutons-icônes carrés blancs bordés sont réservés à la rangée d'icônes de la page de jeu.
+- **Fenêtres** : toujours celle du catalogue (`dialog` de `styles.css`) : fond blanc, rayon 20 px, croix ronde sombre `.close-dialog` en haut à droite, titre en 28 px, boutons alignés à gauche (`.button.dark` pour annuler, `.button.primary` pour valider). Pas de bandeau coloré, pas d'autre voile.
+- **Effets** : pas d'effet de survol, de lueur, d'anneau ou d'animation qui n'existe pas déjà sur le site. Le focus clavier reste celui du site (contour bleu `#147ab6`, seulement au clavier) ; rien ne doit « s'allumer » à l'ouverture d'une fenêtre ni au passage de la souris.
+- **Avant d'ajouter un élément visuel**, trouver son modèle sur l'accueil, le catalogue ou la fiche d'un jeu et le réutiliser. S'il n'existe pas de modèle, demander au propriétaire avant de le créer.
+- En revue, comparer la capture de la page modifiée avec l'accueil et la fenêtre d'un jeu du catalogue : même famille de boutons, mêmes couleurs, mêmes coins.
+
 ## 3. Jeux
 
 - **Zéro token** : aucun appel à une IA ni à une API payante dans un jeu. Les adversaires utilisent les moteurs déterministes de `factory/ai/engines` (minimax alpha-bêta, Monte-Carlo, arbres de décision), jamais le routeur vers un fournisseur d'IA.
