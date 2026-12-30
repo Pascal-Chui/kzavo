@@ -95,3 +95,30 @@ export function animateCells(key, nodes, signs) {
   if (!changed.length || changed.length > 60) return;
   changed.forEach((i, k) => nodes[i].animate(POP, { duration: MS.pose - 80, delay: Math.min(k, 20) * 25, easing: EASE_OUT, fill: "backwards" }));
 }
+
+// Trait tracé (Pipopipette) : le nouveau trait se dessine de son début à sa fin.
+export function animateStrokes(key, nodes, signs) {
+  const before = memory.get(key);
+  memory.set(key, signs);
+  if (!before || before.length !== signs.length || !canAnimate(nodes[0])) return;
+  signs.forEach((s, i) => {
+    if (!s || s === before[i]) return;
+    const across = nodes[i].classList.contains("h");
+    nodes[i].animate([{ transform: across ? "scaleX(0)" : "scaleY(0)" }, { transform: "none" }], { duration: MS.slide, easing: EASE_OUT, fill: "backwards" });
+  });
+}
+
+// Tas d'allumettes (Nim) : les allumettes prises se soulèvent et s'effacent au bout du tas.
+export function animateTaken(key, rows, sizes, makeGhost) {
+  const before = memory.get(key);
+  memory.set(key, sizes);
+  if (!before || before.length !== sizes.length || !canAnimate(rows[0])) return;
+  sizes.forEach((size, heap) => {
+    const gone = before[heap] - size;
+    for (let k = 0; k < gone; k++) {
+      const ghost = makeGhost();
+      rows[heap].append(ghost);
+      ghost.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(-10px) rotate(-8deg)", opacity: 1, offset: 0.35 }, { transform: "translateY(-46px) rotate(-22deg)", opacity: 0 }], { duration: MS.vanish + 120, delay: k * 60, easing: EASE_OUT, fill: "both" }).onfinish = () => ghost.remove();
+    }
+  });
+}

@@ -4,7 +4,7 @@
 //
 // Sélection en deux temps (pièce puis case d'arrivée, ou deux tuiles) : gérée dans le DOM,
 // sans action du moteur, pour que l'IA et les sauvegardes ne voient que des coups complets.
-import { animateCells } from "./letters.js";
+import { animateCells, animateStrokes, animateTaken } from "./letters.js";
 import { EASE, EASE_IN, MS, VANISH } from "./motion.js";
 import { el } from "./dom.js";
 import { IMAGE_PIECES, isPushPiece, pieceImage, animatePieces } from "./stones.js";
@@ -212,16 +212,23 @@ export function renderBoards(type, id, data, h) {
   if (type === "rule.heaps") {
     const takes = mark(mine("take"));
     const block = el("section", { className: "kz-block kz-heaps" });
+    const rows = [];
+    // Allumette en relief (play/nim/), même aspect dans les deux thèmes.
+    const stick = () => el("img", { className: "kz-match", src: new URL("../play/nim/match.svg", import.meta.url).href, alt: "", draggable: false });
     data.heaps.forEach((size, heap) => {
       // Toucher la k-ième allumette retire celle-ci et toutes celles qui la suivent.
       const row = el("div", { className: "kz-heap", ariaLabel: tr.t("heaps.heap", { n: heap + 1, count: size }) });
       for (let k = 0; k < size; k++) {
         const action = takes.find((a) => a.payload.heap === heap && a.payload.count === size - k);
-        row.append(button("", action, { className: "kz-stick", ariaLabel: tr.t("heaps.take", { count: size - k, n: heap + 1 }) }));
+        const node = button("", action, { className: "kz-stick", ariaLabel: tr.t("heaps.take", { count: size - k, n: heap + 1 }) });
+        node.append(stick());
+        row.append(node);
       }
       if (!size) row.append(el("span", { className: "kz-note", textContent: tr.t("heaps.empty") }));
+      rows.push(row);
       block.append(el("div", { className: "kz-heap-row" }, el("span", { className: "kz-heap-label", textContent: tr.number(heap + 1) }), row));
     });
+    animateTaken(`${id}:heaps`, rows, [...data.heaps], () => el("span", { className: "kz-stick kz-stick-ghost", ariaHidden: "true" }, stick()));
     block.append(line(heapsLine(data, view, tr), "kz-note"));
     return [block];
   }
@@ -281,6 +288,7 @@ export function renderBoards(type, id, data, h) {
     const draws = mark(mine("trace"));
     const H = (rows + 1) * cols;
     const grid = el("div", { className: "kz-dots" });
+    const edgeNodes = [], edgeSigns = [], boxNodes = [], boxSigns = [];
     grid.style.gridTemplateColumns = Array.from({ length: 2 * cols + 1 }, (_, k) => (k % 2 ? "minmax(0, 1fr)" : "14px")).join(" ");
     grid.style.setProperty("--cols", cols);
     for (let y = 0; y <= 2 * rows; y++) {
@@ -289,15 +297,24 @@ export function renderBoards(type, id, data, h) {
         if (y % 2 === 1 && x % 2 === 1) {
           const box = ((y - 1) / 2) * cols + (x - 1) / 2;
           const owner = data.boxes[box];
-          grid.append(el("span", { className: "kz-box", dataset: { owner: String(owner ? ownerIndex(view, owner) : -1) }, textContent: owner ? String(ownerIndex(view, owner) + 1) : "", ariaLabel: owner ? tr.t("dots.box", { player: h.name(owner) }) : tr.t("ui.emptyCell") }));
+          const node = el("span", { className: "kz-box", dataset: { owner: String(owner ? ownerIndex(view, owner) : -1) }, textContent: owner ? String(ownerIndex(view, owner) + 1) : "", ariaLabel: owner ? tr.t("dots.box", { player: h.name(owner) }) : tr.t("ui.emptyCell") });
+          grid.append(node);
+          boxNodes.push(node);
+          boxSigns.push(owner ?? "");
           continue;
         }
         const edge = y % 2 === 0 ? (y / 2) * cols + (x - 1) / 2 : H + ((y - 1) / 2) * (cols + 1) + x / 2;
         const owner = data.edges[edge];
-        grid.append(button("", draws.find((a) => a.payload.edge === edge), { className: `kz-edge ${y % 2 === 0 ? "h" : "v"}${owner ? " on" : ""}${data.last?.edge === edge ? " last" : ""}`, dataset: { owner: String(owner ? ownerIndex(view, owner) : -1) }, ariaLabel: tr.t(y % 2 === 0 ? "dots.edgeH" : "dots.edgeV", { row: Math.floor(y / 2) + 1, col: Math.floor(x / 2) + 1 }) }));
+        const node = button("", draws.find((a) => a.payload.edge === edge), { className: `kz-edge ${y % 2 === 0 ? "h" : "v"}${owner ? " on" : ""}${data.last?.edge === edge ? " last" : ""}`, dataset: { owner: String(owner ? ownerIndex(view, owner) : -1) }, ariaLabel: tr.t(y % 2 === 0 ? "dots.edgeH" : "dots.edgeV", { row: Math.floor(y / 2) + 1, col: Math.floor(x / 2) + 1 }) });
+        grid.append(node);
+        edgeNodes.push(node);
+        edgeSigns.push(owner ?? "");
       }
     }
-    return [el("section", { className: "kz-block" }, grid, line(dotsLine(data, view, tr), "kz-note"))];
+    // Le trait joué se dessine, puis la case fermée apparaît.
+    animateStrokes(`${id}:edges`, edgeNodes, edgeSigns);
+    animateCells(`${id}:boxes`, boxNodes, boxSigns);
+    return [el("section", { className: "kz-block kz-paper-sheet" }, grid, line(dotsLine(data, view, tr), "kz-note"))];
   }
 
   if (type === "rule.tilt") {
