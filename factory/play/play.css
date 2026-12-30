@@ -77,7 +77,8 @@
 .kz-card-word { font-size: clamp(30px, 10vw, 52px); font-weight: 950; letter-spacing: -.03em; margin: 12px 0 !important; overflow-wrap: anywhere; }
 .kz-clue-buttons { justify-content: center; margin-bottom: 10px; }
 .kz-board .kz-clue-buttons button { min-width: 42%; min-height: 56px; font-size: 18px; }
-.kz-history { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px; font-weight: 650; }
+.kz-history { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px; align-content: start; font-weight: 650; line-height: 1.4; min-height: calc(4 * 1.4em + 12px); }
+/* 4 essais au plus, place réservée dès le début : le clavier ne descend pas pendant la partie. */
 .kz-history li.found { color: #2f7d4a; }
 .kz-codes { display: grid; gap: 6px; }
 .kz-coderow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
@@ -1138,3 +1139,6 @@ html, body { touch-action: manipulation; }
 .kz-die.rolled { animation: kz-die-roll .32s ease-out; }
 @keyframes kz-die-roll { 0% { transform: rotate(-90deg) scale(.7); } 70% { transform: rotate(8deg) scale(1.04); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .kz-die.rolled { animation: none; } }
+
+/* Pavé de chiffres (Plus ou moins) : 2 rangées de 5 touches, jamais un 0 seul sur sa ligne. */
+#game-area .kz-board .kz-keys.digits { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 420px; margin-inline: auto; width: 100%; }

@@ -202,7 +202,8 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
         const action = find((a) => a.type === `${id}.key` && a.payload.key === k.key);
         return button(shown === "colors" ? "" : labelOf(k.key), action, { className: `kz-key${k.state ? ` ${k.state}` : ""}`, dataset: shown === "colors" ? { color: k.key } : {}, ariaLabel: tr.t(k.state ? "entry.keyState" : "entry.key", { key: labelOf(k.key), state: k.state ? tr.t(`mark.${k.state}`) : "" }) });
       });
-      const keys = el("div", { className: `kz-keys ${shown}` }, keyNodes);
+      const digits = data.keys.length === 10 && data.keys.every((k) => /^\d$/.test(k.key));
+      const keys = el("div", { className: `kz-keys ${shown}${digits ? " digits" : ""}` }, keyNodes);
       // Lettre tapée qui apparaît, nouvelles lettres (anagramme suivante) qui arrivent.
       if (!data.autoSubmit) animateDraft(`${id}:draft`, slotNodes, data.draft.length);
       animateKeys(`${id}:keys`, keyNodes, data.keys.map((k) => k.key).join("|"));
@@ -303,7 +304,7 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
     } else if (type === "rule.higher-lower") {
       const block = el("section", { className: "kz-block" }, line(tr.t("number.range", { min: tr.number(data.min), max: tr.number(data.max) })));
       if (data.maxTries) block.append(line(tr.t("number.tries", { n: tr.number(data.tries.length), max: tr.number(data.maxTries) })));
-      block.append(el("ol", { className: "kz-history", reversed: true }, [...data.tries].reverse().slice(0, 6).map((t) => el("li", { className: t.hint, textContent: tr.t(`number.${t.hint}`, { player: name(t.player), value: tr.number(t.value) }) }))));
+      block.append(el("ol", { className: "kz-history", reversed: true }, [...data.tries].reverse().slice(0, 4).map((t) => el("li", { className: t.hint, textContent: tr.t(`number.${t.hint}`, { player: name(t.player), value: tr.number(t.value) }) }))));
       if (data.secret !== null) block.append(line(tr.t("number.secret", { value: tr.number(data.secret) }), "kz-note"));
       nodes.push(block);
     } else if (type === "rule.code-breaker") {

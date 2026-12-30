@@ -53,9 +53,11 @@ function open(id) {
       const go = frame.contentDocument.querySelector(".kz-gate-go");
       if (go) { go.click(); await wait(1200); }
       // &click=texte : clique d'abord sur le bouton du plateau qui porte ce texte (phase suivante).
-      const label = q.get("click");
-      const target = label && [...frame.contentDocument.querySelectorAll("#board button")].find((b) => b.textContent.trim() === label);
-      if (target) { target.click(); await wait(1500); }
+      // Plusieurs clics à la suite : textes séparés par « | » (exemple : 5|Valider).
+      for (const label of (q.get("click") || "").split("|").filter(Boolean)) {
+        const target = [...frame.contentDocument.querySelectorAll("#board button")].find((b) => b.textContent.trim() === label && !b.disabled);
+        if (target) { target.click(); await wait(1500); }
+      }
       resolve(frame.contentDocument);
     };
   });

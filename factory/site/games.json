@@ -19,7 +19,7 @@
     {"game": "devinettes-indices", "ready": true, "categories": ["culture", "groupe"], "time": [4, 8], "icon": "history"},
     {"game": "calcul-mental", "ready": true, "categories": ["rapidite", "reflexion"], "time": [2, 5], "icon": "stats"},
     {"game": "suites-logiques", "ready": true, "categories": ["reflexion"], "time": [3, 6], "icon": "stats"},
-    {"game": "plus-moins", "categories": ["reflexion"], "time": [1, 5], "icon": "dice"},
+    {"game": "plus-moins", "ready": true, "categories": ["reflexion"], "time": [1, 5], "icon": "dice"},
     {"game": "code-secret", "ready": true, "categories": ["reflexion", "strategie"], "time": [5, 10], "icon": "security"},
     {"game": "demineur", "ready": true, "categories": ["reflexion"], "time": [3, 15], "icon": "layers"},
     {"game": "taquin", "ready": true, "categories": ["reflexion"], "time": [2, 10], "icon": "games"},
