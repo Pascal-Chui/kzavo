@@ -39,11 +39,11 @@ let info = null, game = null, humans = new Set(), aiTimer = null, clock = null, 
 // Salle : room = { role: "host" | "client", api, transport }.
 let room = null;
 
-// Le titre et la règle gardent la même hauteur dans les cinq langues : changer de langue
-// ne fait plus bouger le panneau de réglages.
+// Le titre garde la même hauteur dans les cinq langues : changer de langue ne fait pas
+// bouger le plateau.
 function reserveText() {
   if (!info) return;
-  for (const [id, field] of [["game-title", "name"], ["game-desc", "description"]]) {
+  for (const [id, field] of [["game-title", "name"]]) {
     const node = $(id);
     node.style.minHeight = "";
     if (!node.offsetWidth) continue;
@@ -70,6 +70,7 @@ function applyStatic() {
   document.querySelectorAll("[data-i18n]").forEach((node) => { node.textContent = tr.t(node.dataset.i18n); });
   document.querySelectorAll("[data-i18n-aria-label]").forEach((node) => node.setAttribute("aria-label", tr.t(node.dataset.i18nAriaLabel)));
   document.querySelectorAll("[data-i18n-placeholder]").forEach((node) => node.setAttribute("placeholder", tr.t(node.dataset.i18nPlaceholder)));
+  document.querySelectorAll("[data-i18n-title]").forEach((node) => { node.title = tr.t(node.dataset.i18nTitle); });
   const query = `?lang=${encodeURIComponent(tr.lang)}`;
   $("home-link").href = `../../${query}#accueil`;
   // Dans une salle, le bouton retour ramène à la page du jeu ; sinon, au catalogue.
@@ -243,13 +244,64 @@ function updateSummary() {
   $("settings-summary").textContent = parts.join(" · ");
 }
 
-// Un réglage a changé. Tant que la partie n'a pas commencé, elle est relancée aussitôt avec
-// les nouveaux réglages ; sinon, ils attendent « Lancer la partie » (rien n'est perdu par erreur).
+// Fiches par-dessus le jeu (Comment jouer, Réglages, Salle) : boutons-icônes au-dessus du
+// plateau, qui ouvrent chacun un <dialog>. Fermer la fiche des réglages sans « Sauvegarder »
+// rend les réglages d'avant.
+function openSheet(id) {
+  const sheet = $(id);
+  if (sheet.open) return;
+  if (id === "settings") settingsBefore = snapshotSettings();
+  sheet.showModal();
+}
+function closeSheet(sheet) {
+  if (sheet.id === "settings" && settingsBefore) restoreSettings(settingsBefore);
+  settingsBefore = null;
+  if (sheet.open) sheet.close();
+}
+function setupSheets() {
+  for (const sheet of document.querySelectorAll("dialog.kz-sheet")) {
+    sheet.querySelectorAll("[data-sheet-close]").forEach((button) => { button.onclick = () => closeSheet(sheet); });
+    sheet.addEventListener("cancel", (e) => { e.preventDefault(); closeSheet(sheet); });
+    // Un clic sur le voile, hors de la fiche, la ferme aussi.
+    sheet.addEventListener("click", (e) => { if (e.target === sheet) closeSheet(sheet); });
+  }
+  $("open-howto").onclick = () => openSheet("howto");
+  $("open-settings").onclick = () => openSheet("settings");
+  $("open-room").onclick = () => openSheet("room-entry");
+}
+
+// Réglages en cours de modification dans la fiche : copie prise à l'ouverture.
+let settingsBefore = null;
+const SETTING_IDS = ["mode", "players", "difficulty", "stage", "theme", "custom"];
+function snapshotSettings() {
+  return { fields: Object.fromEntries(SETTING_IDS.map((id) => [id, $(id).value])), extra: structuredClone(extraValues) };
+}
+function restoreSettings({ fields, extra }) {
+  $("mode").value = fields.mode;
+  syncPlayers();
+  for (const id of SETTING_IDS) $(id).value = fields[id];
+  syncTier();
+  for (const key of Object.keys(extraValues)) delete extraValues[key];
+  Object.assign(extraValues, structuredClone(extra));
+  buildExtraSettings();
+  updateSummary();
+}
+
+// Un réglage a changé dans la fiche : seul le résumé suit, rien n'est appliqué avant « Sauvegarder ».
 function settingsChanged() {
   updateSummary();
+}
+
+// « Sauvegarder » : la fiche se ferme. Sans partie en cours, une partie commence aussitôt avec
+// ces réglages ; sinon on demande avant de recommencer, et si l'on continue, les réglages
+// attendent la prochaine « Nouvelle partie » (rien n'est perdu par erreur).
+async function saveSettings() {
+  settingsBefore = null;
+  $("settings").close();
   if (room) return;
-  if (inProgress(game)) { $("settings-pending").hidden = false; return; }
-  start();
+  if (!inProgress(game)) { start(); return; }
+  if (await confirmLoss("restart")) start();
+  else $("settings-pending").hidden = false;
 }
 
 // Recommencer ou quitter une partie en cours : on demande confirmation.
@@ -432,11 +484,11 @@ async function boot() {
   $("players-field").hidden = info.players.min === info.players.max || Boolean(teamsField());
   // Un jeu à niveaux se règle par son niveau : la difficulté n'est pas proposée.
   $("difficulty-field").hidden = info.difficulties.length === 0 || stageCount() > 0;
-  // Sur téléphone, le jeu passe d'abord : réglages repliés (leur résumé reste visible).
-  if (narrow()) $("settings").open = false;
-  $("settings").hidden = false;
+  $("open-howto").hidden = false;
+  $("open-settings").hidden = false;
   $("game-area").hidden = false;
-  $("room-entry").hidden = !info.modes.includes("online");
+  $("open-room").hidden = !info.modes.includes("online");
+  setupSheets();
   $("room-create").onclick = hostRoom;
   $("room-join").onclick = () => { const c = normalizeCode($("room-code").value); if (c) location.search = `?game=${encodeURIComponent(gameId)}&room=${c}&lang=${tr.lang}`; };
   applyStatic();
@@ -444,7 +496,7 @@ async function boot() {
   $("favorite").onclick = toggleFavorite;
   syncFavorite();
   $("pause").onclick = () => (pauseReason === "pause" ? resumeGame() : pauseGame("pause"));
-  $("apply").onclick = () => confirmLoss("restart").then((ok) => { if (ok) start(); });
+  $("apply").onclick = saveSettings;
   ["players", "difficulty", "theme", "custom"].forEach((id) => { $(id).onchange = settingsChanged; });
   $("stage").onchange = () => { syncTier(); settingsChanged(); };
   $("mode").onchange = () => { syncPlayers(); settingsChanged(); };
@@ -659,7 +711,6 @@ function render() {
   if (pieces) document.body.dataset.pieces = pieces; else delete document.body.dataset.pieces;
   $("board").replaceChildren(...nodes);
   fit();
-  closeSettingsOnPhone();
   updateTimer(view);
   if (game.status === "ended") { celebrateWin(); keepResult(); }
   scheduleAi();
@@ -706,14 +757,6 @@ function fit() {
   const widths = fitBoard(board, height, { shrinkAll: immersive(), widths: keep });
   fitMemo = { game, key, widths };
 }
-// Sur téléphone, le panneau se replie dès que la partie commence (le résumé reste visible).
-const narrow = () => globalThis.matchMedia?.("(max-width: 959px)").matches;
-let folded = null;
-function closeSettingsOnPhone() {
-  if (!narrow() || !inProgress(game) || folded === game) return;
-  folded = game;
-  $("settings").open = false;
-}
 
 // Plein écran : l'API du navigateur quand elle existe, sinon un mode « immersif » qui couvre
 // la fenêtre (iPhone). Dans les deux cas, la page ne défile plus : tout tient à l'écran.
@@ -745,6 +788,14 @@ function setupFullscreen() {
   });
 }
 
+// Dans une salle, les réglages et l'entrée des salles ne servent plus : leurs boutons partent.
+function hideSheets() {
+  for (const id of ["settings", "room-entry"]) if ($(id).open) $(id).close();
+  settingsBefore = null;
+  $("open-settings").hidden = true;
+  $("open-room").hidden = true;
+}
+
 // ── Salle : hôte ──
 // En ligne, la bibliothèque Supabase est chargée par auth.js : on l'attend avant d'ouvrir
 // le canal, sinon la salle retomberait sur le transport local (même navigateur seulement).
@@ -769,8 +820,7 @@ async function hostRoom() {
   });
   room = { role: "host", api, transport };
   applyStatic();
-  $("settings").hidden = true;
-  $("room-entry").hidden = true;
+  hideSheets();
   $("start").hidden = true;
   $("board").replaceChildren();
   $("status").textContent = "";
@@ -874,8 +924,7 @@ async function joinRoom(code) {
   const profile = guestProfile();
   const transport = await transportFor(code);
   if (!transport) { showLoadError("room.unsupported"); return; }
-  $("settings").hidden = true;
-  $("room-entry").hidden = true;
+  hideSheets();
   $("start").hidden = true;
   const box = $("room");
   box.hidden = false;
