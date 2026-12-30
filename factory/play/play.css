@@ -332,11 +332,11 @@
 /* Serpent */
 .kz-grid.kz-snake { gap: 1px; max-width: min(100%, 70vh, 520px); background: #d9d3cc; border: 2px solid #1b1d26; border-radius: 8px; padding: 1px; touch-action: none; }
 .kz-snake .kz-cell { aspect-ratio: 1; border-radius: 2px; background: #fbfaf8; }
-.kz-snake .kz-cell.fruit { background: #c81d36; border-radius: 50%; }
-.kz-snake .kz-cell.snake.s0 { background: #1f8a4c; }
+.kz-snake .kz-cell.fruit { background: var(--gold); border: 2px solid #a86a00; border-radius: 50%; }
+.kz-snake .kz-cell.snake.s0 { background: #c81d36; }
 .kz-snake .kz-cell.snake.s1 { background: #1654cc; }
-.kz-snake .kz-cell.snake.s2 { background: #a86a00; }
-.kz-snake .kz-cell.snake.s3 { background: #7b2fa8; }
+.kz-snake .kz-cell.snake.s2 { background: #1f8a4c; }
+.kz-snake .kz-cell.snake.s3 { background: #a86a00; }
 .kz-snake .kz-cell.head { filter: brightness(.7); border-radius: 4px; }
 .kz-snake .kz-cell.dead { opacity: .3; }
 .kz-dpads { justify-content: center; }
@@ -344,7 +344,7 @@
 .kz-dpad-name { grid-area: name; text-align: center; font-weight: 800; font-size: 13px; }
 .kz-dpad .kz-dir { min-height: 56px; padding: 0; font-size: 22px; }
 .kz-dir.N { grid-area: N; } .kz-dir.S { grid-area: S; } .kz-dir.W { grid-area: W; } .kz-dir.E { grid-area: E; }
-.kz-dpad.s0 .kz-dpad-name { color: #1f8a4c; } .kz-dpad.s1 .kz-dpad-name { color: #1654cc; } .kz-dpad.s2 .kz-dpad-name { color: #a86a00; } .kz-dpad.s3 .kz-dpad-name { color: #7b2fa8; }
+.kz-dpad.s0 .kz-dpad-name { color: #c81d36; } .kz-dpad.s1 .kz-dpad-name { color: #1654cc; } .kz-dpad.s2 .kz-dpad-name { color: #1f8a4c; } .kz-dpad.s3 .kz-dpad-name { color: #a86a00; }
 /* Séquence (couleurs + position : jamais la couleur seule) */
 .kz-simon { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 420px; margin: 0 auto; }
 .kz-simon.pads-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 520px; }
@@ -1151,3 +1151,21 @@ html, body { touch-action: manipulation; }
 
 /* Pavé de chiffres (Plus ou moins) : 2 rangées de 5 touches, jamais un 0 seul sur sa ligne. */
 #game-area .kz-board .kz-keys.digits { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 420px; margin-inline: auto; width: 100%; }
+
+/* Serpent gourmand : flèches en icônes du site ; sur ordinateur, les flèches à droite du terrain
+   pour que le terrain prenne toute la hauteur. Serpents aux couleurs des joueurs, fruit doré. */
+.kz-dpad .kz-dir .kz-dir-ico { width: 24px; height: 24px; }
+.kz-dpad .kz-dir.N .kz-dir-ico { transform: rotate(90deg); }
+.kz-dpad .kz-dir.S .kz-dir-ico { transform: rotate(-90deg); }
+.kz-dpad-name { font-size: 15px; }
+@media (min-width: 960px) {
+  #game-area .kz-snake-block { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: center; }
+  #game-area .kz-snake-block > :not(.kz-snake):not(.kz-dpads) { grid-column: 1 / -1; }
+  #game-area .kz-snake-block > .kz-snake { grid-column: 1; justify-self: center; width: 100%; }
+  #game-area .kz-snake-block > .kz-dpads { grid-column: 2; flex-direction: column; gap: 16px; margin: 0; }
+}
+@media (max-width: 959px) {
+  .kz-dpad { grid-template-columns: repeat(4, 56px); grid-template-areas: "name name name name" "W N S E"; }
+  .kz-dpad .kz-dir { min-height: 48px; }
+  .kz-snake-block .kz-dpads { margin: 8px 0 0; }
+}
