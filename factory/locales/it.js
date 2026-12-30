@@ -63,6 +63,7 @@ export default {
     "play.fullscreenExit": "Esci dallo schermo intero",
     "play.quit": "Esci",
     "win.replay": "Gioca ancora",
+    "win.close": "Chiudi e guarda il tabellone",
     "win.stars.one": "{count} stella su 5",
     "win.stars.other": "{count} stelle su 5",
     "play.themesAll": "Seleziona tutti",

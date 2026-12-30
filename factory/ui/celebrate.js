@@ -4,7 +4,8 @@
 //   bleu, or, vert) montent au-dessus de la carte, puis éclatent de gauche à droite en projetant
 //   des éclats de leur couleur ; confettis, serpentins et étincelles retombent.
 // - Carte au centre : trophée, titre, étoiles (1 à 5, qualité de la victoire, voir rating.js) qui
-//   apparaissent une à une, boutons Rejouer et Quitter. Toucher le fond ou Échap la ferme.
+//   apparaissent une à une, boutons Rejouer et Quitter. La carte reste ouverte : seule la croix
+//   rouge (ou Échap) la ferme et laisse le joueur sur le plateau, avec les boutons de la page.
 // Fluidité : tous les morceaux sont dessinés dans un seul <canvas>, image par image
 // (requestAnimationFrame), au lieu de centaines d'éléments animés ; le fond et la carte
 // n'animent que l'opacité et la transformation. Moins de morceaux sur téléphone.
@@ -103,9 +104,18 @@ export function celebrate({ root = document.body, random = Math.random, reduced 
   const quit = action(labels.quit ?? "", "button", onQuit);
   quit.classList.add(replay ? "light-btn" : "primary");
   if (!replay) actions.classList.add("single");
-  card.append(cup, head, row, actions);
+  // Croix rouge : ferme la carte et reste sur le plateau.
+  const shut = document.createElement("button");
+  shut.type = "button";
+  shut.className = "kz-win-close";
+  if (labels.close) { shut.setAttribute("aria-label", labels.close); shut.title = labels.close; }
+  const cross = document.createElement("img");
+  cross.src = ART("close");
+  cross.alt = "";
+  shut.append(cross);
+  shut.onclick = () => close();
+  card.append(shut, cup, head, row, actions);
   layer.append(card);
-  back.addEventListener("click", close);
   const onKey = (e) => { if (e.key === "Escape") close(); };
   addEventListener("keydown", onKey);
   (replay ?? quit).focus({ preventScroll: true });

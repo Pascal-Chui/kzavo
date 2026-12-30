@@ -63,6 +63,7 @@ export default {
     "play.fullscreenExit": "Exit full screen",
     "play.quit": "Leave",
     "win.replay": "Play again",
+    "win.close": "Close and see the board",
     "win.stars.one": "{count} star out of 5",
     "win.stars.other": "{count} stars out of 5",
     "play.themesAll": "Select all",
