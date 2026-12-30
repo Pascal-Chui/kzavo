@@ -32,7 +32,8 @@ export const themeText = (tr, theme) => tr.t(theme ? `theme.${theme}` : "theme.c
 export function keyLabel(data, key, tr) {
   const k = data.keys.find((x) => x.key === key);
   if (k?.label) return k.label;
-  return tr.has(`color.${key}`) ? tr.t(`color.${key}`) : key;
+  // Un chiffre reste un chiffre (Plus ou moins) : color.0, color.1… nomment autre chose.
+  return !/^\d+$/.test(key) && tr.has(`color.${key}`) ? tr.t(`color.${key}`) : key;
 }
 // Cases spéciales d'un parcours : symbole et nom (track.cell.<kind>).
 export const TRACK_SYMBOLS = { boost: "»", back: "«", gain: "★", lose: "☄" };

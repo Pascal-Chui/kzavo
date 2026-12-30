@@ -358,7 +358,7 @@ export function renderBoards(type, id, data, h) {
   }
 
   if (type === "rule.fleet") {
-    const block = el("section", { className: "kz-block kz-fleet" });
+    const block = el("section", { className: `kz-block kz-fleet${data.phase !== "place" ? " duel" : ""}` });
     const fires = mark(mine("fire"));
     const size = data.size;
     if (data.phase !== "place") {
@@ -375,7 +375,8 @@ export function renderBoards(type, id, data, h) {
       }
       // Tir : l'éclaboussure ou l'impact apparaît sur la case visée.
       animateCells(`${id}:target`, targetCells, targetCells.map((_, i) => `${data.target.shots[i] ?? ""}${data.target.sunk.includes(i) ? "s" : ""}`));
-      block.append(line(tr.t("fleet.targetTitle")), target);
+      // Chaque mer avec son titre : sur ordinateur, les deux mers sont côte à côte (play.css).
+      block.append(el("div", { className: "kz-sea-side" }, line(tr.t("fleet.targetTitle")), target));
     }
     const own = cellGrid(size, "kz-sea", "own");
     const ships = new Set(data.own.ships.flat());
@@ -388,7 +389,7 @@ export function renderBoards(type, id, data, h) {
       own.append(node);
     }
     animateCells(`${id}:own`, ownCells, ownCells.map((_, i) => data.own.hits[i] ?? ""));
-    block.append(line(tr.t("fleet.ownTitle")), own, line(fleetLine(data, view, tr), "kz-note"));
+    block.append(el("div", { className: "kz-sea-side" }, line(tr.t("fleet.ownTitle")), own), line(fleetLine(data, view, tr), "kz-note"));
     return [block];
   }
 

@@ -302,7 +302,7 @@ export function renderPuzzles(type, id, data, h) {
     const list = el("ol", { className: "kz-line-events", ariaLabel: tr.t("timeline.line", { player: h.name(who) }) });
     const slot = (k) => {
       const action = places.find((a) => a.payload.slot === k);
-      return action ? el("li", { className: "kz-slot" }, button(tr.t("timeline.place"), action, { className: "kz-place", ariaLabel: slotText(line_, k, tr) })) : null;
+      return action ? el("li", { className: "kz-line-slot" }, button(tr.t("timeline.place"), action, { className: "kz-place", ariaLabel: slotText(line_, k, tr) })) : null;
     };
     line_.forEach((e, k) => {
       const s = slot(k);

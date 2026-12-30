@@ -40,6 +40,7 @@ Le propriétaire l'exige : **toute nouvelle interface reprend le modèle existan
 - **Noms et contenus originaux** : pas de nom de jeu commercial protégé, pas de contenu copié.
 - Chaque jeu se joue sur téléphone, en solo contre l'IA ou à plusieurs sur le même appareil quand ça s'y prête, et se termine par un état de fin clair (gagnant, égalité ou score), pour que les points des joueurs connectés soient enregistrés.
 - Écrire les jeux en JSON (`factory/games/`) avec les briques de `factory/library/` ; une brique nouvelle a son manifeste `kzavo-component/1`.
+- **Disposition (obligatoire)** : chaque jeu remplit sa scène, centré, sans débordement ni défilement, sur ordinateur et sur téléphone. Suivre « Disposition des jeux » dans [DESIGN.md](DESIGN.md) (section 6) et passer l'audit `factory/tests/disposition.html` en largeur 1440 et 390 avant la pull request, captures à l'appui.
 
 ## 4. Fichiers protégés
 

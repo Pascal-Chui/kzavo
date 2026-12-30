@@ -18,7 +18,7 @@ import { summarizeResult } from "../factory/result.js";
 import { encodeQR, qrSvgPath } from "../net/qr.js";
 import { createHost, createClient, localTransport, supabaseTransport, makeRoomCode, normalizeCode, guestProfile, saveGuest, keepPending, takePending } from "../net/room.js";
 import { askConfirm, inProgress } from "../ui/confirm.js";
-import { fitBoard, stageHeight, watchResize } from "../ui/fit.js";
+import { fitBoard, growBoard, stageHeight, watchResize } from "../ui/fit.js";
 import { renderField, summarize, teamsValue } from "../ui/settings-panel.js";
 import { listenPresenter } from "../ui/presenter.js";
 import { quizOverrides } from "../schema/quiz.js";
@@ -766,6 +766,7 @@ function presenterTarget() {
 
 // ── Ajustement à l'écran et plein écran (tous les jeux) ──
 const immersive = () => $("shell").classList.contains("kz-immersive");
+const desktop = () => globalThis.matchMedia?.("(min-width: 960px)").matches;
 // La taille du plateau est calculée une fois par partie et par largeur de fenêtre (et par
 // hauteur en plein écran), puis gardée : sur téléphone, la barre du navigateur qui apparaît
 // au défilement, ou une ligne de texte de plus sous la grille, ne font plus bouger le plateau.
@@ -777,7 +778,12 @@ function fit() {
   const key = [globalThis.innerWidth, immersive(), immersive() ? height : ""].join("|");
   const keep = fitMemo && fitMemo.game === game && fitMemo.key === key ? fitMemo.widths : null;
   const widths = fitBoard(board, height, { shrinkAll: immersive(), widths: keep });
-  fitMemo = { game, key, widths };
+  // Les jeux sans grille grandissent sur ordinateur pour remplir la scène (fit.js).
+  const shape = [...board.children].map((c) => c.className).join("|");
+  const same = keep && fitMemo.shape === shape;
+  // Sur téléphone, rien ne grandit (la largeur limite déjà) mais un plateau trop haut est réduit.
+  const zoom = growBoard(board, height, { zoom: same ? fitMemo.zoom : null, max: desktop() ? 1.75 : 1, min: desktop() ? 0.7 : 0.75 });
+  fitMemo = { game, key, widths, shape, zoom };
 }
 
 // Plein écran : l'API du navigateur quand elle existe, sinon un mode « immersif » qui couvre

@@ -449,7 +449,7 @@ p.kz-slide-team.blue { background: #1654cc; } p.kz-slide-team.red { background: 
 .kz-board.kz-fit .kz-snake { --cell-ratio: 0; }
 .kz-board.kz-fit .kz-fill, .kz-board.kz-fit .kz-nonogram { --cell-ratio: .45; }
 .kz-board.kz-fit .kz-fill.kind-deduction > .kz-cell { font-size: 14px; }
-.kz-board .kz-spot-card { width: min(100%, max(260px, calc(var(--stage-h, 640px) * .42))); }
+.kz-board .kz-spot-card { width: min(100%, max(200px, calc(var(--stage-h, 640px) * .36))); }
 .kz-board .kz-simon { max-width: min(100%, max(280px, calc(var(--stage-h, 640px) * .8))); }
 .kz-confirm { padding: 22px; width: min(440px, calc(100% - 26px)); }
 .kz-confirm p { font-size: 17px; font-weight: 750; line-height: 1.45; margin: 0 0 18px; }
@@ -1103,4 +1103,24 @@ html, body { touch-action: manipulation; }
   .kz-sheets .kz-sheet-btn { width: 40px; height: 40px; }
   .kz-sheets .kz-sheet-btn .ico { width: 20px; height: 20px; }
   #controls .kz-tools .kz-tool { min-width: 44px; min-height: 40px; padding: 6px 10px; }
+}
+/* Disposition des jeux sur ordinateur (DESIGN.md, « Disposition des jeux ») : les jeux sans
+   grille sont agrandis par growBoard() (ui/fit.js) ; les boutons d'action sont centrés sous
+   le plateau ; les deux cartes de Symbole commun tiennent ensemble dans la hauteur. */
+#game-area .kz-board > .kz-actions { justify-content: center; }
+/* Qui fait quoi : la grille garde ses cases de 44 px de haut, la réduire en largeur ne fait
+   que serrer les intitulés ; les indices sont une liste, alignée à gauche. */
+.kz-board .kz-fill.kind-deduction { min-width: 100%; }
+.kz-board ol.kz-clues { text-align: left; }
+.kz-fill.kind-deduction .kz-clue { font-size: 13px; }
+@media (min-width: 960px) {
+  .kz-board .kz-spot-card { width: min(100%, max(220px, calc(var(--stage-h, 640px) * .34))); }
+  #game-area .kz-board .kz-row, #game-area .kz-board .kz-keys { justify-content: center; }
+  #game-area .kz-board > .kz-timer { width: auto; }
+  /* Bataille navale : les mers grandissent avec la scène (fit.js les réduit si elles sont deux). */
+  .kz-sea, .kz-sea.own { max-width: min(100%, calc(var(--stage-h, 640px) * .72)); }
+  /* Peu de lettres (Anagrammes) : rangée centrée au lieu d'être collée à gauche. */
+  #game-area .kz-board .kz-keys:not(:has(> :nth-child(13))) { grid-template-columns: repeat(auto-fit, minmax(38px, 62px)); }
+  .kz-fleet.duel { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; align-items: start; }
+  .kz-fleet.duel > .kz-note { grid-column: 1 / -1; }
 }

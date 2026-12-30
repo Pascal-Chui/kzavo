@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KZAVO, audit de disposition des jeux</title>
+<style>
+ body { margin: 0; font: 14px/1.4 system-ui, sans-serif; }
+ #frame { border: 0; display: block; }
+ #out { white-space: pre-wrap; padding: 12px; }
+</style>
+</head>
+<body>
+<!--
+ Audit de disposition des pages de jeu (DESIGN.md, « Disposition des jeux »). Outil de
+ développement, jamais lié depuis le site. Serveur local à la racine du dépôt, puis :
+   http://localhost:8765/factory/tests/disposition.html?w=1440&h=860           tous les jeux
+   http://localhost:8765/factory/tests/disposition.html?w=390&h=844&game=reversi  un seul jeu
+   ...&game=bataille-navale&click=Je%20suis%20prêt   clique d'abord sur un bouton du plateau
+ Avec Edge sans fenêtre (résultat JSON dans <pre id="out">) :
+   msedge --headless=new --window-size=1500,900 --virtual-time-budget=600000 --dump-dom "URL"
+ Pour chaque jeu : part de la scène occupée par le plateau (fill, objectif >= 0,9 sur la
+ dimension qui limite), débordements, petits textes. Les jeux « en construction » sont ouverts
+ comme par un administrateur (seulement dans ce cadre local).
+-->
+<iframe id="frame" title="jeu"></iframe>
+<pre id="out"></pre>
+<script>
+const q = new URLSearchParams(location.search);
+const W = Number(q.get("w")) || 1440, H = Number(q.get("h")) || 860;
+const frame = document.getElementById("frame");
+frame.style.width = `${W}px`; frame.style.height = `${H}px`;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function gameIds() {
+  if (q.get("game")) return q.get("game").split(",");
+  const manifest = await fetch("../games/manifest.json", { cache: "no-cache" }).then((r) => r.json());
+  return (manifest.games ?? manifest).map((g) => (typeof g === "string" ? g.replace(/\.json$/, "") : g.id));
+}
+
+// Ouvre un jeu et, pendant le chargement, se fait passer pour un administrateur.
+function open(id) {
+  return new Promise((resolve) => {
+    frame.src = `../play/?game=${encodeURIComponent(id)}&lang=fr`;
+    const spy = setInterval(() => {
+      const w = frame.contentWindow;
+      if (w?.KZAVO_ROLE && !w.KZAVO_ROLE.__audit) { w.KZAVO_ROLE = { isAdmin: () => Promise.resolve(true), __audit: true }; }
+    }, 1);
+    frame.onload = async () => {
+      await wait(2500);
+      clearInterval(spy);
+      // Jeux chronométrés : passer l'écran « Prêt à jouer ? » pour mesurer le vrai plateau.
+      const go = frame.contentDocument.querySelector(".kz-gate-go");
+      if (go) { go.click(); await wait(1200); }
+      // &click=texte : clique d'abord sur le bouton du plateau qui porte ce texte (phase suivante).
+      const label = q.get("click");
+      const target = label && [...frame.contentDocument.querySelectorAll("#board button")].find((b) => b.textContent.trim() === label);
+      if (target) { target.click(); await wait(1500); }
+      resolve(frame.contentDocument);
+    };
+  });
+}
+
+function union(rects) {
+  const r = rects.filter((b) => b.width > 0 && b.height > 0);
+  if (!r.length) return null;
+  const left = Math.min(...r.map((b) => b.left)), top = Math.min(...r.map((b) => b.top));
+  const right = Math.max(...r.map((b) => b.right)), bottom = Math.max(...r.map((b) => b.bottom));
+  return { left, top, width: right - left, height: bottom - top };
+}
+
+function measure(d) {
+  const w = d.defaultView;
+  const board = d.getElementById("board"), area = d.getElementById("game-area");
+  const err = d.getElementById("load-error");
+  if (!board || area.hidden) return { error: err && !err.hidden ? err.textContent : "pas de plateau" };
+  const stage = (w.innerWidth >= 960 ? board : area).getBoundingClientRect();
+  // Zone de jeu réelle : toutes les cases et tous les boutons du plateau.
+  const play = union([...board.querySelectorAll("button, .kz-cell, .kz-tile, canvas, svg, img, .kz-slide, .kz-pc")].map((n) => n.getBoundingClientRect()));
+  const tiny = [...board.querySelectorAll("*")].filter((n) => [...n.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim()) && parseFloat(w.getComputedStyle(n).fontSize) < 14 && n.getClientRects().length).map((n) => `${n.className || n.tagName}: ${n.textContent.trim().slice(0, 30)}`);
+  const round = (x) => Math.round(x * 100) / 100;
+  return {
+    stage: `${Math.round(stage.width)}x${Math.round(stage.height)}`,
+    play: play ? `${Math.round(play.width)}x${Math.round(play.height)}` : null,
+    fill: play ? round(Math.max(play.width / stage.width, play.height / stage.height)) : 0,
+    overflowY: Math.max(0, board.scrollHeight - board.clientHeight),
+    pageScroll: Math.max(0, d.documentElement.scrollHeight - w.innerHeight),
+    overflowX: d.documentElement.scrollWidth > w.innerWidth,
+    outsideBlocks: [...board.children].filter((n) => !n.matches(".kz-block, .kz-scores, .kz-timer, .kz-gate, .kz-handoff")).map((n) => n.className || n.tagName),
+    tiny: tiny.slice(0, 5),
+  };
+}
+
+(async () => {
+  const out = {};
+  for (const id of await gameIds()) {
+    try { out[id] = measure(await open(id)); } catch (e) { out[id] = { error: String(e) }; }
+    document.getElementById("out").textContent = JSON.stringify(out, null, 1);
+  }
+  document.getElementById("out").dataset.done = "1";
+})();
+</script>
+</body>
+</html>

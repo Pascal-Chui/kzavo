@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { registry } from "./helpers.js";
 import { translatorFor } from "../renderer/text.js";
-import { shrinkWidths } from "../ui/fit.js";
+import { shrinkWidths, growFor } from "../ui/fit.js";
 import { inProgress } from "../ui/confirm.js";
 import { numberValue, teamsValue, summarize, renderField } from "../ui/settings-panel.js";
 
@@ -265,4 +265,23 @@ test("bouton profil : le lien suit la langue de la page, même fixée après le 
   const js = read("ui/profile-link.js");
   assert.match(js, /new MutationObserver\(syncHref\)\.observe\(document\.documentElement, \{ attributes: true, attributeFilter: \["lang"\] \}\)/);
   for (const page of ["play/index.html", "studio/index.html"]) assert.match(read(page), /profile-link\.js\?v=2/);
+});
+
+test("disposition : les jeux sans grille grandissent pour remplir la scène, sans excès", () => {
+  assert.equal(growFor(300, 600), 2);
+  assert.equal(growFor(300, 600, { max: 1.75 }), 1.75);
+  assert.equal(growFor(500, 600), 1.2);
+  assert.equal(growFor(700, 600), 1); // trop haut : growBoard réduit ensuite, growFor n'agrandit pas
+  assert.equal(growFor(0, 600), 1);
+  const css = read("play/play.css");
+  assert.match(css, /#game-area \.kz-board > \.kz-actions \{ justify-content: center; \}/);
+  assert.match(css, /\.kz-fleet\.duel \{ display: grid; grid-template-columns: 1fr 1fr;/);
+  assert.match(read("play/play.js"), /growBoard\(board, height/);
+});
+
+test("disposition : un chiffre n'est jamais affiché comme un nom de couleur", async () => {
+  const { keyLabel } = await import("../renderer/text.js");
+  const tr = translatorFor("fr");
+  assert.equal(keyLabel({ keys: [{ key: "1" }] }, "1", tr), "1");
+  assert.equal(keyLabel({ keys: [{ key: "red" }] }, "red", tr), "Rouge");
 });
