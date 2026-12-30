@@ -109,9 +109,10 @@ export function celebrate({ root = document.body, random = Math.random, reduced 
   shut.type = "button";
   shut.className = "kz-win-close";
   if (labels.close) { shut.setAttribute("aria-label", labels.close); shut.title = labels.close; }
-  const cross = document.createElement("img");
-  cross.src = ART("close");
-  cross.alt = "";
+  // Pictogramme « fermer » commun du site (styles.css, DESIGN.md §5).
+  const cross = document.createElement("span");
+  cross.className = "ico ico-close";
+  cross.setAttribute("aria-hidden", "true");
   shut.append(cross);
   shut.onclick = () => close();
   card.append(shut, cup, head, row, actions);
