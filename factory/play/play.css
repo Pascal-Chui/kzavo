@@ -1196,3 +1196,18 @@ section.kz-block.kz-clues:not(:has(> ol)), .kz-block.kz-role, .kz-block.kz-typin
 #board > .kz-handoff { padding: 32px 24px; gap: 20px; }
 #board > .kz-handoff p { font-size: 20px; font-weight: 600; }
 #board > .kz-handoff .button { min-height: 52px; padding: 0 28px; font-size: 17px; }
+
+/* Duel des formes : cartes retournées en grand (formes en SVG, couleur de la carte), pile vide en
+   pointillés ; le buzzer et « Retourner ma carte » côte à côte, de même hauteur, sans écraser les cartes. */
+.kz-totem .kz-totem-seats { gap: 12px; }
+.kz-totem .kz-totem-seats .kz-seat { padding: 12px; }
+.kz-totem .kz-seat-name { font-size: 16px; }
+.kz-board .kz-totem .kz-shape { min-height: clamp(120px, calc(var(--stage-h, 640px) * .26), 220px); border: 1px solid #d6d6de; border-radius: 12px; background: #fff; color-scheme: only light; }
+.kz-board .kz-totem .kz-shape.empty { border: 2px dashed #c9cad3; background: #f6f6f8; }
+.kz-totem .kz-shape-art { width: clamp(64px, calc(var(--stage-h, 640px) * .17), 140px); height: auto; aspect-ratio: 1; }
+.kz-totem .kz-rpads .kz-seat { grid-template-columns: 1fr 1fr; align-items: stretch; gap: 10px; border: 0; padding: 0; background: none; }
+.kz-totem .kz-rpads .kz-seat > .kz-seat-name { grid-column: 1 / -1; }
+.kz-totem .kz-rpads .kz-seat > :only-of-type, .kz-totem .kz-rpads .kz-seat > .kz-rpad:last-child { grid-column: 1 / -1; }
+.kz-board .kz-totem .kz-rpad, .kz-board .kz-totem .kz-rpads.count-1 .kz-rpad { min-height: 88px; }
+.kz-board .kz-totem .kz-rpad.go { background: #c81d36; border-color: #8f1426; color: #fff; }
+.kz-board .kz-totem .kz-rpads .button.dark { min-height: 88px; font-size: clamp(17px, 4.5vw, 22px); }

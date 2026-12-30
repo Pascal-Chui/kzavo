@@ -7,8 +7,9 @@
 import { el } from "./dom.js";
 import { dressCard, cardSpan } from "./cards.js";
 import { SYMBOL_ART, DIR_ARROWS } from "./symbols.js";
+import { shapeSvg } from "./shapes.js";
 import {
-  playerName, cardSpoken, shapeText, shapeArt, symbolName, padName,
+  playerName, cardSpoken, shapeText, symbolName, padName,
   reflexLine, reflexResult, snakeLine, sequenceLine, sequenceLast, warLast, slapLast, slapChallenge,
   totemLast, spotLast, seriesHeader, seriesResult, seriesRanking,
 } from "./realtime-text.js";
@@ -200,7 +201,7 @@ export function renderRealtime(type, id, data, h) {
       const top = data.up[p.id].top;
       return el("div", { className: `kz-seat${data.current === p.id ? " current" : ""}` },
         el("span", { className: "kz-seat-name", textContent: `${name(p.id)} · ${tr.t("totem.left", { count: data.hands[p.id] + data.up[p.id].count })}` }),
-        el("span", { className: `kz-shape${top ? ` c${top.color ?? "x"}` : " empty"}`, textContent: top ? shapeArt(top) : "—", ariaLabel: top ? shapeText(top, tr) : tr.t("cards.empty") }));
+        el("span", { className: `kz-shape${top ? ` c${top.color ?? "x"}` : " empty"}`, role: "img", ariaLabel: top ? shapeText(top, tr) : tr.t("cards.empty") }, top ? shapeSvg(top) : null));
     }));
     const controls = el("div", { className: `kz-rpads count-${Math.max(1, people.length)}` }, people.map((p) => el("div", { className: "kz-seat" },
       el("span", { className: "kz-seat-name", textContent: name(p) }),

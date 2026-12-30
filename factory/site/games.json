@@ -55,7 +55,7 @@
     {"game": "course-frappe", "ready": true, "categories": ["rapidite", "mots", "groupe"], "time": [1, 5], "icon": "create"},
     {"game": "bataille", "ready": true, "categories": ["cartes"], "time": [3, 10], "icon": "layers"},
     {"game": "bataille-corse", "ready": true, "categories": ["cartes", "rapidite", "groupe"], "time": [5, 15], "icon": "layers"},
-    {"game": "attrape-totem", "categories": ["cartes", "rapidite", "groupe"], "time": [5, 15], "icon": "group"},
+    {"game": "attrape-totem", "ready": true, "categories": ["cartes", "rapidite", "groupe"], "time": [5, 15], "icon": "group"},
     {"game": "speed", "ready": true, "categories": ["cartes", "rapidite"], "time": [2, 5], "icon": "dice"},
     {"game": "symbole-commun", "categories": ["rapidite", "groupe"], "time": [3, 8], "icon": "search"},
     {"game": "quiz-direct", "ready": true, "categories": ["culture", "groupe"], "time": [5, 15], "icon": "multiplayer"},
