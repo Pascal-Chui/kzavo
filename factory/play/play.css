@@ -1044,14 +1044,13 @@ html, body { touch-action: manipulation; }
    seule, sans cadre, dans le coin haut droit de la zone de jeu ; une croix au même endroit en
    plein écran. Fiches : même fenêtre que celle du catalogue (styles.css : dialog, .close-dialog). */
 #game-area { position: relative; }
-#game-area > .kz-fullscreen { position: absolute; top: 8px; right: 8px; z-index: 3; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
-#game-area > .kz-fullscreen .ico { width: 22px; height: 22px; }
+.kz-fullscreen { display: grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+.kz-fullscreen[hidden] { display: none; }
+.kz-fullscreen svg { width: 22px; height: 22px; }
+.kz-fullscreen .kz-fs-close, .kz-fullscreen.is-on .kz-fs-open { display: none; }
+.kz-fullscreen.is-on .kz-fs-close { display: inline; }
 .kz-tool.dark { border-color: #30313b; }
 .kz-tool.primary { border-color: #fd6a77; }
-/* Téléphone et tablette : le plateau prend toute la largeur ; le bouton plein écran passe sur
-   sa propre ligne, à droite au-dessus du plateau, pour ne jamais cacher une case. */
-@media (max-width: 959px) {
-  #game-area > .kz-fullscreen, #shell.kz-immersive #game-area > .kz-fullscreen { position: static; margin: -4px 0 4px auto; }
 }
 
 /* Message « Connecte-toi pour garder tes points » : hors de la scène, pour ne jamais réduire
@@ -1067,4 +1066,41 @@ html, body { touch-action: manipulation; }
   #shell > .kz-account[hidden] { display: none; }
   #shell > .kz-account .kz-note { font-size: 15px; }
   #shell > .kz-account .button { width: 100%; }
+}
+
+/* ===== Plein écran et téléphone (DESIGN.md, « Page de jeu ») =====
+   Ordinateur : l'icône plein écran (rangée des outils dans le code) est posée dans le coin haut
+   droit de la scène. Téléphone : elle reste dans la rangée des outils, à côté de Nouvelle partie
+   et Quitter, sans cadre. */
+#shell { position: relative; }
+@media (min-width: 960px) {
+  #controls .kz-tools > .kz-fullscreen { position: absolute; top: 8px; right: 8px; z-index: 3; }
+  #shell.kz-immersive #controls .kz-tools > .kz-fullscreen { top: 24px; right: 32px; }
+}
+/* Téléphone et tablette : un en-tête compact au-dessus d'un plateau qui prend le reste.
+   1) titre et réglages en cours, icônes à droite ; 2) bannière du tour, outils en icônes ;
+   3) scores sur une ligne ; puis le plateau. */
+@media (max-width: 959px) {
+  .kz-main.kz-layout { padding-top: 12px; padding-bottom: 16px; }
+  #shell { gap: 12px; }
+  .kz-side { gap: 10px; }
+  .kz-gamehead { align-items: flex-start; }
+  .kz-gamehead .kz-summary { font-size: 13px; }
+  #controls { flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; }
+  #controls > .kz-status { order: 1; flex: 1 1 auto; padding-top: 0; }
+  #controls > .kz-tools { order: 2; margin: 0; gap: 6px; flex-wrap: nowrap; }
+  #controls > .kz-side-info { order: 3; flex: 1 1 100%; }
+  #controls .kz-status.turn, #controls .kz-status.ended { font-size: 16px; padding: 8px 12px; }
+  #side-info { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+  #side-info .kz-scores { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+  #side-info .kz-scores .kz-score { min-height: 36px; padding: 4px 6px 4px 10px; font-size: 14px; }
+  #side-info .kz-line, #side-info .kz-side-lines { margin: 0; font-size: 13px; color: var(--muted); }
+  #side-info .kz-side-lines { display: flex; flex-wrap: wrap; gap: 0 12px; padding: 0; list-style: none; font-family: var(--font-display); font-weight: 650; }
+  #game-area .kz-board { gap: 10px; }
+}
+@media (max-width: 520px) {
+  .kz-gamehead h1 { font-size: 24px; }
+  .kz-sheets .kz-sheet-btn { width: 40px; height: 40px; }
+  .kz-sheets .kz-sheet-btn .ico { width: 20px; height: 20px; }
+  #controls .kz-tools .kz-tool { min-width: 44px; min-height: 40px; padding: 6px 10px; }
 }
