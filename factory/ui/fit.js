@@ -40,12 +40,59 @@ export const zoomFor = (content, height, { fixed = 0, floor = 0.5 } = {}) => (co
 // widths : largeurs déjà calculées pour cette partie et cette taille de fenêtre. On les
 // réapplique telles quelles, pour que le plateau ne grandisse ni ne rétrécisse d'un coup à
 // l'autre quand une ligne de texte apparaît ou disparaît sous la grille. Renvoie les largeurs.
+// Agrandissement (ordinateur) : facteur de zoom pour qu'un contenu de hauteur `content`
+// remplisse `target` (sans dépasser `max`). Pur calcul, testé sans navigateur.
+export const growFor = (content, target, { fixed = 0, max = 2 } = {}) => (content <= fixed + 1 ? 1 : Math.max(1, Math.min(max, Math.floor(((target - fixed) / (content - fixed)) * 100) / 100)));
+
+// Hauteur réelle du contenu du plateau (le plateau lui-même est étiré à toute la scène).
+function contentHeight(board) {
+  const kids = [...board.children].filter((c) => c.offsetParent !== null || c.getClientRects().length);
+  if (!kids.length) return 0;
+  const top = Math.min(...kids.map((c) => c.getBoundingClientRect().top));
+  const bottom = Math.max(...kids.map((c) => c.getBoundingClientRect().bottom));
+  return bottom - top;
+}
+const overflowsX = (board) => [...board.children].some((c) => c.scrollWidth > c.clientWidth + 1) || board.scrollWidth > board.clientWidth + 1;
+
+// grow : sur ordinateur, les jeux sans grille (cartes, dés, allumettes, claviers…) sont
+// agrandis d'un même facteur jusqu'à remplir environ 92 % de la hauteur de la scène.
+// zoom : facteur déjà choisi pour cette partie ; on le garde tant que tout tient, pour que le
+// plateau ne grandisse pas d'un coup quand le contenu change (il peut seulement rétrécir).
+export function growBoard(board, height, { max = 1.75, min = 0.7, zoom = null, fill = 0.88 } = {}) {
+  const kids = [...board.children];
+  // Les grilles ont leur propre ajustement ; un plateau déjà réduit (plein écran) reste réduit.
+  if (board.querySelector(FIT_TARGETS) || kids.some((c) => Number(c.style.zoom) > 0 && Number(c.style.zoom) < 1)) return 1;
+  const gap = parseFloat(getComputedStyle(board).rowGap) || 0;
+  const fixed = gap * Math.max(0, kids.length - 1);
+  const apply = (z) => kids.forEach((c) => { c.style.zoom = z === 1 ? "" : String(z); });
+  if (zoom && zoom < 1) zoom = null; // une réduction se recalcule à chaque fois
+  let z = zoom;
+  if (!z) {
+    apply(1);
+    z = growFor(contentHeight(board), height * fill, { fixed, max });
+  }
+  apply(z);
+  // Ce qui déborde (retour à la ligne, largeur) fait reculer le zoom.
+  // Un contenu trop haut même sans zoom (Mot mystère : essais et clavier) est un peu réduit.
+  for (let pass = 0; pass < 6 && z > min; pass++) {
+    const content = contentHeight(board);
+    const room = height * 0.94;
+    if (content <= room && !overflowsX(board)) break;
+    z = Math.max(min, Math.floor(z * Math.min(0.92, (room - fixed) / Math.max(1, content - fixed)) * 100) / 100);
+    apply(z);
+  }
+  return z;
+}
+
 export function fitBoard(board, height, { minCell = 18, shrinkAll = false, widths = null } = {}) {
   board.style.setProperty("--stage-h", `${height}px`);
   const grids = [...board.querySelectorAll(FIT_TARGETS)];
   for (const child of board.children) child.style.zoom = "";
-  if (widths && widths.length === grids.length) grids.forEach((g, i) => { g.style.maxWidth = widths[i]; });
-  else {
+  if (widths && widths.length === grids.length) {
+    grids.forEach((g, i) => { g.style.maxWidth = widths[i]; });
+    // Le contenu a grandi depuis (clavier, ligne de plus) : on réduit, jamais on n'agrandit.
+    if (board.scrollHeight - height > 1) shrinkGrids(board, grids, height, minCell);
+  } else {
     for (const g of grids) g.style.maxWidth = "";
     shrinkGrids(board, grids, height, minCell);
   }
