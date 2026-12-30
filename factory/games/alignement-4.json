@@ -27,9 +27,41 @@
   "difficulty": {
     "default": "normal",
     "levels": {
-      "facile": {"ai": {"strategy": "minimax", "depth": 1}},
-      "normal": {},
-      "difficile": {"ai": {"depth": 5}}
+      "facile": {
+        "ai": {
+          "depth": 1,
+          "mistakes": 0.3,
+          "spread": 4,
+          "safe": false
+        }
+      },
+      "moyen": {
+        "ai": {
+          "depth": 2,
+          "mistakes": 0.3,
+          "spread": 3,
+          "safe": false
+        }
+      },
+      "normal": {
+        "ai": {
+          "depth": 2,
+          "mistakes": 0.3,
+          "spread": 3
+        }
+      },
+      "difficile": {
+        "ai": {
+          "depth": 3,
+          "mistakes": 0.12,
+          "spread": 3
+        }
+      },
+      "avance": {
+        "ai": {
+          "depth": 5
+        }
+      }
     }
   }
 }

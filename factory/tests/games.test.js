@@ -65,9 +65,9 @@ test("alignement 4 : victoire verticale et IA qui gagne ou bloque", () => {
 });
 
 // ── Morpion : sixième jeu, configuration seule ────────────────────────────
-test("morpion : l'IA imbattable ne perd jamais contre un joueur au hasard", () => {
+test("morpion : l'IA au niveau avancé ne perd jamais contre un joueur au hasard", () => {
   for (const seed of [1, 2, 3]) {
-    const game = registry.create("morpion", { players: 2, seed });
+    const game = registry.create("morpion", { players: 2, seed, difficulty: "avance" });
     while (game.status === "playing") {
       const settings = game.current === "p1" ? { strategy: "random", seed: seed * 100 + game.log.length } : {};
       play(game, [chooseAction(game, game.current, settings)]);

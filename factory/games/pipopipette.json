@@ -56,10 +56,18 @@
     "levels": {
       "facile": {
         "ai": {
-          "noise": 0.5
+          "noise": 0.6
+        }
+      },
+      "moyen": {
+        "ai": {
+          "noise": 0.4
         }
       },
       "normal": {
+        "ai": {
+          "noise": 0.25
+        },
         "rules": {
           "dots": {
             "options": {
@@ -70,6 +78,19 @@
         }
       },
       "difficile": {
+        "ai": {
+          "noise": 0.1
+        },
+        "rules": {
+          "dots": {
+            "options": {
+              "rows": 5,
+              "cols": 5
+            }
+          }
+        }
+      },
+      "avance": {
         "ai": {
           "noise": 0
         },

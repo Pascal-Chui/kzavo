@@ -25,10 +25,45 @@
   ],
   "ai": {"strategy": "minimax", "depth": 9},
   "difficulty": {
-    "default": "imbattable",
+    "default": "normal",
     "levels": {
-      "facile": {"ai": {"strategy": "random"}},
-      "imbattable": {}
+      "facile": {
+        "ai": {
+          "depth": 2,
+          "mistakes": 0.5,
+          "spread": 4,
+          "safe": false
+        }
+      },
+      "moyen": {
+        "ai": {
+          "depth": 2,
+          "mistakes": 0.3,
+          "spread": 3,
+          "safe": false
+        }
+      },
+      "normal": {
+        "ai": {
+          "depth": 9,
+          "mistakes": 0.3,
+          "spread": 3,
+          "safe": false
+        }
+      },
+      "difficile": {
+        "ai": {
+          "depth": 9,
+          "mistakes": 0.12,
+          "spread": 2,
+          "safe": false
+        }
+      },
+      "avance": {
+        "ai": {
+          "depth": 9
+        }
+      }
     }
   }
 }

@@ -23,5 +23,36 @@
       }
     }
   ],
-  "ai": {"strategy": "greedy"}
+  "ai": {"strategy": "greedy"},
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "ai": {
+          "mistakes": 0.4,
+          "spread": 4,
+          "safe": false
+        }
+      },
+      "moyen": {
+        "ai": {
+          "mistakes": 0.25,
+          "spread": 3
+        }
+      },
+      "normal": {
+        "ai": {
+          "mistakes": 0.12,
+          "spread": 3
+        }
+      },
+      "difficile": {
+        "ai": {
+          "mistakes": 0.04,
+          "spread": 2
+        }
+      },
+      "avance": {}
+    }
+  }
 }

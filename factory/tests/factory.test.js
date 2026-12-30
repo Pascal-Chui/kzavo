@@ -62,7 +62,7 @@ test("un niveau de difficulté modifie la configuration sans la recopier", () =>
   assert.deepEqual([board.rows, board.cols], [3, 4]);
   const expert = registry.create("paires", { players: 1, difficulty: "expert" });
   assert.equal(expert.view("p1").modules.board.data.cells.length, 36);
-  assert.equal(resolveConfig(readGameConfig("alignement-4"), { difficulty: "difficile" }).ai.depth, 5);
+  assert.equal(resolveConfig(readGameConfig("alignement-4"), { difficulty: "avance" }).ai.depth, 5);
   assert.throws(() => registry.create("paires", { players: 1, difficulty: "inexistant" }), /inconnu/);
 });
 

@@ -23,7 +23,7 @@ Un jeu = un fichier JSON dans `games/`. Il décrit **quoi assembler** ; le code 
     ] } }
   ],
   "ai": { "strategy": "minimax", "depth": 9 },
-  "difficulty": { "default": "imbattable", "levels": { "facile": { "ai": { "strategy": "random" } }, "imbattable": {} } }
+  "difficulty": { "default": "normal", "levels": { "facile": { "ai": { "depth": 2, "mistakes": 0.5, "spread": 4, "safe": false } }, "normal": { "ai": { "mistakes": 0.3 } }, "avance": {} } }
 }
 ```
 

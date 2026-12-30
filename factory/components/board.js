@@ -44,6 +44,7 @@
 // - undo           : action « annuler le dernier coup » (casse-têtes solo).
 // - endTurnOnMove  : termine le tour après un coup (sauf prise en chaîne).
 import { pushPuzzle, FLOOR_CHARS } from "../generators/boards.js";
+import { pickRanked } from "./ai.js";
 
 const GENERATORS = { push: pushPuzzle };
 const NAMED = {
@@ -143,12 +144,10 @@ export default {
       if (r.goal) return moves[0] && pickSolo(r, ctx.slice.pos, player, legal, moves, settings);
       const opponent = ctx.players.find((p) => p !== player) ?? player;
       const depth = Math.max(1, settings.depth ?? 2);
-      let best = -Infinity, chosen = [];
-      for (const move of legal) {
-        const value = searchAfter(r, ctx.slice.pos, move, player, opponent, depth - 1, -Infinity, Infinity, 0);
-        if (value > best) { best = value; chosen = [move]; } else if (value === best) chosen.push(move);
-      }
-      const pick = settings.random.pick(chosen);
+      // Chaque coup est noté sur une fenêtre pleine : les erreurs dosées (`mistakes`) choisissent
+      // alors parmi les coups suivants du classement.
+      const scored = legal.map((move) => ({ item: move, value: searchAfter(r, ctx.slice.pos, move, player, opponent, depth - 1, -Infinity, Infinity, 0) }));
+      const pick = pickRanked(scored, settings.random, settings, WIN);
       return moves.find((a) => samePayload(a.payload, payloadOf(pick)));
     },
   },

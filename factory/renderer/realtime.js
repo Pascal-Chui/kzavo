@@ -8,7 +8,7 @@ import { el } from "./dom.js";
 import { dressCard, cardSpan } from "./cards.js";
 import { SYMBOL_ART, DIR_ARROWS } from "./symbols.js";
 import {
-  playerName, cardText, cardSpoken, shapeText, shapeArt, symbolName, padName,
+  playerName, cardSpoken, shapeText, shapeArt, symbolName, padName,
   reflexLine, reflexResult, snakeLine, sequenceLine, sequenceLast, warLast, slapLast, slapChallenge,
   totemLast, spotLast, seriesHeader, seriesResult, seriesRanking,
 } from "./realtime-text.js";

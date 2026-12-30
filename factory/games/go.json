@@ -64,11 +64,25 @@
     "levels": {
       "facile": {
         "ai": {
-          "noise": 0.45
+          "noise": 0.75
         }
       },
-      "normal": {},
+      "moyen": {
+        "ai": {
+          "noise": 0.55
+        }
+      },
+      "normal": {
+        "ai": {
+          "noise": 0.35
+        }
+      },
       "difficile": {
+        "ai": {
+          "noise": 0.15
+        }
+      },
+      "avance": {
         "ai": {
           "noise": 0
         }

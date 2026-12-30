@@ -9,7 +9,6 @@ import { EASE, EASE_IN, MS, VANISH } from "./motion.js";
 import { el } from "./dom.js";
 import { IMAGE_PIECES, isPushPiece, pieceImage, animatePieces } from "./stones.js";
 import { mahjongArt, tileArtName, blockTint, animateTilt, animateBlocks, animatePairs } from "./tiles.js";
-import { findMatches } from "../generators/boards.js";
 
 // Awalé : couleurs des graines et places dans un trou (centre de chaque graine, en % du trou ;
 // légère rotation pour un tas naturel). Au-delà de 12 graines, seul le nombre change.
@@ -23,11 +22,11 @@ function seedSpots(count) {
 }
 import { PIECE_GLYPHS, TILE_GLYPHS, STONES, pieceName, heapsLine, sowingStores, fleetLine, tiltLine, matchLine, blocksLine, tilesLine, flankLine, surroundLine, dotsLine, boardLine } from "./boards-text.js";
 
-// Gemmes : images des pierres (play/gems/) et animations. On garde la grille du dernier
-// rendu pour animer l'échange, la disparition des pierres alignées et la chute des autres.
+// Gemmes : images des pierres (play/gems/) et animations. On retient le nombre de coups
+// restants du dernier rendu : s'il a baissé d'un, le coup qui vient d'être joué est rejoué.
 const gemSrc = (k) => new URL(`../play/gems/gem-${k}.webp`, import.meta.url).href;
 const gemImage = (k) => el("img", { className: "kz-gem", src: gemSrc(k), alt: "", draggable: false });
-let gemMemory = null;
+let gemLeft = null;
 const reducedMotion = () => Boolean(globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
 const GEM_GAP = 4;
 const gemShift = (dx, dy) => `translate(calc(${dx} * (100% + ${GEM_GAP}px)), calc(${dy} * (100% + ${GEM_GAP}px)))`;
@@ -37,7 +36,6 @@ const gemShift = (dx, dy) => `translate(calc(${dx} * (100% + ${GEM_GAP}px)), cal
 // voisine passe devant la pierre qui y entre, et l'échange ne se voit presque pas.
 function gemSlide(grid, nodes, a, b, refused) {
   if (reducedMotion() || typeof grid.animate !== "function") return null;
-  if (getComputedStyle(grid).position === "static") grid.style.position = "relative";
   const layer = el("div", { className: "kz-gem-layer" });
   grid.append(layer);
   const fly = (i) => {
@@ -452,12 +450,12 @@ export function renderBoards(type, id, data, h) {
     const swaps = mark(mine("swap"));
     const legalSwaps = new Map();
     for (const a of swaps) { legalSwaps.set(`${a.payload.a}-${a.payload.b}`, a); legalSwaps.set(`${a.payload.b}-${a.payload.a}`, a); }
-    const before = gemMemory;
-    gemMemory = { cells: data.cells.slice(), left: data.left, swap: null };
+    const before = gemLeft;
+    gemLeft = data.left;
     // Nouveau dessin du plateau : une animation en cours s'arrête (le plateau montre l'état réel).
     gemRun++;
     gemBusy = false;
-    if (before && data.last?.steps?.length && data.left === before.left - 1 && !reducedMotion() && typeof grid.animate === "function") gemReplay(grid, data);
+    if (before !== null && data.last?.steps?.length && data.left === before - 1 && !reducedMotion() && typeof grid.animate === "function") gemReplay(grid, data);
 
     let selected = null, busy = false, swiped = false;
     const select = (i) => { nodes[selected]?.classList.toggle("selected", false); selected = i; nodes[i]?.classList.toggle("selected", true); };
@@ -465,7 +463,7 @@ export function renderBoards(type, id, data, h) {
     const attempt = (a, b) => {
       select(null);
       const action = legalSwaps.get(`${a}-${b}`);
-      const play = () => { if (action) { gemMemory.swap = { a, b }; onAct(action); } else busy = false; };
+      const play = () => { if (action) onAct(action); else busy = false; };
       // Échange refusé : les deux pierres se croisent puis reviennent à leur place.
       const moving = gemSlide(grid, nodes, a, b, !action);
       busy = true;
