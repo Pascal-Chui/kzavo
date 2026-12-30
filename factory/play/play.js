@@ -767,8 +767,13 @@ function setImmersive(on) {
   fit();
 }
 function syncFullscreenLabel() {
-  $("fullscreen-label").textContent = tr.t(immersive() ? "play.fullscreenExit" : "play.fullscreen");
-  $("fullscreen").setAttribute("aria-pressed", String(immersive()));
+  // Bouton-icône en haut à droite du plateau : plein écran, puis une croix pour en sortir.
+  const label = tr.t(immersive() ? "play.fullscreenExit" : "play.fullscreen");
+  const button = $("fullscreen");
+  button.setAttribute("aria-label", label);
+  button.title = label;
+  button.setAttribute("aria-pressed", String(immersive()));
+  button.firstElementChild.className = `ico ${immersive() ? "ico-close" : "ico-fullscreen"}`;
 }
 function setupFullscreen() {
   // Le plein écran prend toute la page de jeu : colonne de gauche et plateau.
