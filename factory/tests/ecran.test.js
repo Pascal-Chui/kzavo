@@ -140,26 +140,42 @@ test("page de jeu : sortie à l'écart du plateau, confirmation, plein écran sa
   const css = read("play/play.css");
   assert.match(css, /#game-area\.kz-immersive \{[^}]*100dvh[^}]*overflow: hidden/);
   assert.match(css, /body\.kz-is-immersive \{ overflow: hidden; \}/);
-  assert.match(css, /grid-template-columns: 300px minmax\(0, 1fr\)/);
+  // Une seule colonne : le jeu prend toute la largeur, les fiches s'ouvrent par-dessus.
+  assert.doesNotMatch(css, /grid-template-columns: 300px minmax\(0, 1fr\)/);
   const js = read("play/play.js");
   assert.match(js, /\$\("start"\)\.onclick = restart/);
   assert.match(js, /confirmLoss\("quit"\)/);
   assert.match(js, /beforeunload/);
-  // Un changement de réglage ne relance plus une partie en cours.
-  assert.match(js, /if \(inProgress\(game\)\) \{ \$\("settings-pending"\)\.hidden = false; return; \}/);
+  // Rien ne s'applique avant « Sauvegarder » ; une partie en cours n'est relancée qu'après confirmation.
+  assert.match(js, /\$\("apply"\)\.onclick = saveSettings/);
+  assert.match(js, /if \(await confirmLoss\("restart"\)\) start\(\);\n  else \$\("settings-pending"\)\.hidden = false;/);
+});
+
+test("page de jeu : Comment jouer, Réglages et Salle en icônes qui ouvrent une fiche par-dessus le jeu", () => {
+  const html = read("play/index.html");
+  const board = html.indexOf('id="board"');
+  for (const [button, sheet, icon] of [["open-howto", "howto", "ico-rules"], ["open-settings", "settings", "ico-gear"], ["open-room", "room-entry", "ico-users"]]) {
+    const at = html.indexOf(`id="${button}"`);
+    assert.ok(at > 0 && at < board, `${button} au-dessus du plateau`);
+    assert.match(html, new RegExp(`id="${button}"[^>]*data-i18n-aria-label="[^"]+"[^>]*>\\s*<span class="ico ${icon}" aria-hidden="true">`));
+    assert.match(html, new RegExp(`<dialog id="${sheet}" class="kz-sheet[^"]*"[\\s\\S]*?data-sheet-close`));
+  }
+  // La fiche des réglages se termine par « Sauvegarder » (plus de « Lancer la partie »).
+  assert.match(html, /<dialog id="settings"[\s\S]*id="apply" data-i18n="play.save"[\s\S]*?<\/dialog>/);
+  const js = read("play/play.js");
+  // Fermer sans sauvegarder rend les réglages d'avant.
+  assert.match(js, /if \(sheet\.id === "settings" && settingsBefore\) restoreSettings\(settingsBefore\)/);
+  for (const icon of ["rules", "gear", "users"]) assert.match(read("../styles.css"), new RegExp(`--i-${icon}:url`));
 });
 
 test("pages de jeu sur téléphone : jeu visible dès l'arrivée, Comment jouer affiché, en-tête compact", () => {
   const js = read("play/play.js");
-  // Réglages repliés à l'arrivée sur téléphone (le résumé reste visible).
-  assert.match(js, /if \(narrow\(\)\) \$\("settings"\)\.open = false;/);
   const css = read("play/play.css");
-  // Plus de règle qui cache « Comment jouer » ou sa description sur téléphone.
+  // Plus de règle qui cache « Comment jouer » ou sa description.
   assert.doesNotMatch(css, /\.kz-howto \{ display: none; \}/);
   assert.doesNotMatch(css, /\.kz-desc \{ display: none; \}/);
-  // Le jeu passe avant « Comment jouer » dans la colonne du téléphone.
-  assert.match(css, /\.kz-stagecol \{ order: 1; \}/);
-  assert.match(css, /\.kz-howto \{ order: 2;/);
+  // Sur téléphone, les fiches montent du bas et prennent toute la largeur.
+  assert.match(css, /@media \(max-width: 600px\) \{[\s\S]*\.kz-sheet \{ width: 100%;/);
   // En-tête : sélecteur de langue compact du site (code de langue), retour sur une ligne.
   const html = read("play/index.html");
   assert.match(html, /class="language-control"[\s\S]*id="language-code"[\s\S]*<select id="lang" class="language-select" data-i18n-aria-label="ui.language">/);
