@@ -97,6 +97,12 @@ export const manifests = [
     "chain": {
      "type": "boolean"
     },
+    "maxCapture": {
+     "type": "boolean"
+    },
+    "lateRemoval": {
+     "type": "boolean"
+    },
     "royalCheck": {
      "type": "boolean"
     },
@@ -128,6 +134,17 @@ export const manifests = [
      "items": {
       "type": "string"
      }
+    },
+    "repetition": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 10
+    },
+    "deadMaterial": {
+     "type": [
+      "object",
+      "null"
+     ]
     },
     "blocked": {
      "enum": [

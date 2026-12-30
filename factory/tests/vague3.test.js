@@ -356,3 +356,44 @@ test("renderer DOM : les 13 jeux se dessinent, et la sélection en deux temps d�
     delete globalThis.document;
   }
 });
+
+// ── Dames : prise majoritaire et pièces prises retirées en fin de rafle ──
+test("dames : la rafle qui prend le plus de pièces est obligatoire", () => {
+  const config = structuredClone(registry.get("dames"));
+  const o = config.components.find((c) => c.id === "board").options;
+  o.layout = Array.from({ length: 10 }, () => "..........");
+  const put = (r, c, ch) => { o.layout[r] = o.layout[r].slice(0, c) + ch + o.layout[r].slice(c + 1); };
+  // Pion blanc en (7,4) : à gauche une prise simple, à droite une rafle de deux pièces.
+  put(7, 4, "w"); put(6, 3, "b"); put(6, 5, "b"); put(4, 7, "b"); put(0, 1, "b");
+  const g = createFromConfig(config);
+  assert.deepEqual(g.legalActions("p1").map((a) => a.payload), [{ from: 74, to: 56 }], "seule la rafle de deux pièces reste");
+  play(g, [by("p1", { type: "board.move", payload: { from: 74, to: 56 } })]);
+  assert.ok(g.view("p1").modules.board.data.cells[65], "la pièce prise reste pendant la rafle");
+  play(g, [by("p1", { type: "board.move", payload: { from: 56, to: 38 } })]);
+  const cells = g.view("p1").modules.board.data.cells;
+  assert.equal(cells[65], null);
+  assert.equal(cells[47], null);
+  assert.equal(g.current, "p2");
+});
+
+// ── Échecs : triple répétition et matériel insuffisant ──
+test("échecs : la triple répétition donne une nulle", () => {
+  const g = registry.create("echecs", { players: 2 });
+  const cycle = [by("p1", move(sq("g1"), sq("f3"))), by("p2", move(sq("g8"), sq("f6"))), by("p1", move(sq("f3"), sq("g1"))), by("p2", move(sq("f6"), sq("g8")))];
+  play(g, [...cycle, ...cycle.slice(0, 3)]);
+  assert.equal(g.status, "playing", "deux fois seulement");
+  play(g, [cycle[3]]);
+  assert.equal(g.status, "ended");
+  assert.equal(g.result.draw, true);
+});
+
+test("échecs : roi et fou contre roi, roi et cavalier contre roi = nulle", () => {
+  const config = structuredClone(registry.get("echecs"));
+  const board = config.components.find((c) => c.id === "board").options;
+  board.layout = ["k.......", "........", "........", "........", "........", "........", "........", "....KB.."];
+  assert.equal(createFromConfig(config).result?.draw, true, "roi et fou");
+  board.layout = ["k.......", "........", "........", "........", "........", "........", "........", "....KN.."];
+  assert.equal(createFromConfig(config).result?.draw, true, "roi et cavalier");
+  board.layout = ["k.......", "........", "........", "........", "........", "........", "........", "....KR.."];
+  assert.equal(createFromConfig(config).status, "playing", "roi et tour : la partie continue");
+});

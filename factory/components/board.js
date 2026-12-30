@@ -24,11 +24,20 @@
 //     royal        : pièce qu'il ne faut jamais laisser en prise (avec royalCheck)
 // - mustCapture    : si une prise est possible, elle est obligatoire.
 // - chain          : après une prise par saut, la même pièce continue tant qu'elle peut sauter.
+// - maxCapture     : avec mustCapture et chain, il faut choisir la rafle qui prend le plus de
+//                    pièces (dames internationales).
+// - lateRemoval    : les pièces prises pendant une rafle restent sur le plateau jusqu'à la fin
+//                    de la rafle ; on ne peut pas les sauter deux fois (« coup turc »).
 // - royalCheck     : interdit les coups qui laissent une pièce royale en prise (échec).
 // - castling       : { king, rook } roque (pièces jamais déplacées, cases libres et non attaquées).
 // - enPassant      : types de pièces qui peuvent être pris « en passant » après un double pas.
 // - quietLimit     : nombre de coups sans prise ni coup de `resetQuiet` avant la nulle (0 = jamais).
 // - drawIfOnly     : nulle s'il ne reste que ces types de pièces (ex. ["king"]).
+// - repetition     : nulle quand la même position revient ce nombre de fois (0 = jamais ;
+//                    3 aux échecs). Même joueur au trait, mêmes droits de roque.
+// - deadMaterial   : { minors: [types], bishop: "type" } nulle quand aucun mat n'est possible :
+//                    une seule pièce de `minors` en plus des rois, ou seulement des pièces
+//                    `bishop` toutes sur des cases de la même couleur.
 // - blocked        : joueur sans coup légal : "lose" (défaut) ou "draw" (sans royalCheck).
 // - goal           : { kind, floor } partie gagnée quand toutes ces pièces sont sur ce décor (solo).
 // - moveLimit      : coups maximum avant défaite (solo, 0 = sans limite).
@@ -49,7 +58,7 @@ const HISTORY = 200;
 
 export default {
   type: "board",
-  defaults: { rows: 8, cols: 8, layout: [], legend: {}, floor: null, floorLegend: {}, generator: null, forward: { p1: -1, p2: 1 }, pieces: {}, mustCapture: false, chain: false, royalCheck: false, castling: null, enPassant: [], quietLimit: 0, resetQuiet: [], drawIfOnly: [], blocked: "lose", goal: null, moveLimit: 0, undo: false, endTurnOnMove: true },
+  defaults: { rows: 8, cols: 8, layout: [], legend: {}, floor: null, floorLegend: {}, generator: null, forward: { p1: -1, p2: 1 }, pieces: {}, mustCapture: false, chain: false, royalCheck: false, castling: null, enPassant: [], quietLimit: 0, resetQuiet: [], drawIfOnly: [], repetition: 0, deadMaterial: null, maxCapture: false, lateRemoval: false, blocked: "lose", goal: null, moveLimit: 0, undo: false, endTurnOnMove: true },
   validateOptions(o) {
     const errors = [];
     if (!Number.isInteger(o.rows) || o.rows < 1 || o.rows > 20) errors.push("rows doit être un entier entre 1 et 20");
@@ -84,7 +93,10 @@ export default {
         if (decor) ground[r * cols + c] = decor;
       }
     }
-    return { rows, cols, pos: { cells, chain: null, ep: null, quiet: 0 }, floor: ground, last: null, moves: 0, history: [] };
+    const pos = { cells, chain: null, ep: null, quiet: 0, taken: [] };
+    // La position de départ compte pour la répétition (le dernier joueur « vient de jouer »).
+    const seen = o.repetition ? { [positionKey(o, pos, ctx.players.at(-1))]: 1 } : {};
+    return { rows, cols, pos, floor: ground, last: null, moves: 0, history: [], seen, repeated: false };
   },
   actions: {
     move: {
@@ -99,6 +111,7 @@ export default {
         s.pos = applyMove(rules(ctx), s.pos, move);
         s.last = { from: move.from, to: move.to, captured: move.captured ?? [], player };
         s.moves++;
+        if (ctx.options.repetition) noteRepetition(rules(ctx), s, player);
         ctx.emit("board.moved", { player, from: move.from, to: move.to, kind: before.kind, captured: (move.captured ?? []).length, promoted: move.promote ?? null });
         if (s.pos.chain === null && ctx.options.endTurnOnMove) ctx.endTurn();
       },
@@ -257,6 +270,12 @@ function candidateMoves(r, pos, player) {
   if (r.mustCapture) {
     const captures = list.filter((m) => m.captured?.length);
     if (captures.length) list = captures;
+    // Prise majoritaire : seules les rafles qui prennent le plus de pièces restent permises.
+    if (captures.length && r.maxCapture && r.chain) {
+      const counts = list.map((m) => captureCount(r, pos, m));
+      const best = Math.max(...counts);
+      list = list.filter((_, i) => counts[i] === best);
+    }
   }
   if (r.castling) list.push(...castles(r, pos, player));
   // Promotion : un coup par type proposé (sauf au milieu d'une chaîne de prises).
@@ -268,6 +287,16 @@ function candidateMoves(r, pos, player) {
     return [].concat(promote.to).map((to) => ({ ...m, promote: to }));
   });
   return list;
+}
+
+// Nombre de pièces prises par la plus longue rafle qui commence par ce coup.
+function captureCount(r, pos, m) {
+  if (!m.jump) return m.captured?.length ?? 0;
+  const next = applyMove(r, pos, { ...m, promote: undefined }, { quick: true, keepChain: true });
+  if (next.chain === null) return 1;
+  const owner = pos.cells[m.from].owner;
+  const more = pseudoMoves(r, next, owner).filter((x) => x.jump);
+  return 1 + (more.length ? Math.max(...more.map((x) => captureCount(r, next, x))) : 0);
 }
 
 function canContinue(r, pos, m) {
@@ -303,15 +332,21 @@ export function applyMove(r, pos, m, { quick = false, keepChain = false } = {}) 
   const piece = { ...cells[m.from], moved: true };
   cells[m.from] = null;
   if (m.push) cells[m.push.to] = { ...cells[m.push.from], moved: true };
-  for (const c of m.captured ?? []) if (c !== m.to) cells[c] = null;
+  const late = r.lateRemoval && m.jump;
+  if (!late) for (const c of m.captured ?? []) if (c !== m.to) cells[c] = null;
   if (m.castle) { cells[m.castle.to] = { ...cells[m.castle.from], moved: true }; cells[m.castle.from] = null; }
   if (m.promote) piece.kind = m.promote;
   cells[m.to] = piece;
-  const next = { cells, chain: null, ep: null, quiet: m.captured?.length || (r.resetQuiet ?? []).includes(cells[m.to].kind) ? 0 : pos.quiet + 1 };
+  const next = { cells, chain: null, ep: null, quiet: m.captured?.length || (r.resetQuiet ?? []).includes(cells[m.to].kind) ? 0 : pos.quiet + 1, taken: late ? [...(pos.taken ?? []), ...m.captured] : [] };
   if (m.double && r.enPassant?.includes(piece.kind)) next.ep = { square: (m.from + m.to) / 2, victim: m.to };
   if (r.chain && m.jump && (!m.promote || keepChain)) {
     const probe = { ...next, chain: m.to };
     if (pseudoMoves(r, probe, piece.owner).some((x) => x.jump)) next.chain = m.to;
+  }
+  // Fin de la rafle : les pièces prises quittent le plateau ensemble.
+  if (next.chain === null && next.taken.length) {
+    for (const c of next.taken) cells[c] = null;
+    next.taken = [];
   }
   if (quick) return next;
   return next;
@@ -337,6 +372,33 @@ function goalProgress(r, pos) {
   return { done: pieces.filter((i) => r.floor[i] === floor).length, total: pieces.length };
 }
 
+// Matériel insuffisant : aucun mat possible, quelle que soit la suite.
+function deadPosition(r, cells) {
+  const { minors = [], bishop = null } = r.deadMaterial;
+  const others = [];
+  cells.forEach((p, i) => { if (p && !r.pieces[p.kind]?.royal) others.push({ kind: p.kind, i }); });
+  if (others.length === 0) return true;
+  if (others.length === 1 && minors.includes(others[0].kind)) return true;
+  if (!bishop || others.some((o) => o.kind !== bishop)) return false;
+  const shade = (i) => (Math.floor(i / r.cols) + (i % r.cols)) % 2;
+  return others.every((o) => shade(o.i) === shade(others[0].i));
+}
+
+// Répétition : compte chaque position (pièces, prise en passant, roques possibles, joueur
+// qui vient de jouer). Un coup irréversible (prise, pion) remet le compte à zéro.
+function noteRepetition(r, s, player) {
+  if (s.pos.chain !== null) return;
+  if (s.pos.quiet === 0) s.seen = {};
+  const key = positionKey(r, s.pos, player);
+  s.seen[key] = (s.seen[key] ?? 0) + 1;
+  if (s.seen[key] >= r.repetition) s.repeated = true;
+}
+
+function positionKey(r, pos, player) {
+  const castle = r.castling ? [r.castling.king, r.castling.rook] : [];
+  return player + "|" + (pos.ep?.square ?? "") + "|" + pos.cells.map((p) => (p ? `${p.owner}${p.kind}${castle.includes(p.kind) && !p.moved ? "*" : ""}` : ".")).join(",");
+}
+
 // Fin de partie vue du joueur qui doit jouer : null si la partie continue.
 function outcomeOf(ctx, player) {
   const r = rules(ctx);
@@ -349,6 +411,8 @@ function outcomeOf(ctx, player) {
     return null;
   }
   if (r.drawIfOnly?.length && s.pos.cells.every((p) => !p || r.drawIfOnly.includes(p.kind))) return { winners: [], draw: true };
+  if (r.deadMaterial && deadPosition(r, s.pos.cells)) return { winners: [], draw: true };
+  if (r.repetition && s.repeated) return { winners: [], draw: true };
   if (r.quietLimit && s.pos.quiet >= r.quietLimit) return { winners: [], draw: true };
   if (legalMoves(r, s.pos, player).length) return null;
   if (r.royalCheck) return inCheck(r, s.pos.cells, player) ? { winners: others } : { winners: [], draw: true };
@@ -376,6 +440,7 @@ function staticValue(r, pos, me, them) {
 
 function terminal(r, pos, player) {
   if (r.drawIfOnly?.length && pos.cells.every((p) => !p || r.drawIfOnly.includes(p.kind))) return 0;
+  if (r.deadMaterial && deadPosition(r, pos.cells)) return 0;
   if (r.quietLimit && pos.quiet >= r.quietLimit) return 0;
   return null;
 }

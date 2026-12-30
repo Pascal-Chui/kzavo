@@ -94,7 +94,7 @@ factory/
 
 Les jeux de la factory apparaissent dans le catalogue du site et se jouent sur `factory/play/`.
 
-- `site/games.json` dit quels jeux vont au catalogue, avec leurs catégories du site, leur durée et leur icône. `"site": "<id>"` relie un jeu à une fiche qui existe déjà (la fiche « Puissance 4 » ouvre Alignement 4).
+- `site/games.json` dit quels jeux vont au catalogue, avec leurs catégories du site, leur durée et leur icône. `"site": "<id>"` relie un jeu à une fiche qui existe déjà (la fiche « alignement » du site ouvre Alignement 4).
 - `npm run site` génère `site/catalog.js`, un script classique chargé par `index.html` avant `i18n.js` : il ajoute aux catalogues du site les noms et descriptions venant de `locales/` et les clés `site.*` (sous le préfixe `factory.`). Ne jamais le modifier à la main : `tests/site.test.js` échoue s'il n'est pas à jour.
 - Côté site, seuls deux endroits changent : `app.js` (la liste des jeux passe par `KZAVO_FACTORY.merge`, la fiche d'un jeu de la factory a un bouton Jouer) et `index.html` (une balise `<script>`). Sans `catalog.js`, le site fonctionne comme avant.
 - Ajouter un jeu au site : sa configuration dans `games/`, ses textes dans les cinq `locales/`, une ligne dans `site/games.json`, puis `npm run site`.

@@ -93,7 +93,9 @@
         "quietLimit": 50,
         "resetQuiet": [
           "checker"
-        ]
+        ],
+        "maxCapture": true,
+        "lateRemoval": true
       }
     },
     {

@@ -171,7 +171,7 @@ globalThis.KZAVO_LOCALES["fr"] = {
       "description": "Capture les pièces adverses et transforme tes pions en dames en atteignant l’autre côté du plateau."
     },
     "alignement": {
-      "name": "Puissance 4",
+      "name": "Alignement 4",
       "description": "Aligne quatre jetons avant ton adversaire en surveillant toutes les diagonales."
     },
     "quiz": {

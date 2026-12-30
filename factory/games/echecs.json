@@ -180,7 +180,15 @@
         ],
         "drawIfOnly": [
           "king"
-        ]
+        ],
+        "repetition": 3,
+        "deadMaterial": {
+          "minors": [
+            "bishop",
+            "knight"
+          ],
+          "bishop": "bishop"
+        }
       }
     },
     {

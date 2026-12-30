@@ -22,7 +22,7 @@ export default {
     "series.teamReady": "{team}, prontos?",
     "series.giver": "Dá as pistas: {player}",
     "series.defaultPlayer": "Jogador {mark}",
-    "series.rules": "Façam adivinhar cada palavra sem a dizer, sem palavras da mesma família, sem tradução e sem a soletrar. Quem adivinha fica de costas para o ecrã!",
+    "series.rules": "Façam adivinhar cada palavra com pistas de uma só palavra: sem a dizer, sem palavras da mesma família, sem tradução e sem a soletrar. Quem adivinha fica de costas para o ecrã!",
     "series.end": "Fim da série!",
     "series.pause": "Pausa",
     "series.resume": "Retomar",
@@ -1031,20 +1031,20 @@ export default {
     "error.slap.claim": "Espere: o desafio está terminando.",
     "error.slap.empty": "A pilha está vazia.",
     "totem.card": "{shape} {color}",
-    "totem.everyone": "Carta “todos ao totem”",
+    "totem.everyone": "Carta “todos ao botão”",
     "totem.player": "{player}: {count} carta(s), visível: {top}",
     "totem.left.one": "{count} carta",
     "totem.left.other": "{count} cartas",
-    "totem.center.one": "{count} carta sob o totem",
-    "totem.center.other": "{count} cartas sob o totem",
+    "totem.center.one": "{count} carta no centro",
+    "totem.center.other": "{count} cartas no centro",
     "totem.turn": "Vez de {player} virar uma carta.",
-    "totem.duel": "Duelo! Duas formas iguais: peguem o totem!",
+    "totem.duel": "Duelo! Duas formas iguais: apertem o botão!",
     "totem.flip": "Virar minha carta",
-    "totem.grab": "Totem!",
-    "totem.won": "{player} pega o totem! {losers} recolhe as cartas.",
-    "totem.fault": "{player} pegou o totem por engano: recolhe todas as cartas visíveis.",
-    "totem.lastEveryone": "{player} foi o mais rápido: a pilha vai para baixo do totem.",
-    "error.totem.duel": "Duelo em andamento: peguem o totem ou esperem.",
+    "totem.grab": "Botão!",
+    "totem.won": "{player} aperta o botão! {losers} recolhe as cartas.",
+    "totem.fault": "{player} apertou o botão por engano: recolhe todas as cartas visíveis.",
+    "totem.lastEveryone": "{player} foi o mais rápido: a pilha vai para o centro.",
+    "error.totem.duel": "Duelo em andamento: apertem o botão ou esperem.",
     "speed.center": "Centro: {a} e {b}",
     "speed.pile": "Pilha {n}: {card}",
     "speed.hand": "{player}: {cards} (monte: {count})",
@@ -1129,7 +1129,7 @@ export default {
     "lib.typing": "Digitar palavras o mais rápido possível em tempo limitado.",
     "lib.war": "Guerra de cartas a dois, com batalhas no empate.",
     "lib.slap": "Pilha comum para bater (dupla, sanduíche) e desafios das figuras.",
-    "lib.totem": "Duelos de formas iguais e corrida ao totem.",
+    "lib.totem": "Duelos de formas iguais e corrida ao botão.",
     "lib.speed": "Cartas vizinhas jogadas sem turnos em duas pilhas centrais.",
     "lib.spot": "Cartas de símbolos (plano projetivo): achar o único símbolo comum.",
     "lib.series": "Séries de palavras para adivinhar em equipe, tela a tela, com cronômetro.",
@@ -1251,7 +1251,7 @@ export default {
       "rules": [
         "Cada jogador recebe 7 cartas a dois, 5 cartas com mais jogadores. Vira-se uma carta no centro.",
         "Joga uma carta do mesmo naipe ou do mesmo valor que a de cima.",
-        "O 8 pode ir para cima de qualquer carta e deixa-te escolher o naipe seguinte.",
+        "O 8 pode ir para cima de qualquer carta e deixa-te escolher o naipe seguinte. É a versão básica: as outras cartas não têm efeito especial.",
         "Se não puderes jogar, compra uma carta; depois podes passar.",
         "O primeiro a ficar sem cartas na mão ganha."
       ]
@@ -1299,7 +1299,7 @@ export default {
       ]
     },
     "gomoku": {
-      "name": "Cinco em linha",
+      "name": "Gomoku",
       "description": "Em uma grade grande, alinhe cinco pedras antes do adversário.",
       "goal": "ser o primeiro a alinhar 5 pedras da tua cor, em linha, em coluna ou na diagonal.",
       "rules": [
@@ -1324,7 +1324,7 @@ export default {
       "description": "Descubra a palavra de cinco letras em seis tentativas. As cores mostram as letras no lugar certo, no lugar errado ou que não estão.",
       "goal": "descobrir a palavra mistério de 5 letras em 6 tentativas no máximo.",
       "rules": [
-        "Escreve uma palavra de 5 letras e valida.",
+        "Escreve 5 letras e valida. Qualquer combinação é aceite, mesmo que não seja uma palavra real.",
         "Cada letra fica colorida: bem colocada, presente noutro lugar da palavra, ou ausente.",
         "Usa essas cores na tentativa seguinte.",
         "A dois, procuram a mesma palavra à vez: ganha o primeiro a encontrá-la."
@@ -1482,9 +1482,9 @@ export default {
       "rules": [
         "O tabuleiro tem 10 por 10 casas; cada jogador tem 20 peões nas casas escuras. Um peão avança uma casa na diagonal, em direção ao adversário.",
         "Captura: um peão salta na diagonal por cima de uma peça adversária vizinha para a casa livre logo atrás, para a frente ou para trás. A peça saltada é retirada.",
-        "Se houver captura possível, é obrigatória. Depois de capturar, a mesma peça continua enquanto puder capturar.",
+        "Se houver captura possível, é obrigatória, e tens de escolher a que captura mais peças. A mesma peça continua enquanto puder capturar; as peças capturadas só saem no fim da jogada.",
         "Um peão que chega à última fila torna-se dama: move-se e captura na diagonal a qualquer distância.",
-        "Sem capturas nem movimentos de peão durante 50 jogadas, a partida é empate."
+        "Se cada jogador fizer 25 jogadas sem capturas nem movimentos de peão, a partida é empate."
       ]
     },
     "echecs": {
@@ -1495,7 +1495,7 @@ export default {
         "Cada peça tem o seu movimento: o rei uma casa, a dama em linha e na diagonal, a torre em linha, o bispo na diagonal, o cavalo em L (salta), o peão uma casa para a frente (duas na primeira jogada) e captura na diagonal.",
         "Captura-se uma peça adversária ao ocupar a sua casa. Nunca podes deixar o teu rei em xeque.",
         "Jogadas especiais: o roque (rei e torre que ainda não se moveram), a captura en passant e a promoção do peão que chega ao fim a dama, torre, bispo ou cavalo.",
-        "Empate: se quem joga não se pode mover sem ficar em xeque (afogado), se só restarem os dois reis, ou após 50 jogadas de cada jogador sem capturas nem movimentos de peão."
+        "Empate: se quem joga não se pode mover sem ficar em xeque (afogado), se a mesma posição se repetir 3 vezes, se não restarem peças suficientes para dar mate (por exemplo rei e bispo contra rei), ou após 50 jogadas de cada jogador sem capturas nem movimentos de peão."
       ]
     },
     "pousse-caisses": {
@@ -1561,7 +1561,7 @@ export default {
       "description": "A tua frota está escondida, e a do adversário também. Disparem à vez e afunda todos os navios dele primeiro.",
       "goal": "afundar todos os navios do adversário antes que ele afunde os teus.",
       "rules": [
-        "Cada jogador tem uma grelha de 8 por 8 com 5 navios escondidos (de 4, 3, 3, 2 e 2 casas). Podes pedir outra disposição antes de ficar pronto.",
+        "Versão rápida do jogo clássico (10 por 10): cada jogador tem uma grelha de 8 por 8 com 5 navios escondidos (de 4, 3, 3, 2 e 2 casas). Podes pedir outra disposição antes de ficar pronto.",
         "À vez, dispara contra uma casa da grelha adversária: «acertou» se houver um navio, «água» se não.",
         "Um navio com todas as casas atingidas fica afundado.",
         "O primeiro a afundar toda a frota adversária ganha. Dois jogadores no mesmo aparelho: passem-no sem olhar para a grelha do outro."
@@ -1579,13 +1579,13 @@ export default {
       ]
     },
     "fusion-tuiles": {
-      "name": "Fusão de peças",
+      "name": "2048",
       "description": "Desliza todas as peças de uma vez: duas peças iguais fundem-se. Chega à peça objetivo antes de ficares bloqueado.",
       "goal": "criar uma peça de 2048 juntando peças, e fazer o máximo de pontos.",
       "rules": [
         "Desliza todas as peças da grelha de 4 por 4 para cima, para baixo, para a esquerda ou para a direita.",
         "Duas peças do mesmo valor que se encontram juntam-se numa peça que vale a soma; a soma junta-se à tua pontuação.",
-        "Depois de cada movimento aparece uma peça nova.",
+        "Depois de cada movimento aparece uma peça de 2 (às vezes de 4) numa casa vazia.",
         "A partida acaba quando já não há nenhum movimento possível."
       ]
     },
@@ -1805,18 +1805,18 @@ export default {
       ]
     },
     "attrape-totem": {
-      "name": "Pega o totem",
-      "description": "Virem as cartas; quando aparecerem duas formas iguais, peguem o totem primeiro para se livrar das cartas.",
+      "name": "Duelo de formas",
+      "description": "Virem as cartas; quando aparecerem duas formas iguais, apertem o botão primeiro para se livrar das cartas.",
       "goal": "ser o primeiro sem cartas, ou ter menos ao fim de 500 cartas viradas.",
       "rules": [
         "À vez, cada jogador vira uma carta para a sua pilha, à sua frente.",
-        "Se duas cartas visíveis tiverem a mesma forma, esses dois jogadores correm para o totem: o mais rápido dá a sua pilha visível ao outro.",
-        "Agarrar o totem por engano obriga-te a ficar com todas as pilhas visíveis.",
-        "Com uma carta «todos», todos correm para o totem."
+        "Se duas cartas visíveis tiverem a mesma forma, esses dois jogadores correm para o botão: o mais rápido dá a sua pilha visível ao outro.",
+        "Apertar o botão por engano obriga-te a ficar com todas as pilhas visíveis.",
+        "Com uma carta «todos», todos correm para o botão."
       ]
     },
     "speed": {
-      "name": "Cartas velozes",
+      "name": "Speed",
       "description": "Sem esperar a vez: jogue o mais rápido possível uma carta vizinha (uma a mais ou a menos) nas pilhas do centro. Quem jogar tudo primeiro vence.",
       "goal": "ser o primeiro a esvaziar a mão e o monte.",
       "rules": [
@@ -1849,11 +1849,11 @@ export default {
       ]
     },
     "passe-mots": {
-      "name": "Senha",
-      "description": "Em equipes: façam adivinhar 5 palavras sem dizê-las, uma a uma, com o cronômetro à vista. Escolham temas e tempo.",
+      "name": "Passa-palavras",
+      "description": "Em equipes: façam adivinhar 5 palavras com pistas de uma só palavra, uma a uma, com o cronômetro à vista. Escolham temas e tempo.",
       "goal": "fazer adivinhar mais palavras do que a equipa adversária no total das séries.",
       "rules": [
-        "Os jogadores formam equipas. Em cada série, um jogador faz a sua equipa adivinhar 5 palavras, sem nunca as dizer.",
+        "Os jogadores formam equipas. Em cada série, um jogador faz a sua equipa adivinhar 5 palavras com pistas de uma só palavra, sem nunca as dizer.",
         "O tempo da série pode ser ajustado (50 segundos por omissão). Uma palavra passada volta enquanto houver tempo.",
         "Cada palavra adivinhada dá pontos à equipa. Cada equipa joga as suas séries (5 por omissão).",
         "No fim das séries, ganha a equipa com mais pontos."
