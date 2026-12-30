@@ -62,6 +62,7 @@ export class GameRegistry {
         modes: c.modes || [],
         category: c.category || [],
         difficulties: Object.keys(c.difficulty?.levels || {}),
+        stages: (c.stages || []).map((st) => st.tier ?? null),
         components: c.components.map((e) => e.type),
         rules: (c.rules || []).map((e) => e.type),
         settings: settingsOf(c),

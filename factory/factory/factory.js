@@ -56,6 +56,21 @@ export function validateConfig(config, modules = builtinModules) {
     need(isObject(d) && isObject(d.levels) && Object.keys(d.levels).length > 0, "difficulty.levels : au moins un niveau");
     if (isObject(d?.levels) && d.default !== undefined) need(d.default in d.levels, "difficulty.default doit être un des niveaux");
   }
+  if (config.stages !== undefined) {
+    // Niveaux à étapes (Pousse-caisses, Relier les couleurs…) : liste ordonnée de correctifs,
+    // du plus facile au plus dur. Chacun a la même forme qu'un niveau de difficulté, plus
+    // `tier` (palier affiché : facile, normal, difficile, expert) et `seed` (graine fixe).
+    const list = config.stages;
+    need(Array.isArray(list) && list.length > 0 && list.length <= 200, "stages : liste de 1 à 200 niveaux");
+    (Array.isArray(list) ? list : []).forEach((st, i) => {
+      if (!isObject(st)) { errors.push(`stages[${i}] : objet attendu`); return; }
+      if (st.tier !== undefined) need(typeof st.tier === "string" && ID.test(st.tier), `stages[${i}].tier : identifiant attendu`);
+      if (st.seed !== undefined) need(Number.isInteger(st.seed) && st.seed >= 0, `stages[${i}].seed : entier ≥ 0`);
+      for (const section of ["components", "rules"]) {
+        for (const id of Object.keys(st[section] || {})) need(entries.some(([sec, e]) => sec === section && e?.id === id), `stages[${i}] : ${section}.${id} n'existe pas`);
+      }
+    });
+  }
   return errors;
 }
 
@@ -101,23 +116,40 @@ export function settingsOf(config) {
 }
 
 // Applique le niveau de difficulté puis résout types, options par défaut et contenus.
-export function resolveConfig(config, { difficulty, content = {}, modules = builtinModules, lang = FALLBACK_LANG, overrides = {} } = {}) {
+// Niveau à étapes n (à partir de 1), ou null si le jeu n'en a pas ou si n n'est pas donné.
+export function stageOf(config, stage) {
+  if (stage === undefined || stage === null || !Array.isArray(config?.stages)) return null;
+  const entry = config.stages[stage - 1];
+  if (!Number.isInteger(stage) || !entry) throw new ConfigError(config.id, [`niveau inconnu : ${stage}`]);
+  return entry;
+}
+
+// Applique un correctif (niveau de difficulté ou niveau à étapes) à une copie de la configuration.
+function applyPatch(config, patch, label) {
+  const cfg = structuredClone(config);
+  if (patch.ai) cfg.ai = deepMerge(cfg.ai || {}, patch.ai);
+  for (const section of ["components", "rules"]) {
+    for (const [id, override] of Object.entries(patch[section] || {})) {
+      const entry = cfg[section]?.find((e) => e.id === id);
+      if (!entry) throw new ConfigError(config.id, [`${label} : ${section}.${id} n'existe pas`]);
+      entry.options = deepMerge(entry.options || {}, override.options || {});
+    }
+  }
+  return cfg;
+}
+
+export function resolveConfig(config, { difficulty, stage, content = {}, modules = builtinModules, lang = FALLBACK_LANG, overrides = {} } = {}) {
   const errors = validateConfig(config, modules);
   if (errors.length) throw new ConfigError(config?.id, errors);
   let cfg = config;
-  const level = difficulty ?? config.difficulty?.default ?? null;
-  if (level !== null && config.difficulty) {
+  // Un niveau à étapes remplace la difficulté : il fixe lui-même tous ses réglages.
+  const staged = stageOf(config, stage);
+  const level = staged ? null : difficulty ?? config.difficulty?.default ?? null;
+  if (staged) cfg = applyPatch(config, staged, `niveau ${stage}`);
+  else if (level !== null && config.difficulty) {
     const patch = config.difficulty.levels[level];
     if (!patch) throw new ConfigError(config.id, [`niveau de difficulté inconnu : ${level}`]);
-    cfg = structuredClone(config);
-    if (patch.ai) cfg.ai = deepMerge(cfg.ai || {}, patch.ai);
-    for (const section of ["components", "rules"]) {
-      for (const [id, override] of Object.entries(patch[section] || {})) {
-        const entry = cfg[section]?.find((e) => e.id === id);
-        if (!entry) throw new ConfigError(config.id, [`difficulté ${level} : ${section}.${id} n'existe pas`]);
-        entry.options = deepMerge(entry.options || {}, override.options || {});
-      }
-    }
+    cfg = applyPatch(config, patch, `difficulté ${level}`);
   }
   const moduleErrors = [];
   const allowed = Object.fromEntries(settingsOf(cfg).map((s) => [s.id, s.options]));
@@ -133,7 +165,7 @@ export function resolveConfig(config, { difficulty, content = {}, modules = buil
     return { id: entry.id, type: entry.type, impl, options };
   });
   if (moduleErrors.length) throw new ConfigError(config.id, moduleErrors);
-  return { id: cfg.id, version: cfg.version, difficulty: level, lang, overrides: structuredClone(overrides || {}), ai: cfg.ai || {}, players: cfg.players, modules: list, config: cfg };
+  return { id: cfg.id, version: cfg.version, difficulty: level, stage: staged ? stage : null, lang, overrides: structuredClone(overrides || {}), ai: cfg.ai || {}, players: cfg.players, modules: list, config: cfg };
 }
 
 export function normalizePlayers(players, range) {
@@ -148,6 +180,8 @@ export function normalizePlayers(players, range) {
 
 export function createGame(config, { players = config.players?.min ?? 1, seed = 1, now = 0, ...options } = {}) {
   const def = resolveConfig(config, options);
+  // Un niveau à étapes avec graine fixe se rejoue toujours à l'identique.
+  seed = stageOf(config, options.stage)?.seed ?? seed;
   return new Game(def, { players: normalizePlayers(players, def.players), seed, now });
 }
 

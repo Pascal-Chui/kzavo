@@ -87,5 +87,661 @@
         }
       }
     }
-  }
+  },
+  "stages": [
+    {
+      "tier": "facile",
+      "components": {
+        "puzzle": {
+          "options": {
+            "generator": {
+              "kind": "nonogram",
+              "rows": 5,
+              "cols": 5,
+              "picture": [
+                ".#.#.",
+                "#####",
+                "#####",
+                ".###.",
+                "..#.."
+              ]
+            },
+            "mistakes": 5,
+            "hints": 2,
+            "points": 60
+          }
+        }
+      }
+    },
+    {
+      "tier": "facile",
+      "components": {
+        "puzzle": {
+          "options": {
+            "generator": {
+              "kind": "nonogram",
+              "rows": 5,
+              "cols": 5,
+              "picture": [
+                "..#..",
+                ".###.",
+                "#####",
+                ".#.#.",
+                ".###."
+              ]
+            },
+            "mistakes": 5,
+            "hints": 2,
+            "points": 60
+          }
+        }
+      }
+    },
+    {
+      "tier": "facile",
+      "components": {
+        "puzzle": {
+          "options": {
+            "generator": {
+              "kind": "nonogram",
+              "rows": 5,
+              "cols": 5,
+              "picture": [
+                "..#..",
+                ".###.",
+                "#.#.#",
+                "..#..",
+                "..#.."
+              ]
+            },
+            "mistakes": 5,
+            "hints": 2,
+            "points": 60
+          }
+        }
+      }
+    },
+    {
+      "tier": "facile",
+      "components": {
+        "puzzle": {
+          "options": {
+            "generator": {
+              "kind": "nonogram",
+              "rows": 5,
+              "cols": 5,
+              "picture": [
+                "..#..",
+                ".###.",
+                "#####",
+                ".###.",
+                ".#.#."
+              ]
+            },
+            "mistakes": 5,
+            "hints": 2,
+            "points": 60
+          }
+        }
+      }
+    },
+    {
+      "tier": "facile",
+      "components": {
+        "puzzle": {
+          "options": {
+            "generator": {
+              "kind": "nonogram",
+              "rows": 5,
+              "cols": 5,
+              "picture": [
+                "..#..",
+                ".###.",
+                "..#..",
+                "#####",
+                "..#.."
+              ]
+            },
+            "mistakes": 5,
+            "hints": 2,
+            "points": 60
+          }
+        }
+      }
+    },
+    {
+      "tier": "facile",
+      "components": {
+        "puzzle": {
+          "options": {
+            "generator": {
+              "kind": "nonogram",
+              "rows": 5,
+              "cols": 5,
+              "picture": [
+                "..#..",
+                ".###.",
+                "#.#.#",
+                "..#..",
+                ".#.#."
+              ]
+            },
+            "mistakes": 5,
+            "hints": 2,
+            "points": 60
+          }
+        }
+      }
+    },
+    {
+      "tier": "normal",
+      "components": {
+        "puzzle": {
+          "options": {
+            "generator": {
+              "kind": "nonogram",
+              "rows": 8,
+              "cols": 8,
+              "picture": [
+                "#......#",
+                "##....##",
+                "########",
+                "#.##.#.#",
+                "########",
+                "##.##.##",
+                ".######.",
+                "..####.."
+              ]
+            },
+            "mistakes": 3,
+            "hints": 1,
+            "points": 100
+          }
+        }
+      }
+    },
+    {
+      "tier": "normal",
+      "components": {
+        "puzzle": {
+          "options": {
+            "generator": {
+              "kind": "nonogram",
+              "rows": 8,
+              "cols": 8,
+              "picture": [
+                "..####..",
+                ".##..##.",
+                "########",
+                "#.####.#",
+                "########",
+                "..#..#..",
+                "..#..#..",
+                "..####.."
+              ]
+            },
+            "mistakes": 3,
+            "hints": 1,
+            "points": 100
+          }
+        }
+      }
+    },
+    {
+      "tier": "normal",
+      "components": {
+        "puzzle": {
+          "options": {
+            "generator": {
+              "kind": "nonogram",
+              "rows": 8,
+              "cols": 8,
+              "picture": [
+                "...##...",
+                ".######.",
+                "########",
+                "#.#..#.#",
+                "...#....",
+                "...#....",
+                "...#.#..",
+                "...###.."
+              ]
+            },
+            "mistakes": 3,
+            "hints": 1,
+            "points": 100
+          }
+        }
+      }
+    },
+    {
+      "tier": "normal",
+      "components": {
+        "puzzle": {
+          "options": {
+            "generator": {
+              "kind": "nonogram",
+              "rows": 8,
+              "cols": 8,
+              "picture": [
+                "........",
+                "...##...",
+                "..####.#",
+                ".#.#####",
+                "########",
+                "..####.#",
+                "...##...",
+                "........"
+              ]
+            },
+            "mistakes": 3,
+            "hints": 1,
+            "points": 100
+          }
+        }
+      }
+    },
+    {
+      "tier": "normal",
+      "components": {
+        "puzzle": {
+          "options": {
+            "generator": {
+              "kind": "nonogram",
+              "rows": 8,
+              "cols": 8,
+              "picture": [
+                "..####..",
+                ".#..#.#.",
+                "########",
+                "########",
+                "#.####.#",
+                ".##..##.",
+                "#..##..#",
+                ".##..##."
+              ]
+            },
+            "mistakes": 3,
+            "hints": 1,
+            "points": 100
+          }
+        }
+      }
+    },
+    {
+      "tier": "normal",
+      "components": {
+        "puzzle": {
+          "options": {
+            "generator": {
+              "kind": "nonogram",
+              "rows": 8,
+              "cols": 8,
+              "picture": [
+                "....#...",
+                "....##..",
+                "....###.",
+                "....#...",
+                "########",
+                ".######.",
+                "..####..",
+                "........"
+              ]
+            },
+            "mistakes": 3,
+            "hints": 1,
+            "points": 100
+          }
+        }
+      }
+    },
+    {
+      "tier": "difficile",
+      "components": {
+        "puzzle": {
+          "options": {
+            "generator": {
+              "kind": "nonogram",
+              "rows": 10,
+              "cols": 10,
+              "picture": [
+                "....##....",
+                "...####...",
+                "...#..#...",
+                "...####...",
+                "...####...",
+                "..######..",
+                ".##.##.##.",
+                "##..##..##",
+                "....##....",
+                "...#..#..."
+              ]
+            },
+            "mistakes": 3,
+            "hints": 1,
+            "points": 150
+          }
+        }
+      }
+    },
+    {
+      "tier": "difficile",
+      "components": {
+        "puzzle": {
+          "options": {
+            "generator": {
+              "kind": "nonogram",
+              "rows": 10,
+              "cols": 10,
+              "picture": [
+                ".....#....",
+                "....#.....",
+                "..##.###..",
+                ".#########",
+                "##########",
+                "##########",
+                "##########",
+                ".########.",
+                "..######..",
+                "...##.##.."
+              ]
+            },
+            "mistakes": 3,
+            "hints": 1,
+            "points": 150
+          }
+        }
+      }
+    },
+    {
+      "tier": "difficile",
+      "components": {
+        "puzzle": {
+          "options": {
+            "generator": {
+              "kind": "nonogram",
+              "rows": 10,
+              "cols": 10,
+              "picture": [
+                "....##....",
+                "...####...",
+                "..######..",
+                "..######..",
+                "..######..",
+                ".########.",
+                ".########.",
+                "##########",
+                "....##....",
+                "....##...."
+              ]
+            },
+            "mistakes": 3,
+            "hints": 1,
+            "points": 150
+          }
+        }
+      }
+    },
+    {
+      "tier": "difficile",
+      "components": {
+        "puzzle": {
+          "options": {
+            "generator": {
+              "kind": "nonogram",
+              "rows": 10,
+              "cols": 10,
+              "picture": [
+                "#...##...#",
+                "##.####.##",
+                "##########",
+                "#.##..##.#",
+                "##########",
+                "##########",
+                ".########.",
+                "..........",
+                "##########",
+                "##########"
+              ]
+            },
+            "mistakes": 3,
+            "hints": 1,
+            "points": 150
+          }
+        }
+      }
+    },
+    {
+      "tier": "difficile",
+      "components": {
+        "puzzle": {
+          "options": {
+            "generator": {
+              "kind": "nonogram",
+              "rows": 10,
+              "cols": 10,
+              "picture": [
+                "..........",
+                "...####...",
+                "..##.###.#",
+                ".########.",
+                "##########",
+                "#.######.#",
+                ".##....##.",
+                ".#......#.",
+                "..........",
+                ".........."
+              ]
+            },
+            "mistakes": 3,
+            "hints": 1,
+            "points": 150
+          }
+        }
+      }
+    },
+    {
+      "tier": "difficile",
+      "components": {
+        "puzzle": {
+          "options": {
+            "generator": {
+              "kind": "nonogram",
+              "rows": 10,
+              "cols": 10,
+              "picture": [
+                "...######.",
+                "...#....#.",
+                "...######.",
+                "...#....#.",
+                "...#....#.",
+                "...#....#.",
+                ".###..###.",
+                "####.####.",
+                "####.####.",
+                ".##...##.."
+              ]
+            },
+            "mistakes": 3,
+            "hints": 1,
+            "points": 150
+          }
+        }
+      }
+    },
+    {
+      "tier": "expert",
+      "components": {
+        "puzzle": {
+          "options": {
+            "generator": {
+              "kind": "nonogram",
+              "rows": 10,
+              "cols": 10,
+              "picture": [
+                "...###....",
+                "..#####...",
+                "..##.####.",
+                "..#######.",
+                "...###....",
+                ".######...",
+                "##########",
+                "#########.",
+                ".#######..",
+                "..#####..."
+              ]
+            },
+            "mistakes": null,
+            "hints": 0,
+            "points": 200
+          }
+        }
+      }
+    },
+    {
+      "tier": "expert",
+      "components": {
+        "puzzle": {
+          "options": {
+            "generator": {
+              "kind": "nonogram",
+              "rows": 10,
+              "cols": 10,
+              "picture": [
+                "....##....",
+                "...#..#...",
+                "....##....",
+                "....##....",
+                "..######..",
+                "....##....",
+                "#...##...#",
+                "##..##..##",
+                ".##.##.##.",
+                "..######.."
+              ]
+            },
+            "mistakes": null,
+            "hints": 0,
+            "points": 200
+          }
+        }
+      }
+    },
+    {
+      "tier": "expert",
+      "components": {
+        "puzzle": {
+          "options": {
+            "generator": {
+              "kind": "nonogram",
+              "rows": 10,
+              "cols": 10,
+              "picture": [
+                "#........#",
+                "##......##",
+                "##########",
+                "#..####..#",
+                "#.#.##.#.#",
+                "#..####..#",
+                "##########",
+                ".########.",
+                "..##..##..",
+                ".##....##."
+              ]
+            },
+            "mistakes": null,
+            "hints": 0,
+            "points": 200
+          }
+        }
+      }
+    },
+    {
+      "tier": "expert",
+      "components": {
+        "puzzle": {
+          "options": {
+            "generator": {
+              "kind": "nonogram",
+              "rows": 10,
+              "cols": 10,
+              "picture": [
+                "##......##",
+                "###....###",
+                "####..####",
+                ".###..###.",
+                "..######..",
+                ".###..###.",
+                "####..####",
+                "####..####",
+                "###....###",
+                "##......##"
+              ]
+            },
+            "mistakes": null,
+            "hints": 0,
+            "points": 200
+          }
+        }
+      }
+    },
+    {
+      "tier": "expert",
+      "components": {
+        "puzzle": {
+          "options": {
+            "generator": {
+              "kind": "nonogram",
+              "rows": 10,
+              "cols": 10,
+              "picture": [
+                "....####..",
+                "....#..#..",
+                "....#..#..",
+                "##########",
+                "##########",
+                "###.###.##",
+                ".##....##.",
+                "#..#..#..#",
+                "#..#..#..#",
+                ".##....##."
+              ]
+            },
+            "mistakes": null,
+            "hints": 0,
+            "points": 200
+          }
+        }
+      }
+    },
+    {
+      "tier": "expert",
+      "components": {
+        "puzzle": {
+          "options": {
+            "generator": {
+              "kind": "nonogram",
+              "rows": 10,
+              "cols": 10,
+              "picture": [
+                "....##....",
+                "...####...",
+                "...####...",
+                "##########",
+                ".########.",
+                "..######..",
+                "..######..",
+                ".###..###.",
+                ".##....##.",
+                "##......##"
+              ]
+            },
+            "mistakes": null,
+            "hints": 0,
+            "points": 200
+          }
+        }
+      }
+    }
+  ]
 }

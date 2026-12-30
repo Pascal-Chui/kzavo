@@ -92,6 +92,7 @@ function applyStatic() {
     const difficulty = $("difficulty").value;
     $("difficulty").replaceChildren(...info.difficulties.map((d) => el("option", { value: d, textContent: tr.t(`difficulty.${d}`) })));
     $("difficulty").value = difficulty || registry.get(info.id).difficulty?.default || info.difficulties[0] || "";
+    syncStages();
     syncPlayers();
     syncThemes();
     buildExtraSettings();
@@ -117,6 +118,45 @@ function syncPlayers() {
   $("players").replaceChildren(...Array.from({ length: Math.max(0, most - info.players.min + 1) }, (_, i) => info.players.min + i).map((n) => el("option", { value: String(n), textContent: tr.number(opponents ? n - 1 : n) })));
   $("players").value = players || String(Math.max(info.players.min, Math.min(2, info.players.max)));
 }
+
+// Jeux à niveaux (« stages » du JSON : Pousse-caisses, Relier les couleurs…) : liste de
+// niveaux du plus facile au plus dur. Les niveaux réussis (meilleures étoiles) sont gardés sur
+// l'appareil ; le niveau suivant le plus haut réussi est débloqué, les autres restent fermés.
+const stageCount = () => info?.stages?.length ?? 0;
+const stageKey = () => `kzavo:stages:${gameId}`;
+function stageProgress() {
+  try { const v = JSON.parse(localStorage.getItem(stageKey())); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch { return {}; }
+}
+function saveStage(n, stars) {
+  const done = stageProgress();
+  done[n] = Math.max(Number(done[n]) || 0, stars);
+  try { localStorage.setItem(stageKey(), JSON.stringify(done)); } catch { /* stockage indisponible */ }
+}
+const unlockedStages = () => Math.min(stageCount(), 1 + Math.max(0, ...Object.keys(stageProgress()).map(Number).filter((n) => n >= 1)));
+const currentStage = () => (stageCount() ? Number($("stage").value) || 1 : undefined);
+// Niveau proposé à l'arrivée : ?stage= s'il est débloqué, sinon le premier débloqué pas encore réussi.
+function firstStage() {
+  const open = unlockedStages(), done = stageProgress();
+  const asked = Number(params.get("stage"));
+  if (Number.isInteger(asked) && asked >= 1 && asked <= open) return asked;
+  for (let n = 1; n <= open; n++) if (!done[n]) return n;
+  return open;
+}
+function syncStages() {
+  const count = stageCount();
+  $("stage-field").hidden = count === 0;
+  if (!count) return;
+  const done = stageProgress(), open = unlockedStages();
+  const current = Number($("stage").value) || firstStage();
+  $("stage").replaceChildren(...info.stages.map((tier, i) => {
+    const n = i + 1;
+    const values = { n: tr.number(n), tier: tier ? tr.t(`difficulty.${tier}`) : "" };
+    const key = n > open ? "play.stageLocked" : done[n] ? "play.stageDone" : "play.stageOption";
+    return el("option", { value: String(n), disabled: n > open, textContent: tr.t(key, values) });
+  }));
+  $("stage").value = String(Math.min(current, open));
+}
+const stageStatus = (text) => (stageCount() && game?.def.stage ? tr.t("play.stageStatus", { n: tr.number(game.def.stage), count: tr.number(stageCount()), status: text }) : text);
 
 // Réglages « thème » et « tes propres mots » des jeux qui utilisent le générateur de mots.
 const wordSettings = () => info?.settings.find((s) => s.type === "words") ?? null;
@@ -188,6 +228,7 @@ function updateSummary() {
   if (!$("mode-field").hidden) parts.push(label("mode"));
   if (!$("players-field").hidden) parts.push(tr.t("play.summaryItem", { label: $("players-label").textContent, value: label("players") }));
   if (!$("difficulty-field").hidden && $("difficulty").value) parts.push(label("difficulty"));
+  if (!$("stage-field").hidden) parts.push(tr.t("play.stageSummary", { n: tr.number(currentStage()), count: tr.number(stageCount()) }));
   if (!$("theme-field").hidden && $("theme").value) parts.push(label("theme"));
   parts.push(...summarize(extraFields(), extraValues, tr));
   $("settings-summary").textContent = parts.join(" · ");
@@ -380,7 +421,8 @@ async function boot() {
   $("mode").value = info.modes.includes("solo") ? "ai" : "local";
   $("mode-field").hidden = !info.modes.includes("solo");
   $("players-field").hidden = info.players.min === info.players.max || Boolean(teamsField());
-  $("difficulty-field").hidden = info.difficulties.length === 0;
+  // Un jeu à niveaux se règle par son niveau : la difficulté n'est pas proposée.
+  $("difficulty-field").hidden = info.difficulties.length === 0 || stageCount() > 0;
   // Sur téléphone, le jeu passe d'abord : réglages repliés (leur résumé reste visible).
   if (narrow()) $("settings").open = false;
   $("settings").hidden = false;
@@ -394,7 +436,7 @@ async function boot() {
   syncFavorite();
   $("pause").onclick = () => (pauseReason === "pause" ? resumeGame() : pauseGame("pause"));
   $("apply").onclick = () => confirmLoss("restart").then((ok) => { if (ok) start(); });
-  ["players", "difficulty", "theme", "custom"].forEach((id) => { $(id).onchange = settingsChanged; });
+  ["players", "difficulty", "stage", "theme", "custom"].forEach((id) => { $(id).onchange = settingsChanged; });
   $("mode").onchange = () => { syncPlayers(); settingsChanged(); };
   $("quit").onclick = () => confirmLoss("quit").then((ok) => { if (ok) leave($("back-link").href); });
   guardLink($("back-link"));
@@ -467,7 +509,7 @@ function start() {
   const count = Number($("players").value);
   pausedAt = null; pausedTotal = 0; pauseReason = null;
   startedAt = gameNow();
-  const options = { players: playersFor(count), difficulty: $("difficulty").value || undefined, seed: Date.now() % 1e6, now: gameNow(), lang: tr.lang };
+  const options = { players: playersFor(count), difficulty: $("difficulty").value || undefined, stage: currentStage(), seed: Date.now() % 1e6, now: gameNow(), lang: tr.lang };
   try {
     game = registry.create(info.id, { ...options, overrides: overrides() });
   } catch {
@@ -595,7 +637,7 @@ function render() {
   const shown = room?.role === "host" ? new Set() : room?.role === "client" ? new Set(room.api.seat ? [room.api.seat] : []) : humans;
   const { status, nodes } = renderBoard(game, { tr, viewer: me, humans: shown, onAct: act });
   const sharedTurn = !room && humans.size > 1 && game.status === "playing" && !game.current && game.legalActions(me).length;
-  $("status").textContent = sharedTurn ? tr.t("status.turn", { player: nameOf(game.view(me), me, tr) }) : (computerStatus(view) ?? status);
+  $("status").textContent = stageStatus(sharedTurn ? tr.t("status.turn", { player: nameOf(game.view(me), me, tr) }) : (computerStatus(view) ?? status));
   $("status").classList.toggle("ended", game.status !== "playing");
   // Bannière du tour : la couleur du joueur dont c'est le tour (même couleur que sa pastille de score).
   const turnOf = game.status === "playing" ? (sharedTurn ? me : view.current) : null;
@@ -867,10 +909,22 @@ function celebrateWin() {
   const winner = room?.role === "client" ? room.api.seat : winners.find((w) => humans.has(w)) ?? winners[0];
   const time = globalThis.KZAVO_FACTORY?.games?.find((g) => g.factory === gameId)?.time;
   const stars = rateWin(game.view(viewer()), winner, { seconds: startedAt ? (gameNow() - startedAt) / 1000 : undefined, time });
+  // Jeu à niveaux : le niveau réussi est gardé, le suivant se débloque et se lance d'un appui.
+  const stage = room ? null : game.def.stage;
+  let title = $("status").textContent || tr.t("result.youWin"), onNext = null;
+  if (stage) {
+    saveStage(stage, stars);
+    syncStages();
+    updateSummary();
+    const last = stage >= stageCount();
+    title = tr.t(last ? "win.allStages" : "win.stageDone", { n: tr.number(stage) });
+    if (!last) onNext = () => { $("stage").value = String(stage + 1); updateSummary(); start(); };
+  }
   celebrate({
-    title: $("status").textContent || tr.t("result.youWin"),
+    title,
     stars,
-    labels: { replay: tr.t("win.replay"), quit: tr.t("play.quit"), close: tr.t("win.close"), stars: tr.t("win.stars", { count: stars }) },
+    onNext,
+    labels: { next: tr.t("win.nextStage"), replay: tr.t("win.replay"), quit: tr.t("play.quit"), close: tr.t("win.close"), stars: tr.t("win.stars", { count: stars }) },
     // En salle, la partie ne se relance pas d'ici : seul Quitter est proposé, et il quitte la salle (avec confirmation).
     onReplay: room ? null : () => $("start").click(),
     onQuit: room ? leaveRoom : () => $("quit").click(),

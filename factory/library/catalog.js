@@ -2450,6 +2450,20 @@ export const manifests = [
     },
     "score": {
      "type": "string"
+    },
+    "puzzle": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "ends": {
+       "type": "array"
+      },
+      "solution": {
+       "type": "array"
+      }
+     }
     }
    }
   },

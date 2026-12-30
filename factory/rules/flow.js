@@ -9,6 +9,8 @@
 //   qui passait là).
 //
 // Options : size, minLen, maxLen, minPaths (réglages du générateur), points, score.
+// puzzle : grille fixe { ends, solution } (niveaux à étapes, voir games/relier-couleurs.json),
+// à la place du générateur ; `solution` donne un chemin par couleur (indices de cases).
 import { flow } from "../generators/logic.js";
 import { neighbours } from "../generators/index.js";
 
@@ -20,11 +22,16 @@ const done = (s, k) => {
 
 export default {
   type: "rule.flow",
-  defaults: { size: 6, minLen: 3, maxLen: 8, minPaths: 4, points: 100, score: "score" },
-  validateOptions: (o) => (Number.isInteger(o.size) && o.size >= 4 && o.size <= 10 ? [] : ["size doit être entre 4 et 10"]), // message développeur
+  defaults: { size: 6, minLen: 3, maxLen: 8, minPaths: 4, points: 100, score: "score", puzzle: null },
+  validateOptions(o) {
+    if (!(Number.isInteger(o.size) && o.size >= 4 && o.size <= 10)) return ["size doit être entre 4 et 10"]; // message développeur
+    const p = o.puzzle;
+    if (p && !(Array.isArray(p.ends) && Array.isArray(p.solution) && p.ends.length === p.solution.length && p.ends.length >= 2)) return ["puzzle : { ends, solution } de même longueur"]; // message développeur
+    return [];
+  },
   setup(ctx) {
-    const { size, minLen, maxLen, minPaths } = ctx.options;
-    const p = flow(ctx.rng, { size, minLen, maxLen, minPaths });
+    const { size, minLen, maxLen, minPaths, puzzle } = ctx.options;
+    const p = puzzle ?? flow(ctx.rng, { size, minLen, maxLen, minPaths });
     return { size, ends: p.ends, solution: p.solution, paths: p.ends.map(() => []), active: null, moves: 0, won: false };
   },
   actions: {

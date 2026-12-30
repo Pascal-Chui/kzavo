@@ -36,7 +36,7 @@ function bitmap(img, w, h, scale) {
   return c;
 }
 
-export function celebrate({ root = document.body, random = Math.random, reduced = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches, title = "", stars = 0, labels = {}, onReplay, onQuit } = {}) {
+export function celebrate({ root = document.body, random = Math.random, reduced = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches, title = "", stars = 0, labels = {}, onNext, onReplay, onQuit } = {}) {
   if (!root) return null;
   root.querySelector(".kz-party")?.remove();
   const layer = document.createElement("div");
@@ -98,9 +98,13 @@ export function celebrate({ root = document.body, random = Math.random, reduced 
     actions.append(b);
     return b;
   };
+  // Jeu à niveaux : « Niveau suivant » passe devant (pleine largeur), Rejouer et Quitter dessous.
+  const next = onNext ? action(labels.next ?? "", "button", onNext) : null;
+  next?.classList.add("primary");
+  if (next) actions.classList.add("triple");
   // Sans `onReplay` (partie en salle), seul Quitter est proposé.
   const replay = onReplay ? action(labels.replay ?? "", "button", onReplay) : null;
-  replay?.classList.add("primary");
+  replay?.classList.add(next ? "light-btn" : "primary");
   const quit = action(labels.quit ?? "", "button", onQuit);
   quit.classList.add(replay ? "light-btn" : "primary");
   if (!replay) actions.classList.add("single");
@@ -119,7 +123,7 @@ export function celebrate({ root = document.body, random = Math.random, reduced 
   layer.append(card);
   const onKey = (e) => { if (e.key === "Escape") close(); };
   addEventListener("keydown", onKey);
-  (replay ?? quit).focus({ preventScroll: true });
+  (next ?? replay ?? quit).focus({ preventScroll: true });
 
   if (!can(card)) {
     back.style.opacity = "0.6";
