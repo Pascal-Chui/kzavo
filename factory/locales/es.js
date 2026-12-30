@@ -22,7 +22,7 @@ export default {
     "series.teamReady": "{team}, ¿listos?",
     "series.giver": "Da las pistas: {player}",
     "series.defaultPlayer": "Jugador {mark}",
-    "series.rules": "Haced adivinar cada palabra sin decirla, sin palabras de la misma familia, sin traducirla y sin deletrearla. ¡Quien adivina se pone de espaldas a la pantalla!",
+    "series.rules": "Haced adivinar cada palabra con pistas de una sola palabra: sin decirla, sin palabras de la misma familia, sin traducirla y sin deletrearla. ¡Quien adivina se pone de espaldas a la pantalla!",
     "series.end": "¡Fin de la serie!",
     "series.pause": "Pausa",
     "series.resume": "Reanudar",
@@ -1031,20 +1031,20 @@ export default {
     "error.slap.claim": "Espera: el reto está terminando.",
     "error.slap.empty": "La pila está vacía.",
     "totem.card": "{shape} {color}",
-    "totem.everyone": "Carta «todos al tótem»",
+    "totem.everyone": "Carta «todos al pulsador»",
     "totem.player": "{player}: {count} carta(s), visible: {top}",
     "totem.left.one": "{count} carta",
     "totem.left.other": "{count} cartas",
-    "totem.center.one": "{count} carta bajo el tótem",
-    "totem.center.other": "{count} cartas bajo el tótem",
+    "totem.center.one": "{count} carta en el centro",
+    "totem.center.other": "{count} cartas en el centro",
     "totem.turn": "Le toca girar carta a {player}.",
-    "totem.duel": "¡Duelo! Dos formas iguales: ¡atrapad el tótem!",
+    "totem.duel": "¡Duelo! Dos formas iguales: ¡tocad el pulsador!",
     "totem.flip": "Girar mi carta",
-    "totem.grab": "¡Tótem!",
-    "totem.won": "¡{player} atrapa el tótem! {losers} recoge las cartas.",
-    "totem.fault": "{player} atrapó el tótem por error: recoge todas las cartas visibles.",
-    "totem.lastEveryone": "{player} fue el más rápido: su pila va bajo el tótem.",
-    "error.totem.duel": "Duelo en curso: atrapad el tótem o esperad.",
+    "totem.grab": "¡Pulsador!",
+    "totem.won": "¡{player} toca el pulsador! {losers} recoge las cartas.",
+    "totem.fault": "{player} tocó el pulsador por error: recoge todas las cartas visibles.",
+    "totem.lastEveryone": "{player} fue el más rápido: su pila va al centro.",
+    "error.totem.duel": "Duelo en curso: tocad el pulsador o esperad.",
     "speed.center": "Centro: {a} y {b}",
     "speed.pile": "Pila {n}: {card}",
     "speed.hand": "{player}: {cards} (mazo: {count})",
@@ -1129,7 +1129,7 @@ export default {
     "lib.typing": "Escribir palabras lo más rápido posible en un tiempo limitado.",
     "lib.war": "Guerra de cartas a dos, con batallas en caso de empate.",
     "lib.slap": "Pila común en la que se da palmada (doble, sándwich) y retos de figuras.",
-    "lib.totem": "Duelos de formas iguales y carrera al tótem.",
+    "lib.totem": "Duelos de formas iguales y carrera al pulsador.",
     "lib.speed": "Cartas vecinas sin turnos sobre dos pilas centrales.",
     "lib.spot": "Cartas de símbolos (plano proyectivo): encontrar el único símbolo común.",
     "lib.series": "Series de palabras para adivinar en equipo, pantalla a pantalla, con crono.",
@@ -1251,7 +1251,7 @@ export default {
       "rules": [
         "Cada jugador recibe 7 cartas si son dos, 5 si son más. Se destapa una carta en el centro.",
         "Juega una carta del mismo palo o del mismo valor que la de arriba.",
-        "El 8 se puede jugar sobre cualquier carta y te deja elegir el palo siguiente.",
+        "El 8 se puede jugar sobre cualquier carta y te deja elegir el palo siguiente. Es la versión básica: las demás cartas no tienen efecto especial.",
         "Si no puedes jugar, roba una carta; después puedes pasar.",
         "El primero que vacía su mano gana."
       ]
@@ -1299,7 +1299,7 @@ export default {
       ]
     },
     "gomoku": {
-      "name": "Cinco en línea",
+      "name": "Gomoku",
       "description": "En una cuadrícula grande, alinea cinco piedras antes que tu rival.",
       "goal": "ser el primero en alinear 5 piedras de tu color, en fila, en columna o en diagonal.",
       "rules": [
@@ -1324,7 +1324,7 @@ export default {
       "description": "Encuentra la palabra de cinco letras en seis intentos. Los colores indican las letras bien colocadas, mal colocadas o que no están.",
       "goal": "encontrar la palabra misteriosa de 5 letras en 6 intentos como máximo.",
       "rules": [
-        "Escribe una palabra de 5 letras y valídala.",
+        "Escribe 5 letras y valídalas. Se acepta cualquier combinación, aunque no sea una palabra real.",
         "Cada letra se colorea: bien colocada, presente en otro lugar de la palabra o ausente.",
         "Usa esos colores para tu siguiente intento.",
         "Entre dos, buscáis la misma palabra por turnos: gana el primero que la encuentra."
@@ -1482,9 +1482,9 @@ export default {
       "rules": [
         "El tablero es de 10 por 10; cada jugador tiene 20 peones en las casillas oscuras. Un peón avanza una casilla en diagonal, hacia el rival.",
         "Captura: un peón salta en diagonal por encima de una pieza rival vecina hasta la casilla libre de detrás, hacia delante o hacia atrás. La pieza saltada se retira.",
-        "Si se puede capturar, es obligatorio. Tras una captura, la misma pieza sigue mientras pueda capturar.",
+        "Si se puede capturar, es obligatorio, y hay que elegir la captura que se lleva más piezas. La misma pieza sigue mientras pueda capturar; las piezas capturadas se retiran al final de la jugada.",
         "Un peón que llega a la última fila se convierte en dama: se mueve y captura en diagonal a cualquier distancia.",
-        "Si pasan 50 jugadas sin capturas ni movimientos de peón, la partida es tablas."
+        "Si cada jugador hace 25 jugadas sin capturas ni movimientos de peón, la partida es tablas."
       ]
     },
     "echecs": {
@@ -1495,7 +1495,7 @@ export default {
         "Cada pieza tiene su movimiento: el rey una casilla, la dama en línea y en diagonal, la torre en línea, el alfil en diagonal, el caballo en L (salta), el peón una casilla adelante (dos en su primera jugada) y captura en diagonal.",
         "Se captura una pieza rival llegando a su casilla. Nunca puedes dejar a tu rey en jaque.",
         "Jugadas especiales: el enroque (rey y torre que no se han movido), la captura al paso y la promoción del peón que llega al final a dama, torre, alfil o caballo.",
-        "Tablas: si quien mueve no puede hacerlo sin quedar en jaque (ahogado), si solo quedan los dos reyes, o tras 50 jugadas de cada jugador sin capturas ni movimientos de peón."
+        "Tablas: si quien mueve no puede hacerlo sin quedar en jaque (ahogado), si la misma posición se repite 3 veces, si no quedan piezas suficientes para dar mate (por ejemplo rey y alfil contra rey), o tras 50 jugadas de cada jugador sin capturas ni movimientos de peón."
       ]
     },
     "pousse-caisses": {
@@ -1561,7 +1561,7 @@ export default {
       "description": "Tu flota está oculta y la del rival también. Disparad por turnos y hunde todos sus barcos primero.",
       "goal": "hundir todos los barcos del rival antes de que hunda los tuyos.",
       "rules": [
-        "Cada jugador tiene una cuadrícula de 8 por 8 con 5 barcos ocultos (de 4, 3, 3, 2 y 2 casillas). Puedes pedir otra colocación antes de estar listo.",
+        "Versión rápida del juego clásico (10 por 10): cada jugador tiene una cuadrícula de 8 por 8 con 5 barcos ocultos (de 4, 3, 3, 2 y 2 casillas). Puedes pedir otra colocación antes de estar listo.",
         "Por turnos, dispara a una casilla de la cuadrícula rival: «tocado» si hay un barco, «agua» si no.",
         "Un barco con todas sus casillas tocadas queda hundido.",
         "El primero que hunde toda la flota rival gana. Dos jugadores en el mismo aparato: pasadlo sin mirar la cuadrícula del otro."
@@ -1579,13 +1579,13 @@ export default {
       ]
     },
     "fusion-tuiles": {
-      "name": "Fusión de fichas",
+      "name": "2048",
       "description": "Desliza todas las fichas a la vez: dos fichas iguales se fusionan. Llega a la ficha objetivo antes de quedarte bloqueado.",
       "goal": "crear una ficha de 2048 fusionando fichas, y sumar el máximo de puntos.",
       "rules": [
         "Desliza todas las fichas de la cuadrícula de 4 por 4 hacia arriba, abajo, la izquierda o la derecha.",
         "Dos fichas del mismo valor que se encuentran se fusionan en una que vale su suma; la suma se añade a tu puntuación.",
-        "Tras cada movimiento aparece una ficha nueva.",
+        "Tras cada movimiento aparece una ficha de 2 (a veces de 4) en una casilla vacía.",
         "La partida termina cuando ya no hay ningún movimiento posible."
       ]
     },
@@ -1805,18 +1805,18 @@ export default {
       ]
     },
     "attrape-totem": {
-      "name": "Atrapa el tótem",
-      "description": "Dad la vuelta a las cartas; cuando aparezcan dos formas iguales, atrapad el tótem el primero para libraros de vuestras cartas.",
+      "name": "Duelo de formas",
+      "description": "Dad la vuelta a las cartas; cuando aparezcan dos formas iguales, tocad el pulsador el primero para libraros de vuestras cartas.",
       "goal": "ser el primero sin cartas, o tener menos tras 500 cartas destapadas.",
       "rules": [
         "Por turnos, cada jugador destapa una carta sobre su propio montón, delante de él.",
-        "Si dos cartas visibles tienen la misma forma, esos dos jugadores van a por el tótem: el más rápido le da su montón visible al otro.",
-        "Coger el tótem por error te obliga a llevarte todos los montones visibles.",
-        "Con una carta «todos», todo el mundo se lanza a por el tótem."
+        "Si dos cartas visibles tienen la misma forma, esos dos jugadores van a por el pulsador: el más rápido le da su montón visible al otro.",
+        "Tocar el pulsador por error te obliga a llevarte todos los montones visibles.",
+        "Con una carta «todos», todo el mundo se lanza a por el pulsador."
       ]
     },
     "speed": {
-      "name": "Cartas veloces",
+      "name": "Speed",
       "description": "Sin turnos: pon lo más rápido posible una carta vecina (una más o una menos) en las pilas del centro. Gana quien lo coloque todo.",
       "goal": "ser el primero en vaciar tu mano y tu mazo.",
       "rules": [
@@ -1849,11 +1849,11 @@ export default {
       ]
     },
     "passe-mots": {
-      "name": "Contraseña",
-      "description": "Por equipos: haced adivinar 5 palabras sin decirlas, una a una, con el cronómetro a la vista. Elegid temas y tiempo.",
+      "name": "Pase de palabras",
+      "description": "Por equipos: haced adivinar 5 palabras con pistas de una sola palabra, una a una, con el cronómetro a la vista. Elegid temas y tiempo.",
       "goal": "hacer adivinar más palabras que el equipo rival en el conjunto de las series.",
       "rules": [
-        "Los jugadores forman equipos. En cada serie, un jugador hace adivinar 5 palabras a su equipo, sin decirlas nunca.",
+        "Los jugadores forman equipos. En cada serie, un jugador hace adivinar 5 palabras a su equipo con pistas de una sola palabra, sin decirlas nunca.",
         "El tiempo de la serie se puede ajustar (50 segundos por defecto). Una palabra pasada vuelve mientras quede tiempo.",
         "Cada palabra adivinada da puntos al equipo. Cada equipo juega sus series (5 por defecto).",
         "Al terminar las series, gana el equipo con más puntos."

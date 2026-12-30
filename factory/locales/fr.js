@@ -22,7 +22,7 @@ export default {
     "series.teamReady": "{team}, prête ?",
     "series.giver": "Fait deviner : {player}",
     "series.defaultPlayer": "Joueur {mark}",
-    "series.rules": "Faites deviner chaque mot sans le dire, sans mot de la même famille, sans traduction et sans l'épeler. Celui ou celle qui devine tourne le dos à l'écran !",
+    "series.rules": "Faites deviner chaque mot avec des indices d'un seul mot : sans le dire, sans mot de la même famille, sans traduction et sans l'épeler. Celui ou celle qui devine tourne le dos à l'écran !",
     "series.end": "Fin de la série !",
     "series.pause": "Pause",
     "series.resume": "Reprendre",
@@ -1031,20 +1031,20 @@ export default {
     "error.slap.claim": "Attends : le défi se termine.",
     "error.slap.empty": "La pile est vide.",
     "totem.card": "{shape} {color}",
-    "totem.everyone": "Carte « tous au totem »",
+    "totem.everyone": "Carte « tous au buzzer »",
     "totem.player": "{player} : {count} carte(s), visible : {top}",
     "totem.left.one": "{count} carte",
     "totem.left.other": "{count} cartes",
-    "totem.center.one": "{count} carte sous le totem",
-    "totem.center.other": "{count} cartes sous le totem",
+    "totem.center.one": "{count} carte au centre",
+    "totem.center.other": "{count} cartes au centre",
     "totem.turn": "À {player} de retourner une carte.",
-    "totem.duel": "Duel ! Deux formes identiques : attrapez le totem !",
+    "totem.duel": "Duel ! Deux formes identiques : tapez le buzzer !",
     "totem.flip": "Retourner ma carte",
-    "totem.grab": "Totem !",
-    "totem.won": "{player} attrape le totem ! {losers} reprend les cartes.",
-    "totem.fault": "{player} a attrapé le totem à tort : il ramasse toutes les cartes visibles.",
-    "totem.lastEveryone": "{player} a été le plus rapide : sa pile part sous le totem.",
-    "error.totem.duel": "Duel en cours : attrapez le totem ou attendez.",
+    "totem.grab": "Buzzer !",
+    "totem.won": "{player} tape le buzzer ! {losers} reprend les cartes.",
+    "totem.fault": "{player} a tapé le buzzer à tort : il ramasse toutes les cartes visibles.",
+    "totem.lastEveryone": "{player} a été le plus rapide : sa pile part au centre.",
+    "error.totem.duel": "Duel en cours : tapez le buzzer ou attendez.",
     "speed.center": "Centre : {a} et {b}",
     "speed.pile": "Pile {n} : {card}",
     "speed.hand": "{player} : {cards} (pioche : {count})",
@@ -1129,7 +1129,7 @@ export default {
     "lib.typing": "Taper des mots le plus vite possible pendant un temps limité.",
     "lib.war": "Bataille de cartes à deux, avec batailles en cas d'égalité.",
     "lib.slap": "Pile commune sur laquelle on tape (doublé, sandwich) et défis des figures.",
-    "lib.totem": "Duels de formes identiques et course au totem.",
+    "lib.totem": "Duels de formes identiques et course au buzzer.",
     "lib.speed": "Cartes voisines posées sans tour de jeu sur deux piles centrales.",
     "lib.spot": "Cartes à symboles (plan projectif) : un seul symbole commun à trouver.",
     "lib.series": "Séries de mots à faire deviner en équipe, écran par écran, avec chrono.",
@@ -1251,7 +1251,7 @@ export default {
       "rules": [
         "Chacun reçoit 7 cartes à deux joueurs, 5 cartes à plus. Une carte est retournée au centre.",
         "Pose une carte de la même couleur ou de la même valeur que celle du dessus.",
-        "Le 8 se pose sur n'importe quoi et te laisse choisir la couleur suivante.",
+        "Le 8 se pose sur n'importe quoi et te laisse choisir la couleur suivante. C'est la version de base : les autres cartes n'ont pas d'effet.",
         "Si tu ne peux pas jouer, pioche une carte ; tu peux ensuite passer.",
         "Le premier qui vide sa main gagne."
       ]
@@ -1299,7 +1299,7 @@ export default {
       ]
     },
     "gomoku": {
-      "name": "Cinq en ligne",
+      "name": "Gomoku",
       "description": "Sur une grande grille, aligne cinq pierres avant ton adversaire.",
       "goal": "être le premier à aligner 5 pierres de ta couleur, en ligne, en colonne ou en diagonale.",
       "rules": [
@@ -1324,7 +1324,7 @@ export default {
       "description": "Trouve le mot de cinq lettres en six essais. Les couleurs indiquent les lettres bien placées, mal placées ou absentes.",
       "goal": "trouver le mot mystère de 5 lettres en 6 essais au plus.",
       "rules": [
-        "Tape un mot de 5 lettres et valide.",
+        "Tape 5 lettres et valide. Toutes les combinaisons sont acceptées, même si ce n'est pas un vrai mot.",
         "Chaque lettre est colorée : bien placée, présente ailleurs dans le mot, ou absente.",
         "Sers-toi de ces couleurs pour ton essai suivant.",
         "À deux, vous cherchez le même mot à tour de rôle : le premier qui trouve gagne."
@@ -1482,9 +1482,9 @@ export default {
       "rules": [
         "Le damier a 10 cases sur 10 ; chacun a 20 pions sur les cases foncées. Un pion avance d'une case en diagonale, vers l'adversaire.",
         "Prise : un pion saute par-dessus un pion adverse voisin, en diagonale, vers une case libre juste derrière, en avant comme en arrière. Le pion sauté est retiré.",
-        "Si une prise est possible, elle est obligatoire. Après une prise, le même pion continue tant qu'il peut prendre.",
+        "Si une prise est possible, elle est obligatoire, et tu dois choisir celle qui prend le plus de pièces. La même pièce continue tant qu'elle peut prendre ; les pièces prises ne sont retirées qu'à la fin de la rafle.",
         "Un pion qui atteint la dernière rangée devient une dame : elle se déplace et prend en diagonale sur toute la longueur.",
-        "Sans prise ni déplacement de pion pendant 50 coups, la partie est nulle."
+        "Si chaque joueur joue 25 coups sans prise ni déplacement de pion, la partie est nulle."
       ]
     },
     "echecs": {
@@ -1495,7 +1495,7 @@ export default {
         "Chaque pièce a son déplacement : le roi d'une case, la dame en ligne et en diagonale, la tour en ligne, le fou en diagonale, le cavalier en L (il saute), le pion d'une case en avant (deux au premier coup) et prend en diagonale.",
         "On prend une pièce adverse en arrivant sur sa case. On n'a jamais le droit de laisser son roi en prise.",
         "Coups spéciaux : le roque (roi et tour qui n'ont pas bougé), la prise en passant, et la promotion d'un pion arrivé au bout en dame, tour, fou ou cavalier.",
-        "Partie nulle : si le joueur au trait ne peut pas bouger sans être en échec (pat), s'il ne reste que les deux rois, ou après 50 coups de chaque joueur sans prise ni coup de pion."
+        "Partie nulle : si le joueur au trait ne peut pas bouger sans être en échec (pat), si la même position revient 3 fois, s'il ne reste pas assez de pièces pour mater (par exemple roi et fou contre roi), ou après 50 coups de chaque joueur sans prise ni coup de pion."
       ]
     },
     "pousse-caisses": {
@@ -1561,7 +1561,7 @@ export default {
       "description": "Ta flotte est cachée, celle de l'adversaire aussi. Tire à tour de rôle et coule tous ses navires en premier.",
       "goal": "couler tous les navires de l'adversaire avant qu'il ne coule les tiens.",
       "rules": [
-        "Chacun a une grille de 8 cases sur 8 avec 5 navires cachés (longueurs 4, 3, 3, 2 et 2). Tu peux tirer une autre disposition avant de te déclarer prêt.",
+        "Version rapide du jeu classique (10 cases sur 10) : chacun a une grille de 8 cases sur 8 avec 5 navires cachés (longueurs 4, 3, 3, 2 et 2). Tu peux tirer une autre disposition avant de te déclarer prêt.",
         "À tour de rôle, tire sur une case de la grille adverse : « touché » si un navire s'y trouve, « à l'eau » sinon.",
         "Un navire dont toutes les cases sont touchées est coulé.",
         "Le premier qui coule toute la flotte adverse gagne. À deux sur le même appareil, passez-le sans regarder la grille de l'autre."
@@ -1579,13 +1579,13 @@ export default {
       ]
     },
     "fusion-tuiles": {
-      "name": "Fusion de tuiles",
+      "name": "2048",
       "description": "Fais glisser toutes les tuiles : deux tuiles égales fusionnent. Atteins la tuile cible avant d'être bloqué.",
       "goal": "créer une tuile 2048 en fusionnant les tuiles, et marquer le plus de points.",
       "rules": [
         "Fais glisser toutes les tuiles de la grille de 4 sur 4 vers le haut, le bas, la gauche ou la droite.",
         "Deux tuiles de même valeur qui se rencontrent fusionnent en une tuile qui vaut leur somme ; la somme s'ajoute à ton score.",
-        "Après chaque mouvement, une nouvelle tuile apparaît.",
+        "Après chaque mouvement, une tuile de 2 (parfois de 4) apparaît dans une case vide.",
         "La partie finit quand plus aucun mouvement n'est possible."
       ]
     },
@@ -1805,18 +1805,18 @@ export default {
       ]
     },
     "attrape-totem": {
-      "name": "Attrape le totem",
-      "description": "Retournez vos cartes ; quand deux formes identiques apparaissent, attrapez le totem le premier pour vous débarrasser de vos cartes.",
+      "name": "Duel des formes",
+      "description": "Retournez vos cartes ; quand deux formes identiques apparaissent, tapez le buzzer le premier pour vous débarrasser de vos cartes.",
       "goal": "être le premier à ne plus avoir de cartes, ou en avoir le moins après 500 cartes retournées.",
       "rules": [
         "Chacun retourne à son tour une carte sur sa pile, devant lui.",
-        "Si deux cartes visibles ont la même forme, les deux joueurs concernés foncent sur le totem : le plus rapide donne sa pile visible à l'autre.",
-        "Attraper le totem à tort fait ramasser toutes les piles visibles.",
-        "Avec une carte « tous », tout le monde se dispute le totem."
+        "Si deux cartes visibles ont la même forme, les deux joueurs concernés foncent sur le buzzer : le plus rapide donne sa pile visible à l'autre.",
+        "Taper le buzzer à tort fait ramasser toutes les piles visibles.",
+        "Avec une carte « tous », tout le monde se dispute le buzzer."
       ]
     },
     "speed": {
-      "name": "Cartes éclair",
+      "name": "Speed",
       "description": "Sans attendre son tour, pose au plus vite une carte voisine (une de plus ou de moins) sur les piles du centre. Le premier à tout poser gagne.",
       "goal": "être le premier à vider ta main et ta pioche.",
       "rules": [
@@ -1849,11 +1849,11 @@ export default {
       ]
     },
     "passe-mots": {
-      "name": "Mot de passe",
-      "description": "Par équipes : faites deviner 5 mots sans les dire, dans le temps de la série. Un mot passé revient tant qu'il reste du temps. Choisissez vos thèmes et votre temps.",
+      "name": "Passe-mots",
+      "description": "Par équipes : faites deviner 5 mots avec des indices d'un seul mot, dans le temps de la série. Un mot passé revient tant qu'il reste du temps. Choisissez vos thèmes et votre temps.",
       "goal": "faire deviner plus de mots que l'équipe adverse sur l'ensemble des séries.",
       "rules": [
-        "Les joueurs forment des équipes. À chaque série, un joueur fait deviner 5 mots à son équipe, sans jamais les dire.",
+        "Les joueurs forment des équipes. À chaque série, un joueur fait deviner 5 mots à son équipe avec des indices d'un seul mot, sans jamais dire le mot à trouver.",
         "Le temps de la série est réglable (50 secondes par défaut). Un mot passé revient tant qu'il reste du temps.",
         "Chaque mot trouvé rapporte des points à l'équipe. Les équipes jouent chacune leurs séries (5 par défaut).",
         "À la fin des séries, l'équipe qui a le plus de points gagne."

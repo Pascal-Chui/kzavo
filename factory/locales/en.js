@@ -22,7 +22,7 @@ export default {
     "series.teamReady": "{team}, ready?",
     "series.giver": "Giving clues: {player}",
     "series.defaultPlayer": "Player {mark}",
-    "series.rules": "Get each word guessed without saying it, without words from the same family, without translating and without spelling it. Whoever is guessing turns their back to the screen!",
+    "series.rules": "Get each word guessed with one-word clues: without saying it, without words from the same family, without translating and without spelling it. Whoever is guessing turns their back to the screen!",
     "series.end": "End of the series!",
     "series.pause": "Pause",
     "series.resume": "Resume",
@@ -1031,20 +1031,20 @@ export default {
     "error.slap.claim": "Wait: the challenge is ending.",
     "error.slap.empty": "The pile is empty.",
     "totem.card": "{color} {shape}",
-    "totem.everyone": "“Everyone grab” card",
+    "totem.everyone": "“Everyone hit” card",
     "totem.player": "{player}: {count} card(s), showing: {top}",
     "totem.left.one": "{count} card",
     "totem.left.other": "{count} cards",
-    "totem.center.one": "{count} card under the totem",
-    "totem.center.other": "{count} cards under the totem",
+    "totem.center.one": "{count} card in the middle",
+    "totem.center.other": "{count} cards in the middle",
     "totem.turn": "{player} flips a card.",
-    "totem.duel": "Duel! Two matching shapes: grab the totem!",
+    "totem.duel": "Duel! Two matching shapes: hit the buzzer!",
     "totem.flip": "Flip my card",
-    "totem.grab": "Totem!",
-    "totem.won": "{player} grabs the totem! {losers} takes the cards.",
-    "totem.fault": "{player} grabbed the totem by mistake and takes all face-up cards.",
-    "totem.lastEveryone": "{player} was fastest: their pile goes under the totem.",
-    "error.totem.duel": "Duel in progress: grab the totem or wait.",
+    "totem.grab": "Buzzer!",
+    "totem.won": "{player} hits the buzzer! {losers} takes the cards.",
+    "totem.fault": "{player} hit the buzzer by mistake and takes all face-up cards.",
+    "totem.lastEveryone": "{player} was fastest: their pile goes to the middle.",
+    "error.totem.duel": "Duel in progress: hit the buzzer or wait.",
     "speed.center": "Centre: {a} and {b}",
     "speed.pile": "Pile {n}: {card}",
     "speed.hand": "{player}: {cards} (draw pile: {count})",
@@ -1129,7 +1129,7 @@ export default {
     "lib.typing": "Type words as fast as possible within a time limit.",
     "lib.war": "Two-player card war, with battles on ties.",
     "lib.slap": "Shared pile to slap (double, sandwich) and face-card challenges.",
-    "lib.totem": "Matching-shape duels and a race for the totem.",
+    "lib.totem": "Matching-shape duels and a race for the buzzer.",
     "lib.speed": "Neighbouring cards played without turns on two centre piles.",
     "lib.spot": "Symbol cards (projective plane): spot the single shared symbol.",
     "lib.series": "Team word series to get guessed, screen by screen, against the clock.",
@@ -1251,7 +1251,7 @@ export default {
       "rules": [
         "Each player gets 7 cards with two players, 5 cards with more. One card is turned face up in the middle.",
         "Play a card of the same suit or the same rank as the top card.",
-        "An 8 can go on anything and lets you choose the next suit.",
+        "An 8 can go on anything and lets you choose the next suit. This is the basic version: other cards have no special effect.",
         "If you cannot play, draw a card; you may then pass.",
         "The first to empty their hand wins."
       ]
@@ -1299,7 +1299,7 @@ export default {
       ]
     },
     "gomoku": {
-      "name": "Five in a row",
+      "name": "Gomoku",
       "description": "On a large grid, line up five stones before your opponent.",
       "goal": "be the first to line up 5 stones of your colour, in a row, a column or a diagonal.",
       "rules": [
@@ -1324,7 +1324,7 @@ export default {
       "description": "Find the five-letter word in six tries. Colours show which letters are in the right spot, the wrong spot or not in the word.",
       "goal": "find the 5-letter mystery word in 6 tries or fewer.",
       "rules": [
-        "Type a 5-letter word and submit it.",
+        "Type 5 letters and submit. Any combination is accepted, even if it is not a real word.",
         "Each letter is coloured: in the right place, somewhere else in the word, or not in the word.",
         "Use these colours for your next try.",
         "With two players, you take turns on the same word: the first to find it wins."
@@ -1482,9 +1482,9 @@ export default {
       "rules": [
         "The board is 10 by 10; each player has 20 pieces on the dark squares. A man moves one square diagonally, towards the opponent.",
         "Capture: a man jumps over an adjacent enemy piece, diagonally, to the empty square just behind it, forwards or backwards. The jumped piece is removed.",
-        "If a capture is possible, it is compulsory. After a capture, the same piece keeps going as long as it can capture.",
+        "If a capture is possible, it is compulsory, and you must choose the one that takes the most pieces. The same piece keeps going as long as it can capture; captured pieces are removed only at the end of the sequence.",
         "A man that reaches the far row becomes a king: it moves and captures diagonally over any distance.",
-        "With no capture and no man moved for 50 moves, the game is a draw."
+        "If each player makes 25 moves with no capture and no man moved, the game is a draw."
       ]
     },
     "echecs": {
@@ -1495,7 +1495,7 @@ export default {
         "Each piece has its own move: the king one square, the queen along lines and diagonals, the rook along lines, the bishop along diagonals, the knight in an L (it jumps), the pawn one square forward (two on its first move) and it captures diagonally.",
         "You capture an enemy piece by moving onto its square. You may never leave your own king under attack.",
         "Special moves: castling (king and rook that have not moved), en passant capture, and promotion of a pawn that reaches the end into a queen, rook, bishop or knight.",
-        "Draw: if the player to move cannot move without being in check (stalemate), if only the two kings are left, or after 50 moves by each player with no capture and no pawn move."
+        "Draw: if the player to move cannot move without being in check (stalemate), if the same position occurs 3 times, if too few pieces are left to checkmate (for example king and bishop against king), or after 50 moves by each player with no capture and no pawn move."
       ]
     },
     "pousse-caisses": {
@@ -1561,7 +1561,7 @@ export default {
       "description": "Your fleet is hidden, and so is your opponent's. Take turns firing and sink all their ships first.",
       "goal": "sink all your opponent's ships before they sink yours.",
       "rules": [
-        "Each player has an 8 by 8 grid with 5 hidden ships (lengths 4, 3, 3, 2 and 2). You can draw another layout before saying you are ready.",
+        "Quick version of the classic game (10 by 10): each player has an 8 by 8 grid with 5 hidden ships (lengths 4, 3, 3, 2 and 2). You can draw another layout before saying you are ready.",
         "Take turns firing at a square of the enemy grid: \"hit\" if a ship is there, \"miss\" otherwise.",
         "A ship with every square hit is sunk.",
         "The first to sink the whole enemy fleet wins. Two players on one device: pass it without looking at the other grid."
@@ -1579,13 +1579,13 @@ export default {
       ]
     },
     "fusion-tuiles": {
-      "name": "Tile Merge",
+      "name": "2048",
       "description": "Slide every tile at once: two equal tiles merge. Reach the target tile before you get stuck.",
       "goal": "make a 2048 tile by merging tiles, and score as many points as you can.",
       "rules": [
         "Slide every tile on the 4 by 4 grid up, down, left or right.",
         "Two tiles of the same value that meet merge into one tile worth their sum; the sum is added to your score.",
-        "After each move, a new tile appears.",
+        "After each move, a 2 tile (sometimes a 4) appears in an empty square.",
         "The game ends when no move is possible."
       ]
     },
@@ -1667,7 +1667,7 @@ export default {
       ]
     },
     "enigmes-logiques": {
-      "name": "Who Does What?",
+      "name": "Logic Grid",
       "description": "Read the clues and work out who has which pet, drink, sport…",
       "goal": "use the clues to work out what goes with each of the 4 people.",
       "rules": [
@@ -1805,18 +1805,18 @@ export default {
       ]
     },
     "attrape-totem": {
-      "name": "Grab the Totem",
-      "description": "Flip your cards; when two matching shapes appear, grab the totem first to get rid of your cards.",
+      "name": "Shape Duel",
+      "description": "Flip your cards; when two matching shapes appear, hit the buzzer first to get rid of your cards.",
       "goal": "be the first with no cards left, or have the fewest after 500 cards turned over.",
       "rules": [
         "Players take turns turning a card onto their own pile in front of them.",
-        "If two visible cards show the same shape, those two players race for the totem: the faster one gives their visible pile to the other.",
-        "Grabbing the totem by mistake makes you pick up every visible pile.",
-        "On an \"everyone\" card, all players race for the totem."
+        "If two visible cards show the same shape, those two players race for the buzzer: the faster one gives their visible pile to the other.",
+        "Hitting the buzzer by mistake makes you pick up every visible pile.",
+        "On an \"everyone\" card, all players race for the buzzer."
       ]
     },
     "speed": {
-      "name": "Card Dash",
+      "name": "Speed",
       "description": "No turns: play a neighbouring card (one higher or lower) on the centre piles as fast as you can. First to play everything wins.",
       "goal": "be the first to empty your hand and your draw pile.",
       "rules": [
@@ -1849,11 +1849,11 @@ export default {
       ]
     },
     "passe-mots": {
-      "name": "Password",
-      "description": "In teams: get your team to guess 5 words without saying them, one at a time, against a visible clock. Pick your themes and time.",
+      "name": "Word Pass",
+      "description": "In teams: get your team to guess 5 words with one-word clues, one at a time, against a visible clock. Pick your themes and time.",
       "goal": "get more words guessed than the other team over all the series.",
       "rules": [
-        "Players form teams. In each series, one player gets their team to guess 5 words, without ever saying them.",
+        "Players form teams. In each series, one player gets their team to guess 5 words with one-word clues, without ever saying the word.",
         "The series time can be set (50 seconds by default). A skipped word comes back while time remains.",
         "Each word guessed scores points for the team. Each team plays its series (5 by default).",
         "When the series are over, the team with the most points wins."

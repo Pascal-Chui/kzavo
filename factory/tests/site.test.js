@@ -47,7 +47,7 @@ test("les huit jeux de la factory sont dans le catalogue du site et jouables", (
     assert.ok(exec(`games.find(g=>g.id===${JSON.stringify(g.id)}).categories.every(id=>categoryById(id))`), g.id);
     assert.ok(g.min <= g.max && g.time[0] <= g.time[1], g.id);
   }
-  // La fiche « Puissance 4 » existante ouvre le jeu Alignement 4 de la factory.
+  // La fiche « alignement » existante ouvre le jeu Alignement 4 de la factory.
   assert.equal(games.find((g) => g.id === "alignement").factory, "alignement-4");
   assert.equal(exec('KZAVO_FACTORY.playUrl("cochon","en")'), "./factory/play/?game=cochon&lang=en");
   // Sans le pont, le site reste tel qu'avant.
@@ -69,8 +69,8 @@ test("noms, descriptions et textes des jeux ajoutés existent dans les cinq lang
     exec(`I18n.setLocale("${lang}",{updateUrl:false})`);
     assert.equal(exec('games.find(g=>g.id==="cochon").name'), locales[lang].games.cochon.name);
   }
-  // Le nom existant de la fiche du site n'est pas remplacé.
-  assert.equal(locales.fr.games.alignement.name, "Puissance 4");
+  // La fiche du site porte le nom libre du jeu, jamais la marque « Puissance 4 ».
+  assert.equal(locales.fr.games.alignement.name, "Alignement 4");
 });
 
 test("la recherche et les filtres du site trouvent les jeux de la factory", () => {
