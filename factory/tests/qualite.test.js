@@ -34,6 +34,9 @@ test("qualité : un fichier, un export et une clé inutilisés sont repérés", 
   assert.ok(named.some((p) => p.includes("zzCommente")), "une mention dans un commentaire ne compte pas");
   const list = deadExports(variant({ "factory/ui/fit.js": `${code}\nconst zzListe = 1;\nexport { zzListe };\n` }), allow);
   assert.ok(list.some((p) => p.includes("zzListe")), "export { … } est lu");
+  const page = sources.text.get("factory/play/index.html").replace('<script type="importmap">{"imports":{', '<script type="importmap">{"imports":{"../ui/zz-carte.js":"../ui/zz-carte.js?v=1",');
+  const mapped = variant({ "factory/ui/zz-carte.js": "export const x = 1;\n", "factory/play/index.html": page }, ["factory/ui/zz-carte.js"]);
+  assert.ok(deadFiles(mapped, allow).some((p) => p.includes("zz-carte.js")), "la table d'import générée ne compte pas comme usage");
   const testOnly = variant({ "factory/ui/zz-test-seul.js": "export const x = 1;\n", "factory/tests/zz.test.js": 'import "../ui/zz-test-seul.js";\n' }, ["factory/ui/zz-test-seul.js", "factory/tests/zz.test.js"]);
   assert.ok(deadFiles(testOnly, allow).some((p) => p.includes("zz-test-seul.js")), "un fichier cité seulement par un test est mort");
   const frTest = sources.text.get("factory/locales/fr.js").replace('"strings": {', '"strings": {\n    "essai.citeeParUnTest": "x",');

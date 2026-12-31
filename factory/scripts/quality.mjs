@@ -96,7 +96,9 @@ const toRegex = (parts) => new RegExp(`^${parts.map(esc).join("[^\\s]+")}$`);
 // ── 1. Code mort ───────────────────────────────────────────────────────────────────────────────
 export function deadFiles({ files, text }, allow) {
   // Un fichier cité seulement par un test, par la doc ou par les listes de la chaîne qualité est mort.
-  const code = [...text].filter(([f]) => !isDoc(f) && !isTest(f) && !isQuality(f)).map(([f, t]) => [f, /\.(m?js|css)$/.test(f) ? stripComments(t) : t]);
+  // Les tables d'import générées (npm run versions) citent tous les modules : elles ne prouvent rien.
+  const code = [...text].filter(([f]) => !isDoc(f) && !isTest(f) && !isQuality(f) && !f.endsWith(".sql"))
+    .map(([f, t]) => [f, /\.(m?js|css)$/.test(f) ? stripComments(t) : f.endsWith(".html") ? t.replace(/<script type="importmap">[\s\S]*?<\/script>/g, "") : t]);
   const dyn = [];
   for (const [f, t] of code) if (/\.(m?js|html|css)$/.test(f)) for (const parts of templates(t)) {
     const last = parts[parts.length - 1];
