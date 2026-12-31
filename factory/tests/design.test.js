@@ -95,3 +95,33 @@ test("traduction : le détecteur de texte en dur repère bien un oubli", () => {
   assert.deepEqual(untranslatedText('<p><span data-i18n="a">x</span> suite</p>'), ["suite"]);
 });
 
+
+// Texte affiché écrit en dur dans les scripts du site (racine) : tout passe par t("clé").
+// Une chaîne de plusieurs mots est suspecte ; le HTML des gabarits est retiré avant la mesure,
+// et une liste de classes CSS (mots en minuscules avec au moins un tiret) n'est pas du texte.
+function hardCodedText(source, file = "") {
+  const out = [];
+  source.split("\n").forEach((line, i) => {
+    const code = line.replace(/\/\*.*?\*\//g, "").replace(/(^|[^:\\])\/\/.*$/, "$1");
+    for (const m of code.matchAll(/(["'`])((?:\\.|(?!\1).)*)\1/g)) {
+      const text = m[2].replace(/<[^>]*>/g, " ").replace(/\$\{[^}]*\}/g, " ").trim();
+      if (!/[A-Za-zÀ-ÿœ]{3,} [A-Za-zÀ-ÿœ]{2,}/.test(text) || text === "use strict") continue;
+      const words = text.split(/\s+/);
+      if (words.every((w) => /^[a-z0-9-]+$/.test(w)) && words.some((w) => w.includes("-"))) continue;
+      out.push(`${file}:${i + 1} ${text.slice(0, 60)}`);
+    }
+  });
+  return out;
+}
+
+test("traduction : aucun texte affiché écrit en dur dans les scripts du site", () => {
+  for (const file of ["app.js", "i18n.js", "select.js", "scroll.js"]) assert.deepEqual(hardCodedText(read(file), file), [], file);
+  assert.deepEqual(untranslatedText(read("factory/quiz/index.html")), [], "factory/quiz/index.html : texte sans data-i18n");
+});
+
+test("traduction : le détecteur des scripts repère un texte en dur, pas les classes ni les clés", () => {
+  assert.equal(hardCodedText('el.textContent = "Bonjour le monde";').length, 1);
+  assert.equal(hardCodedText('x.innerHTML = `<p class="muted">Partie terminée ici</p>`;').length, 1);
+  assert.deepEqual(hardCodedText('x.innerHTML = `<span class="ico ico-chevron-down"></span>${t("nav.home")}`;'), []);
+  assert.deepEqual(hardCodedText('const a = t("catalog.resultMany"); // un commentaire en français'), []);
+});

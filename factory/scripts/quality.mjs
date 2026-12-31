@@ -31,6 +31,12 @@ export function repoFiles(root = repo) {
 }
 
 const TEXT = /\.(js|mjs|cjs|html|css|json|py|ts|toml|sql|svg|yml|yaml)$/;
+const isTest = (f) => f.startsWith("factory/tests/") || f.startsWith("tests/");
+const isQuality = (f) => f.startsWith("factory/scripts/quality");
+// Commentaires retirés (une mention dans un commentaire ne prouve pas qu'un nom sert).
+// Prudent : seulement les blocs /* … */ qui ouvrent une ligne et les // précédés d'un blanc (une
+// chaîne comme "tests/*.js" ou une adresse https:// reste intacte).
+export const stripComments = (code) => code.replace(/^[ \t]*\/\*[\s\S]*?\*\//gm, " ").replace(/(^|[ \t])\/\/.*$/gm, "$1");
 const isLocale = (f) => /^(factory\/)?locales\/[a-z]{2}\.js$/.test(f) || f === "factory/site/catalog.js";
 const isDoc = (f) => f.endsWith(".md");
 
@@ -89,7 +95,8 @@ const toRegex = (parts) => new RegExp(`^${parts.map(esc).join("[^\\s]+")}$`);
 
 // ── 1. Code mort ───────────────────────────────────────────────────────────────────────────────
 export function deadFiles({ files, text }, allow) {
-  const code = [...text].filter(([f]) => !isDoc(f));
+  // Un fichier cité seulement par un test, par la doc ou par les listes de la chaîne qualité est mort.
+  const code = [...text].filter(([f]) => !isDoc(f) && !isTest(f) && !isQuality(f)).map(([f, t]) => [f, /\.(m?js|css)$/.test(f) ? stripComments(t) : t]);
   const dyn = [];
   for (const [f, t] of code) if (/\.(m?js|html|css)$/.test(f)) for (const parts of templates(t)) {
     const last = parts[parts.length - 1];
@@ -107,7 +114,8 @@ export function deadFiles({ files, text }, allow) {
     let used = false;
     for (const [g, t] of code) {
       if (g === f) continue;
-      if (t.includes(name) || t.includes(`/${stem}"`) || t.includes(`"${stem}"`) || t.includes(`'${stem}'`)) { used = true; break; }
+      // Le nom seul, sans extension, ne compte que dans une donnée JSON (« content »: "capitales").
+      if (t.includes(name) || t.includes(`/${stem}"`) || (g.endsWith(".json") && t.includes(`"${stem}"`))) { used = true; break; }
     }
     if (!used) used = dyn.some((re) => re.test(f));
     if (!used) problems.push(`fichier inutilisé : ${f} (aucune page, aucun script ni aucune donnée ne le cite). Supprime-le, ou ajoute-le à quality-allow.json avec la raison.`);
@@ -121,15 +129,17 @@ function matchGlob(pattern, file) {
 }
 
 export function deadExports({ text }, allow) {
-  const code = [...text].filter(([f]) => /\.(m?js|cjs|html)$/.test(f) && !isLocale(f));
+  const code = [...text].filter(([f]) => /\.(m?js|cjs|html)$/.test(f) && !isLocale(f) && !isQuality(f)).map(([f, t]) => [f, stripComments(t)]);
   const problems = [];
   for (const [f, t] of code) {
     if (!/\.m?js$/.test(f)) continue;
-    for (const m of t.matchAll(/^export\s+(?:async\s+)?(?:function\*?|const|let|class)\s+([A-Za-z_$][\w$]*)/gm)) {
-      const id = m[1];
+    const names = [...t.matchAll(/^export\s+(?:async\s+)?(?:function\*?|const|let|class)\s+([A-Za-z_$][\w$]*)/gm)].map((m) => m[1]);
+    // export { a, b as c } : le nom exporté est celui qui doit servir ailleurs.
+    for (const m of t.matchAll(/^export\s*\{([^}]*)\}(?!\s*from)/gm)) for (const part of m[1].split(",")) { const n = part.trim().split(/\s+as\s+/).pop(); if (n) names.push(n); }
+    for (const id of names) {
       if (`${f}:${id}` in allow.exports) continue;
       const re = new RegExp(`(?<![\\w$])(?<!(?:^|[^.])\\.)${esc(id)}(?![\\w$])`, "g");
-      const own = (t.match(re) || []).length;
+      const own = (t.match(re) || []).length - (t.match(new RegExp(`^export\\s*\\{[^}]*\\b${esc(id)}\\b`, "m")) ? 1 : 0);
       if (own > 1) continue; // utilisé dans son propre fichier
       if (code.some(([g, u]) => g !== f && new RegExp(`(^|[^\\w$])${esc(id)}(?![\\w$])`).test(u))) continue;
       problems.push(`export inutilisé : ${id} dans ${f} (ni importé, ni utilisé dans son fichier). Supprime-le.`);
@@ -143,9 +153,10 @@ const PLURAL = /\.(zero|one|two|few|many|other)$/;
 export const catalogKeys = (source) => [...(source.split(/^  "strings": \{/m)[1] ?? source).split(/^  \},?$/m)[0].matchAll(/^\s{4}"([^"]+)":/gm)].map((m) => m[1]);
 
 export function deadKeys({ text }, allow) {
-  const hay = [...text].filter(([f]) => !isLocale(f) && !isDoc(f)).map(([, t]) => t).join("\n");
+  // Une clé citée seulement par un test ou par la chaîne qualité n'est pas utilisée.
+  const hay = [...text].filter(([f]) => !isLocale(f) && !isDoc(f) && !isTest(f) && !isQuality(f)).map(([, t]) => t).join("\n");
   const patterns = [];
-  for (const [f, t] of text) if (!isLocale(f) && /\.(m?js|html)$/.test(f)) {
+  for (const [f, t] of text) if (!isLocale(f) && !isTest(f) && !isQuality(f) && /\.(m?js|html)$/.test(f)) {
     for (const parts of templates(t)) {
       const joined = parts.join("");
       if (!parts.some((p) => /[\w]\.$|^\.[\w]/.test(p))) continue; // pas une clé « a.b »
@@ -156,8 +167,11 @@ export function deadKeys({ text }, allow) {
   const used = (k) => {
     const base = k.replace(PLURAL, "");
     for (const s of [k, base]) if (hay.includes(`"${s}"`) || hay.includes(`'${s}'`) || hay.includes(`\`${s}\``)) return true;
-    return patterns.some((re) => re.test(k) || re.test(base));
+    const re = patterns.find((p) => p.test(k) || p.test(base));
+    if (re) families.set(re.source, (families.get(re.source) ?? 0) + 1);
+    return Boolean(re);
   };
+  const families = new Map();
   const problems = [];
   const check = (file, prefixer = (k) => k) => {
     for (const k of catalogKeys(text.get(file))) {
@@ -167,6 +181,7 @@ export function deadKeys({ text }, allow) {
   };
   check("factory/locales/fr.js", (k) => (k.startsWith("site.") ? `factory.${k.slice(5)}` : k));
   check("locales/fr.js");
+  deadKeys.families = families; // familles de clés gardées par un gabarit (--families), à relire à la main
   return problems;
 }
 
@@ -186,16 +201,25 @@ export function siteKeys({ text }) {
 }
 
 // ── 2. Charte : couleurs et boutons ────────────────────────────────────────────────────────────
-const STYLED = (f) => /\.(css|html)$/.test(f) || /^(app|select|scroll)\.js$/.test(f) || /^factory\/(ui|renderer|play|quiz|studio|playground)\/.*\.js$/.test(f);
-const hexes = (t) => [...t.matchAll(/#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-zA-Z_-])/g)].map((m) => m[0].toLowerCase());
+// Tout le code du site est lu, sauf tests, catalogues de textes, outils et documentation.
+const STYLED = (f) => /\.(css|html|m?js)$/.test(f) && !isTest(f) && !isLocale(f) && !f.startsWith("factory/scripts/") && !f.startsWith("supabase/") && !f.startsWith("factory/server/")
+  || /^factory\/(games|content|library\/components)\/[^/]+\.json$/.test(f);
+// Couleurs écrites : #rgb, #rgba, #rrggbb, #rrggbbaa, rgb(), rgba(), hsl(), hsla() (minuscules, sans espaces).
+const hexes = (t) => [
+  ...[...t.matchAll(/#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![0-9a-zA-Z_-])/g)].map((m) => m[0].toLowerCase()),
+  ...[...t.matchAll(/\b(?:rgba?|hsla?)\([^()]*\)/gi)].map((m) => m[0].toLowerCase().replace(/\s+/g, "")),
+];
 export function palette({ text }) {
   const colors = new Set(), buttons = new Set();
   for (const [f, t] of text) {
-    if (!STYLED(f) || f.startsWith("factory/tests/")) continue;
+    if (!STYLED(f)) continue;
     // Les ancres #id dans le HTML ne sont pas des couleurs : on ne lit que les styles et le code.
-    const styles = f.endsWith(".html") ? [...t.matchAll(/<style[^>]*>([\s\S]*?)<\/style>|style="([^"]*)"/g)].map((m) => m[1] ?? m[2]).join("\n") : t;
+    const styles = f.endsWith(".html") ? [...t.matchAll(/<style[^>]*>([\s\S]*?)<\/style>|style="([^"]*)"/g)].map((m) => m[1] ?? m[2]).join("\n") : f.endsWith(".json") ? t : stripComments(t);
     for (const c of hexes(styles)) colors.add(c);
-    if (f.endsWith(".css") || f.endsWith(".html")) for (const m of styles.matchAll(/\.button\.([a-zA-Z][\w-]*)/g)) buttons.add(m[1]);
+    if (f.endsWith(".json")) continue;
+    // Variantes de bouton : .button.x dans un style, ou « button x » dans une liste de classes.
+    for (const m of styles.matchAll(/\.button\.([a-zA-Z][\w-]*)/g)) buttons.add(m[1]);
+    for (const m of t.matchAll(/(?:class(?:Name)?\s*[=:]\s*|classList\.add\()\s*["'`]button((?:\s+[a-zA-Z][\w-]*)+)/g)) for (const w of m[1].trim().split(/\s+/)) buttons.add(w);
   }
   return { colors: [...colors].sort(), buttons: [...buttons].sort() };
 }
@@ -209,18 +233,19 @@ export function designRules(sources, baseline) {
     problems.push(`couleur hors charte : ${c} (${where}). Utilise une couleur de DESIGN.md (section 4) ou une variable de styles.css ; une nouvelle couleur demande l'accord du propriétaire.`);
   }
   const okButtons = new Set(["primary", "dark", ...baseline.buttons]);
-  for (const b of buttons) if (!okButtons.has(b)) problems.push(`bouton hors charte : .button.${b}. N'utilise que .button, .button.primary, .button.dark et .kz-link (AGENTS.md, section 2 bis).`);
+  for (const b of buttons) if (!okButtons.has(b)) problems.push(`bouton hors charte : « button ${b} » (.button.${b}). N'utilise que .button, .button.primary, .button.dark et .kz-link (AGENTS.md, section 2 bis) ; un nouvel habillage de bouton demande l'accord du propriétaire.`);
   return problems;
 }
 
 // ── 3. Jeux : manifeste, catalogue du site, cinq langues ───────────────────────────────────────
-export function gameRules({ root, files, text }, allow) {
+export function gameRules({ files, text }, allow) {
   const problems = [];
+  const json = (f) => JSON.parse(text.get(f));
   const games = files.filter((f) => /^factory\/games\/[^/]+\.json$/.test(f) && !f.endsWith("manifest.json")).map((f) => basename(f, ".json"));
-  const manifest = new Set(readJson(join(root, "factory/games/manifest.json")).games);
-  const site = new Set(readJson(join(root, "factory/site/games.json")).games.map((g) => g.game));
+  const manifest = new Set(json("factory/games/manifest.json").games);
+  const site = new Set(json("factory/site/games.json").games.map((g) => g.game));
   for (const id of games) {
-    const config = readJson(join(root, `factory/games/${id}.json`));
+    const config = json(`factory/games/${id}.json`);
     if (config.id !== id) problems.push(`jeu ${id} : l'identifiant du fichier (${config.id}) diffère du nom du fichier.`);
     if (!manifest.has(id)) problems.push(`jeu ${id} absent de factory/games/manifest.json : lance npm run versions ou ajoute-le.`);
     if (!site.has(id) && !(id in allow.offCatalog)) problems.push(`jeu ${id} absent du catalogue (factory/site/games.json) : ajoute sa ligne puis npm run site.`);
@@ -236,27 +261,42 @@ export function gameRules({ root, files, text }, allow) {
 }
 
 // ── 4. Codes d'erreur : utilisés ⇔ documentés ──────────────────────────────────────────────────
-export function usedErrorCodes({ text }) {
-  const codes = new Set(["js.error", "js.promise", "js.unknown-code"]);
-  for (const [f, t] of text) {
-    if (!/\.(m?js|html)$/.test(f) || f.startsWith("factory/tests/") || isLocale(f)) continue;
-    for (const m of t.matchAll(/KZAVO_ERRORS\??\.(?:report|info)\??\.?\(\s*"([^"]+)"/g)) codes.add(m[1]);
-    for (const m of t.matchAll(/\b(?:showLoadError|reportError)\(\s*"([^"]+)"/g)) codes.add(m[1]);
-    const map = f.endsWith("quiz.js") ? t.match(/const ERRORS = \{([^}]*)\}/) : null;
+const LITERAL = /["'`]([a-z0-9][a-zA-Z0-9._-]{2,79})["'`]/g;
+const CALL = /(?:KZAVO_ERRORS\??\.(?:report|info)\??\.?|\b(?:showLoadError|roomFailed))\(([^,)]*)/g;
+// Codes signalés : premier argument de report()/info() et des fonctions de la page de jeu qui les
+// appellent (showLoadError), guillemets simples, doubles ou gabarit, choix compris
+// (info(host ? "room.closed" : "room.left")). Dans errors.js, les codes émis par report("…") eux-mêmes.
+export function usedErrorCodes({ text }, allow = { dynamicErrorCodes: {} }) {
+  const codes = new Set();
+  const dynamic = [];
+  for (const [f, raw] of text) {
+    if (!/\.(m?js|html)$/.test(f) || isTest(f) || isLocale(f) || isQuality(f)) continue;
+    const t = stripComments(raw);
+    if (f === "factory/ui/errors.js") for (const m of t.matchAll(/["'`](js\.[a-z-]+)["'`]/g)) codes.add(m[1]);
+    for (const m of t.matchAll(CALL)) {
+      const arg = m[1].trim();
+      const found = [...arg.matchAll(LITERAL)].map((x) => x[1]);
+      found.forEach((c) => codes.add(c));
+      if (!found.length && !/^(\(|function|async)/.test(arg) && arg) dynamic.push({ file: f, arg });
+    }
+    // Table de correspondance de la page de quiz : codes de la passerelle → code affiché et journalisé.
+    const map = f === "factory/quiz/quiz.js" ? t.match(/const ERRORS = \{([^}]*)\}/) : null;
     if (map) for (const m of map[1].matchAll(/"([a-z]+\.[A-Za-z]+)"/g)) codes.add(m[1]);
-    if (f.endsWith("quiz/quiz.js") && t.includes('?? "quiz.invalid"')) codes.add("quiz.invalid");
+    if (f === "factory/quiz/quiz.js") for (const m of t.matchAll(/\?\?\s*"([a-z]+\.[A-Za-z]+)"/g)) codes.add(m[1]);
   }
-  codes.delete("play.building");
+  codes.delete("play.building"); // jeu en construction : affiché, jamais journalisé (showLoadError)
+  usedErrorCodes.dynamic = dynamic.filter((d) => !(`${d.file}:${d.arg}` in (allow.dynamicErrorCodes ?? {})));
   return codes;
 }
 export function documentedErrorCodes(doc) {
-  const section = doc.split(/^## Codes/m)[1]?.split(/^## /m)[0] ?? "";
-  return new Set([...section.matchAll(/^\| `([^`]+)`/gm)].map((m) => m[1]));
+  const sections = ["Codes", "Événements"].map((title) => doc.split(new RegExp(`^## ${title}`, "m"))[1]?.split(/^## /m)[0] ?? "").join("\n");
+  return new Set([...sections.matchAll(/^\| `([^`]+)`/gm)].map((m) => m[1]));
 }
-export function errorRules(sources) {
+export function errorRules(sources, allow = { dynamicErrorCodes: {} }) {
   const doc = readFileSync(join(sources.root, "factory/docs/20-erreurs.md"), "utf8");
-  const used = usedErrorCodes(sources), documented = documentedErrorCodes(doc);
+  const used = usedErrorCodes(sources, allow), documented = documentedErrorCodes(doc);
   const problems = [];
+  for (const d of usedErrorCodes.dynamic) problems.push(`code d'erreur non littéral dans ${d.file} : report(${d.arg}, …). Écris le code en toutes lettres (il doit pouvoir être vérifié), ou ajoute « ${d.file}:${d.arg} » à dynamicErrorCodes de quality-allow.json avec la raison.`);
   for (const c of used) if (!documented.has(c)) problems.push(`code d'erreur non documenté : ${c}. Ajoute-le au tableau « Codes » de factory/docs/20-erreurs.md.`);
   for (const c of documented) if (!used.has(c)) problems.push(`code d'erreur documenté mais jamais utilisé : ${c}. Retire-le de 20-erreurs.md ou signale-le dans le code.`);
   return problems;
@@ -273,7 +313,7 @@ export function runAll(root = repo, sources = loadSources(root)) {
     ["clés du site dans les cinq langues", siteKeys(sources)],
     ["charte : couleurs et boutons", designRules(sources, baseline)],
     ["jeux : catalogue, fin de partie, noms", gameRules(sources, allow)],
-    ["codes d'erreur documentés et utilisés", errorRules(sources)],
+    ["codes d'erreur documentés et utilisés", errorRules(sources, allow)],
   ];
 }
 
@@ -282,6 +322,11 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     const p = palette(loadSources());
     writeFileSync(BASELINE_FILE, `${JSON.stringify({ note: "Palette existante, figée : une couleur ou une variante de bouton absente d'ici et de DESIGN.md fait échouer npm run check. Ne pas réécrire sans l'accord du propriétaire (node scripts/quality.mjs --baseline).", ...p }, null, 1)}\n`);
     console.log(`Palette de référence écrite : ${p.colors.length} couleurs, ${p.buttons.length} variantes de bouton.`);
+  } else if (process.argv.includes("--families")) {
+    const sources = loadSources();
+    deadKeys(sources, readJson(ALLOW_FILE));
+    console.log("Familles de clés gardées par une chaîne construite (à relire : chaque clé sert-elle encore ?)");
+    for (const [re, n] of [...deadKeys.families].sort((a, b) => b[1] - a[1])) console.log(`${String(n).padStart(4)}  ${re}`);
   } else {
     let failed = 0;
     for (const [name, problems] of runAll()) {

@@ -8,7 +8,7 @@ Ce dossier est **indépendant de l'interface actuelle** de KZAVO et n'ajoute auc
 
 ## Démarrer
 
-Node 20 ou plus récent, rien à installer :
+Node 22 ou plus récent (et Python 3 pour `npm run verify`), rien à installer :
 
 ```sh
 cd factory

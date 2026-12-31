@@ -2,18 +2,24 @@
  "note": "Exceptions aux contrôles de qualité (scripts/quality.mjs). Chaque entrée dit pourquoi elle est permise.",
  "files": {
   "**.md": "Documentation : lue par les personnes et les agents, citée par aucun code.",
-  "factory/tests/*.test.js": "Tests : lancés par npm test (node --test tests/*.test.js).",
-  "factory/tests/disposition.html": "Page d'audit de disposition, ouverte à la main (DESIGN.md, section 6).",
   "tests/*": "Tests du site : lancés par npm run verify (unit.cjs, static.py) ou à la main (smoke.py, Playwright).",
   "factory/package.json": "Commandes npm de la factory.",
   "supabase/**": "Migrations et Edge Function : appliquées ou déployées par la CLI Supabase.",
   ".github/**": "Workflow GitHub Actions.",
   "factory/library/components/*.json": "Manifestes des briques : lus en bloc par scripts/library.mjs et le registre.",
-  "factory/scripts/stages-*.mjs": "Générateurs de niveaux, lancés à la main (docs/05-format-configuration.md)."
+  "factory/scripts/stages-*.mjs": "Générateurs de niveaux, lancés à la main (docs/05-format-configuration.md).",
+  "factory/tests/**": "Tests et outils de test : lancés par npm test (node --test tests/*.test.js) ou ouverts à la main (disposition.html, DESIGN.md section 6).",
+  ".env.example": "Modèle de configuration locale, sans secret (docs/12-deploiement.md).",
+  "factory/scripts/quality-*.json": "Exceptions et palette de référence lues par scripts/quality.mjs."
  },
  "exports": {},
  "keys": {},
  "offCatalog": {
   "quiz-perso": "Jeu des quiz créés par le joueur : ouvert depuis la page Créer un quiz (factory/quiz/), pas depuis le catalogue."
+ },
+ "dynamicErrorCodes": {
+  "factory/play/play.js:key": "showLoadError(key) : chaque code est écrit en toutes lettres à l'appel de showLoadError(\"…\"), relevé par le contrôle.",
+  "factory/play/play.js:lastError": "Réaffichage de la dernière erreur après un changement de langue (même code que showLoadError).",
+  "factory/quiz/quiz.js:key": "Code tiré de la table ERRORS de quiz.js (ou quiz.invalid), relevée par le contrôle."
  }
 }
