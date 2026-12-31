@@ -24,6 +24,7 @@
     "check": "node scripts/library.mjs --check && node scripts/build-edge.mjs --check && node scripts/schemas.mjs --check && node scripts/build-site.mjs --check && node scripts/versions.mjs --check && node scripts/quality.mjs",
     "quality": "node scripts/quality.mjs",
     "verify": "node scripts/verify.mjs",
+    "smoke": "node scripts/smoke.mjs",
     "hooks:install": "node scripts/install-hooks.mjs",
     "hooks:uninstall": "node scripts/install-hooks.mjs --uninstall"
   }

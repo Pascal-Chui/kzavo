@@ -61,7 +61,7 @@ Tout doit être au vert, en une commande (détail dans [factory/docs/21-chaine-q
 cd factory && npm run verify   # npm test, npm run check (dont la qualité), tests/unit.cjs, tests/static.py
 ```
 
-La même commande tourne sur GitHub à chaque pull request (`.github/workflows/verify.yml`) ; `npm run hooks:install` la lance avant chaque `git push`. Elle échoue, avec un message qui dit quoi corriger, quand :
+La même commande tourne sur GitHub à chaque pull request (`.github/workflows/verify.yml`), suivie de `npm run smoke`, qui ouvre chaque jeu dans Chrome sans interface et échoue sur toute erreur ; `npm run hooks:install` la lance avant chaque `git push`. Elle échoue, avec un message qui dit quoi corriger, quand :
 
 - un fichier, un export ou une clé de traduction n'est plus utilisé (le supprimer ; une exception va dans `factory/scripts/quality-allow.json`, avec sa raison) ;
 - un texte d'interface est écrit en dur, ou une clé manque dans une des cinq langues ;
