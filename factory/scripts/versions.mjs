@@ -6,6 +6,9 @@
 // ainsi que la version du module d'entrée. Un module modifié change d'adresse ; les autres
 // restent en cache.
 //
+// Les CSS et scripts classiques de factory/ chargés par ces pages reçoivent aussi l'empreinte
+// de leur contenu (?v=…). Ceux de la racine du site restent numérotés à la main.
+//
 // npm run versions          écrit les tables
 // npm run versions -- --check   échoue si une page n'est pas à jour (lancé par npm run check)
 import { createHash } from "node:crypto";
@@ -41,6 +44,15 @@ export function render(page) {
   else html = html.replace(/(\n[ \t]*)<script type="module"/, (m, space) => `${space}${block}${m}`);
   // Module d'entrée : sa version suit aussi son contenu.
   html = html.replace(/<script type="module" src="([^"?]+)(\?v=[^"]*)?"><\/script>/g, (m, src) => `<script type="module" src="${src}?v=${hash(join(dir, src))}"></script>`);
+  // Feuilles de style et scripts classiques de la factory (play.css, ui/errors.js…) : même
+  // empreinte, plus de numéro à augmenter à la main. Les fichiers de la racine du site
+  // (styles.css, config.js, auth.js…) gardent leur numéro écrit à la main.
+  html = html.replace(/(<(?:link|script)\b[^>]*\b(?:href|src)=")([^"?:]+\.(?:css|js))\?v=[^"]*(")/g, (m, head, src, tail) => {
+    if (/type="module"/.test(m)) return m;
+    const path = join(dir, src);
+    if (!path.startsWith(root + sep)) return m;
+    return `${head}${src}?v=${hash(path)}${tail}`;
+  });
   return { file, html };
 }
 

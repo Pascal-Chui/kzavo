@@ -264,7 +264,7 @@ test("Pendu contre l'ordinateur : le clavier reste affiché, touches désactivé
 test("bouton profil : le lien suit la langue de la page, même fixée après le chargement du script", () => {
   const js = read("ui/profile-link.js");
   assert.match(js, /new MutationObserver\(syncHref\)\.observe\(document\.documentElement, \{ attributes: true, attributeFilter: \["lang"\] \}\)/);
-  for (const page of ["play/index.html", "studio/index.html"]) assert.match(read(page), /profile-link\.js\?v=2/);
+  for (const page of ["play/index.html", "studio/index.html"]) assert.match(read(page), /profile-link\.js\?v=[0-9a-f]{8}"/, "version = empreinte du contenu (npm run versions)");
 });
 
 test("disposition : les jeux sans grille grandissent pour remplir la scène, sans excès", () => {
