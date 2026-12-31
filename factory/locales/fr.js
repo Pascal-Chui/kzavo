@@ -1138,6 +1138,8 @@ export default {
     "room.waitingHost.one": "Salle {code} ouverte · {count} personne",
     "room.waitingHost.other": "Salle {code} ouverte · {count} personnes",
     "room.sameAccount": "Ce compte est déjà dans la salle (c'est celui de l'hôte ou d'un autre joueur) : un même compte ne peut pas jouer deux fois. Tu peux continuer sans compte.",
+    "room.full": "La salle est complète : impossible d'y entrer.",
+    "room.noHost": "Aucune salle ne répond à ce code. Vérifie le code, ou demande à l'hôte de garder la salle ouverte.",
     "room.continueGuest": "Continuer sans compte",
     "room.hostStarts": "C'est l'hôte qui lance la partie.",
     "room.signedAs": "Tu joues avec ton compte : {name}.",

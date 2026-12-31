@@ -37,6 +37,7 @@ const registry = new GameRegistry();
 const savedLang = () => { try { return localStorage.getItem("kzavo:locale"); } catch { return null; } };
 const browserLang = () => (navigator.languages || [navigator.language]).map((code) => String(code || "").slice(0, 2).toLowerCase()).find((code) => Object.hasOwn(registry.locales, code));
 let tr = registry.translator(params.get("lang") || savedLang() || browserLang() || "fr");
+let boardFocus = -1; // case du plateau qui avait le focus clavier (render)
 let info = null, game = null, humans = new Set(), aiTimer = null, clock = null, revealedFor = null, lastError = null, manifest = null;
 // Salle : room = { role: "host" | "client", api, transport }.
 let room = null;
@@ -746,7 +747,14 @@ function render() {
   // Jeux à pièces noires et blanches : les pastilles du tour et des scores montrent la pièce.
   const pieces = pieceSet(view);
   if (pieces) document.body.dataset.pieces = pieces; else delete document.body.dataset.pieces;
+  // Le plateau est redessiné à chaque coup : la case qui avait le focus clavier le retrouve,
+  // dès qu'elle redevient jouable (après le coup de l'ordinateur), sauf si le focus est allé ailleurs.
+  const focusables = () => [...$("board").querySelectorAll("button, [tabindex]")];
+  if ($("board").contains(document.activeElement)) boardFocus = focusables().indexOf(document.activeElement);
   $("board").replaceChildren(...nodes);
+  const lost = !document.activeElement || document.activeElement === document.body;
+  if (boardFocus >= 0 && lost) { const next = focusables()[boardFocus]; if (next && !next.disabled) next.focus({ preventScroll: true }); }
+  else if (!lost) boardFocus = -1;
   placeInfo(nodes);
   fit();
   updateTimer(view);
@@ -852,9 +860,15 @@ function hideSheets() {
 // En ligne, la bibliothèque Supabase est chargée par auth.js : on l'attend avant d'ouvrir
 // le canal, sinon la salle retomberait sur le transport local (même navigateur seulement).
 async function transportFor(code) {
-  if (globalThis.KZAVO_CONFIG?.realtimeRooms) await globalThis.KZAVO_AUTH?.init?.().catch(() => null);
-  return supabaseTransport(code) ?? localTransport(code);
+  if (!globalThis.KZAVO_CONFIG?.realtimeRooms) return localTransport(code);
+  await globalThis.KZAVO_AUTH?.init?.().catch(() => null);
+  // Salles en ligne attendues mais bibliothèque Supabase absente (hors ligne, réseau qui la
+  // bloque) : le transport local ne relierait que les onglets de ce navigateur, sans le dire.
+  const online = supabaseTransport(code);
+  if (!online) throw new Error("realtime indisponible");
+  return online;
 }
+const ROOM_WAIT_MS = 12000;
 
 // L'hôte joue dans les jeux à peu de joueurs ; dans un grand quiz, son écran présente.
 const hostPlays = () => info.players.max <= 10;
@@ -1068,10 +1082,12 @@ function renderRoom() {
     return;
   }
   if (api.refused) {
+    // Salle pleine : rien à faire ; même compte que l'hôte ou qu'un joueur : entrer sans compte.
+    const full = api.refused === "full";
     box.replaceChildren(
       el("h2", { textContent: tr.t("room.joinTitle", { code: api.code }) }),
-      el("p", { className: "kz-line", textContent: tr.t("room.sameAccount") }),
-      el("div", { className: "kz-row kz-room-actions" }, el("button", { type: "button", className: "button primary", textContent: tr.t("room.continueGuest"), onclick: () => joinRoom(api.code, { guestOnly: true, auto: true }) }), closeRoomButton()),
+      el("p", { className: "kz-line", textContent: tr.t(full ? "room.full" : "room.sameAccount") }),
+      el("div", { className: "kz-row kz-room-actions" }, ...[!full && el("button", { type: "button", className: "button primary", textContent: tr.t("room.continueGuest"), onclick: () => joinRoom(api.code, { guestOnly: true, auto: true }) }), closeRoomButton()].filter(Boolean)),
     );
     return;
   }
@@ -1081,7 +1097,7 @@ function renderRoom() {
     // replaceChildren écrirait « null » pour un élément absent : on filtre.
     box.replaceChildren(...[
       el("h2", { textContent: tr.t("room.joined", { code: api.code }) }),
-      el("p", { className: "kz-line", textContent: lobby ? tr.t("room.waiting", { count: lobby.players.length }) : tr.t("room.connecting") }),
+      el("p", { className: "kz-line", textContent: lobby ? tr.t("room.waiting", { count: lobby.players.length }) : tr.t(room.silent ? "room.noHost" : "room.connecting") }),
       lobby && playerList(lobby.players, room.profileId),
       lobby && el("p", { className: "kz-note", textContent: tr.t("room.hostStarts") }),
       el("p", { className: "kz-note", textContent: tr.t(room.transport.kind === "online" ? "room.online" : "room.localOnly") }),
@@ -1143,11 +1159,23 @@ async function joinRoomNow(code, { guestOnly = false, auto = false } = {}) {
       },
       onChange: () => renderRoom(),
     });
-    room = { role: "client", api, transport, profileId: profile.id };
+    room = { role: "client", api, transport, profileId: profile.id, silent: false };
     globalThis.KZAVO_ERRORS?.info("room.joined", transport.kind);
     updateSummary();
     // Décompte du chrono à l'heure de l'hôte ; nouvelle annonce si l'hôte n'a pas répondu.
-    clock = setInterval(() => { if (!api.lobby && !api.game) api.hello(); if (game) render(); }, 1000);
+    // Sans réponse après ROOM_WAIT_MS (mauvais code, hôte parti) : on le dit, en continuant d'appeler.
+    const asked = Date.now();
+    clock = setInterval(() => {
+      if (!api.lobby && !api.game) {
+        api.hello();
+        if (!room.silent && Date.now() - asked > ROOM_WAIT_MS) {
+          room.silent = true;
+          globalThis.KZAVO_ERRORS?.report("room.noHost", transport.kind);
+          renderRoom();
+        }
+      }
+      if (game) render();
+    }, 1000);
     renderRoom();
   };
   if (auto) { enter(profile.name || me.name); return; }

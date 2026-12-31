@@ -104,6 +104,7 @@ export function createHost({ transport, code, game: gameId, createGame, host = n
       const name = String(msg.name || "").trim().slice(0, 24);
       if (known) { known.name = name || known.name; known.account = account; known.gone = false; }
       else if (!game && guests.size < max) guests.set(msg.id, { id: msg.id, name, seat: null, host: false, account });
+      else if (!game) { transport.send({ t: "refused", to: msg.id, reason: "full" }); return; }
       lobby();
       if (game) transport.send({ t: "sync", to: msg.id, setup, entries: sent, seats: seats(), now: now() });
       onChange(api);

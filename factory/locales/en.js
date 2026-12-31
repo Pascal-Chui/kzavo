@@ -1138,6 +1138,8 @@ export default {
     "room.waitingHost.one": "Room {code} open · {count} person",
     "room.waitingHost.other": "Room {code} open · {count} people",
     "room.sameAccount": "This account is already in the room (the host's or another player's): the same account cannot play twice. You can continue without an account.",
+    "room.full": "The room is full: you can't join it.",
+    "room.noHost": "No room answers to this code. Check the code, or ask the host to keep the room open.",
     "room.continueGuest": "Continue without an account",
     "room.hostStarts": "The host starts the game.",
     "room.signedAs": "You play with your account: {name}.",
