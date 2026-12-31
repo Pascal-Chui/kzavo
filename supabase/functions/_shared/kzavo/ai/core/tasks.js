@@ -122,6 +122,8 @@ export const TASKS = {
     schemaName: "kzavo_quiz",
     schema: stripLengths(quizSchema),
     maxOutputTokens: 4000,
+    // Un quiz complet est un long texte : jusqu'à 100 s pour l'écrire (30 s par défaut).
+    timeoutMs: 100000,
     freeText: "request",
     input: {
       type: "object",

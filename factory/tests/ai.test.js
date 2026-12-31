@@ -395,3 +395,19 @@ test("passerelle : le quota réservé couvre tous les modèles que l'orchestrate
   const single = await createOpenAIClient({ mode: "mock", orchestrator: createModelOrchestrator({ maxAttempts: 1 }) }).estimateCost({ needs: task.needs, system, user, schema: task.schema, maxOutputTokens: task.maxOutputTokens });
   assert.ok(reserved > single, "réservation pour deux essais au pire");
 });
+
+test("délai : un appel trop long ne se relance pas, et la génération respecte son heure limite", async () => {
+  let posts = 0;
+  // Faux OpenAI qui ne répond jamais : seul l'arrêt (AbortController) le libère.
+  const hang = async (url, init = {}) => {
+    if (url.endsWith("/models")) return { ok: false, status: 500 };
+    posts++;
+    return new Promise((_, reject) => init.signal.addEventListener("abort", () => reject(Object.assign(new Error("abort"), { name: "AbortError" }))));
+  };
+  const client = createOpenAIClient({ mode: "live", apiKey: FAKE_KEY, fetch: hang, sleep: async () => {}, cache: null, deadlineMs: 6000 });
+  const started = Date.now();
+  await assert.rejects(client.generate({ task: "t", system: "s", user: "u", schema: { type: "object" }, schemaName: "x", timeoutMs: 5200 }), (e) => e.code === "timeout");
+  assert.equal(posts, 1, "ni relance ni modèle de secours après un dépassement");
+  assert.ok(Date.now() - started < 6500, "l'heure limite est tenue");
+  assert.equal(TASKS["quiz.create"].timeoutMs, 100000, "le quiz a un délai à la mesure de sa longueur");
+});

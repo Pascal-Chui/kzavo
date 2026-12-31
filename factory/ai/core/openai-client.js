@@ -39,6 +39,9 @@ export function createOpenAIClient({
   budget = null,
   cache = createCache(),
   timeoutMs = 30000,
+  // Temps total accordé à une génération (essais et modèles de secours compris) : il reste sous
+  // la limite d'une Edge Function (150 s) et sous le délai d'attente de la page.
+  deadlineMs = 120000,
   retries = 2,
   maxOutputTokensCap = 4000,
   logger = null,
@@ -52,12 +55,15 @@ export function createOpenAIClient({
   const stats = { calls: 0, cached: 0, failures: 0, escalations: 0, costUsd: 0, inputTokens: 0, outputTokens: 0, byModel: {} };
   let discovery = null;
 
-  async function post(body) {
+  // `limitMs` : délai d'un appel (propre à la tâche) ; `deadline` : heure limite de la génération.
+  async function post(body, { limitMs = timeoutMs, deadline = Infinity } = {}) {
     let lastError = null;
     for (let attempt = 0; attempt <= retries; attempt++) {
       if (attempt) await sleep(Math.min(8000, 500 * 2 ** (attempt - 1)));
+      const wait = Math.min(limitMs, deadline - Date.now());
+      if (wait < 5000) { lastError ??= new AIError("timeout"); break; }
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      const timer = setTimeout(() => controller.abort(), wait);
       try {
         const res = await transport(`${baseUrl}/responses`, {
           method: "POST",
@@ -73,6 +79,8 @@ export function createOpenAIClient({
         if (!RETRY_STATUS.has(res.status)) break;
       } catch (error) {
         lastError = error?.name === "AbortError" ? new AIError("timeout") : new AIError("unavailable", "réseau");
+        // Un appel trop long ne se relance pas : il serait aussi long, et déjà facturé.
+        if (lastError.code === "timeout") { clearTimeout(timer); break; }
       } finally {
         clearTimeout(timer);
       }
@@ -133,8 +141,9 @@ export function createOpenAIClient({
 
     // Génère un JSON conforme à `schema`. `needs` ({ minClass, maxClass }) guide le choix du
     // modèle ; `model` l'impose. `budgetKey` identifie l'appelant pour les quotas.
-    async generate({ task, needs = {}, model = null, system, user, schema, schemaName, maxOutputTokens = 800, budgetKey = "local", cacheable = true, check = null }) {
+    async generate({ task, needs = {}, model = null, system, user, schema, schemaName, maxOutputTokens = 800, budgetKey = "local", cacheable = true, check = null, timeoutMs: limitMs = timeoutMs }) {
       if (mode === "off") throw new AIError("disabled");
+      const deadline = Date.now() + deadlineMs;
       if (live && !key) throw new AIError("not_configured", "OPENAI_API_KEY absente");
       await discover();
       const maxTokens = Math.min(maxOutputTokens, maxOutputTokensCap, budget?.limits?.maxOutputTokens ?? Infinity);
@@ -155,13 +164,14 @@ export function createOpenAIClient({
       const attempts = plan.slice(0, model ? 1 : orchestrator.maxAttempts);
       for (const [i, id] of attempts.entries()) {
         try {
-          const result = await attempt(id, { task, system, user, schema, schemaName, maxTokens, budgetKey, check, estimate });
+          const result = await attempt(id, { task, system, user, schema, schemaName, maxTokens, budgetKey, check, estimate, limitMs, deadline });
           if (i) stats.escalations++;
           if (cacheKey) cache.set(cacheKey, result);
           return { ...result, cached: false, attempts: i + 1 };
         } catch (error) {
           lastError = error;
-          if (!ESCALATE.has(error.code) || i === attempts.length - 1) break;
+          // Modèle de secours seulement s'il reste assez de temps pour qu'il ait une chance de finir.
+          if (!ESCALATE.has(error.code) || i === attempts.length - 1 || deadline - Date.now() < Math.min(limitMs, 30000)) break;
           safeLog(logger, "ai.escalate", { task, model: id, code: error.code });
         }
       }
@@ -169,7 +179,7 @@ export function createOpenAIClient({
     },
   };
 
-  async function attempt(model, { task, system, user, schema, schemaName, maxTokens, budgetKey, check, estimate }) {
+  async function attempt(model, { task, system, user, schema, schemaName, maxTokens, budgetKey, check, estimate, limitMs, deadline }) {
     const reservation = budget?.reserve({ key: budgetKey, estimatedCostUsd: estimate(model, orchestrator.pricing()) });
     const started = Date.now();
     let usage = { inputTokens: 0, outputTokens: 0 }, costUsd = 0;
@@ -181,7 +191,7 @@ export function createOpenAIClient({
         max_output_tokens: maxTokens,
         store: false,
         text: { format: { type: "json_schema", name: schemaName, schema, strict: true } },
-      });
+      }, { limitMs, deadline });
       usage = { inputTokens: data.usage?.input_tokens ?? 0, outputTokens: data.usage?.output_tokens ?? 0 };
       costUsd = orchestrator.costOf(model, usage);
       const output = readOutput(data);
