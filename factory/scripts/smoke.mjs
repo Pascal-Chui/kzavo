@@ -21,6 +21,16 @@ const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.spli
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".webp": "image/webp", ".png": "image/png", ".ico": "image/x-icon", ".woff2": "font/woff2" };
 const BLOCKED = /(^|[\\/])\.(env|git)|[\\/]supabase[\\/]/i;
 const SETTLE_MS = 1800;
+// Navigateur qui bloque les données du site : lire localStorage lève une erreur. Le journal ne
+// pouvant plus rien garder, les erreurs signalées par les pages sont relevées au passage.
+const BLOCKED_STORAGE = `Object.defineProperty(window, "localStorage", { get() { throw new DOMException("bloqué", "SecurityError"); } });
+let journal;
+Object.defineProperty(window, "KZAVO_ERRORS", { configurable: true, get: () => journal, set(value) {
+  const report = value.report;
+  window.KZAVO_PROBE_ERRORS = [];
+  value.report = (code, detail) => { const entry = report(code, detail); window.KZAVO_PROBE_ERRORS.push(entry); return entry; };
+  journal = value;
+} });`;
 
 function findBrowser() {
   const list = [
@@ -83,7 +93,8 @@ async function openBrowser(path) {
       events.push(`exception : ${d.exception?.description?.split("\n")[0] ?? d.text}`);
     } else if (msg.method === "Runtime.consoleAPICalled" && msg.params.type === "error") {
       events.push(`console : ${msg.params.args.map((a) => a.value ?? a.description).join(" ").slice(0, 200)}`);
-    } else if (msg.method === "Log.entryAdded" && msg.params.entry.level === "error" && !/favicon/.test(msg.params.entry.url ?? "") && !/beforeunload/.test(msg.params.entry.text)) {
+    } else if (msg.method === "Log.entryAdded" && msg.params.entry.level === "error" && !/favicon/.test(msg.params.entry.url ?? "") && !/beforeunload/.test(msg.params.entry.text) && !/\/api\/ai$/.test(msg.params.entry.url ?? "")) {
+      // (« /api/ai » : l'atelier cherche la passerelle IA locale, absente d'un hébergement statique.)
       // (« beforeunload » : la page précédente, partie en cours, demandait confirmation avant de partir.)
       events.push(`navigateur : ${msg.params.entry.text} ${msg.params.entry.url ?? ""}`.trim());
     }
@@ -105,7 +116,7 @@ const games = catalog.filter((g) => !only || g.game === only);
 const widths = arg("width") ? [Number(arg("width"))] : [1440, 390];
 
 const PROBE = `JSON.stringify({
-  errors: (globalThis.KZAVO_ERRORS?.list?.() ?? []).map((e) => e.code + (e.detail ? " " + String(e.detail).slice(0, 120) : "")),
+  errors: (globalThis.KZAVO_PROBE_ERRORS ?? globalThis.KZAVO_ERRORS?.list?.() ?? []).map((e) => e.code + (e.detail ? " " + String(e.detail).slice(0, 120) : "")),
   building: !document.getElementById("load-error")?.hidden,
   board: Boolean(document.querySelector(".kz-board *")),
   scrollX: document.documentElement.scrollWidth > innerWidth + 1,
@@ -134,8 +145,29 @@ try {
       if (!probe.building && !probe.board) problems.push("plateau absent");
       if (probe.scrollX) problems.push("défilement horizontal");
       if (problems.length) failures.push({ game, width, problems });
-      await browser.evaluate("globalThis.KZAVO_ERRORS?.clear?.(); localStorage.clear(); true");
+      await browser.evaluate("try { globalThis.KZAVO_ERRORS?.clear?.(); localStorage.clear(); } catch {} true");
     }
+  }
+  // Adresses piégées et navigateur qui bloque le stockage : la page ne doit jamais planter (une
+  // erreur prévue, comme « jeu inconnu », est permise ; une exception ou js.* ne l'est pas).
+  if (!only) {
+    await browser.send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+    const tricky = [
+      "factory/play/?game=morpion&lang=constructor", "factory/play/?game=morpion&lang=__proto__", "factory/play/?game=__proto__",
+      "factory/play/?game=inconnu", "factory/play/?game=quiz-perso#quiz=zAAAA", "factory/quiz/?lang=constructor", "factory/studio/?lang=toString",
+    ];
+    const run = async (path, label) => {
+      browser.events.length = 0;
+      await browser.send("Page.navigate", { url: `${base}/${path}` });
+      await wait(SETTLE_MS);
+      const probe = JSON.parse(await browser.evaluate(PROBE));
+      const problems = [...browser.events, ...probe.errors.filter((e) => e.startsWith("js.")).map((e) => `journal : ${e}`)];
+      if (problems.length) failures.push({ game: `${label} ${path}`, width: 1440, problems });
+    };
+    for (const path of tricky) await run(path, "adresse");
+    const blocked = await browser.send("Page.addScriptToEvaluateOnNewDocument", { source: BLOCKED_STORAGE });
+    for (const path of ["factory/play/?game=morpion", "factory/play/?game=gemmes", "factory/play/?game=morpion&room=ABCDE", "factory/quiz/", "factory/studio/", "index.html"]) await run(path, "stockage bloqué");
+    await browser.send("Page.removeScriptToEvaluateOnNewDocument", { identifier: blocked.identifier });
   }
 } finally {
   browser.close();

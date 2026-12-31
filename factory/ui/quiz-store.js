@@ -24,6 +24,25 @@ export const deleteQuiz = (id) => writeAll(listQuizzes().filter((e) => e.id !== 
 const toB64 = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const fromB64 = (text) => Uint8Array.from(atob(text.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
 async function pipe(bytes, stream) { return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer()); }
+// Décompression arrêtée dès que la taille permise est dépassée : un lien piégé ne peut pas geler
+// l'onglet en se dépliant en des centaines de mégaoctets.
+const MAX_QUIZ = 200000;
+async function inflate(bytes, limit = MAX_QUIZ) {
+  const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw")).getReader();
+  const parts = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.length;
+    if (size > limit) { reader.cancel().catch(() => {}); return null; }
+    parts.push(value);
+  }
+  const out = new Uint8Array(size);
+  let at = 0;
+  for (const part of parts) { out.set(part, at); at += part.length; }
+  return out;
+}
 
 export async function encodeQuiz(quiz) {
   const bytes = new TextEncoder().encode(JSON.stringify(quiz));
@@ -33,8 +52,8 @@ export async function encodeQuiz(quiz) {
 export async function decodeQuiz(text) {
   try {
     const bytes = fromB64(text.slice(1));
-    const raw = text[0] === "z" ? await pipe(bytes, new DecompressionStream("deflate-raw")) : text[0] === "j" ? bytes : null;
-    if (!raw || raw.length > 200000) return null;
+    const raw = text[0] === "z" ? await inflate(bytes) : text[0] === "j" ? bytes : null;
+    if (!raw || raw.length > MAX_QUIZ) return null;
     const quiz = JSON.parse(new TextDecoder().decode(raw));
     return isQuiz(quiz) ? quiz : null;
   } catch { return null; }

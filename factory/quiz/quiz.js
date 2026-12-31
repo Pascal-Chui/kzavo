@@ -8,12 +8,13 @@ import { el } from "../renderer/dom.js";
 import { createGatewayProvider } from "../ai/providers/remote.js";
 import { isQuiz, listQuizzes, saveQuiz, deleteQuiz, shareUrl } from "../ui/quiz-store.js";
 import { askConfirm } from "../ui/confirm.js";
+globalThis.KZAVO_BOOTED = true; // tous les modules sont chargés (ui/errors.js le vérifie)
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const registry = new GameRegistry();
 const savedLang = () => { try { return localStorage.getItem("kzavo:locale"); } catch { return null; } };
-const browserLang = () => (navigator.languages || [navigator.language]).map((c) => String(c || "").slice(0, 2).toLowerCase()).find((c) => registry.locales[c]);
+const browserLang = () => (navigator.languages || [navigator.language]).map((c) => String(c || "").slice(0, 2).toLowerCase()).find((c) => Object.hasOwn(registry.locales, c));
 let tr = registry.translator(params.get("lang") || savedLang() || browserLang() || "fr");
 let quiz = null, savedId = null, busy = false;
 

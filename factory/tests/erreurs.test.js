@@ -9,7 +9,7 @@ import vm from "node:vm";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const source = readFileSync(join(root, "ui/errors.js"), "utf8");
 
-function sandbox({ search = "?game=gemmes&room=ABCD", path = "/kzavo/factory/play/index.html", config = { supabaseUrl: "https://x.supabase.co", publishableKey: "sb_publishable_test" } } = {}) {
+function sandbox({ booted = false, search = "?game=gemmes&room=ABCD", path = "/kzavo/factory/play/index.html", config = { supabaseUrl: "https://x.supabase.co", publishableKey: "sb_publishable_test" } } = {}) {
   const store = new Map(), posts = [], listeners = {};
   const ctx = {
     location: { search, pathname: path },
@@ -17,10 +17,11 @@ function sandbox({ search = "?game=gemmes&room=ABCD", path = "/kzavo/factory/pla
     localStorage: { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: (k) => store.delete(k) },
     matchMedia: () => ({ matches: true }),
     fetch: async (url, init) => { posts.push({ url, init }); return { ok: true }; },
-    addEventListener: (type, fn) => { listeners[type] = fn; },
+    addEventListener: (type, fn, capture) => { listeners[capture ? `${type}:capture` : type] = fn; },
     KZAVO_CONFIG: config,
     URLSearchParams,
   };
+  if (booted) ctx.KZAVO_BOOTED = true;
   ctx.globalThis = ctx;
   vm.runInNewContext(source, ctx);
   return { ctx, posts, listeners };
@@ -103,4 +104,33 @@ test("journal : la page de jeu signale les débuts et fins de partie et la vie d
   for (const code of ["game.start", "game.end", "room.created", "room.joined", "room.closed", "room.left"]) assert.ok(play.includes(`"${code}"`), code);
   for (const m of play.matchAll(/KZAVO_ERRORS\?\.info\(([^;]*)\);/g)) assert.doesNotMatch(m[1], /\b(code|name|user|account|profile)\b/, `détail sans donnée personnelle : ${m[1]}`);
   assert.match(readFileSync(join(root, "net/room.js"), "utf8"), /report\("room\.channel"/);
+});
+
+test("erreurs : chaque code documenté est gardé tel quel (minuscules pour la table), jamais « js.unknown-code »", () => {
+  const doc = readFileSync(join(root, "docs/20-erreurs.md"), "utf8");
+  const codes = [...doc.matchAll(/^\| `([a-zA-Z0-9._-]+)` \|/gm)].map((m) => m[1]).filter((c) => c.includes("."));
+  assert.ok(codes.length > 20);
+  const CODE = /^[a-z0-9][a-z0-9._-]{2,79}$/; // même règle que la table error_logs
+  for (const code of codes) {
+    const { ctx } = sandbox();
+    const entry = ctx.KZAVO_ERRORS.report(code, "essai");
+    assert.equal(entry.code, code.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`), code);
+    assert.ok(CODE.test(entry.code), `${code} : accepté par la table`);
+    if (code !== "js.unknown-code") assert.notEqual(entry.code, "js.unknown-code", code);
+  }
+});
+
+test("erreurs : script ou feuille de style manquant, et page dont le module n'a pas démarré", () => {
+  const { ctx, listeners } = sandbox();
+  listeners["error:capture"]({ target: { tagName: "SCRIPT", src: "https://pascal-chui.github.io/kzavo/factory/renderer/boards.js?v=1" } });
+  listeners["error:capture"]({ target: { tagName: "IMG", src: "https://pascal-chui.github.io/kzavo/assets/cards/x.webp" } });
+  listeners["error:capture"]({ target: ctx });
+  const list = ctx.KZAVO_ERRORS.list();
+  assert.equal(JSON.stringify(list.map((e) => e.code)), JSON.stringify(["js.resource"]), "les images ont leur repli : pas de trace");
+  assert.equal(list[0].detail, "factory/renderer/boards.js");
+  listeners.load();
+  assert.ok(ctx.KZAVO_ERRORS.list().some((e) => e.code === "js.boot"));
+  const ok = sandbox({ booted: true });
+  ok.listeners.load();
+  assert.equal(ok.ctx.KZAVO_ERRORS.list().length, 0, "module démarré : rien");
 });

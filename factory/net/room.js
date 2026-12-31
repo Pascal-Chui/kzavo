@@ -314,8 +314,10 @@ export async function accountTag(userId, subtle = globalThis.crypto?.subtle) {
 // Profil temporaire gardé sur l'appareil : un identifiant et un nom. Les points d'une partie
 // jouée sans compte sont mis de côté ; après connexion avec Google, la page les enregistre.
 const GUEST_KEY = "kzavo:guest";
+// Stockage de l'appareil, ou null si le navigateur le bloque (lire localStorage lève alors une erreur).
+const deviceStorage = () => { try { return globalThis.localStorage ?? null; } catch { return null; } };
 const PENDING_KEY = "kzavo:pending-results";
-export function guestProfile(storage = globalThis.localStorage, random = Math.random) {
+export function guestProfile(storage = deviceStorage(), random = Math.random) {
   try {
     const saved = JSON.parse(storage?.getItem(GUEST_KEY) || "null");
     if (saved?.id) return saved;
@@ -324,17 +326,17 @@ export function guestProfile(storage = globalThis.localStorage, random = Math.ra
   try { storage?.setItem(GUEST_KEY, JSON.stringify(profile)); } catch { /* stockage indisponible */ }
   return profile;
 }
-export function saveGuest(profile, storage = globalThis.localStorage) {
+export function saveGuest(profile, storage = deviceStorage()) {
   try { storage?.setItem(GUEST_KEY, JSON.stringify(profile)); } catch { /* stockage indisponible */ }
 }
-export function keepPending(summary, storage = globalThis.localStorage) {
+export function keepPending(summary, storage = deviceStorage()) {
   try {
     const list = JSON.parse(storage?.getItem(PENDING_KEY) || "[]");
     list.push(summary);
     storage?.setItem(PENDING_KEY, JSON.stringify(list.slice(-20)));
   } catch { /* stockage indisponible */ }
 }
-export function takePending(storage = globalThis.localStorage) {
+export function takePending(storage = deviceStorage()) {
   try {
     const list = JSON.parse(storage?.getItem(PENDING_KEY) || "[]");
     storage?.removeItem(PENDING_KEY);

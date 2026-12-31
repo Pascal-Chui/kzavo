@@ -65,7 +65,7 @@ npm run smoke -- --game=gemmes --width=390   # un seul jeu, une seule largeur
 - affiche un message à la place d'un jeu ouvert à tous, ou ne dessine pas son plateau ;
 - défile en largeur.
 
-Un jeu « en construction » montre son message : seule l'absence d'erreur compte pour lui. Navigateur : la variable `CHROME`, sinon les emplacements habituels de Chrome, Chromium et Edge. Il ne fait pas partie de `npm run verify`, car il demande un navigateur ; la CI le lance juste après.
+Il ouvre aussi des adresses piégées (`?lang=constructor`, `?game=__proto__`, jeu inconnu, quiz partagé cassé) et les pages principales avec un navigateur qui bloque le stockage : aucune ne doit lever d'exception ni d'erreur `js.*`. Un jeu « en construction » montre son message : seule l'absence d'erreur compte pour lui. Navigateur : la variable `CHROME`, sinon les emplacements habituels de Chrome, Chromium et Edge. Il ne fait pas partie de `npm run verify`, car il demande un navigateur ; la CI le lance juste après.
 
 ## Crochet pre-push (facultatif)
 
