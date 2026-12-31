@@ -137,3 +137,23 @@ test("salle : revanche quand tous les joueurs demandent à rejouer", async () =>
   assert.equal(guest.game.hash(), host.game.hash());
   host.close();
 });
+
+test("salle : un joueur qui part est annoncé, l'hôte qui ferme prévient les joueurs", async () => {
+  const net = memoryNetwork();
+  const host = createHost({ transport: net.connect(), code: "PARTI", game: "atteindre-cible", createGame: create, host: { id: "h", name: "Hôte", plays: true } });
+  const early = createClient({ transport: net.connect(), code: "PARTI", profile: { id: "e", name: "Tôt" }, restore });
+  assert.equal(host.players().length, 2);
+  early.leave();
+  assert.equal(host.players().length, 1, "avant la partie, la place est libérée");
+  const guest = createClient({ transport: net.connect(), code: "PARTI", profile: { id: "g", name: "Ana" }, restore });
+  const other = createClient({ transport: net.connect(), code: "PARTI", profile: { id: "o", name: "Bo" }, restore });
+  host.start({ seed: 5, lang: "fr" });
+  await flush();
+  guest.leave();
+  const ana = host.players().find((p) => p.id === "g");
+  assert.equal(ana.gone, true, "pendant la partie, le joueur est marqué parti");
+  assert.equal(other.lobby.players.find((p) => p.id === "g").gone, true, "les autres joueurs le voient");
+  assert.equal(other.ended, false);
+  host.close();
+  assert.equal(other.ended, true, "l'hôte a fermé la salle");
+});
