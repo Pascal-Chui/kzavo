@@ -329,10 +329,14 @@ const inRoom = () => Boolean(room || normalizeCode(params.get("room")));
 // Page du jeu, sans salle, dans la langue choisie.
 const gameUrl = () => `?game=${encodeURIComponent(gameId)}&lang=${encodeURIComponent(tr.lang)}${params.get("quiz") ? `&quiz=${encodeURIComponent(params.get("quiz"))}` : ""}${location.hash}`;
 // Quitter la salle pour revenir au jeu (confirmation si une salle est ouverte ou rejointe).
+// Quitter la salle : on confirme (« Quitter la salle ? »), les autres joueurs sont prévenus,
+// puis on revient au jeu seul. Une salle déjà fermée par l'hôte se quitte sans question.
 async function leaveRoom() {
-  const ok = await askConfirm($("confirm"), { text: tr.t(room?.role === "host" ? "room.confirmClose" : "room.confirmLeave"), ok: tr.t("room.leaveYes"), cancel: tr.t("room.stay") });
+  const host = room?.role === "host";
+  if (room && !host && room.api.ended) { leave(gameUrl()); return; }
+  const ok = await askConfirm($("confirm"), { text: tr.t(host ? "room.confirmClose" : "room.confirmLeave"), ok: tr.t(host ? "room.close" : "room.leave"), cancel: tr.t("room.stay") });
   if (!ok) return;
-  try { if (room?.role === "host") room.api.close?.(); } catch { /* salle déjà fermée */ }
+  try { if (host) room.api.close?.(); else room?.api.leave?.(); } catch { /* salle déjà fermée */ }
   leave(gameUrl());
 }
 
@@ -476,6 +480,14 @@ async function boot() {
   info = registry.list({ lang: tr.lang }).find((g) => g.id === gameId);
   setupFullscreen();
   recordPending();
+  // Commandes communes à tous, invités d'une salle compris (branchées avant de rejoindre).
+  $("favorite").onclick = toggleFavorite;
+  syncFavorite();
+  $("quit").onclick = () => room ? leaveRoom() : confirmLoss("quit").then((ok) => { if (ok) leave($("back-link").href); });
+  guardLink($("back-link"));
+  guardLink($("home-link"));
+  guardLink($("profile-link"));
+  watchResize(fit);
   const code = normalizeCode(params.get("room"));
   if (code) { joinRoom(code); return; }
   if (gameId === "quiz-perso") {
@@ -499,19 +511,12 @@ async function boot() {
   $("room-join").onclick = () => { const c = normalizeCode($("room-code").value); if (c) location.search = `?game=${encodeURIComponent(gameId)}&room=${c}&lang=${tr.lang}`; };
   applyStatic();
   $("start").onclick = restart;
-  $("favorite").onclick = toggleFavorite;
-  syncFavorite();
   $("pause").onclick = () => (pauseReason === "pause" ? resumeGame() : pauseGame("pause"));
   $("apply").onclick = saveSettings;
   ["players", "difficulty", "theme", "custom"].forEach((id) => { $(id).onchange = settingsChanged; });
   $("stage").onchange = () => { syncTier(); settingsChanged(); };
   $("mode").onchange = () => { syncPlayers(); settingsChanged(); };
-  $("quit").onclick = () => room ? leaveRoom() : confirmLoss("quit").then((ok) => { if (ok) leave($("back-link").href); });
-  guardLink($("back-link"));
-  guardLink($("home-link"));
-  guardLink($("profile-link"));
   addEventListener("beforeunload", (e) => { if (!leaving && !room && inProgress(game)) e.preventDefault(); });
-  watchResize(fit);
   listenPresenter(document, presenterTarget);
   start();
 }
@@ -882,8 +887,7 @@ async function hostRoom() {
   if ($("settings").open) $("settings").close();
   $("open-settings").hidden = true;
   $("start").hidden = true;
-  $("board").replaceChildren();
-  $("status").textContent = "";
+  showPreview();
   renderRoom();
   // La fenêtre « Jouer en salle » reste ouverte et montre l'invitation (QR code, code, lien).
   if (!$("room-entry").open) openSheet("room-entry");
@@ -893,6 +897,23 @@ async function hostRoom() {
     api.tick();
     render();
   }, 250);
+}
+
+// En attendant le lancement, la scène garde le plateau du jeu (une partie neuve, qu'on ne
+// peut pas toucher) : la salle reste sur la page du jeu, pas sur une page vide.
+function showPreview() {
+  lastKey = null;
+  $("status").textContent = "";
+  $("status").classList.remove("turn", "ended");
+  placeInfo([]);
+  try {
+    const count = Math.max(2, info.players.min);
+    const preview = createFromSetup({ game: info.id, seed: 1, now: Date.now(), players: Array.from({ length: count }, (_, i) => ({ id: `p${i + 1}` })), lang: tr.lang, overrides: overrides() });
+    const { nodes } = renderBoard(preview, { tr, viewer: "p1", humans: new Set(), onAct: () => {}, remote: new Set() });
+    $("board").replaceChildren(...nodes.filter((n) => !n?.matches?.("ul.kz-scores, p.kz-line")));
+    $("board").inert = true;
+    fit();
+  } catch { $("board").replaceChildren(); }
 }
 
 function joinLink(code) {
@@ -962,6 +983,9 @@ function roomSide(lines, extra = []) {
 }
 // Revanche : chacun appuie sur Rejouer ; la partie repart quand tous les joueurs l'ont demandé.
 function rematchNodes(api, myId, list) {
+  // Joueurs partis : annoncés à tous, et plus de revanche possible.
+  const gone = list.filter((p) => p.gone).map((p) => el("p", {}, el("strong", { textContent: tr.t("room.left", { name: p.name || tr.t("room.guest") }) })));
+  if (gone.length) return gone;
   if (!game || game.status !== "ended") return [];
   const votes = api.votes ?? [];
   const replay = () => el("button", { type: "button", className: "button dark", textContent: tr.t("win.replay"), onclick: () => api.again() });
@@ -991,6 +1015,7 @@ function renderRoom() {
         $("account-note").hidden = true;
         game.subscribe(() => render());
         if ($("room-entry").open) $("room-entry").close();
+        $("board").inert = false;
       }
       const you = api.seat ? tr.t("room.you", { player: nameOf(game.view(api.seat), api.seat, tr) }) : tr.t("room.screen");
       roomSide([tr.t("room.hosting", { code: api.code, count: list.length }), you], rematchNodes(api, myId, list));
@@ -1028,6 +1053,13 @@ function renderRoom() {
   }
   // Joueur.
   const api = room.api;
+  if (api.ended) {
+    clearInterval(clock);
+    const back = el("button", { type: "button", className: "button dark", textContent: tr.t("play.backToGame"), onclick: () => leave(gameUrl()) });
+    if (game) { roomSide([tr.t("room.closedByHost")], [back]); box.replaceChildren(); box.hidden = true; return; }
+    box.replaceChildren(el("p", { className: "kz-line", textContent: tr.t("room.closedByHost") }), el("div", { className: "kz-row kz-room-actions" }, back));
+    return;
+  }
   if (api.refused) {
     box.replaceChildren(
       el("h2", { textContent: tr.t("room.joinTitle", { code: api.code }) }),
@@ -1131,9 +1163,14 @@ function celebrateWin() {
   const replayFn = room ? () => room.api.again() : () => $("start").click();
   const quitFn = room ? leaveRoom : () => $("quit").click();
   const plainLabels = { replay: tr.t("win.replay"), quit: tr.t(room ? (room.role === "host" ? "room.close" : "room.leave") : "play.quit"), close: tr.t("win.close") };
-  // Perdu ou égalité : la carte seule, sans fête, avec Rejouer et Quitter.
-  if (draw || !winners.length) {
+  // Égalité, ou partie perdue sans gagnant (mine du Démineur, temps écoulé) : la carte seule,
+  // sans fête, avec Rejouer et Quitter.
+  if (draw) {
     if (playing || presenting) celebrate({ mood: "draw", title: tr.t("result.draw"), labels: plainLabels, onReplay: replayFn, onQuit: quitFn });
+    return;
+  }
+  if (!winners.length) {
+    if (playing) celebrate({ mood: "lost", title: tr.t("result.lost"), labels: plainLabels, onReplay: replayFn, onQuit: quitFn });
     return;
   }
   const mine = presenting ? true : room ? winners.includes(seat) : winners.some((w) => humans.has(w));
