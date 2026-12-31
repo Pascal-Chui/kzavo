@@ -55,12 +55,20 @@ Ne pas modifier sans l'accord explicite du propriétaire, après avoir expliqué
 
 ## 6. Vérifications avant chaque pull request
 
-Tout doit être au vert :
+Tout doit être au vert, en une commande (détail dans [factory/docs/21-chaine-qualite.md](factory/docs/21-chaine-qualite.md)) :
 
 ```sh
-cd factory && npm test && npm run check   # dont tests/design.test.js : emojis, symboles, texte en dur
-cd .. && node tests/unit.cjs && python tests/static.py
+cd factory && npm run verify   # npm test, npm run check (dont la qualité), tests/unit.cjs, tests/static.py
 ```
+
+La même commande tourne sur GitHub à chaque pull request (`.github/workflows/verify.yml`) ; `npm run hooks:install` la lance avant chaque `git push`. Elle échoue, avec un message qui dit quoi corriger, quand :
+
+- un fichier, un export ou une clé de traduction n'est plus utilisé (le supprimer ; une exception va dans `factory/scripts/quality-allow.json`, avec sa raison) ;
+- un texte d'interface est écrit en dur, ou une clé manque dans une des cinq langues ;
+- une couleur ou une variante de bouton sort de DESIGN.md et de la palette figée (`factory/scripts/quality-baseline.json`, à ne réécrire qu'avec l'accord du propriétaire) ;
+- un jeu n'est pas au catalogue, n'a pas de fin claire ou ne se joue pas jusqu'au bout ;
+- un code d'erreur est utilisé sans être documenté dans `20-erreurs.md`, ou documenté sans être utilisé ;
+- les versions des modules ne sont pas à jour (`npm run versions`).
 
 Puis regarder la page modifiée dans un navigateur, en largeur ordinateur et téléphone, **en thème clair et en thème sombre** (voir les commandes de capture dans [DESIGN.md](DESIGN.md)). Un test vert ne prouve pas qu'une page est belle.
 

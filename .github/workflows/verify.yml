@@ -1,0 +1,27 @@
+# Chaîne de contrôle KZAVO (factory/docs/21-chaine-qualite.md) : la même commande qu'en local.
+# Gratuit sur un dépôt public. Aucun secret, aucun déploiement : lecture du code et tests seulement.
+name: verify
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: npm run verify
+        working-directory: factory
+        run: npm run verify
