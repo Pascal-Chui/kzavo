@@ -356,6 +356,7 @@ async function boot() {
   try {
     await loadFactory();
   } catch {
+    globalThis.KZAVO_ERRORS?.report("studio.loadError");
     $("load-error").textContent = tr.t("play.loadError");
     $("load-error").hidden = false;
     $("build").disabled = true;

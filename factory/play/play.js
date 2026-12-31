@@ -425,9 +425,12 @@ async function ensureContent(lang) {
   }
 }
 
-function showLoadError(key) {
+// Erreur affichée sur la page de jeu. Elle porte son code (journal des erreurs, docs/20-erreurs.md) ;
+// « play.building » n'est pas une erreur (jeu en construction) et n'est pas journalisée.
+function showLoadError(key, detail = "") {
+  if (key !== "play.building" && lastError !== key) globalThis.KZAVO_ERRORS?.report(key, detail);
   lastError = key;
-  $("load-error").textContent = tr.t(key);
+  $("load-error").textContent = key === "play.building" ? tr.t(key) : `${tr.t(key)} ${tr.t("errors.code", { code: key })}`;
   $("load-error").hidden = false;
 }
 
@@ -440,7 +443,7 @@ async function boot() {
     try { const url = new URL(location.href); url.searchParams.set("lang", tr.lang); history.replaceState(null, "", url); } catch { /* adresse inchangée */ }
     // Un jeu de mots change de banque avec la langue : on recommence une partie (hors salle).
     if (!room && info && game?.def.lang && game.def.lang !== tr.lang && contentRefs(registry.get(info.id), "xx").some((id) => id.includes("xx"))) {
-      try { await ensureContent(tr.lang); } catch { showLoadError("play.loadError"); return; }
+      try { await ensureContent(tr.lang); } catch (error) { showLoadError("play.loadError", `contenu ${tr.lang} : ${error?.message ?? ""}`); return; }
       applyStatic();
       start();
       return;
@@ -465,8 +468,8 @@ async function boot() {
     }
     registry.register(await (await fetch(`../games/${gameId}.json`, FRESH)).json());
     await ensureContent(tr.lang);
-  } catch {
-    showLoadError("play.loadError");
+  } catch (error) {
+    showLoadError("play.loadError", error?.message ?? "");
     return;
   }
   info = registry.list({ lang: tr.lang }).find((g) => g.id === gameId);

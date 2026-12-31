@@ -64,6 +64,16 @@ cd .. && node tests/unit.cjs && python tests/static.py
 
 Puis regarder la page modifiée dans un navigateur, en largeur ordinateur et téléphone, **en thème clair et en thème sombre** (voir les commandes de capture dans [DESIGN.md](DESIGN.md)). Un test vert ne prouve pas qu'une page est belle.
 
+## 6 bis. Erreurs : chacune a un code et laisse une trace (obligatoire)
+
+Le site et chaque jeu tiennent un journal des erreurs, pour retrouver où sont les problèmes. Le détail, la liste des codes et les requêtes pour lire le journal sont dans [factory/docs/20-erreurs.md](factory/docs/20-erreurs.md).
+
+- `factory/ui/errors.js` est chargé **avant tout autre script** par chaque page. Une nouvelle page le charge aussi.
+- Une erreur montrée au joueur a un **code stable** (en général la clé de traduction du message), envoyé avec `globalThis.KZAVO_ERRORS?.report("code", "détail")`, et le message affiché montre ce code (`errors.code`).
+- Un code nouveau est ajouté au tableau de `20-erreurs.md` dans le même commit (`factory/tests/erreurs.test.js` le vérifie).
+- Le détail ne contient **jamais** de donnée personnelle ni de texte tapé par le joueur.
+- Avant de corriger un bogue signalé, lire le journal (`select * from public.error_summary;` dans l'éditeur SQL de Supabase) pour trouver le jeu, la page et la version concernés.
+
 ## 7. Compte rendu
 
 Terminer par un résumé court en français : ce qui a été fait, fichiers touchés (surtout hors de `factory/`), limites, et ce qui n'a pas été vérifié (navigateur réel, téléphone, relecture des traductions).

@@ -1,0 +1,86 @@
+/* KZAVO — journal des erreurs (script classique, chargé par toutes les pages).
+   Chaque erreur a un code stable (voir factory/docs/20-erreurs.md) :
+   - erreurs prévues, signalées par le code : KZAVO_ERRORS.report("quiz.unreachable", "timeout") ;
+   - erreurs imprévues du JavaScript : « js.error » et « js.promise », captées ici.
+   Chaque erreur est gardée sur cet appareil (50 dernières, KZAVO_ERRORS.list()) et envoyée dans la
+   table Supabase public.error_logs (écriture seule, aucune lecture depuis le navigateur).
+
+   Vie privée : ni compte, ni adresse, ni texte tapé par le joueur. La page est réduite à son
+   chemin (sans paramètres), le détail est coupé à 300 caractères et nettoyé des adresses. */
+(() => {
+  const KEY = "kzavo.errors";
+  const KEEP = 50; // erreurs gardées sur l'appareil
+  const SEND_MAX = 10; // envois au plus par page ouverte (une boucle d'erreurs ne noie pas la table)
+  const CODE = /^[a-z0-9][a-z0-9._-]{2,79}$/;
+  const sentKeys = new Set();
+  let sent = 0;
+
+  const params = new URLSearchParams(location.search);
+  // Chemin de la page sans le dossier du dépôt sur GitHub Pages (/kzavo) ni les paramètres.
+  const page = () => location.pathname.replace(/^\/kzavo(?=\/)/, "").slice(0, 80) || "/";
+  const device = () => (globalThis.matchMedia?.("(max-width: 700px)").matches ? "phone" : "desktop");
+  // Version : empreinte du module principal de la page (?v=…), sinon celle de app.js.
+  const version = () => {
+    const src = document.querySelector('script[type="module"][src*="?v="], script[src*="app.js?v="]')?.getAttribute("src") ?? "";
+    return (src.split("?v=")[1] ?? "").slice(0, 40);
+  };
+  // Adresses retirées (elles peuvent porter un code de salle ou un quiz partagé).
+  const clean = (text) => String(text ?? "").replace(/https?:\/\/[^\s)]+/g, (url) => url.split(/[?#]/)[0].replace(/^.*\/(factory\/|kzavo\/)/, "$1")).replace(/\s+/g, " ").trim().slice(0, 300);
+
+  function read() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; }
+  }
+  function keep(entry) {
+    try { localStorage.setItem(KEY, JSON.stringify([...read(), entry].slice(-KEEP))); } catch { /* stockage indisponible */ }
+  }
+  function send(entry) {
+    const config = globalThis.KZAVO_CONFIG;
+    if (!config?.supabaseUrl || !config?.publishableKey || sent >= SEND_MAX) return;
+    sent++;
+    const { at, ...row } = entry;
+    globalThis.fetch?.(`${config.supabaseUrl}/rest/v1/error_logs`, {
+      method: "POST",
+      keepalive: true,
+      headers: { "Content-Type": "application/json", apikey: config.publishableKey, Prefer: "return=minimal" },
+      body: JSON.stringify(row),
+    }).catch(() => { /* hors ligne : rien de plus, elle reste sur cet appareil */ });
+  }
+
+  function report(code, detail = "") {
+    if (!CODE.test(code)) code = "js.unknown-code";
+    const entry = {
+      at: new Date().toISOString(),
+      code,
+      page: page(),
+      game: (params.get("game") || "").slice(0, 60) || null,
+      lang: (document.documentElement.lang || "").slice(0, 5) || null,
+      detail: clean(detail) || null,
+      version: version() || null,
+      device: device(),
+    };
+    // Une même erreur n'est envoyée qu'une fois par page ouverte.
+    const key = `${code}|${entry.detail}`;
+    if (sentKeys.has(key)) return entry;
+    sentKeys.add(key);
+    keep(entry);
+    send(entry);
+    return entry;
+  }
+
+  // Bruit sans intérêt : extensions du navigateur, scripts d'autres sites, boucle de ResizeObserver.
+  const noise = (text, file = "") => /^(chrome|moz|safari)-extension:/.test(file) || /^Script error\.?$/.test(text) || /ResizeObserver loop/.test(text);
+
+  globalThis.addEventListener?.("error", (event) => {
+    if (!event?.message || noise(event.message, event.filename)) return;
+    const file = clean(event.filename);
+    report("js.error", `${event.message}${file ? ` (${file}:${event.lineno}:${event.colno})` : ""}`);
+  });
+  globalThis.addEventListener?.("unhandledrejection", (event) => {
+    const reason = event?.reason;
+    const text = reason?.message ?? String(reason ?? "");
+    if (!text || noise(text)) return;
+    report("js.promise", text);
+  });
+
+  globalThis.KZAVO_ERRORS = { report, list: read, clear: () => { try { localStorage.removeItem(KEY); } catch { /* rien */ } } };
+})();

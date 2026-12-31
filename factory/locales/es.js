@@ -281,6 +281,7 @@ export default {
     "play.building": "Este juego sigue en construcción. Pronto estará abierto a todos.",
     "play.unknown": "Este juego no existe o ya no está disponible.",
     "play.loadError": "No se pudo cargar el juego. Revisa tu conexión y recarga la página.",
+    "errors.code": "(código: {code})",
     "play.handoff": "Pasa el dispositivo a {player}.",
     "play.handoffNote": "No se muestra nada secreto hasta que alguien toque el botón.",
     "play.ready": "Soy yo, mostrar",
