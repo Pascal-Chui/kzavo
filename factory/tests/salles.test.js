@@ -1,0 +1,109 @@
+// Salles : l'hôte qui joue, les invités avec ou sans compte, le refus d'un même compte.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { registry } from "./helpers.js";
+import { createHost, createClient, memoryNetwork, accountTag } from "../net/room.js";
+import { webcrypto } from "node:crypto";
+
+const create = (setup) => registry.create(setup.game, { players: setup.players, seed: setup.seed, now: setup.now, lang: setup.lang, difficulty: setup.difficulty ?? undefined, overrides: setup.overrides });
+const restore = (setup, entries) => { const g = create(setup); entries.forEach((e) => g.dispatch(e)); return g; };
+const flush = () => new Promise((r) => setTimeout(r, 300));
+
+test("salle à deux : l'hôte joue p1, l'invité p2, chacun ne joue que son tour, même partie partout", async () => {
+  const net = memoryNetwork();
+  const host = createHost({ transport: net.connect(), code: "MORPI", game: "morpion", createGame: create, host: { id: "host-1", name: "Pascal", account: "aaa", plays: true } });
+  const guest = createClient({ transport: net.connect(), code: "MORPI", profile: { id: "g1", name: "Ana" }, restore });
+  assert.deepEqual(host.players().map((p) => [p.name, p.host, p.member]), [["Pascal", true, true], ["Ana", false, false]]);
+  assert.equal(guest.lobby.players[0].host, true, "l'invité voit qui est l'hôte");
+  assert.ok(!JSON.stringify(guest.lobby).includes("aaa"), "l'empreinte du compte n'est pas diffusée");
+  host.start({ seed: 3, lang: "fr" });
+  assert.equal(host.seat, "p1");
+  assert.equal(guest.seat, "p2");
+  const first = host.game.current;
+  assert.equal(first, "p1");
+  // L'invité ne peut pas jouer à la place de l'hôte ; l'hôte joue son coup.
+  assert.equal(host.act({ type: "grid.place", player: "p2", payload: { index: 0 } }).ok, false);
+  const legal = host.game.legalActions("p1")[0];
+  assert.equal(host.act(legal).ok, true);
+  await flush();
+  assert.equal(guest.game.hash(), host.game.hash());
+  guest.act(guest.game.legalActions("p2")[0]);
+  await flush();
+  assert.equal(host.game.log.length, 2);
+  assert.equal(guest.game.hash(), host.game.hash());
+  // Un message forgé au nom de l'hôte est ignoré.
+  net.connect().send({ t: "hello", id: "host-1", name: "Faux" });
+  assert.equal(host.players()[0].name, "Pascal");
+  host.close();
+});
+
+test("salle : un même compte que l'hôte est refusé, puis entre sans compte", async () => {
+  const net = memoryNetwork();
+  const host = createHost({ transport: net.connect(), code: "SAMEA", game: "dames", createGame: create, host: { id: "host-2", name: "Pascal", account: "acc-1", plays: true } });
+  const same = createClient({ transport: net.connect(), code: "SAMEA", profile: { id: "g7", name: "Pascal tel", account: "acc-1" }, restore });
+  assert.equal(same.refused, "same-account");
+  assert.equal(host.players().length, 1, "le téléphone refusé n'entre pas");
+  same.leave();
+  const guest = createClient({ transport: net.connect(), code: "SAMEA", profile: { id: "g7", name: "Pascal tel" }, restore });
+  assert.equal(guest.refused, null);
+  assert.equal(host.players().length, 2);
+  // Deux téléphones invités avec le même compte : le second est refusé aussi.
+  const other = createClient({ transport: net.connect(), code: "SAMEA", profile: { id: "g8", name: "Bo", account: "acc-2" }, restore });
+  const twin = createClient({ transport: net.connect(), code: "SAMEA", profile: { id: "g9", name: "Bo bis", account: "acc-2" }, restore });
+  assert.equal(other.refused, null);
+  assert.equal(twin.refused, "same-account");
+  host.close();
+});
+
+test("salle : grand quiz, l'écran de l'hôte présente sans jouer", () => {
+  const net = memoryNetwork();
+  const host = createHost({ transport: net.connect(), code: "QUIZZ", game: "quiz-direct", createGame: create, host: { id: "host-3", name: "Écran", plays: false } });
+  createClient({ transport: net.connect(), code: "QUIZZ", profile: { id: "g1", name: "Ana" }, restore });
+  assert.deepEqual(host.players().map((p) => p.name), ["Ana"]);
+  host.start({ seed: 1, lang: "fr" });
+  assert.equal(host.seat, null);
+  host.close();
+});
+
+test("salle : empreinte de compte stable, courte, différente selon le compte, nulle sans compte", async () => {
+  const a = await accountTag("user-1", webcrypto.subtle);
+  assert.match(a, /^[0-9a-f]{24}$/);
+  assert.equal(await accountTag("user-1", webcrypto.subtle), a);
+  assert.notEqual(await accountTag("user-2", webcrypto.subtle), a);
+  assert.equal(await accountTag(null, webcrypto.subtle), null);
+  assert.ok(!a.includes("user"));
+});
+
+// Chaque jeu jouable en salle (hors grands quiz) va jusqu'au bout entre l'hôte et un invité,
+// avec la même partie sur les deux appareils.
+test("salle : chaque jeu en ligne se joue jusqu'au bout, hôte et invité, même état à la fin", async () => {
+  const { chooseAction } = await import("../components/ai.js");
+  const games = registry.list().filter((g) => g.modes.includes("online") && g.players.max <= 10);
+  assert.ok(games.length >= 25, `jeux en salle : ${games.length}`);
+  for (const info of games) {
+    const net = memoryNetwork();
+    let clock = 1000;
+    const now = () => clock;
+    const host = createHost({ transport: net.connect(), code: "TESTS", game: info.id, createGame: create, now, host: { id: "host", name: "Hôte", plays: true } });
+    const others = Math.max(1, info.players.min - 1);
+    const clients = Array.from({ length: others }, (_, i) => createClient({ transport: net.connect(), code: "TESTS", profile: { id: `g${i}`, name: `J${i}` }, restore, now }));
+    host.start({ seed: 11, lang: "fr" });
+    const game = host.game;
+    const bySeat = Object.fromEntries(clients.map((c) => [c.seat, c]));
+    for (let step = 0; step < 4000 && game.status === "playing"; step++) {
+      clock += 700;
+      host.tick();
+      const actors = game.current ? [game.current] : game.players;
+      for (const p of actors) {
+        if (game.status !== "playing") break;
+        const action = chooseAction(game, p, { seed: step + 1 });
+        if (!action) continue;
+        if (p === host.seat) host.act(action); else bySeat[p].act(action);
+      }
+    }
+    assert.equal(game.status, "ended", `${info.id} : la partie se termine`);
+    await flush();
+    for (const c of clients) assert.equal(c.game.hash(), game.hash(), `${info.id} : même état chez l'invité`);
+    host.close();
+  }
+});

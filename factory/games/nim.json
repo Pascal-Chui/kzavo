@@ -10,10 +10,7 @@
     "min": 2,
     "max": 2
   },
-  "modes": [
-    "solo",
-    "local"
-  ],
+  "modes": ["solo", "local", "online"],
   "components": [
     {
       "id": "turns",

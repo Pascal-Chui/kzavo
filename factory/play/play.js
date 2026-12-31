@@ -16,7 +16,7 @@ import { pieceSet } from "../renderer/stones.js";
 import { contentRefs } from "../factory/factory.js";
 import { summarizeResult } from "../factory/result.js";
 import { encodeQR, qrSvgPath } from "../net/qr.js";
-import { createHost, createClient, localTransport, supabaseTransport, makeRoomCode, normalizeCode, guestProfile, saveGuest, keepPending, takePending } from "../net/room.js";
+import { createHost, createClient, localTransport, supabaseTransport, makeRoomCode, normalizeCode, guestProfile, saveGuest, keepPending, takePending, accountTag, MAX_PLAYERS } from "../net/room.js";
 import { askConfirm, inProgress } from "../ui/confirm.js";
 import { fitBoard, growBoard, stageHeight, watchResize } from "../ui/fit.js";
 import { renderField, summarize, teamsValue } from "../ui/settings-panel.js";
@@ -232,6 +232,8 @@ function buildExtraSettings() {
 // Résumé des réglages en cours, visible même panneau replié (téléphone, partie en cours).
 function updateSummary() {
   if (!info) return;
+  // En salle, les réglages de la page (mode, ordinateur) ne s'appliquent pas.
+  if (room) { $("settings-summary").textContent = tr.t("room.open"); return; }
   const parts = [];
   const label = (id) => $(id).selectedOptions?.[0]?.textContent ?? "";
   if (!$("mode-field").hidden) parts.push(label("mode"));
@@ -333,7 +335,6 @@ async function leaveRoom() {
   try { if (room?.role === "host") room.api.close?.(); } catch { /* salle déjà fermée */ }
   leave(gameUrl());
 }
-const leaveButton = () => el("button", { type: "button", className: "button kz-room-leave", textContent: tr.t("play.backToGame"), onclick: leaveRoom });
 
 // Favoris : mêmes données que l'accueil (localStorage « kzavo:favorites », identifiants du site).
 const FAV_KEY = "kzavo:favorites";
@@ -599,7 +600,7 @@ function start() {
 // joue en même temps (quiz), le premier qui n'a pas encore joué ; sinon p1.
 const viewer = () => {
   if (room?.role === "client") return room.api.seat ?? game.players[0];
-  if (room?.role === "host") return game.players[0];
+  if (room?.role === "host") return room.api.seat ?? game.players[0];
   if (humans.size < 2) return "p1";
   return game.current ?? game.players.find((p) => game.legalActions(p).length) ?? "p1";
 };
@@ -615,6 +616,7 @@ let lastKey = null;
 
 function act(action) {
   if (room?.role === "client") { room.api.act(action); return; }
+  if (room?.role === "host") { if (room.api.seat) room.api.act(action); return; }
   if (pauseReason) return;
   const res = game.dispatch({ ...action, at: gameNow() });
   if (!res.ok) {
@@ -720,8 +722,9 @@ function render() {
     return;
   }
   lastKey = key;
-  const shown = room?.role === "host" ? new Set() : room?.role === "client" ? new Set(room.api.seat ? [room.api.seat] : []) : humans;
-  const { status, nodes } = renderBoard(game, { tr, viewer: me, humans: shown, onAct: act });
+  const shown = room?.role === "host" ? new Set(room.api.seat ? [room.api.seat] : []) : room?.role === "client" ? new Set(room.api.seat ? [room.api.seat] : []) : humans;
+  const remote = room ? new Set(game.players.filter((p) => !shown.has(p))) : null;
+  const { status, nodes } = renderBoard(game, { tr, viewer: me, humans: shown, onAct: act, remote });
   const sharedTurn = !room && humans.size > 1 && game.status === "playing" && !game.current && game.legalActions(me).length;
   $("status").textContent = stageStatus(sharedTurn ? tr.t("status.turn", { player: nameOf(game.view(me), me, tr) }) : (computerStatus(view) ?? status));
   $("status").classList.toggle("ended", game.status !== "playing");
@@ -843,10 +846,24 @@ async function transportFor(code) {
   return supabaseTransport(code) ?? localTransport(code);
 }
 
+// L'hôte joue dans les jeux à peu de joueurs ; dans un grand quiz, son écran présente.
+const hostPlays = () => info.players.max <= 10;
+// Profil de cet appareil pour une salle : nom et empreinte du compte connecté (sinon invité).
+async function roomProfile() {
+  const auth = globalThis.KZAVO_AUTH;
+  await auth?.init?.().catch(() => null);
+  const user = auth?.user ?? null;
+  const guest = guestProfile();
+  const account = await accountTag(user?.id).catch(() => null);
+  const name = guest.name || user?.name?.split(" ")[0] || tr.t("room.guestName", { n: guest.number });
+  return { guest, user, account, name: name.slice(0, 24) };
+}
+
 async function hostRoom() {
   const code = makeRoomCode();
   const transport = await transportFor(code);
   if (!transport) { showLoadError("room.unsupported"); return; }
+  const me = await roomProfile();
   clearInterval(clock);
   clearTimeout(aiTimer);
   game = null;
@@ -855,15 +872,21 @@ async function hostRoom() {
     code,
     game: info.id,
     createGame: createFromSetup,
+    host: { id: `host-${code}`, name: me.name, account: me.account, plays: hostPlays() },
+    max: Math.min(info.players.max, MAX_PLAYERS),
     onChange: () => renderRoom(),
   });
   room = { role: "host", api, transport };
   applyStatic();
-  hideSheets();
+  updateSummary();
+  if ($("settings").open) $("settings").close();
+  $("open-settings").hidden = true;
   $("start").hidden = true;
   $("board").replaceChildren();
   $("status").textContent = "";
   renderRoom();
+  // La fenêtre « Jouer en salle » reste ouverte et montre l'invitation (QR code, code, lien).
+  if (!$("room-entry").open) openSheet("room-entry");
   // L'hôte rappelle régulièrement l'état de la salle (nouveaux arrivants).
   clock = setInterval(() => {
     if (!api.started) { api.announce(); return; }
@@ -898,52 +921,103 @@ function qrNode(text) {
   return svg;
 }
 
+// Bouton « Copier » : copie le texte et l'annonce un instant (« Copié »).
+function copyButton(key, text) {
+  const button = el("button", { type: "button", className: "button kz-copy", textContent: tr.t(key) });
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = tr.t("room.copied");
+      setTimeout(() => { if (button.isConnected) button.textContent = tr.t(key); }, 1600);
+    } catch (error) {
+      globalThis.KZAVO_ERRORS?.report("room.copy", error?.message ?? "");
+    }
+  };
+  return button;
+}
+
+// Liste des joueurs : l'hôte est marqué, ainsi que « toi » et les joueurs sans compte.
+function playerList(list, myId) {
+  return el("ul", { className: "kz-room-players" }, list.map((p) => {
+    const tags = [p.host && tr.t("room.hostTag"), p.id === myId && tr.t("room.youTag"), !p.member && tr.t("room.noAccount")].filter(Boolean);
+    return el("li", { className: p.host ? "host" : "" }, el("strong", { textContent: p.name || tr.t("room.guest") }), tags.length ? el("span", { textContent: tags.join(" · ") }) : null);
+  }));
+}
+
+const closeRoomButton = () => el("button", { type: "button", className: "button kz-room-leave", textContent: tr.t(room?.role === "host" ? "room.close" : "play.backToGame"), onclick: leaveRoom });
+const inviteButton = () => el("button", { type: "button", className: "button", textContent: tr.t("room.invite"), onclick: () => openSheet("room-entry") });
+
 function renderRoom() {
   const box = $("room");
   box.hidden = false;
   if (room.role === "host") {
     const api = room.api;
     const list = api.players();
+    const myId = `host-${api.code}`;
+    $("room-choose").hidden = true;
+    $("room-lobby").hidden = false;
+    $("open-room").hidden = api.started;
     if (api.started) {
       if (!game) {
         game = api.game;
         lastKey = null;
+        recorded = false;
+        celebrated = false;
         game.subscribe(() => render());
+        if ($("room-entry").open) $("room-entry").close();
       }
-      box.replaceChildren(el("p", { className: "kz-note", textContent: tr.t("room.hosting", { code: api.code, count: list.length }) }));
+      const you = api.seat ? tr.t("room.you", { player: nameOf(game.view(api.seat), api.seat, tr) }) : tr.t("room.screen");
+      box.replaceChildren(el("div", { className: "kz-room-bar" }, el("p", { className: "kz-line", textContent: `${tr.t("room.hosting", { code: api.code, count: list.length })} · ${you}` }), closeRoomButton()));
+      $("game-area").hidden = false;
       render();
       return;
     }
     const link = joinLink(api.code);
-    const startButton = el("button", { type: "button", className: "button primary", textContent: tr.t("room.start"), disabled: list.length < info.players.min });
+    // Au moins un invité : avec l'hôte qui joue, deux joueurs (ou le minimum du jeu).
+    const enough = list.length >= Math.max(hostPlays() ? 2 : 1, info.players.min);
+    const startButton = el("button", { type: "button", className: "button primary", textContent: tr.t("room.start"), disabled: !enough });
     startButton.onclick = () => api.start({ seed: Date.now() % 1e6, lang: tr.lang, difficulty: $("difficulty").value || null, overrides: overrides() });
-    box.replaceChildren(
-      el("h2", { textContent: tr.t("room.title") }),
+    $("room-lobby").replaceChildren(
       el("div", { className: "kz-room-join" },
         qrNode(link),
-        el("div", {},
-          el("p", { className: "kz-room-code", textContent: api.code }),
+        el("div", { className: "kz-room-codes" },
           el("p", { className: "kz-note", textContent: tr.t("room.how") }),
-          el("p", { className: "kz-room-link" }, el("a", { href: link, target: "_blank", rel: "noopener", textContent: link })),
-          el("p", { className: "kz-note", textContent: tr.t(room.transport.kind === "online" ? "room.online" : "room.localOnly") }))),
+          el("p", { className: "kz-room-code", textContent: api.code }),
+          el("div", { className: "kz-row kz-room-copy" }, copyButton("room.copyCode", api.code), copyButton("room.copyLink", link)),
+          el("p", { className: "kz-room-link", textContent: link }))),
       el("p", { className: "kz-line", textContent: tr.t("room.count", { count: list.length, max: tr.number(api.max) }) }),
-      el("ul", { className: "kz-room-players" }, list.map((p) => el("li", { textContent: p.name || tr.t("room.guest") }))),
-      el("div", { className: "kz-row kz-room-actions" }, startButton, leaveButton()),
+      playerList(list, myId),
+      el("p", { className: "kz-note", textContent: tr.t(enough ? "room.youHost" : "room.needPlayers") }),
+      el("p", { className: "kz-note", textContent: tr.t(room.transport.kind === "online" ? "room.online" : "room.localOnly") }),
+      el("div", { className: "kz-row kz-room-actions" }, startButton, closeRoomButton()),
     );
+    // Sous la fenêtre, sur la page : la salle reste visible même fenêtre fermée.
+    box.replaceChildren(el("div", { className: "kz-room-bar" }, el("p", { className: "kz-line", textContent: tr.t("room.waitingHost", { code: api.code, count: list.length }) }), inviteButton(), closeRoomButton()));
     $("game-area").hidden = false;
     return;
   }
   // Joueur.
   const api = room.api;
+  if (api.refused) {
+    box.replaceChildren(
+      el("h2", { textContent: tr.t("room.joinTitle", { code: api.code }) }),
+      el("p", { className: "kz-line", textContent: tr.t("room.sameAccount") }),
+      el("div", { className: "kz-row kz-room-actions" }, el("button", { type: "button", className: "button primary", textContent: tr.t("room.continueGuest"), onclick: () => joinRoom(api.code, { guestOnly: true, auto: true }) }), closeRoomButton()),
+    );
+    return;
+  }
   if (!api.game) {
     lastKey = null;
     const lobby = api.lobby;
-    box.replaceChildren(
+    // replaceChildren écrirait « null » pour un élément absent : on filtre.
+    box.replaceChildren(...[
       el("h2", { textContent: tr.t("room.joined", { code: api.code }) }),
       el("p", { className: "kz-line", textContent: lobby ? tr.t("room.waiting", { count: lobby.players.length }) : tr.t("room.connecting") }),
+      lobby && playerList(lobby.players, room.profileId),
+      lobby && el("p", { className: "kz-note", textContent: tr.t("room.hostStarts") }),
       el("p", { className: "kz-note", textContent: tr.t(room.transport.kind === "online" ? "room.online" : "room.localOnly") }),
-      leaveButton(),
-    );
+      el("div", { className: "kz-row kz-room-actions" }, closeRoomButton()),
+    ].filter(Boolean));
     return;
   }
   if (game !== api.game) {
@@ -953,30 +1027,33 @@ function renderRoom() {
     celebrated = false;
     game.subscribe(() => render());
   }
-  box.replaceChildren(el("p", { className: "kz-note", textContent: api.seat ? tr.t("room.you", { player: nameOf(game.view(api.seat), api.seat, tr) }) : tr.t("room.spectator") }));
+  box.replaceChildren(el("div", { className: "kz-room-bar" }, el("p", { className: "kz-line", textContent: api.seat ? tr.t("room.you", { player: nameOf(game.view(api.seat), api.seat, tr) }) : tr.t("room.spectator") }), closeRoomButton()));
   $("game-area").hidden = false;
   render();
 }
 
 // ── Salle : joueur ──
-async function joinRoom(code) {
-  const profile = guestProfile();
+// `guestOnly` : entrer sans compte (après un refus « même compte que l'hôte ») ;
+// `auto` : sans redemander le nom.
+async function joinRoom(code, { guestOnly = false, auto = false } = {}) {
+  try { room?.api.leave?.(); } catch { /* ancienne connexion déjà fermée */ }
+  clearInterval(clock);
+  const me = await roomProfile();
   const transport = await transportFor(code);
   if (!transport) { showLoadError("room.unsupported"); return; }
   hideSheets();
   $("start").hidden = true;
   const box = $("room");
   box.hidden = false;
-  const name = el("input", { maxLength: 24, autocomplete: "nickname", value: profile.name || tr.t("room.guestName", { n: profile.number }) });
-  const go = el("button", { type: "button", className: "button primary", textContent: tr.t("room.enter") });
-  box.replaceChildren(el("h2", { textContent: tr.t("room.joinTitle", { code }) }), el("label", { className: "kz-join" }, el("span", { textContent: tr.t("room.yourName") }), name), el("div", { className: "kz-row kz-room-actions" }, go, leaveButton()));
-  go.onclick = async () => {
-    profile.name = name.value.trim().slice(0, 24) || tr.t("room.guestName", { n: profile.number });
+  const profile = me.guest;
+  const enter = (name) => {
+    profile.name = name.trim().slice(0, 24) || tr.t("room.guestName", { n: profile.number });
     saveGuest(profile);
+    const account = guestOnly ? null : me.account;
     const api = createClient({
       transport,
       code,
-      profile,
+      profile: { id: profile.id, name: profile.name, account },
       restore: (setup, entries) => {
         const g = createFromSetup(setup);
         for (const e of entries) g.dispatch(e);
@@ -984,11 +1061,23 @@ async function joinRoom(code) {
       },
       onChange: () => renderRoom(),
     });
-    room = { role: "client", api, transport };
+    room = { role: "client", api, transport, profileId: profile.id };
+    updateSummary();
     // Décompte du chrono à l'heure de l'hôte ; nouvelle annonce si l'hôte n'a pas répondu.
     clock = setInterval(() => { if (!api.lobby && !api.game) api.hello(); if (game) render(); }, 1000);
     renderRoom();
   };
+  if (auto) { enter(profile.name || me.name); return; }
+  const name = el("input", { maxLength: 24, autocomplete: "nickname", value: profile.name || me.name });
+  const go = el("button", { type: "button", className: "button primary", textContent: tr.t("room.enter") });
+  const who = me.user && !guestOnly ? tr.t("room.signedAs", { name: me.user.name || tr.t("room.guest") }) : tr.t("room.asGuest");
+  box.replaceChildren(
+    el("h2", { textContent: tr.t("room.joinTitle", { code }) }),
+    el("label", { className: "kz-join" }, el("span", { textContent: tr.t("room.yourName") }), name),
+    el("p", { className: "kz-note", textContent: who }),
+    el("div", { className: "kz-row kz-room-actions" }, go, closeRoomButton()),
+  );
+  go.onclick = () => enter(name.value);
 }
 
 // Fin de partie : avec un compte Google, les points sont gardés ; sinon, on propose la connexion
@@ -1001,10 +1090,11 @@ function celebrateWin() {
   celebrated = true;
   const { winners = [], draw } = game.view(viewer()).result ?? {};
   if (draw || !winners.length) return;
-  const mine = room?.role === "host" || (room?.role === "client" ? winners.includes(room.api.seat) : winners.some((w) => humans.has(w)));
+  const seat = room?.api.seat ?? null;
+  const mine = room?.role === "host" && !seat ? true : room ? winners.includes(seat) : winners.some((w) => humans.has(w));
   if (!mine) return;
   // Carte de victoire : titre du message de fin, étoiles de la qualité de la victoire, Rejouer, Quitter.
-  const winner = room?.role === "client" ? room.api.seat : winners.find((w) => humans.has(w)) ?? winners[0];
+  const winner = seat ?? winners.find((w) => humans.has(w)) ?? winners[0];
   const time = globalThis.KZAVO_FACTORY?.games?.find((g) => g.factory === gameId)?.time;
   const stars = rateWin(game.view(viewer()), winner, { seconds: startedAt ? (gameNow() - startedAt) / 1000 : undefined, time });
   // Jeu à niveaux : le niveau réussi est gardé, le suivant se débloque et se lance d'un appui.
@@ -1036,9 +1126,9 @@ function showAccount(key, withButton = false) {
   $("account-note").hidden = false;
 }
 function keepResult() {
-  if (recorded || room?.role === "host") return;
+  if (recorded || (room?.role === "host" && !room.api.seat)) return;
   recorded = true;
-  const player = room?.role === "client" ? room.api.seat : "p1";
+  const player = room ? room.api.seat : "p1";
   if (!player) return;
   const summary = summarizeResult(game, player, { humans: room ? 1 : humans.size });
   if (!auth?.configured) return;

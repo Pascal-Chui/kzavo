@@ -1,4 +1,4 @@
-// Salles de jeu en direct : un écran hôte (télévision, ordinateur, téléphone posé) et
+// Salles de jeu en direct : un hôte (qui joue, ou dont l'écran présente un grand quiz) et
 // jusqu'à 100 joueurs qui rejoignent avec leur propre téléphone, par QR code, lien ou code.
 //
 // Principe (même idée qu'engine/sync.js) : le moteur est déterministe, donc l'hôte n'envoie
@@ -12,10 +12,16 @@
 // Limite assumée : chaque appareil connaît l'état complet (par exemple la bonne réponse
 // du quiz). Pour un jeu entre inconnus avec enjeu, il faudrait un serveur faisant autorité.
 //
+// Rôles : l'hôte crée la salle et lui seul lance la partie. Dans un jeu à peu de joueurs, il
+// joue aussi (place p1) ; dans un grand quiz, son écran présente et ne joue pas.
+// Comptes : chacun peut jouer sans compte (profil invité). Un compte n'entre qu'une fois :
+// `account` est une empreinte du compte (jamais l'identifiant lui-même) ; un même compte
+// que l'hôte ou qu'un joueur déjà présent est refusé (« same-account »).
+//
 // Messages (champ t)
-//   joueur → hôte : hello { id, name } · act { id, action } · sync? { id }
+//   joueur → hôte : hello { id, name, account } · act { id, action } · sync? { id }
 //   hôte → tous   : lobby { players, max, started } · start { setup, seats } · batch { from, entries }
-//                   · sync { setup, entries, seats } · closed {}
+//                   · sync { setup, entries, seats } · refused { to, reason } · closed {}
 export const MAX_PLAYERS = 100;
 const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const FLUSH_MS = 250;
@@ -28,11 +34,16 @@ export const channelName = (code) => `kzavo-room-${normalizeCode(code)}`;
 
 // Hôte. `createGame(setup)` crée la partie (la page fournit la factory) ; setup est un
 // objet JSON { game, seed, now, players, lang, difficulty, overrides } renvoyé tel quel aux joueurs.
-export function createHost({ transport, code, game: gameId, createGame, max = MAX_PLAYERS, now = () => Date.now(), onChange = () => {} }) {
-  const guests = new Map(); // id → { id, name, seat }
+// `host` : { id, name, account, plays } ; avec `plays`, l'hôte est le premier joueur (p1).
+export function createHost({ transport, code, game: gameId, createGame, host = null, max = MAX_PLAYERS, now = () => Date.now(), onChange = () => {} }) {
+  const guests = new Map(); // id → { id, name, seat, host, account }
+  if (host?.plays) guests.set(host.id, { id: host.id, name: String(host.name || "").slice(0, 24), seat: null, host: true, account: host.account ?? null });
   let game = null, setup = null, sent = [], pending = [], flushTimer = null, closed = false;
   const seats = () => Object.fromEntries([...guests.values()].filter((g) => g.seat).map((g) => [g.id, g.seat]));
-  const players = () => [...guests.values()].map(({ id, name, seat }) => ({ id, name, seat: seat ?? null }));
+  // Liste publique : l'empreinte du compte n'est pas diffusée, seulement « avec ou sans compte ».
+  const players = () => [...guests.values()].map(({ id, name, seat, host: isHost, account }) => ({ id, name, seat: seat ?? null, host: Boolean(isHost), member: Boolean(account) }));
+  // Un compte déjà présent (l'hôte ou un autre joueur) ne peut pas entrer une seconde fois.
+  const taken = (account, id) => Boolean(account) && (account === host?.account || [...guests.values()].some((g) => g.id !== id && g.account === account));
   const lobby = () => transport.send({ t: "lobby", code, game: gameId, players: players(), max, started: Boolean(game) });
 
   function flush() {
@@ -50,10 +61,13 @@ export function createHost({ transport, code, game: gameId, createGame, max = MA
   transport.onMessage((msg) => {
     if (closed || !msg || typeof msg !== "object") return;
     if (msg.t === "hello" && typeof msg.id === "string") {
+      if (msg.id === host?.id) return;
+      const account = typeof msg.account === "string" ? msg.account.slice(0, 64) : null;
+      if (taken(account, msg.id)) { transport.send({ t: "refused", to: msg.id, reason: "same-account" }); return; }
       const known = guests.get(msg.id);
       const name = String(msg.name || "").trim().slice(0, 24);
-      if (known) known.name = name || known.name;
-      else if (!game && guests.size < max) guests.set(msg.id, { id: msg.id, name, seat: null });
+      if (known) { known.name = name || known.name; known.account = account; }
+      else if (!game && guests.size < max) guests.set(msg.id, { id: msg.id, name, seat: null, host: false, account });
       lobby();
       if (game) transport.send({ t: "sync", to: msg.id, setup, entries: sent, seats: seats(), now: now() });
       onChange(api);
@@ -73,6 +87,8 @@ export function createHost({ transport, code, game: gameId, createGame, max = MA
     code,
     get game() { return game; },
     get started() { return Boolean(game); },
+    // Place de l'hôte quand il joue (sinon null : son écran présente la partie).
+    get seat() { return host?.plays ? guests.get(host.id)?.seat ?? null : null; },
     players,
     max,
     // Lance la partie avec les joueurs présents (places p1, p2…).
@@ -88,6 +104,14 @@ export function createHost({ transport, code, game: gameId, createGame, max = MA
       lobby();
       onChange(api);
       return game;
+    },
+    // Coup de l'hôte quand il joue : appliqué ici puis diffusé comme ceux des joueurs.
+    act(action) {
+      const seat = api.seat;
+      if (!game || !seat || game.status !== "playing" || action?.player !== seat) return { ok: false };
+      const res = game.dispatch({ type: action.type, player: seat, payload: action.payload ?? {}, at: now() });
+      if (res.ok) { queue({ ...game.log.at(-1), hash: game.hash() }); onChange(api); }
+      return res;
     },
     // Top d'horloge de l'hôte : diffusé seulement s'il change la partie.
     tick() {
@@ -111,9 +135,10 @@ export function createHost({ transport, code, game: gameId, createGame, max = MA
 }
 
 // Joueur. `restore(setup, entries)` reconstruit la partie (la page fournit la factory).
+// `profile.account` : empreinte du compte connecté, ou absent pour jouer sans compte.
 export function createClient({ transport, code, profile, restore, now = () => Date.now(), onChange = () => {} }) {
-  let game = null, seat = null, lobbyState = null, applied = 0, offset = 0, closed = false, asked = false;
-  const hello = () => transport.send({ t: "hello", id: profile.id, name: profile.name });
+  let game = null, seat = null, lobbyState = null, applied = 0, offset = 0, closed = false, asked = false, refused = null;
+  const hello = () => { if (!refused) transport.send({ t: "hello", id: profile.id, name: profile.name, account: profile.account ?? null }); };
   const resync = () => { if (!asked) { asked = true; transport.send({ t: "sync?", id: profile.id }); } };
   const clock = (hostNow) => { if (typeof hostNow === "number") offset = hostNow - now(); };
 
@@ -138,7 +163,8 @@ export function createClient({ transport, code, profile, restore, now = () => Da
     if (closed || !msg || typeof msg !== "object") return;
     if (msg.to && msg.to !== profile.id) return;
     clock(msg.now);
-    if (msg.t === "lobby") lobbyState = msg;
+    if (msg.t === "refused") refused = String(msg.reason || "refused");
+    else if (msg.t === "lobby") lobbyState = msg;
     else if (msg.t === "start") load(msg.setup, [], msg.seats);
     else if (msg.t === "sync") { asked = false; load(msg.setup, msg.entries, msg.seats); }
     else if (msg.t === "batch") apply(msg.from, msg.entries);
@@ -152,6 +178,8 @@ export function createClient({ transport, code, profile, restore, now = () => Da
     get seat() { return seat; },
     get lobby() { return lobbyState; },
     get closed() { return closed; },
+    // Raison d'un refus de l'hôte (« same-account »), sinon null.
+    get refused() { return refused; },
     // Heure estimée de l'hôte (décomptes affichés).
     hostNow: () => now() + offset,
     hello,
@@ -215,6 +243,14 @@ export function memoryNetwork() {
       };
     },
   };
+}
+
+// Empreinte d'un compte pour la salle : SHA-256 de l'identifiant, tronquée. Elle permet de
+// reconnaître un même compte sans jamais diffuser son identifiant. null sans compte.
+export async function accountTag(userId, subtle = globalThis.crypto?.subtle) {
+  if (!userId || !subtle) return null;
+  const bytes = new Uint8Array(await subtle.digest("SHA-256", new TextEncoder().encode(`kzavo-room:${userId}`)));
+  return Array.from(bytes.slice(0, 12), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 // ── Profil invité ──
