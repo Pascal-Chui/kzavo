@@ -75,7 +75,9 @@ function rollDice(id, faces, values) {
   for (const f of faces) f.classList.add("rolled");
 }
 
-export function renderBoard(game, { tr, viewer, humans, onAct }) {
+// `remote` (salles) : joueurs tenus par des personnes sur d'autres appareils ; ils ne sont pas
+// présentés comme l'ordinateur, et le joueur de cet appareil lit « À toi de jouer ».
+export function renderBoard(game, { tr, viewer, humans, onAct, remote = null }) {
   const cardsBefore = noteCards(); // place des cartes avant ce rendu (animations, cards.js)
   const view = game.view(viewer);
   const legal = humans.has(viewer) ? game.legalActions(viewer) : [];
@@ -87,7 +89,8 @@ export function renderBoard(game, { tr, viewer, humans, onAct }) {
   const find = (pred) => legal.find(pred);
   const name = (id) => nameOf(view, id, tr);
   let status = statusText(view, tr);
-  if (view.status === "playing" && view.current && !humans.has(view.current)) status = tr.t("status.turn", { player: tr.t("player.ai", { player: name(view.current) }) });
+  if (view.status === "playing" && view.current && remote && humans.has(view.current)) status = tr.t("status.solo");
+  else if (view.status === "playing" && view.current && !humans.has(view.current) && !remote?.has(view.current)) status = tr.t("status.turn", { player: tr.t("player.ai", { player: name(view.current) }) });
   const nodes = [];
   const controls = [];
   const line = (text, className = "kz-line") => el("p", { className, textContent: text });

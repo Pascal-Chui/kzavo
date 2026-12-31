@@ -38,6 +38,7 @@ Le site et chaque jeu gardent la trace de leurs erreurs, pour savoir **où** se 
 | `play.unknown` | page de jeu | `?game=` ne correspond à aucun jeu | — |
 | `quiz.missing` | page de jeu | quiz partagé ou enregistré introuvable ou illisible | — |
 | `room.unsupported` | page de jeu | salle à plusieurs demandée mais indisponible (Supabase Realtime) | — |
+| `room.copy` | page de jeu, salle | la copie du code ou du lien a échoué (presse-papiers refusé) | message |
 | `quiz.unreachable` | création de quiz (`quiz/quiz.js`) | la passerelle IA ne répond pas | code de la passerelle : `timeout`, `unavailable` |
 | `quiz.offline` | création de quiz | passerelle coupée ou non configurée | `disabled`, `not_configured` |
 | `quiz.forbidden` | création de quiz | compte non autorisé | `unauthorized`, `forbidden` |

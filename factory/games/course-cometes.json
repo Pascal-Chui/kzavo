@@ -4,7 +4,7 @@
   "version": 1,
   "category": ["des", "groupe"],
   "players": {"min": 2, "max": 4},
-  "modes": ["solo", "local"],
+  "modes": ["solo", "local", "online"],
   "components": [
     {"id": "turns", "type": "turns"},
     {"id": "dice", "type": "dice", "options": {"count": 2, "sides": 6, "maxRolls": 1}},
