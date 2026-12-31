@@ -760,6 +760,7 @@ export default {
     "match.left.one": "Resta {count} mossa",
     "match.left.other": "Restano {count} mosse",
     "match.combo": "Reazione a catena ×{combo}!",
+    "match.reshuffled": "Nessuna mossa possibile: le gemme vengono rimescolate",
     "match.swap": "Scambiare {a} e {b}",
     "error.match.outside": "Quelle caselle sono fuori dal tabellone.",
     "error.match.noLine": "Questo scambio non allinea tre gemme.",

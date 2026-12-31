@@ -760,6 +760,7 @@ export default {
     "match.left.one": "{count} move left",
     "match.left.other": "{count} moves left",
     "match.combo": "Chain reaction ×{combo}!",
+    "match.reshuffled": "No moves left: the gems are reshuffled",
     "match.swap": "Swap {a} and {b}",
     "error.match.outside": "Those squares are off the board.",
     "error.match.noLine": "That swap does not line up three gems.",

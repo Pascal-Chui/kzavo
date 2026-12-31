@@ -69,7 +69,7 @@ export function dotsLine(data, view, tr) {
 }
 
 export const tiltLine = (data, view, tr) => [tr.t("tilt.target", { target: tr.number(data.target) }), tr.t("tilt.best", { best: tr.number(data.best) }), tr.t("board.moves", { moves: tr.number(data.moves) })].join(" · ");
-export const matchLine = (data, view, tr) => [data.target ? tr.t("match.target", { points: tr.number(data.points), target: tr.number(data.target) }) : tr.t("match.points", { points: tr.number(data.points) }), tr.t("match.left", { count: data.left }), data.last?.combo > 1 && tr.t("match.combo", { combo: tr.number(data.last.combo) })].filter(Boolean).join(" · ");
+export const matchLine = (data, view, tr) => [data.target ? tr.t("match.target", { points: tr.number(data.points), target: tr.number(data.target) }) : tr.t("match.points", { points: tr.number(data.points) }), tr.t("match.left", { count: data.left }), data.last?.combo > 1 && tr.t("match.combo", { combo: tr.number(data.last.combo) }), data.last?.reshuffled && tr.t("match.reshuffled")].filter(Boolean).join(" · ");
 export const blocksLine = (data, view, tr) => [tr.t("match.points", { points: tr.number(data.points) }), tr.t("blocks.lines", { count: data.lines }), data.target ? tr.t("blocks.target", { target: tr.number(data.target) }) : ""].filter(Boolean).join(" · ");
 export const tilesLine = (data, view, tr) => [tr.t("tiles.left", { count: data.left }), tr.t("tiles.shuffles", { count: data.shuffles })].join(" · ");
 

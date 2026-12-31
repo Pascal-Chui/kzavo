@@ -5,6 +5,9 @@ import assert from "node:assert/strict";
 import { registry, play } from "./helpers.js";
 import { chooseAction } from "../components/ai.js";
 import { findMatches } from "../generators/boards.js";
+import { readFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 
 test("gemmes : étapes de la réaction en chaîne, dans l'ordre et sans saut", () => {
   let chains = 0;
@@ -79,6 +82,10 @@ function fakeDom() {
 test("gemmes : la scène d'animation part toujours, le plateau réel reste juste", async (t) => {
   t.mock.timers.enable({ apis: ["setTimeout"] });
   globalThis.document = fakeDom();
+  // Une erreur dans l'animation (fonction ou constante manquante) est signalée au journal :
+  // aucune ne doit l'être.
+  const reported = [];
+  globalThis.KZAVO_ERRORS = { report: (code, detail) => reported.push(`${code} ${detail}`) };
   try {
     const { renderBoard } = await import("../renderer/dom.js");
     const { translatorFor } = await import("../renderer/text.js");
@@ -102,7 +109,39 @@ test("gemmes : la scène d'animation part toujours, le plateau réel reste juste
       assert.ok(!grid.children.includes(stage), "la scène est retirée à la fin");
       assert.ok(!grid.classList.contains("kz-replaying"), "le vrai plateau réapparaît");
     }
+    assert.deepEqual(reported, [], "l'animation va jusqu'au bout sans erreur");
   } finally {
     delete globalThis.document;
+    delete globalThis.KZAVO_ERRORS;
   }
+});
+
+test("gemmes : plus aucun échange possible, le plateau est mélangé et le joueur est prévenu", async () => {
+  const { default: rule } = await import("../rules/match.js");
+  const { matchLine } = await import("../renderer/boards-text.js");
+  const { translatorFor } = await import("../renderer/text.js");
+  const { findSwaps } = await import("../generators/boards.js");
+  // Plateau 4 × 4 : échanger les cases 2 et 6 aligne trois pierres en haut ; avec les pierres
+  // qui tombent (1, 3, 3), plus aucun échange n'est possible.
+  const queue = [1, 3, 3];
+  let seed = 7;
+  const next = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const rng = { int: (lo, hi) => (queue.length ? queue.shift() : lo + Math.floor(next() * (hi - lo + 1))), pick: (list) => list[Math.floor(next() * list.length)] };
+  const options = { rows: 4, cols: 4, kinds: 6, moves: 5, target: 0, score: null };
+  const ctx = { slice: { cells: [4, 4, 2, 2, 0, 1, 4, 5, 0, 5, 3, 0, 1, 3, 1, 0], left: 5, points: 0, last: null, reshuffled: 0 }, options, rng, emit() {}, api() {} };
+  rule.actions.swap.apply(ctx, { player: "p1", payload: { a: 2, b: 6 } });
+  assert.equal(ctx.slice.last.reshuffled, true);
+  assert.equal(ctx.slice.reshuffled, 1);
+  assert.ok(findSwaps(ctx.slice.cells, 4, 4).length > 0, "le nouveau plateau a un échange possible");
+  assert.notDeepEqual(ctx.slice.cells, ctx.slice.last.steps.at(-1).after);
+  for (const lang of ["fr", "en", "es", "pt", "it"]) {
+    const tr = translatorFor(lang);
+    const text = matchLine({ ...ctx.slice, target: 0 }, {}, tr);
+    assert.ok(text.includes(tr.t("match.reshuffled")) && !text.includes("match.reshuffled"), `${lang} : message du mélange`);
+  }
+});
+
+test("jeux pour un seul joueur : pas de réglage « Contre l'ordinateur » ni « À plusieurs »", () => {
+  const play = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "play", "play.js"), "utf8");
+  assert.match(play, /\$\("mode-field"\)\.hidden = !info\.modes\.includes\("solo"\) \|\| info\.players\.max < 2;/);
 });

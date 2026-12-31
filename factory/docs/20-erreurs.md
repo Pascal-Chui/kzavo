@@ -34,6 +34,7 @@ Le site et chaque jeu gardent la trace de leurs erreurs, pour savoir **où** se 
 | `js.error` | toutes les pages | exception JavaScript non rattrapée | message, fichier:ligne:colonne |
 | `js.promise` | toutes les pages | promesse rejetée sans traitement | message |
 | `js.unknown-code` | toutes les pages | `report()` appelé avec un code mal formé : bogue à corriger | — |
+| `gems.replay` | Gemmes (`renderer/boards.js`) | l'animation d'un coup s'est arrêtée sur une erreur ; le plateau montre quand même l'état juste | message de l'erreur |
 | `play.loadError` | page de jeu (`play/play.js`) | le jeu ou ses contenus n'ont pas pu être chargés | message de l'erreur, langue du contenu |
 | `play.unknown` | page de jeu | `?game=` ne correspond à aucun jeu | — |
 | `quiz.missing` | page de jeu | quiz partagé ou enregistré introuvable ou illisible | — |

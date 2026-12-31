@@ -5,7 +5,7 @@
 // Sélection en deux temps (pièce puis case d'arrivée, ou deux tuiles) : gérée dans le DOM,
 // sans action du moteur, pour que l'IA et les sauvegardes ne voient que des coups complets.
 import { animateCells, animateStrokes, animateTaken } from "./letters.js";
-import { EASE, EASE_IN, MS, VANISH } from "./motion.js";
+import { EASE, EASE_IN, EASE_OUT, MS, VANISH } from "./motion.js";
 import { el } from "./dom.js";
 import { IMAGE_PIECES, isPushPiece, pieceImage, animatePieces } from "./stones.js";
 import { mahjongArt, tileArtName, blockTint, animateTilt, animateBlocks, animatePairs } from "./tiles.js";
@@ -78,7 +78,9 @@ function gemSlide(grid, nodes, a, b, refused) {
 // une scène posée par-dessus (mêmes cases, fond transparent), avec des images neuves à chaque
 // étape. À la fin, en cas d'erreur, de nouveau dessin ou après un délai de secours, la scène
 // disparaît et le vrai plateau réapparaît : l'écran ne peut pas rester faux.
-let gemRun = 0, gemBusy = false;
+let gemRun = 0, gemBusy = false, gemHint = null;
+// Indice : après un moment sans jouer, deux pierres d'un échange possible se soulèvent un peu.
+const HINT_MS = 8000;
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 // Groupes de pierres alignées : pierres voisines de même sorte, parmi celles qui explosent.
 function gemGroups(cells, hits, cols) {
@@ -140,7 +142,7 @@ function gemReplay(grid, data) {
     grid.classList.remove("kz-replaying");
     if (token === gemRun) gemBusy = false;
   };
-  const safety = setTimeout(close, steps.length * STEP_MS + 1500);
+  const safety = setTimeout(close, (steps.length + (data.last.reshuffled ? 1 : 0)) * STEP_MS + 1500);
   const alive = () => !closed && token === gemRun && grid.isConnected !== false;
   (async () => {
     for (const [k, step] of steps.entries()) {
@@ -180,7 +182,16 @@ function gemReplay(grid, data) {
       await wait(longest + 70);
       if (!alive()) return;
     }
-  })().catch(() => {}).finally(close);
+    // Plus aucun échange possible : les pierres s'effacent et le nouveau plateau apparaît.
+    if (data.last.reshuffled) {
+      imgs.forEach((img) => img.animate(VANISH, { duration: MS.vanish, easing: EASE_IN, fill: "forwards" }));
+      await wait(MS.vanish);
+      if (!alive()) return;
+      imgs = show(data.cells);
+      imgs.forEach((img) => img.animate([{ transform: "scale(.35)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }], { duration: MS.pose, easing: EASE_OUT, fill: "backwards" }));
+      await wait(MS.pose);
+    }
+  })().catch((error) => globalThis.KZAVO_ERRORS?.report("gems.replay", error?.message ?? "")).finally(close);
 }
 
 // Relie des cases cliquables : `moves` = [{ a, b, action }] (a : départ, b : arrivée).
@@ -456,12 +467,27 @@ export function renderBoards(type, id, data, h) {
     // Nouveau dessin du plateau : une animation en cours s'arrête (le plateau montre l'état réel).
     gemRun++;
     gemBusy = false;
+    clearTimeout(gemHint);
     if (before !== null && data.last?.steps?.length && data.left === before - 1 && !reducedMotion() && typeof grid.animate === "function") gemReplay(grid, data);
 
     let selected = null, busy = false, swiped = false;
+    const unhint = () => { clearTimeout(gemHint); nodes.forEach((n) => n.classList.toggle("hint", false)); };
+    const hintLater = () => {
+      unhint();
+      if (!swaps.length || reducedMotion()) return;
+      const run = gemRun;
+      gemHint = setTimeout(function show() {
+        if (run !== gemRun || grid.isConnected === false) return;
+        if (busy || gemBusy || selected !== null) { gemHint = setTimeout(show, 1000); return; }
+        const { a, b } = swaps[0].payload;
+        [a, b].forEach((i) => nodes[i]?.classList.toggle("hint", true));
+      }, HINT_MS);
+    };
+    hintLater();
     const select = (i) => { nodes[selected]?.classList.toggle("selected", false); selected = i; nodes[i]?.classList.toggle("selected", true); };
     const neighbours = (a, b) => (Math.abs(a - b) === 1 && Math.floor(a / cols) === Math.floor(b / cols)) || Math.abs(a - b) === cols;
     const attempt = (a, b) => {
+      unhint();
       select(null);
       const action = legalSwaps.get(`${a}-${b}`);
       const play = () => { if (action) onAct(action); else busy = false; };
@@ -474,30 +500,36 @@ export function renderBoards(type, id, data, h) {
       node.disabled = !swaps.length;
       node.onclick = () => {
         if (busy || gemBusy || swiped) { swiped = false; return; }
+        hintLater();
         if (selected === null) return select(i);
         if (selected === i) return select(null);
         if (!neighbours(selected, i)) return select(i);
         attempt(selected, i);
       };
     });
-    // Glisser une pierre vers sa voisine (téléphone et souris).
+    // Glisser une pierre vers sa voisine (téléphone et souris) : l'échange part dès que le
+    // doigt a assez bougé, même s'il sort du plateau (capture du pointeur).
     let start = null;
-    grid.addEventListener("pointerdown", (e) => {
-      const i = nodes.indexOf(e.target.closest(".gem"));
-      start = i >= 0 && swaps.length && !busy && !gemBusy ? { i, x: e.clientX, y: e.clientY } : null;
-    });
-    grid.addEventListener("pointerup", (e) => {
+    const swipe = (e) => {
       if (!start) return;
       const dx = e.clientX - start.x, dy = e.clientY - start.y, { i } = start;
-      start = null;
       if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
+      start = null;
       const col = i % cols;
       const j = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? (col < cols - 1 ? i + 1 : -1) : (col > 0 ? i - 1 : -1)) : (dy > 0 ? i + cols : i - cols);
       if (j < 0 || j >= nodes.length) return;
       swiped = true;
       setTimeout(() => { swiped = false; }, 0);
       attempt(i, j);
+    };
+    grid.addEventListener("pointerdown", (e) => {
+      const i = nodes.indexOf(e.target.closest(".gem"));
+      start = i >= 0 && swaps.length && !busy && !gemBusy ? { i, x: e.clientX, y: e.clientY } : null;
+      if (start) { hintLater(); try { grid.setPointerCapture?.(e.pointerId); } catch {} }
     });
+    grid.addEventListener("pointermove", swipe);
+    grid.addEventListener("pointerup", (e) => { swipe(e); start = null; });
+    grid.addEventListener("pointercancel", () => { start = null; });
     return [el("section", { className: "kz-block" }, line(matchLine(data, view, tr)), grid)];
   }
 

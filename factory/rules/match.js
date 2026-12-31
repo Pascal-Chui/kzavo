@@ -52,10 +52,12 @@ export default {
           }
           step.after = cells.slice();
         }
-        s.cells = findSwaps(cells, rows, cols).length ? cells : (s.reshuffled++, gemGrid(ctx.rng, ctx.options));
+        // Plus aucun échange possible : nouveau plateau, annoncé et montré par l'écran.
+        const stuck = !findSwaps(cells, rows, cols).length;
+        s.cells = stuck ? (s.reshuffled++, gemGrid(ctx.rng, ctx.options)) : cells;
         s.left--;
         s.points += gained;
-        s.last = { a: payload.a, b: payload.b, combo, gained, cleared, steps };
+        s.last = { a: payload.a, b: payload.b, combo, gained, cleared, steps, reshuffled: stuck };
         if (ctx.options.score) ctx.api(ctx.options.score).add(player, gained);
         ctx.emit("match.cleared", { player, combo, gained });
       },

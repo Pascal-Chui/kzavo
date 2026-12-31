@@ -760,6 +760,7 @@ export default {
     "match.left.one": "Resta {count} jogada",
     "match.left.other": "Restam {count} jogadas",
     "match.combo": "Reação em cadeia ×{combo}!",
+    "match.reshuffled": "Sem jogadas possíveis: as pedras são embaralhadas",
     "match.swap": "Trocar {a} e {b}",
     "error.match.outside": "Essas casas estão fora do tabuleiro.",
     "error.match.noLine": "Essa troca não alinha três gemas.",
