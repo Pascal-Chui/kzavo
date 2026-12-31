@@ -61,11 +61,13 @@ console.log(game.view("p1"), game.status, game.result);
 | Comptes Google (points, jeux créés, rôle créateur) | [docs/14-comptes.md](docs/14-comptes.md), [../auth.js](../auth.js), [../config.js](../config.js) |
 | Rapport : réalisé et limites | [docs/13-rapport.md](docs/13-rapport.md) |
 | Chaîne qualité (`npm run verify`, contrôles, crochet, GitHub Actions) | [docs/21-chaine-qualite.md](docs/21-chaine-qualite.md) |
+| Progression des joueurs (appareil, puis comptes) | [docs/22-progression.md](docs/22-progression.md), [core/](core/) |
 
 ## Organisation
 
 ```
 factory/
+├── core/         services communs des pages : progression des joueurs (progress.js)
 ├── engine/       moteur pur : état, actions, événements, aléatoire, sauvegarde, synchro
 ├── components/   briques génériques : turns, grid, track, cards, dice, inventory, score, teams, timer, questions, victory, ai, words, entry
 ├── rules/        règles spécialisées : shedding, push-your-luck, pairs, hangman, mystery-word, anagram,
