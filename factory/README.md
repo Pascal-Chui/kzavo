@@ -12,6 +12,7 @@ Node 20 ou plus récent, rien à installer :
 
 ```sh
 cd factory
+npm run verify           # toute la chaîne de contrôle avant une pull request
 npm test                 # tests déterministes, sans réseau
 npm run check            # manifestes = code, copies générées à jour
 npm run dev              # site + atelier + passerelle IA simulée sur http://127.0.0.1:8787/
@@ -59,6 +60,7 @@ console.log(game.view("p1"), game.status, game.result);
 | Configuration locale et déploiement (secrets Supabase) | [docs/12-deploiement.md](docs/12-deploiement.md), [server/](server/), [../supabase/](../supabase/) |
 | Comptes Google (points, jeux créés, rôle créateur) | [docs/14-comptes.md](docs/14-comptes.md), [../auth.js](../auth.js), [../config.js](../config.js) |
 | Rapport : réalisé et limites | [docs/13-rapport.md](docs/13-rapport.md) |
+| Chaîne qualité (`npm run verify`, contrôles, crochet, GitHub Actions) | [docs/21-chaine-qualite.md](docs/21-chaine-qualite.md) |
 
 ## Organisation
 
