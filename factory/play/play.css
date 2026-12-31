@@ -325,6 +325,12 @@
 /* Salle ouverte, sur la page : une ligne d'état et ses boutons. */
 .kz-room-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .kz-room-bar .kz-line { flex: 1 1 240px; margin: 0; }
+/* Salle en cours : dans la colonne de gauche, sous la bannière du tour (jamais sur la scène). */
+.kz-room-side { display: grid; gap: 8px; }
+.kz-room-side[hidden] { display: none; }
+.kz-room-side p { margin: 0; font-size: 16px; line-height: 1.45; color: var(--muted); }
+.kz-room-side p strong { color: var(--ink); font-family: var(--font-display); }
+.kz-room-side .button { width: 100%; justify-content: center; }
 .kz-room-players { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 10px 0; }
 .kz-room-players li { padding: 6px 10px; border-radius: 8px; font-weight: 700; font-size: 14px; }
 /* Gros boutons à toucher (réflexes, tapes) */
@@ -678,6 +684,9 @@ body.kz-play { background: #f3f3f6; }
 .kz-party .kz-win-close .ico { width: 20px; height: 20px; }
 .kz-party .kz-win-close:hover { background: #a9142b; }
 .kz-party .kz-win-close:focus-visible { outline: 3px solid #2e7bd6; outline-offset: 1px; }
+/* Carte de fin sans fête (perdu, égalité) : voile sombre léger, carte blanche bordée. */
+.kz-party.quiet .kz-party-back { background: rgb(16 18 27 / .45); }
+.kz-party.quiet .kz-win-card { background: #fff; border: 1px solid #d6d6de; padding-top: 28px; }
 .kz-party .kz-win-trophy { width: clamp(78px, 22vw, 104px); height: auto; filter: drop-shadow(0 4px 6px rgb(0 0 0 / .25)); }
 .kz-party .kz-win-title { margin: 0; font-family: var(--font-display); font-size: clamp(22px, 6vw, 28px); font-weight: 800; text-align: center; color: #1b1d26; }
 .kz-party .kz-win-stars { display: flex; gap: 6px; margin: 0; }
@@ -1117,6 +1126,7 @@ html, body { touch-action: manipulation; }
   #controls > .kz-status { order: 1; flex: 1 1 auto; padding-top: 0; }
   #controls > .kz-tools { order: 2; margin: 0; gap: 6px; flex-wrap: nowrap; }
   #controls > .kz-side-info { order: 3; flex: 1 1 100%; }
+  #controls > .kz-room-side { order: 4; flex: 1 1 100%; }
   #controls .kz-status.turn, #controls .kz-status.ended { font-size: 16px; padding: 8px 12px; }
   #side-info { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
   #side-info .kz-scores { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
