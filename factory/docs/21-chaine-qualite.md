@@ -50,6 +50,23 @@ Une clé ou un fichier peut être nommé par une chaîne construite : `` tr.t(`g
 
 `scripts/quality-baseline.json` fige les couleurs et les variantes de bouton existantes (couleurs des joueurs, des pièces et des plateaux comprises, et classes propres comme `kz-copy` posées sur un `.button`). Revers : reprendre le vert d'une pièce pour un nouveau bouton passe le contrôle ; la relecture reste nécessaire. Une couleur qui n'y est pas, ni dans DESIGN.md, fait échouer le contrôle. On ne la réécrit (`node scripts/quality.mjs --baseline`) qu'avec l'accord du propriétaire, après avoir ajouté la couleur à DESIGN.md quand elle sert à l'interface.
 
+## Test de fumée dans un navigateur (`npm run smoke`)
+
+```sh
+cd factory
+npm run smoke                                # tous les jeux du catalogue, en 1440 puis 390 px (environ 4 min)
+npm run smoke -- --game=gemmes --width=390   # un seul jeu, une seule largeur
+```
+
+`scripts/smoke.mjs` sert le dépôt sur `127.0.0.1` (petit serveur statique, sans la passerelle IA ni `.env.local`), puis ouvre chaque jeu de `site/games.json` dans Chrome ou Edge sans interface, par le protocole DevTools (aucune dépendance, Node 22). Il échoue si une page :
+
+- lève une exception JavaScript ou écrit une erreur dans la console ;
+- inscrit une erreur dans le journal `KZAVO_ERRORS` ;
+- affiche un message à la place d'un jeu ouvert à tous, ou ne dessine pas son plateau ;
+- défile en largeur.
+
+Un jeu « en construction » montre son message : seule l'absence d'erreur compte pour lui. Navigateur : la variable `CHROME`, sinon les emplacements habituels de Chrome, Chromium et Edge. Il ne fait pas partie de `npm run verify`, car il demande un navigateur ; la CI le lance juste après.
+
 ## Crochet pre-push (facultatif)
 
 ```sh
@@ -62,7 +79,7 @@ Un envoi urgent passe outre avec `git push --no-verify`. Le crochet ne remplace 
 
 ## GitHub Actions
 
-`.github/workflows/verify.yml` lance `npm run verify` sur chaque pull request et chaque envoi sur `main` (Node 22, Python 3.12, Ubuntu). Gratuit sur un dépôt public. Droits en lecture seule, aucun secret, aucun déploiement : GitHub Pages publie toujours `main` comme avant.
+`.github/workflows/verify.yml` lance `npm run verify`, puis `npm run smoke` (Chrome déjà installé sur Ubuntu), sur chaque pull request et chaque envoi sur `main` (Node 22, Python 3.12, Ubuntu). Gratuit sur un dépôt public. Droits en lecture seule, aucun secret, aucun déploiement : GitHub Pages publie toujours `main` comme avant.
 
 ## Bon à savoir
 
@@ -71,6 +88,7 @@ Un envoi urgent passe outre avec `git push --no-verify`. Le crochet ne remplace 
 
 ## Ce que la chaîne ne vérifie pas
 
+- Une partie jouée dans le navigateur jusqu'au bout : `npm test` joue chaque jeu jusqu'à la fin dans Node, `npm run smoke` vérifie seulement l'ouverture des pages.
 - L'apparence : une page verte peut être laide. Regarder la page en 1440 et 390 px, en thème clair et sombre (DESIGN.md, section 8), et passer l'audit `tests/disposition.html` pour un jeu modifié.
 - La qualité des traductions (seule leur présence est vérifiée).
 - Le site en ligne, Supabase et la passerelle IA (aucun appel réseau dans les tests).

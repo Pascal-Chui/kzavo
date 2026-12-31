@@ -13,6 +13,7 @@ Node 22 ou plus récent (et Python 3 pour `npm run verify`), rien à installer :
 ```sh
 cd factory
 npm run verify           # toute la chaîne de contrôle avant une pull request
+npm run smoke            # chaque jeu ouvert dans Chrome ou Edge sans interface (erreurs, plateau)
 npm test                 # tests déterministes, sans réseau
 npm run check            # manifestes = code, copies générées à jour
 npm run dev              # site + atelier + passerelle IA simulée sur http://127.0.0.1:8787/
