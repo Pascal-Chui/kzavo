@@ -52,7 +52,11 @@
     }).catch(() => { /* hors ligne : rien de plus, elle reste sur cet appareil */ });
   }
 
+  // Les codes de la documentation suivent les clés de traduction (« play.loadError ») ; la table
+  // n'accepte que les minuscules : « play.loadError » est enregistré « play.load-error ».
+  const stored = (code) => String(code ?? "").replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
   function report(code, detail = "") {
+    code = stored(code);
     if (!CODE.test(code)) code = "js.unknown-code";
     const entry = {
       at: new Date().toISOString(),
@@ -75,6 +79,7 @@
 
   // Événement d'information : même forme qu'une erreur, gardé sur l'appareil, jamais envoyé.
   function info(code, detail = "") {
+    code = stored(code);
     if (!CODE.test(code)) return report("js.unknown-code", "info");
     const entry = { at: new Date().toISOString(), code, page: page(), game: (params.get("game") || "").slice(0, 60) || null, lang: (document.documentElement.lang || "").slice(0, 5) || null, detail: clean(detail) || null, device: device() };
     keep(entry, EVENTS_KEY, KEEP_EVENTS);
@@ -84,6 +89,19 @@
   // Bruit sans intérêt : extensions du navigateur, scripts d'autres sites, boucle de ResizeObserver.
   const noise = (text, file = "") => /^(chrome|moz|safari)-extension:/.test(file) || /^Script error\.?$/.test(text) || /ResizeObserver loop/.test(text);
 
+  // Script ou feuille de style qui ne se charge pas (réseau, déploiement partiel) : l'événement
+  // ne remonte pas jusqu'à la fenêtre, on l'écoute à la capture. Les images ont leur repli.
+  globalThis.addEventListener?.("error", (event) => {
+    const target = event?.target;
+    if (!target || target === globalThis || !/^(SCRIPT|LINK)$/.test(target.tagName ?? "")) return;
+    report("js.resource", clean(target.src || target.href));
+  }, true);
+  // Page de la factory dont le module principal n'a pas démarré (un de ses modules manque) : sans
+  // cette trace, la page resterait blanche sans rien dans le journal. Le module pose KZAVO_BOOTED.
+  globalThis.addEventListener?.("load", () => {
+    const entry = document.querySelector('script[type="module"][src]');
+    if (entry && !globalThis.KZAVO_BOOTED) report("js.boot", clean(entry.src));
+  });
   globalThis.addEventListener?.("error", (event) => {
     if (!event?.message || noise(event.message, event.filename)) return;
     const file = clean(event.filename);

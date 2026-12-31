@@ -26,6 +26,7 @@ import { quizOverrides } from "../schema/quiz.js";
 import { quizFromLocation } from "../ui/quiz-store.js";
 import { celebrate } from "../ui/celebrate.js";
 import { rateWin } from "../ui/rating.js";
+globalThis.KZAVO_BOOTED = true; // tous les modules sont chargés (ui/errors.js le vérifie)
 // Données des jeux : le navigateur demande au serveur si le fichier a changé (cache de GitHub Pages).
 const FRESH = { cache: "no-cache" };
 
@@ -34,7 +35,7 @@ const params = new URLSearchParams(location.search);
 const gameId = params.get("game");
 const registry = new GameRegistry();
 const savedLang = () => { try { return localStorage.getItem("kzavo:locale"); } catch { return null; } };
-const browserLang = () => (navigator.languages || [navigator.language]).map((code) => String(code || "").slice(0, 2).toLowerCase()).find((code) => registry.locales[code]);
+const browserLang = () => (navigator.languages || [navigator.language]).map((code) => String(code || "").slice(0, 2).toLowerCase()).find((code) => Object.hasOwn(registry.locales, code));
 let tr = registry.translator(params.get("lang") || savedLang() || browserLang() || "fr");
 let info = null, game = null, humans = new Set(), aiTimer = null, clock = null, revealedFor = null, lastError = null, manifest = null;
 // Salle : room = { role: "host" | "client", api, transport }.
@@ -1253,7 +1254,13 @@ function recordPending() {
   auth.onChange((user) => {
     if (!user) return;
     const list = takePending();
-    if (list.length) Promise.all(list.map((s) => auth.recordResult(s))).then(() => showAccount("auth.saved"), (error) => saveFailed(error));
+    if (!list.length) return;
+    // Un résultat refusé (réseau, quota) est remis de côté pour la prochaine connexion.
+    Promise.allSettled(list.map((s) => auth.recordResult(s))).then((results) => {
+      const failed = results.filter((r) => r.status === "rejected");
+      results.forEach((r, i) => { if (r.status === "rejected") keepPending(list[i]); });
+      if (failed.length) saveFailed(failed[0].reason); else showAccount("auth.saved");
+    });
   });
 }
 // Points non enregistrés dans le compte (réseau, quota) : message au joueur et trace dans le journal.

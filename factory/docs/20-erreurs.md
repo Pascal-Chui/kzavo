@@ -17,7 +17,7 @@ Le site et chaque jeu gardent la trace de leurs erreurs, pour savoir **où** se 
 
 | Champ | Contenu |
 |---|---|
-| `code` | code stable de l'erreur (tableau ci-dessous) |
+| `code` | code stable de l'erreur (tableau ci-dessous). La table n'accepte que les minuscules : une majuscule devient un tiret suivi de la minuscule (`play.loadError` est enregistré `play.load-error`) |
 | `page` | chemin de la page, sans paramètres (`/factory/play/index.html`) |
 | `game` | identifiant du jeu (`?game=`), sinon vide |
 | `lang` | langue de la page |
@@ -33,6 +33,8 @@ Le site et chaque jeu gardent la trace de leurs erreurs, pour savoir **où** se 
 |---|---|---|---|
 | `js.error` | toutes les pages | exception JavaScript non rattrapée | message, fichier:ligne:colonne |
 | `js.promise` | toutes les pages | promesse rejetée sans traitement | message |
+| `js.resource` | toutes les pages | un script ou une feuille de style n'a pas pu être chargé (réseau, déploiement partiel) | chemin du fichier |
+| `js.boot` | pages de la factory | le module principal n'a pas démarré (un de ses modules manque) : page sans jeu | chemin du module principal |
 | `js.unknown-code` | toutes les pages | `report()` appelé avec un code mal formé : bogue à corriger | — |
 | `gems.replay` | Gemmes (`renderer/boards.js`) | l'animation d'un coup s'est arrêtée sur une erreur ; le plateau montre quand même l'état juste | message de l'erreur |
 | `play.loadError` | page de jeu (`play/play.js`) | le jeu ou ses contenus n'ont pas pu être chargés | message de l'erreur, langue du contenu |

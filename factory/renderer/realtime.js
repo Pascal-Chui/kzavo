@@ -53,6 +53,19 @@ function tapButton(label, action, onAct, props = {}) {
 
 // Touches du clavier (flèches, ZQSD/WASD) pour le serpent : un seul écouteur par page.
 let keyTarget = null;
+// Serpent : le terrain est redessiné à chaque pas, donc le geste du doigt est suivi sur la page
+// (et non sur la grille, remplacée en cours de geste). Le serpent tourne dès que le doigt a
+// assez bougé ; un même geste peut enchaîner deux virages.
+const snakeSwipe = { start: null, turn: null };
+globalThis.document?.addEventListener?.("pointermove", (e) => {
+  const { start, turn } = snakeSwipe;
+  if (!start || !turn) return;
+  const dx = e.clientX - start[0], dy = e.clientY - start[1];
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return;
+  snakeSwipe.start = [e.clientX, e.clientY];
+  turn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "E" : "W") : (dy > 0 ? "S" : "N"));
+});
+for (const type of ["pointerup", "pointercancel"]) globalThis.document?.addEventListener?.(type, () => { snakeSwipe.start = null; });
 const KEYS = { ArrowUp: [0, "N"], ArrowRight: [0, "E"], ArrowDown: [0, "S"], ArrowLeft: [0, "W"], KeyW: [1, "N"], KeyD: [1, "E"], KeyS: [1, "S"], KeyA: [1, "W"] };
 function listenKeys() {
   if (local.has("keys") || typeof document === "undefined" || !document.addEventListener) return;
@@ -105,17 +118,8 @@ export function renderRealtime(type, id, data, h) {
     grid.setAttribute?.("aria-label", snakeLine(view, data, tr));
     // Glisser le doigt sur le terrain dirige le serpent du premier joueur de l'appareil.
     const first = people[0] ?? viewer;
-    let start = null;
-    grid.onpointerdown = (e) => { start = [e.clientX, e.clientY]; };
-    grid.onpointerup = (e) => {
-      if (!start) return;
-      const dx = e.clientX - start[0], dy = e.clientY - start[1];
-      start = null;
-      if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return;
-      const dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "E" : "W") : (dy > 0 ? "S" : "N");
-      const action = actionsOf(first).find((a) => a.payload.dir === dir);
-      if (action) onAct(action);
-    };
+    snakeSwipe.turn = (dir) => { const action = actionsOf(first).find((a) => a.payload.dir === dir); if (action) onAct(action); };
+    grid.onpointerdown = (e) => { snakeSwipe.start = [e.clientX, e.clientY]; };
     const pads = (people.length ? people : []).map((p, i) => {
       const list = actionsOf(p);
       const pad = el("div", { className: `kz-dpad s${view.players.findIndex((q) => q.id === p)}` }, el("span", { className: "kz-dpad-name", textContent: name(p) }));

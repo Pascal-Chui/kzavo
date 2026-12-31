@@ -4,6 +4,7 @@
 import { GameRegistry } from "../factory/registry.js";
 import { chooseAction } from "../components/ai.js";
 import { el, renderBoard } from "../renderer/dom.js";
+globalThis.KZAVO_BOOTED = true; // tous les modules sont chargés (ui/errors.js le vérifie)
 
 const $ = (id) => document.getElementById(id);
 

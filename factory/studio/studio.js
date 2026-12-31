@@ -9,6 +9,7 @@ import { el, renderBoard } from "../renderer/dom.js";
 import { ComponentLibrary } from "../library/registry.js";
 import { buildGame, checkDraft, updateDraft, previewRegistry, routerAnalyzerFor } from "./studio-core.js";
 import { validateGame } from "../builder/validate.js";
+globalThis.KZAVO_BOOTED = true; // tous les modules sont chargés (ui/errors.js le vérifie)
 // Données des jeux : le navigateur demande au serveur si le fichier a changé (cache de GitHub Pages).
 const FRESH = { cache: "no-cache" };
 
@@ -19,7 +20,7 @@ const params = new URLSearchParams(location.search);
 const base = new GameRegistry();
 const library = new ComponentLibrary();
 const savedLang = () => { try { return localStorage.getItem("kzavo:locale"); } catch { return null; } };
-const browserLang = () => (navigator.languages || [navigator.language]).map((c) => String(c || "").slice(0, 2).toLowerCase()).find((c) => base.locales[c]);
+const browserLang = () => (navigator.languages || [navigator.language]).map((c) => String(c || "").slice(0, 2).toLowerCase()).find((c) => Object.hasOwn(base.locales, c));
 let tr = base.translator(params.get("lang") || savedLang() || browserLang() || "fr");
 
 const templates = new Map();

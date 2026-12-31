@@ -11,7 +11,8 @@
 export const FALLBACK = "fr";
 
 export function createTranslator(locales, lang = FALLBACK) {
-  const code = locales[lang] ? lang : FALLBACK;
+  // Langue connue seulement (« ?lang=constructor » ne doit pas trouver une propriété d'objet).
+  const code = typeof lang === "string" && Object.hasOwn(locales, lang) ? lang : FALLBACK;
   const cat = locales[code];
   const base = locales[FALLBACK];
   const numberFormat = new Intl.NumberFormat(code);
