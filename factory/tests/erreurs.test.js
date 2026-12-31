@@ -65,7 +65,7 @@ test("erreurs : code mal formé, plafond d'envois, bruit ignoré, sans configura
 
 test("erreurs : chaque page charge le journal, et chaque code utilisé est documenté", () => {
   for (const page of ["../index.html", "play/index.html", "quiz/index.html", "studio/index.html", "playground/index.html"]) {
-    assert.match(readFileSync(join(root, page), "utf8"), /<script src="[^"]*ui\/errors\.js\?v=\d+"><\/script>/, page);
+    assert.match(readFileSync(join(root, page), "utf8"), /<script src="[^"]*ui\/errors\.js\?v=\w+"><\/script>/, page);
   }
   const doc = readFileSync(join(root, "docs/20-erreurs.md"), "utf8");
   const files = [];
