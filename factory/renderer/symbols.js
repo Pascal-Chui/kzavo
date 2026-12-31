@@ -11,5 +11,4 @@ export const SYMBOL_ART = {
   key: "🔑", lock: "🔒", clock: "⏰", bulb: "💡", hammer: "🔨", guitar: "🎸", crown: "👑",
 };
 
-export const SHAPES = ["●", "▲", "■", "◆", "★", "✚", "⬟", "♥", "☾", "✿", "⬢", "✦"];
 export const DIR_ARROWS = { N: "↑", E: "→", S: "↓", W: "←" };

@@ -1,6 +1,6 @@
 // Formes des cartes de Duel des formes, dessinées en SVG (couleur de la carte par currentColor).
 // Jamais des caractères Unicode : ★ ✦ ♥ s'affichent en emoji ou en symbole décoratif selon l'appareil.
-// L'ordre suit SHAPES de symbols.js (rond, triangle, carré, losange, étoile, croix, pentagone,
+// Ordre des formes (rond, triangle, carré, losange, étoile, croix, pentagone,
 // cœur, lune, fleur, hexagone, étoile à quatre branches) ; SPECIAL est la carte « duel ».
 const SVG_NS = "http://www.w3.org/2000/svg";
 export const SHAPE_PARTS = [

@@ -1,6 +1,6 @@
 // Rendu texte et descriptions des jeux de la vague 5 (temps réel, cartes de rapidité,
 // séries de mots). Aucun texte en dur : tout passe par le traducteur.
-import { DIR_ARROWS, SHAPES } from "./symbols.js";
+import { DIR_ARROWS } from "./symbols.js";
 import { playerLabel } from "./names.js";
 
 // Nom affiché : nom donné par l'hôte, clé de nom (équipes), sinon « Joueur n ».
@@ -19,7 +19,6 @@ export function cardText(card, tr) {
 export const cardSpoken = (card, tr) => (card?.suit ? tr.t("card.spoken", { rank: cardText({ rank: card.rank }, tr), suit: tr.t(`suit.${card.suit}`) }) : cardText(card, tr));
 
 export const shapeText = (card, tr) => (card.special ? tr.t("totem.everyone") : tr.t("totem.card", { shape: tr.t(`shape.${card.shape}`), color: tr.t(`color.${card.color}`) }));
-export const shapeArt = (card) => (card.special ? "✸" : SHAPES[card.shape]);
 export const symbolName = (id, tr) => tr.t(`symbol.${id}`);
 export const padName = (pad, tr) => tr.t(`pad.${pad}`);
 
