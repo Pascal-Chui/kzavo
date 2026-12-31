@@ -36,11 +36,14 @@ function bitmap(img, w, h, scale) {
   return c;
 }
 
-export function celebrate({ root = document.body, random = Math.random, reduced = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches, title = "", stars = 0, labels = {}, onNext, onReplay, onQuit } = {}) {
+export function celebrate({ root = document.body, random = Math.random, reduced = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches, title = "", stars = 0, labels = {}, onNext, onReplay, onQuit, mood = "win" } = {}) {
+  // `mood` : "win" (fête complète), "lost" ou "draw" (la carte seule, sans trophée, ballons ni confettis).
+  const party = mood === "win";
   if (!root) return null;
   root.querySelector(".kz-party")?.remove();
   const layer = document.createElement("div");
   layer.className = "kz-party";
+  if (!party) layer.classList.add("quiet");
   root.append(layer);
   const can = (node) => typeof node.animate === "function" && !reduced;
   const W = innerWidth, H = innerHeight, small = W < 600;
@@ -119,14 +122,19 @@ export function celebrate({ root = document.body, random = Math.random, reduced 
   cross.setAttribute("aria-hidden", "true");
   shut.append(cross);
   shut.onclick = () => close();
-  card.append(shut, cup, head, row, actions);
+  card.append(...(party ? [shut, cup, head, row, actions] : [shut, head, actions]));
   layer.append(card);
   const onKey = (e) => { if (e.key === "Escape") close(); };
   addEventListener("keydown", onKey);
   (next ?? replay ?? quit).focus({ preventScroll: true });
 
-  if (!can(card)) {
-    back.style.opacity = "0.6";
+  if (!can(card) || !party) {
+    if (!party && can(card)) {
+      back.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250, fill: "forwards" });
+      card.animate([{ opacity: 0, transform: "translate(-50%, -50%) translateY(16px)" }, { opacity: 1, transform: "translate(-50%, -50%)" }], { duration: 250, delay: 150, easing: "ease-out", fill: "both" });
+      return layer;
+    }
+    back.style.opacity = party ? "0.6" : "1";
     for (const s of [back, card, cup, ...starNodes]) s.style.opacity = "1";
     return layer;
   }

@@ -506,7 +506,7 @@ async function boot() {
   ["players", "difficulty", "theme", "custom"].forEach((id) => { $(id).onchange = settingsChanged; });
   $("stage").onchange = () => { syncTier(); settingsChanged(); };
   $("mode").onchange = () => { syncPlayers(); settingsChanged(); };
-  $("quit").onclick = () => confirmLoss("quit").then((ok) => { if (ok) leave($("back-link").href); });
+  $("quit").onclick = () => room ? leaveRoom() : confirmLoss("quit").then((ok) => { if (ok) leave($("back-link").href); });
   guardLink($("back-link"));
   guardLink($("home-link"));
   guardLink($("profile-link"));
@@ -947,7 +947,31 @@ function playerList(list, myId) {
 const closeRoomButton = () => el("button", { type: "button", className: "button kz-room-leave", textContent: tr.t(room?.role === "host" ? "room.close" : "play.backToGame"), onclick: leaveRoom });
 const inviteButton = () => el("button", { type: "button", className: "button", textContent: tr.t("room.invite"), onclick: () => openSheet("room-entry") });
 
+// Salle : une ligne dans la colonne de gauche (code, joueurs, ta place) et, en fin de partie,
+// la revanche. « Quitter » devient « Fermer la salle » (hôte) ou « Quitter la salle » (joueur).
+function syncQuit() {
+  const key = room ? (room.role === "host" ? "room.close" : "room.leave") : "play.quit";
+  const label = $("quit").querySelector("span");
+  label.dataset.i18n = key;
+  label.textContent = tr.t(key);
+}
+function roomSide(lines, extra = []) {
+  const side = $("room-side");
+  side.replaceChildren(...lines.map((text) => el("p", { textContent: text })), ...extra);
+  side.hidden = false;
+}
+// Revanche : chacun appuie sur Rejouer ; la partie repart quand tous les joueurs l'ont demandé.
+function rematchNodes(api, myId, list) {
+  if (!game || game.status !== "ended") return [];
+  const votes = api.votes ?? [];
+  const replay = () => el("button", { type: "button", className: "button dark", textContent: tr.t("win.replay"), onclick: () => api.again() });
+  if (votes.includes(myId)) return [el("p", { textContent: tr.t("room.againWait") })];
+  const others = votes.map((id) => list.find((p) => p.id === id)?.name || tr.t("room.guest"));
+  return [...(others.length ? [el("p", {}, el("strong", { textContent: tr.t("room.wants", { count: others.length, players: others.join(", ") }) }))] : []), replay()];
+}
+
 function renderRoom() {
+  syncQuit();
   const box = $("room");
   box.hidden = false;
   if (room.role === "host") {
@@ -958,16 +982,20 @@ function renderRoom() {
     $("room-lobby").hidden = false;
     $("open-room").hidden = api.started;
     if (api.started) {
-      if (!game) {
+      if (game !== api.game) {
         game = api.game;
         lastKey = null;
         recorded = false;
         celebrated = false;
+        document.querySelector(".kz-party")?.remove();
+        $("account-note").hidden = true;
         game.subscribe(() => render());
         if ($("room-entry").open) $("room-entry").close();
       }
       const you = api.seat ? tr.t("room.you", { player: nameOf(game.view(api.seat), api.seat, tr) }) : tr.t("room.screen");
-      box.replaceChildren(el("div", { className: "kz-room-bar" }, el("p", { className: "kz-line", textContent: `${tr.t("room.hosting", { code: api.code, count: list.length })} · ${you}` }), closeRoomButton()));
+      roomSide([tr.t("room.hosting", { code: api.code, count: list.length }), you], rematchNodes(api, myId, list));
+      box.replaceChildren();
+      box.hidden = true;
       $("game-area").hidden = false;
       render();
       return;
@@ -992,7 +1020,9 @@ function renderRoom() {
       el("div", { className: "kz-row kz-room-actions" }, startButton, closeRoomButton()),
     );
     // Sous la fenêtre, sur la page : la salle reste visible même fenêtre fermée.
-    box.replaceChildren(el("div", { className: "kz-room-bar" }, el("p", { className: "kz-line", textContent: tr.t("room.waitingHost", { code: api.code, count: list.length }) }), inviteButton(), closeRoomButton()));
+    roomSide([tr.t("room.waitingHost", { code: api.code, count: list.length })], [inviteButton()]);
+    box.replaceChildren();
+    box.hidden = true;
     $("game-area").hidden = false;
     return;
   }
@@ -1025,9 +1055,14 @@ function renderRoom() {
     lastKey = null;
     recorded = false;
     celebrated = false;
+    document.querySelector(".kz-party")?.remove();
+    $("account-note").hidden = true;
     game.subscribe(() => render());
   }
-  box.replaceChildren(el("div", { className: "kz-room-bar" }, el("p", { className: "kz-line", textContent: api.seat ? tr.t("room.you", { player: nameOf(game.view(api.seat), api.seat, tr) }) : tr.t("room.spectator") }), closeRoomButton()));
+  const list = api.lobby?.players ?? [];
+  roomSide([tr.t("room.hosting", { code: api.code, count: list.length || game.players.length }), api.seat ? tr.t("room.you", { player: nameOf(game.view(api.seat), api.seat, tr) }) : tr.t("room.spectator")], api.seat ? rematchNodes(api, room.profileId, list) : []);
+  box.replaceChildren();
+  box.hidden = true;
   $("game-area").hidden = false;
   render();
 }
@@ -1089,17 +1124,31 @@ function celebrateWin() {
   if (celebrated) return;
   celebrated = true;
   const { winners = [], draw } = game.view(viewer()).result ?? {};
-  if (draw || !winners.length) return;
   const seat = room?.api.seat ?? null;
-  const mine = room?.role === "host" && !seat ? true : room ? winners.includes(seat) : winners.some((w) => humans.has(w));
-  if (!mine) return;
+  const presenting = room?.role === "host" && !seat;
+  // Quelqu'un joue sur cet appareil (une place en salle, ou un joueur humain hors salle).
+  const playing = room ? Boolean(seat) : humans.size > 0;
+  const replayFn = room ? () => room.api.again() : () => $("start").click();
+  const quitFn = room ? leaveRoom : () => $("quit").click();
+  const plainLabels = { replay: tr.t("win.replay"), quit: tr.t(room ? (room.role === "host" ? "room.close" : "room.leave") : "play.quit"), close: tr.t("win.close") };
+  // Perdu ou égalité : la carte seule, sans fête, avec Rejouer et Quitter.
+  if (draw || !winners.length) {
+    if (playing || presenting) celebrate({ mood: "draw", title: tr.t("result.draw"), labels: plainLabels, onReplay: replayFn, onQuit: quitFn });
+    return;
+  }
+  const mine = presenting ? true : room ? winners.includes(seat) : winners.some((w) => humans.has(w));
+  if (!mine) {
+    if (playing) celebrate({ mood: "lost", title: tr.t("result.lost"), labels: plainLabels, onReplay: replayFn, onQuit: quitFn });
+    return;
+  }
   // Carte de victoire : titre du message de fin, étoiles de la qualité de la victoire, Rejouer, Quitter.
   const winner = seat ?? winners.find((w) => humans.has(w)) ?? winners[0];
   const time = globalThis.KZAVO_FACTORY?.games?.find((g) => g.factory === gameId)?.time;
   const stars = rateWin(game.view(viewer()), winner, { seconds: startedAt ? (gameNow() - startedAt) / 1000 : undefined, time });
   // Jeu à niveaux : le niveau réussi est gardé, le suivant se débloque et se lance d'un appui.
   const stage = room ? null : game.def.stage;
-  let title = $("status").textContent || tr.t("result.youWin"), onNext = null;
+  // En salle, le gagnant lit « Tu as gagné ! » (son propre nom serait moins clair).
+  let title = seat ? tr.t("result.youWin") : $("status").textContent || tr.t("result.youWin"), onNext = null;
   if (stage) {
     saveStage(stage, stars);
     syncStages();
@@ -1112,10 +1161,10 @@ function celebrateWin() {
     title,
     stars,
     onNext,
-    labels: { next: tr.t("win.nextStage"), replay: tr.t("win.replay"), quit: tr.t("play.quit"), close: tr.t("win.close"), stars: tr.t("win.stars", { count: stars }) },
-    // En salle, la partie ne se relance pas d'ici : seul Quitter est proposé, et il quitte la salle (avec confirmation).
-    onReplay: room ? null : () => $("start").click(),
-    onQuit: room ? leaveRoom : () => $("quit").click(),
+    labels: { ...plainLabels, next: tr.t("win.nextStage"), stars: tr.t("win.stars", { count: stars }) },
+    // En salle, Rejouer propose la revanche aux autres joueurs ; Quitter quitte la salle (avec confirmation).
+    onReplay: replayFn,
+    onQuit: quitFn,
   });
 }
 const auth = globalThis.KZAVO_AUTH;

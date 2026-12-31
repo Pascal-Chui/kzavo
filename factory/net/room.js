@@ -39,6 +39,8 @@ export function createHost({ transport, code, game: gameId, createGame, host = n
   const guests = new Map(); // id → { id, name, seat, host, account }
   if (host?.plays) guests.set(host.id, { id: host.id, name: String(host.name || "").slice(0, 24), seat: null, host: true, account: host.account ?? null });
   let game = null, setup = null, sent = [], pending = [], flushTimer = null, closed = false;
+  // Revanche : joueurs qui veulent rejouer ; quand tous les joueurs assis l'ont demandé, la partie repart.
+  let votes = new Set();
   const seats = () => Object.fromEntries([...guests.values()].filter((g) => g.seat).map((g) => [g.id, g.seat]));
   // Liste publique : l'empreinte du compte n'est pas diffusée, seulement « avec ou sans compte ».
   const players = () => [...guests.values()].map(({ id, name, seat, host: isHost, account }) => ({ id, name, seat: seat ?? null, host: Boolean(isHost), member: Boolean(account) }));
@@ -58,8 +60,29 @@ export function createHost({ transport, code, game: gameId, createGame, host = n
     if (!flushTimer) flushTimer = setTimeout(flush, FLUSH_MS);
   }
 
+  // Nouvelle partie avec les mêmes joueurs, aux mêmes places, et une nouvelle graine.
+  function rematch() {
+    if (flushTimer) { clearTimeout(flushTimer); flushTimer = null; }
+    votes = new Set();
+    setup = { ...setup, seed: (Number(setup.seed) * 7919 + 104729) % 1000003, now: now() };
+    game = createGame(setup);
+    sent = [];
+    pending = [];
+    transport.send({ t: "start", setup, seats: seats(), now: now() });
+    onChange(api);
+  }
+  function vote(id) {
+    if (!game || game.status !== "ended" || !guests.get(id)?.seat) return;
+    votes.add(id);
+    const seated = [...guests.values()].filter((g) => g.seat);
+    if (seated.every((g) => votes.has(g.id))) { rematch(); return; }
+    transport.send({ t: "votes", votes: [...votes], now: now() });
+    onChange(api);
+  }
+
   transport.onMessage((msg) => {
     if (closed || !msg || typeof msg !== "object") return;
+    if (msg.t === "again?" && typeof msg.id === "string") { vote(msg.id); return; }
     if (msg.t === "hello" && typeof msg.id === "string") {
       if (msg.id === host?.id) return;
       const account = typeof msg.account === "string" ? msg.account.slice(0, 64) : null;
@@ -123,6 +146,14 @@ export function createHost({ transport, code, game: gameId, createGame, host = n
       if (changed) { queue({ ...game.log.at(-1), hash: game.hash() }); onChange(api); }
       return changed;
     },
+    // Joueurs (identifiants) qui ont demandé à rejouer.
+    get votes() { return [...votes]; },
+    // Rejouer : l'hôte qui joue vote comme les autres ; l'hôte qui présente relance tout de suite.
+    again() {
+      if (!game || game.status !== "ended") return;
+      if (api.seat) vote(host.id);
+      else rematch();
+    },
     announce: lobby,
     close() {
       if (flushTimer) { clearTimeout(flushTimer); flush(); }
@@ -137,7 +168,7 @@ export function createHost({ transport, code, game: gameId, createGame, host = n
 // Joueur. `restore(setup, entries)` reconstruit la partie (la page fournit la factory).
 // `profile.account` : empreinte du compte connecté, ou absent pour jouer sans compte.
 export function createClient({ transport, code, profile, restore, now = () => Date.now(), onChange = () => {} }) {
-  let game = null, seat = null, lobbyState = null, applied = 0, offset = 0, closed = false, asked = false, refused = null;
+  let game = null, seat = null, lobbyState = null, applied = 0, offset = 0, closed = false, asked = false, refused = null, votes = [];
   const hello = () => { if (!refused) transport.send({ t: "hello", id: profile.id, name: profile.name, account: profile.account ?? null }); };
   const resync = () => { if (!asked) { asked = true; transport.send({ t: "sync?", id: profile.id }); } };
   const clock = (hostNow) => { if (typeof hostNow === "number") offset = hostNow - now(); };
@@ -165,7 +196,8 @@ export function createClient({ transport, code, profile, restore, now = () => Da
     clock(msg.now);
     if (msg.t === "refused") refused = String(msg.reason || "refused");
     else if (msg.t === "lobby") lobbyState = msg;
-    else if (msg.t === "start") load(msg.setup, [], msg.seats);
+    else if (msg.t === "start") { votes = []; load(msg.setup, [], msg.seats); }
+    else if (msg.t === "votes" && Array.isArray(msg.votes)) votes = msg.votes.filter((v) => typeof v === "string");
     else if (msg.t === "sync") { asked = false; load(msg.setup, msg.entries, msg.seats); }
     else if (msg.t === "batch") apply(msg.from, msg.entries);
     else if (msg.t === "closed") closed = true;
@@ -178,6 +210,9 @@ export function createClient({ transport, code, profile, restore, now = () => Da
     get seat() { return seat; },
     get lobby() { return lobbyState; },
     get closed() { return closed; },
+    // Joueurs (identifiants) qui ont demandé à rejouer.
+    get votes() { return votes; },
+    again() { if (game?.status === "ended") transport.send({ t: "again?", id: profile.id }); },
     // Raison d'un refus de l'hôte (« same-account »), sinon null.
     get refused() { return refused; },
     // Heure estimée de l'hôte (décomptes affichés).

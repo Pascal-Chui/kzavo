@@ -107,3 +107,33 @@ test("salle : chaque jeu en ligne se joue jusqu'au bout, hôte et invité, même
     host.close();
   }
 });
+
+test("salle : revanche quand tous les joueurs demandent à rejouer", async () => {
+  const net = memoryNetwork();
+  const host = createHost({ transport: net.connect(), code: "REVAN", game: "nim", createGame: create, host: { id: "h", name: "Hôte", plays: true } });
+  const guest = createClient({ transport: net.connect(), code: "REVAN", profile: { id: "g", name: "Invitée" }, restore });
+  host.start({ seed: 7, lang: "fr" });
+  await flush();
+  const first = host.game;
+  // Partie jouée jusqu'au bout.
+  for (let i = 0; i < 200 && first.status === "playing"; i++) {
+    const seat = first.current;
+    const [action] = first.legalActions(seat);
+    if (seat === host.seat) host.act(action); else guest.act(action);
+    await flush();
+  }
+  assert.equal(first.status, "ended");
+  guest.again();
+  await flush();
+  assert.deepEqual(host.votes, ["g"]);
+  assert.deepEqual(guest.votes, ["g"]);
+  assert.equal(host.game, first, "une seule demande ne relance pas");
+  host.again();
+  await flush();
+  assert.notEqual(host.game, first);
+  assert.equal(host.game.status, "playing");
+  assert.equal(guest.game.status, "playing");
+  assert.deepEqual(guest.votes, []);
+  assert.equal(guest.game.hash(), host.game.hash());
+  host.close();
+});
