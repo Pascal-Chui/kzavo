@@ -264,7 +264,7 @@ export function gameRules({ files, text }, allow) {
 
 // ── 4. Codes d'erreur : utilisés ⇔ documentés ──────────────────────────────────────────────────
 const LITERAL = /["'`]([a-z0-9][a-zA-Z0-9._-]{2,79})["'`]/g;
-const CALL = /(?:KZAVO_ERRORS\??\.(?:report|info)\??\.?|\b(?:showLoadError|roomFailed))\(([^,)]*)/g;
+const CALL = /(?:KZAVO_ERRORS\??\.(?:report|info)\??\.?|\bshowLoadError)\(([^,)]*)/g;
 // Codes signalés : premier argument de report()/info() et des fonctions de la page de jeu qui les
 // appellent (showLoadError), guillemets simples, doubles ou gabarit, choix compris
 // (info(host ? "room.closed" : "room.left")). Dans errors.js, les codes émis par report("…") eux-mêmes.

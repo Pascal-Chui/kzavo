@@ -1120,6 +1120,7 @@ export default {
     "room.online": "Connexion en ligne : chacun peut rejoindre depuis son téléphone.",
     "room.localOnly": "Version d'essai : pour l'instant, la salle ne relie que les onglets de ce navigateur. Le jeu sur plusieurs téléphones arrive avec l'activation du serveur temps réel.",
     "room.unsupported": "Ce navigateur ne permet pas d'ouvrir une salle.",
+    "room.error": "La salle n'a pas pu s'ouvrir. Vérifie ta connexion puis réessaie.",
     "room.count": "Joueurs : {count} sur {max}",
     "room.start": "Lancer la partie",
     "room.copyCode": "Copier le code",

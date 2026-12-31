@@ -39,22 +39,44 @@ Le site et chaque jeu gardent la trace de leurs erreurs, pour savoir **où** se 
 | `quiz.missing` | page de jeu | quiz partagé ou enregistré introuvable ou illisible | — |
 | `room.unsupported` | page de jeu | salle à plusieurs demandée mais indisponible (Supabase Realtime) | — |
 | `room.copy` | page de jeu, salle | la copie du code ou du lien a échoué (presse-papiers refusé) | message |
+| `room.error` | page de jeu, salle | la salle n'a pas pu être créée ou rejointe (exception pendant l'ouverture) | `host` ou `join`, message |
+| `room.channel` | page de jeu, salle (`net/room.js`) | le canal temps réel Supabase est refusé ou coupé | `CHANNEL_ERROR` ou `TIMED_OUT`, message |
+| `auth.saveError` | page de jeu, atelier | les points d'une partie ou un brouillon n'ont pas pu être enregistrés dans le compte | message (préfixe `brouillon :` dans l'atelier) |
 | `quiz.unreachable` | création de quiz (`quiz/quiz.js`) | la passerelle IA ne répond pas | code de la passerelle : `timeout`, `unavailable` |
 | `quiz.offline` | création de quiz | passerelle coupée ou non configurée | `disabled`, `not_configured` |
 | `quiz.forbidden` | création de quiz | compte non autorisé | `unauthorized`, `forbidden` |
 | `ai.rateLimited` | création de quiz | quota du jour atteint | `rate_limited` |
 | `quiz.budget` | création de quiz | plafond de dépense atteint | `budget_exceeded` |
 | `quiz.invalid` | création de quiz | réponse de l'IA inutilisable | `invalid_output`, `upstream`, `truncated`… |
-| `auth.signin` | création de quiz | la connexion Google a échoué | message |
+| `auth.signin` | création de quiz, page de jeu, atelier | la connexion Google a échoué | message |
 | `studio.loadError` | atelier (`studio/studio.js`) | la factory n'a pas pu être chargée | — |
+| `studio.buildError` | atelier | la création d'un jeu a échoué sans raison connue (passerelle IA, bogue) ; une description mal comprise n'est pas journalisée | message |
+| `studio.aiSetup` | atelier | l'analyse par l'IA distante n'a pas pu être préparée ; l'analyse locale reste disponible | message |
 
 `play.building` (jeu en construction) s'affiche comme une erreur mais n'en est pas une : il n'est pas journalisé.
+
+Non couvert : la connexion Google depuis l'accueil (`account.js`, fichier protégé) affiche son message d'erreur sans le journaliser.
+
+## Événements
+
+Des événements d'information aident à comprendre ce qui précède une erreur (quel jeu, quel mode, salle ou non). Ils ont la même forme qu'une erreur (`code`, `page`, `game`, `lang`, `detail`, `device`), mais **restent sur l'appareil** : 100 derniers, lisibles dans la console avec `KZAVO_ERRORS.events()`. Ils ne sont jamais envoyés à Supabase. Signalement : `globalThis.KZAVO_ERRORS?.info("code", "détail")`.
+
+| Code | Où | Quand | Détail |
+|---|---|---|---|
+| `game.start` | page de jeu | une partie commence | mode (`solo`, `local`), difficulté, niveau |
+| `game.end` | page de jeu | une partie se termine (`keepResult()`) | `win`, `loss`, `draw` ou `end`, `salle` en salle |
+| `room.created` | page de jeu | l'hôte ouvre une salle | transport : `online` ou `local` |
+| `room.joined` | page de jeu | un joueur entre dans une salle | transport |
+| `room.left` | page de jeu | un joueur quitte la salle | — |
+| `room.closed` | page de jeu | l'hôte ferme la salle | — |
+
+Jamais de code de salle, de nom de joueur ni de compte dans le détail.
 
 ## Ajouter un code
 
 1. Choisir un code en minuscules, sous la forme `zone.quoi` (lettres, chiffres, `.`, `_`, `-`), de préférence la clé de traduction du message montré au joueur.
 2. L'envoyer avec `globalThis.KZAVO_ERRORS?.report("zone.quoi", détail)`. Le détail ne contient jamais de texte du joueur.
-3. L'ajouter au tableau ci-dessus. `tests/erreurs.test.js` échoue si un code utilisé dans le code n'y figure pas.
+3. L'ajouter au tableau ci-dessus (un événement va dans le tableau « Événements »). `npm run check` (`scripts/quality.mjs`) échoue si un code utilisé n'y figure pas, ou si un code du tableau n'est plus utilisé nulle part.
 
 ## Lire le journal (propriétaire)
 

@@ -1120,6 +1120,7 @@ export default {
     "room.online": "Conexión en línea: cada uno puede unirse desde su móvil.",
     "room.localOnly": "Versión de prueba: por ahora la sala solo conecta pestañas de este navegador. El juego en varios móviles llegará al activar el servidor en tiempo real.",
     "room.unsupported": "Este navegador no permite abrir una sala.",
+    "room.error": "No se pudo abrir la sala. Revisa tu conexión y vuelve a intentarlo.",
     "room.count": "Jugadores: {count} de {max}",
     "room.start": "Empezar la partida",
     "room.copyCode": "Copiar el código",

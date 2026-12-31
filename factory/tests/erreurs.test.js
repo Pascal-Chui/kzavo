@@ -81,3 +81,26 @@ test("erreurs : chaque page charge le journal, et chaque code utilisé est docum
   }
   for (const code of codes) assert.ok(doc.includes(`\`${code}\``), `code non documenté : ${code}`);
 });
+
+test("événements : gardés sur l'appareil (100 derniers), jamais envoyés, séparés des erreurs", () => {
+  const { ctx, posts } = sandbox();
+  const e = ctx.KZAVO_ERRORS.info("game.start", "solo normal https://pascal-chui.github.io/kzavo/factory/play/index.html?room=ABCD");
+  assert.equal(e.code, "game.start");
+  assert.equal(e.game, "gemmes");
+  assert.ok(!e.detail.includes("ABCD"), "adresse réduite à son chemin");
+  for (let i = 0; i < 120; i++) ctx.KZAVO_ERRORS.info("game.end", "win");
+  assert.equal(posts.length, 0, "aucun envoi");
+  assert.equal(ctx.KZAVO_ERRORS.events().length, 100);
+  assert.equal(ctx.KZAVO_ERRORS.list().length, 0, "les erreurs restent à part");
+  ctx.KZAVO_ERRORS.info("Pas Bon");
+  assert.equal(ctx.KZAVO_ERRORS.list().at(-1).code, "js.unknown-code", "un code mal formé est une erreur à corriger");
+  ctx.KZAVO_ERRORS.clear();
+  assert.equal(ctx.KZAVO_ERRORS.events().length, 0);
+});
+
+test("journal : la page de jeu signale les débuts et fins de partie et la vie des salles, sans donnée personnelle", () => {
+  const play = readFileSync(join(root, "play/play.js"), "utf8");
+  for (const code of ["game.start", "game.end", "room.created", "room.joined", "room.closed", "room.left"]) assert.ok(play.includes(`"${code}"`), code);
+  for (const m of play.matchAll(/KZAVO_ERRORS\?\.info\(([^;]*)\);/g)) assert.doesNotMatch(m[1], /\b(code|name|user|account|profile)\b/, `détail sans donnée personnelle : ${m[1]}`);
+  assert.match(readFileSync(join(root, "net/room.js"), "utf8"), /report\("room\.channel"/);
+});

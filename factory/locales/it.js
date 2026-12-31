@@ -1120,6 +1120,7 @@ export default {
     "room.online": "Connessione online: ognuno può entrare dal proprio telefono.",
     "room.localOnly": "Versione di prova: per ora la stanza collega solo le schede di questo browser. Il gioco su più telefoni arriva con l'attivazione del server in tempo reale.",
     "room.unsupported": "Questo browser non permette di aprire una stanza.",
+    "room.error": "Non è stato possibile aprire la stanza. Controlla la connessione e riprova.",
     "room.count": "Giocatori: {count} di {max}",
     "room.start": "Avvia la partita",
     "room.copyCode": "Copia il codice",
