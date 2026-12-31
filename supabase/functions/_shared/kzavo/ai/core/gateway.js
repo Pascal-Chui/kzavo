@@ -61,6 +61,7 @@ export async function handleAIRequest(body, { enabled, user, client, quota = nul
       schema: task.schema,
       schemaName: task.schemaName,
       maxOutputTokens: task.maxOutputTokens,
+      timeoutMs: task.timeoutMs,
       budgetKey: user.id,
       check: task.check,
     });

@@ -28,7 +28,7 @@ function gatewayUrl() {
   return globalThis.KZAVO_CONFIG?.aiGatewayUrl?.trim() || null;
 }
 const online = () => Boolean(gatewayUrl()) && gatewayUrl() !== "/api/ai";
-const gateway = createGatewayProvider({ url: gatewayUrl(), getToken: async () => globalThis.kzavoSession?.accessToken ?? null, timeoutMs: 90000 });
+const gateway = createGatewayProvider({ url: gatewayUrl(), getToken: async () => globalThis.kzavoSession?.accessToken ?? null, timeoutMs: 140000 }); // la passerelle s'arrête d'elle-même avant 125 s
 
 const show = (id, key, params) => { const n = $(id); n.hidden = !key; if (key) n.textContent = tr.t(key, params); };
 
