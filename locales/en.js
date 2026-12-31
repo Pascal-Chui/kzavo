@@ -51,7 +51,6 @@ globalThis.KZAVO_LOCALES["en"] = {
     "catalog.medium": "15 min or less",
     "catalog.long": "Over 15 min",
     "catalog.sort": "Sort",
-    "catalog.popularity": "Popularity",
     "catalog.nameSort": "Name A–Z",
     "catalog.timeSort": "Shortest duration",
     "catalog.categoryFilter": "Filter by category",

@@ -323,8 +323,6 @@
 .kz-room-players li span { font-weight: 600; font-size: 13px; color: var(--muted); }
 .kz-room-players li.host { background: #fff; box-shadow: inset 0 0 0 2px var(--ink); }
 /* Salle ouverte, sur la page : une ligne d'état et ses boutons. */
-.kz-room-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.kz-room-bar .kz-line { flex: 1 1 240px; margin: 0; }
 /* Salle en cours : dans la colonne de gauche, sous la bannière du tour (jamais sur la scène). */
 .kz-room-side { display: grid; gap: 8px; }
 .kz-room-side[hidden] { display: none; }
@@ -426,7 +424,7 @@ p.kz-slide-team.blue { background: #1654cc; } p.kz-slide-team.red { background: 
 .kz-board .kz-slide button { display: inline-flex; align-items: center; justify-content: center; gap: .45em; }
 .kz-board .kz-slide .kz-pass::before, .kz-board .kz-slide .kz-pause::before, .kz-board .kz-slide .kz-resume::before,
 .kz-board .kz-slide .kz-found::after, .kz-board .kz-slide .kz-go::after, .kz-board .kz-slide button.next::after,
-.kz-slide-summary li::before, .kz-tool::before, .kz-settings-title::before {
+.kz-slide-summary li::before, .kz-tool::before {
   content: ""; display: inline-block; width: 1em; height: 1em; flex: none; background: currentColor;
   -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat;
 }
