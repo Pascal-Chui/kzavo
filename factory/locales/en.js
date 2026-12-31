@@ -1120,6 +1120,7 @@ export default {
     "room.online": "Online connection: everyone can join from their phone.",
     "room.localOnly": "Preview: for now the room only links tabs of this browser. Playing across phones comes once the real-time server is switched on.",
     "room.unsupported": "This browser can't open a room.",
+    "room.error": "The room couldn't open. Check your connection and try again.",
     "room.count": "Players: {count} of {max}",
     "room.start": "Start the game",
     "room.copyCode": "Copy code",

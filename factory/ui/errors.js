@@ -1,15 +1,21 @@
-/* KZAVO — journal des erreurs (script classique, chargé par toutes les pages).
+/* KZAVO — journal des erreurs et des événements (script classique, chargé par toutes les pages).
    Chaque erreur a un code stable (voir factory/docs/20-erreurs.md) :
    - erreurs prévues, signalées par le code : KZAVO_ERRORS.report("quiz.unreachable", "timeout") ;
    - erreurs imprévues du JavaScript : « js.error » et « js.promise », captées ici.
    Chaque erreur est gardée sur cet appareil (50 dernières, KZAVO_ERRORS.list()) et envoyée dans la
    table Supabase public.error_logs (écriture seule, aucune lecture depuis le navigateur).
 
+   Événements d'information (début et fin de partie, salle créée, rejointe, quittée) :
+   KZAVO_ERRORS.info("game.start", "solo"). Gardés sur l'appareil seulement (100 derniers,
+   KZAVO_ERRORS.events()), jamais envoyés : la table error_logs ne reçoit que des erreurs.
+
    Vie privée : ni compte, ni adresse, ni texte tapé par le joueur. La page est réduite à son
    chemin (sans paramètres), le détail est coupé à 300 caractères et nettoyé des adresses. */
 (() => {
   const KEY = "kzavo.errors";
   const KEEP = 50; // erreurs gardées sur l'appareil
+  const EVENTS_KEY = "kzavo.events";
+  const KEEP_EVENTS = 100; // événements gardés sur l'appareil
   const SEND_MAX = 10; // envois au plus par page ouverte (une boucle d'erreurs ne noie pas la table)
   const CODE = /^[a-z0-9][a-z0-9._-]{2,79}$/;
   const sentKeys = new Set();
@@ -27,11 +33,11 @@
   // Adresses retirées (elles peuvent porter un code de salle ou un quiz partagé).
   const clean = (text) => String(text ?? "").replace(/https?:\/\/[^\s)]+/g, (url) => url.split(/[?#]/)[0].replace(/^.*\/(factory\/|kzavo\/)/, "$1")).replace(/\s+/g, " ").trim().slice(0, 300);
 
-  function read() {
-    try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; }
+  function read(key = KEY) {
+    try { const list = JSON.parse(localStorage.getItem(key)); return Array.isArray(list) ? list : []; } catch { return []; }
   }
-  function keep(entry) {
-    try { localStorage.setItem(KEY, JSON.stringify([...read(), entry].slice(-KEEP))); } catch { /* stockage indisponible */ }
+  function keep(entry, key = KEY, max = KEEP) {
+    try { localStorage.setItem(key, JSON.stringify([...read(key), entry].slice(-max))); } catch { /* stockage indisponible */ }
   }
   function send(entry) {
     const config = globalThis.KZAVO_CONFIG;
@@ -67,6 +73,14 @@
     return entry;
   }
 
+  // Événement d'information : même forme qu'une erreur, gardé sur l'appareil, jamais envoyé.
+  function info(code, detail = "") {
+    if (!CODE.test(code)) return report("js.unknown-code", "info");
+    const entry = { at: new Date().toISOString(), code, page: page(), game: (params.get("game") || "").slice(0, 60) || null, lang: (document.documentElement.lang || "").slice(0, 5) || null, detail: clean(detail) || null, device: device() };
+    keep(entry, EVENTS_KEY, KEEP_EVENTS);
+    return entry;
+  }
+
   // Bruit sans intérêt : extensions du navigateur, scripts d'autres sites, boucle de ResizeObserver.
   const noise = (text, file = "") => /^(chrome|moz|safari)-extension:/.test(file) || /^Script error\.?$/.test(text) || /ResizeObserver loop/.test(text);
 
@@ -82,5 +96,12 @@
     report("js.promise", text);
   });
 
-  globalThis.KZAVO_ERRORS = { report, list: read, clear: () => { try { localStorage.removeItem(KEY); } catch { /* rien */ } } };
+  const forget = (key) => { try { localStorage.removeItem(key); } catch { /* rien */ } };
+  globalThis.KZAVO_ERRORS = {
+    report,
+    info,
+    list: () => read(KEY),
+    events: () => read(EVENTS_KEY),
+    clear: () => { forget(KEY); forget(EVENTS_KEY); },
+  };
 })();

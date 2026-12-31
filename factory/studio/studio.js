@@ -81,7 +81,8 @@ async function saveToAccount() {
     await auth.saveDraft(draft);
     $("save-note").textContent = tr.t("studio.savedAccount");
     refreshAccount();
-  } catch {
+  } catch (error) {
+    globalThis.KZAVO_ERRORS?.report("auth.saveError", `brouillon : ${error?.message ?? ""}`);
     $("save-note").textContent = tr.t("auth.saveError");
   }
   $("save-note").hidden = false;
@@ -124,6 +125,8 @@ async function build() {
     showResult();
     startPreview();
   } catch (error) {
+    // Une erreur sans clé n'est pas une description mal comprise : c'est une panne (passerelle IA, bogue).
+    if (!error?.key) globalThis.KZAVO_ERRORS?.report("studio.buildError", error?.message ?? "");
     $("build-error").textContent = tr.t(error?.key ?? "builder.noFamily");
     $("build-error").hidden = false;
   } finally {
@@ -348,7 +351,7 @@ async function boot() {
   $("export-proposals").onclick = () => result?.proposals?.length && download(`${draft?.config.id ?? "propositions"}.proposals.json`, result.proposals);
   $("restart").onclick = startPreview;
   $("save-account").onclick = saveToAccount;
-  $("account-signin").onclick = () => auth?.signInWithGoogle().catch(() => {});
+  $("account-signin").onclick = () => auth?.signInWithGoogle().catch((error) => globalThis.KZAVO_ERRORS?.report("auth.signin", error?.message ?? ""));
   auth?.onChange(() => refreshAccount());
   auth?.init().then(refreshAccount);
   $("import").onchange = (e) => importFile(e.target.files?.[0]);
@@ -362,7 +365,7 @@ async function boot() {
     $("build").disabled = true;
     return;
   }
-  await setupAI().catch(() => { analyzer = null; });
+  await setupAI().catch((error) => { analyzer = null; globalThis.KZAVO_ERRORS?.report("studio.aiSetup", error?.message ?? ""); });
 }
 
 boot();

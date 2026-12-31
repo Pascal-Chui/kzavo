@@ -338,6 +338,7 @@ async function leaveRoom() {
   const ok = await askConfirm($("confirm"), { text: tr.t(host ? "room.confirmClose" : "room.confirmLeave"), ok: tr.t(host ? "room.close" : "room.leave"), cancel: tr.t("room.stay") });
   if (!ok) return;
   try { if (host) room.api.close?.(); else room?.api.leave?.(); } catch { /* salle déjà fermée */ }
+  globalThis.KZAVO_ERRORS?.info(host ? "room.closed" : "room.left");
   leave(gameUrl());
 }
 
@@ -508,7 +509,7 @@ async function boot() {
   $("game-area").hidden = false;
   $("open-room").hidden = !info.modes.includes("online");
   setupSheets();
-  $("room-create").onclick = hostRoom;
+  $("room-create").onclick = () => hostRoom().catch((error) => roomFailed("host", error));
   $("room-join").onclick = () => { const c = normalizeCode($("room-code").value); if (c) location.search = `?game=${encodeURIComponent(gameId)}&room=${c}&lang=${tr.lang}`; };
   applyStatic();
   $("start").onclick = restart;
@@ -598,6 +599,7 @@ function start() {
   updateSummary();
   game.subscribe(() => render());
   startClock();
+  globalThis.KZAVO_ERRORS?.info("game.start", [$("mode").value, options.difficulty, options.stage && `niveau ${options.stage}`].filter(Boolean).join(" "));
   if (timed()) pauseGame("ready");
   else render();
 }
@@ -883,6 +885,7 @@ async function hostRoom() {
     onChange: () => renderRoom(),
   });
   room = { role: "host", api, transport };
+  globalThis.KZAVO_ERRORS?.info("room.created", transport.kind);
   applyStatic();
   updateSummary();
   if ($("settings").open) $("settings").close();
@@ -1014,6 +1017,7 @@ function renderRoom() {
         celebrated = false;
         document.querySelector(".kz-party")?.remove();
         $("account-note").hidden = true;
+        globalThis.KZAVO_ERRORS?.info("game.start", "salle");
         game.subscribe(() => render());
         if ($("room-entry").open) $("room-entry").close();
         $("board").inert = false;
@@ -1090,6 +1094,7 @@ function renderRoom() {
     celebrated = false;
     document.querySelector(".kz-party")?.remove();
     $("account-note").hidden = true;
+    globalThis.KZAVO_ERRORS?.info("game.start", "salle");
     game.subscribe(() => render());
   }
   const list = api.lobby?.players ?? [];
@@ -1103,7 +1108,14 @@ function renderRoom() {
 // ── Salle : joueur ──
 // `guestOnly` : entrer sans compte (après un refus « même compte que l'hôte ») ;
 // `auto` : sans redemander le nom.
-async function joinRoom(code, { guestOnly = false, auto = false } = {}) {
+// Salle impossible à ouvrir ou à rejoindre (réseau, bibliothèque Supabase) : message et journal.
+function roomFailed(step, error) {
+  showLoadError("room.error", `${step} : ${error?.message ?? error ?? ""}`);
+}
+function joinRoom(code, options) {
+  return joinRoomNow(code, options).catch((error) => roomFailed("join", error));
+}
+async function joinRoomNow(code, { guestOnly = false, auto = false } = {}) {
   try { room?.api.leave?.(); } catch { /* ancienne connexion déjà fermée */ }
   clearInterval(clock);
   const me = await roomProfile();
@@ -1130,6 +1142,7 @@ async function joinRoom(code, { guestOnly = false, auto = false } = {}) {
       onChange: () => renderRoom(),
     });
     room = { role: "client", api, transport, profileId: profile.id };
+    globalThis.KZAVO_ERRORS?.info("room.joined", transport.kind);
     updateSummary();
     // Décompte du chrono à l'heure de l'hôte ; nouvelle annonce si l'hôte n'a pas répondu.
     clock = setInterval(() => { if (!api.lobby && !api.game) api.hello(); if (game) render(); }, 1000);
@@ -1213,6 +1226,7 @@ function showAccount(key, withButton = false) {
   $("account-note").hidden = false;
 }
 const progress = createProgress();
+const DAY_MS = 86400000;
 function keepResult() {
   if (recorded || (room?.role === "host" && !room.api.seat)) return;
   recorded = true;
@@ -1221,12 +1235,16 @@ function keepResult() {
   const summary = summarizeResult(game, player, { humans: room ? 1 : humans.size });
   if (!summary) return;
   // Progression de l'appareil (core/progress.js), pour tous les jeux, connecté ou non.
-  summary.stage = currentStage() ?? null;
-  summary.durationMs = !room && startedAt ? Math.max(0, Math.round(gameNow() - startedAt)) : null;
-  progress.record(summary);
+  // Niveau joué (pas celui choisi depuis dans les réglages) ; durée bornée à 24 h comme la table.
+  summary.stage = game.def?.stage ?? null;
+  const duration = !room && startedAt ? Math.max(0, Math.round(gameNow() - startedAt)) : null;
+  summary.durationMs = duration !== null && duration <= DAY_MS ? duration : null;
+  // À plusieurs sur l'appareil, le score de la place 1 n'est pas celui du joueur : pas de record.
+  progress.record(!room && humans.size > 1 ? { ...summary, score: null } : summary);
+  globalThis.KZAVO_ERRORS?.info("game.end", [summary.outcome, room ? "salle" : null].filter(Boolean).join(" "));
   if (!auth?.configured) return;
   if (!auth.user) { keepPending(summary); showAccount("auth.keepPoints", true); return; }
-  auth.recordResult(summary).then(() => showAccount("auth.saved"), () => showAccount("auth.saveError"));
+  auth.recordResult(summary).then(() => showAccount("auth.saved"), (error) => saveFailed(error));
 }
 // Points mis de côté avant la connexion : enregistrés dès que le joueur est connecté.
 function recordPending() {
@@ -1234,9 +1252,17 @@ function recordPending() {
   auth.onChange((user) => {
     if (!user) return;
     const list = takePending();
-    if (list.length) Promise.all(list.map((s) => auth.recordResult(s))).then(() => showAccount("auth.saved"), () => showAccount("auth.saveError"));
+    if (list.length) Promise.all(list.map((s) => auth.recordResult(s))).then(() => showAccount("auth.saved"), (error) => saveFailed(error));
   });
 }
-$("account-signin").onclick = () => auth?.signInWithGoogle().catch(() => showAccount("auth.saveError"));
+// Points non enregistrés dans le compte (réseau, quota) : message au joueur et trace dans le journal.
+function saveFailed(error) {
+  globalThis.KZAVO_ERRORS?.report("auth.saveError", error?.message ?? "");
+  showAccount("auth.saveError");
+}
+$("account-signin").onclick = () => auth?.signInWithGoogle().catch((error) => {
+  globalThis.KZAVO_ERRORS?.report("auth.signin", error?.message ?? "");
+  showAccount("auth.saveError");
+});
 
 boot();

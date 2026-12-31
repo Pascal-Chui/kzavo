@@ -85,6 +85,25 @@ test("progression : sans stockage (navigation privée, quota plein) rien ne cass
   assert.equal(createProgress({ adapter: localAdapter(null) }).record({ game: "nim", outcome: "loss" }).losses, 1);
 });
 
+test("progression : un navigateur qui bloque les données du site ne fait pas planter la page", () => {
+  const had = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  Object.defineProperty(globalThis, "localStorage", { configurable: true, get() { throw new Error("SecurityError"); } });
+  try {
+    const p = createProgress();
+    assert.equal(p.record({ game: "nim", outcome: "win" }).wins, 1);
+    assert.equal(p.get("nim").played, 1);
+  } finally {
+    if (had) Object.defineProperty(globalThis, "localStorage", had); else delete globalThis.localStorage;
+  }
+});
+
+test("progression : la page enregistre le niveau joué et une durée bornée à 24 h", () => {
+  const play = readFileSync(join(root, "play/play.js"), "utf8");
+  const keep = play.slice(play.indexOf("function keepResult()"), play.indexOf("function recordPending()"));
+  assert.match(keep, /summary\.stage = game\.def\?\.stage/, "niveau de la partie, pas celui du réglage");
+  assert.match(keep, /duration <= DAY_MS/);
+});
+
 test("progression : une vraie partie terminée, résumée par summarizeResult, s'enregistre", () => {
   const registry = loadRegistry();
   const game = autoplay(registry.create("morpion", { players: 2, seed: 7 }), { settings: { strategy: "random" } });
