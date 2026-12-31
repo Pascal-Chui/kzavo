@@ -500,7 +500,8 @@ async function boot() {
   }
   // Un jeu sans mode solo se joue d'abord à plusieurs sur le même appareil.
   $("mode").value = info.modes.includes("solo") ? "ai" : "local";
-  $("mode-field").hidden = !info.modes.includes("solo");
+  // Jeu pour un seul joueur (casse-tête) : ni « Contre l'ordinateur » ni « À plusieurs ».
+  $("mode-field").hidden = !info.modes.includes("solo") || info.players.max < 2;
   $("players-field").hidden = info.players.min === info.players.max || Boolean(teamsField());
   // Un jeu à niveaux se règle par son niveau : la difficulté n'est pas proposée.
   $("difficulty-field").hidden = info.difficulties.length === 0 || stageCount() > 0;

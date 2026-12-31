@@ -760,6 +760,7 @@ export default {
     "match.left.one": "Queda {count} movimiento",
     "match.left.other": "Quedan {count} movimientos",
     "match.combo": "¡Reacción en cadena ×{combo}!",
+    "match.reshuffled": "No quedan jugadas: las gemas se mezclan",
     "match.swap": "Intercambiar {a} y {b}",
     "error.match.outside": "Esas casillas están fuera del tablero.",
     "error.match.noLine": "Ese intercambio no alinea tres gemas.",

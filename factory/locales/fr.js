@@ -760,6 +760,7 @@ export default {
     "match.left.one": "{count} coup restant",
     "match.left.other": "{count} coups restants",
     "match.combo": "Réaction en chaîne ×{combo} !",
+    "match.reshuffled": "Plus aucun échange possible : les pierres sont mélangées",
     "match.swap": "Échanger {a} et {b}",
     "error.match.outside": "Ces cases sont hors du plateau.",
     "error.match.noLine": "Cet échange n'aligne pas trois gemmes.",
