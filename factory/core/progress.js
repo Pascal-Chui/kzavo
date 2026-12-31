@@ -99,10 +99,13 @@ function safe(fn) {
 }
 
 // Adaptateur de l'appareil : une seule entrée localStorage (« kzavo:progress »).
-export function localAdapter(storage = globalThis.localStorage, key = PROGRESS_KEY) {
+// Le stockage est lu seulement à l'usage : un navigateur qui bloque les données du site lève
+// une erreur dès qu'on touche à `localStorage`, et la page de jeu ne doit pas s'arrêter pour ça.
+export function localAdapter(storage, key = PROGRESS_KEY) {
+  const store = () => { try { return storage ?? globalThis.localStorage ?? null; } catch { return null; } };
   return {
-    load: () => (storage ? JSON.parse(storage.getItem(key) ?? "null") : null),
-    save: (value) => storage?.setItem(key, JSON.stringify(value)),
+    load: () => { const s = store(); return s ? JSON.parse(s.getItem(key) ?? "null") : null; },
+    save: (value) => store()?.setItem(key, JSON.stringify(value)),
   };
 }
 

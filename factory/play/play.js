@@ -1017,6 +1017,7 @@ function renderRoom() {
         celebrated = false;
         document.querySelector(".kz-party")?.remove();
         $("account-note").hidden = true;
+        globalThis.KZAVO_ERRORS?.info("game.start", "salle");
         game.subscribe(() => render());
         if ($("room-entry").open) $("room-entry").close();
         $("board").inert = false;
@@ -1093,6 +1094,7 @@ function renderRoom() {
     celebrated = false;
     document.querySelector(".kz-party")?.remove();
     $("account-note").hidden = true;
+    globalThis.KZAVO_ERRORS?.info("game.start", "salle");
     game.subscribe(() => render());
   }
   const list = api.lobby?.players ?? [];
@@ -1224,6 +1226,7 @@ function showAccount(key, withButton = false) {
   $("account-note").hidden = false;
 }
 const progress = createProgress();
+const DAY_MS = 86400000;
 function keepResult() {
   if (recorded || (room?.role === "host" && !room.api.seat)) return;
   recorded = true;
@@ -1232,9 +1235,12 @@ function keepResult() {
   const summary = summarizeResult(game, player, { humans: room ? 1 : humans.size });
   if (!summary) return;
   // Progression de l'appareil (core/progress.js), pour tous les jeux, connecté ou non.
-  summary.stage = currentStage() ?? null;
-  summary.durationMs = !room && startedAt ? Math.max(0, Math.round(gameNow() - startedAt)) : null;
-  progress.record(summary);
+  // Niveau joué (pas celui choisi depuis dans les réglages) ; durée bornée à 24 h comme la table.
+  summary.stage = game.def?.stage ?? null;
+  const duration = !room && startedAt ? Math.max(0, Math.round(gameNow() - startedAt)) : null;
+  summary.durationMs = duration !== null && duration <= DAY_MS ? duration : null;
+  // À plusieurs sur l'appareil, le score de la place 1 n'est pas celui du joueur : pas de record.
+  progress.record(!room && humans.size > 1 ? { ...summary, score: null } : summary);
   globalThis.KZAVO_ERRORS?.info("game.end", [summary.outcome, room ? "salle" : null].filter(Boolean).join(" "));
   if (!auth?.configured) return;
   if (!auth.user) { keepPending(summary); showAccount("auth.keepPoints", true); return; }

@@ -272,7 +272,7 @@ export function supabaseTransport(code, { sdk = globalThis.supabase, config = gl
   channel.on("broadcast", { event: "m" }, ({ payload }) => handlers.forEach((h) => h(payload)));
   channel.subscribe((status, error) => {
     // Canal refusé ou coupé (réseau, quota Realtime) : trace dans le journal (factory/docs/20-erreurs.md).
-    if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") globalThis.KZAVO_ERRORS?.report("room.channel", `${status}${error?.message ? ` ${error.message}` : ""}`);
+    if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") globalThis.KZAVO_ERRORS?.report("room.channel", `${status}${error?.message ? ` ${error.message.replaceAll(channelName(code), "salle")}` : ""}`); // jamais le code de la salle
     if (status !== "SUBSCRIBED") return;
     ready = true;
     queue.splice(0).forEach((msg) => channel.send({ type: "broadcast", event: "m", payload: msg }));

@@ -63,8 +63,8 @@ Des événements d'information aident à comprendre ce qui précède une erreur 
 
 | Code | Où | Quand | Détail |
 |---|---|---|---|
-| `game.start` | page de jeu | une partie commence | mode (`solo`, `local`), difficulté, niveau |
-| `game.end` | page de jeu | une partie se termine (`keepResult()`) | `win`, `loss`, `draw` ou `end`, `salle` en salle |
+| `game.start` | page de jeu | une partie commence | mode (`solo`, `local`), difficulté, niveau ; `salle` pour une partie en salle |
+| `game.end` | page de jeu | une partie se termine (`keepResult()`) | `win`, `loss`, `draw` ou `end`, `salle` en salle (rien pour l'écran de l'hôte qui présente sans jouer, ni pour un spectateur) |
 | `room.created` | page de jeu | l'hôte ouvre une salle | transport : `online` ou `local` |
 | `room.joined` | page de jeu | un joueur entre dans une salle | transport |
 | `room.left` | page de jeu | un joueur quitte la salle | — |

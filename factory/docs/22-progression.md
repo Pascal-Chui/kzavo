@@ -8,7 +8,7 @@ Chaque partie terminée enregistre, **sur l'appareil**, la progression du joueur
 |---|---|
 | `played` | parties terminées |
 | `wins`, `losses`, `draws` | victoires, défaites, égalités (une partie à plusieurs sur un appareil compte seulement comme jouée) |
-| `bestScore` | meilleur score, si le jeu compte des points |
+| `bestScore` | meilleur score, si le jeu compte des points (pas en partie à plusieurs sur l'appareil, où le score de la place 1 n'est pas celui du joueur) |
 | `lastDifficulty` | dernière difficulté choisie (`facile` … `avance`) |
 | `lastStage` | dernier niveau joué (jeux à niveaux) |
 | `timeMs` | temps de jeu cumulé, pauses retirées (parties locales) |

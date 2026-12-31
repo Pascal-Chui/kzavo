@@ -33,7 +33,7 @@ export function supabaseProgress({ client }) {
     async push(summary) {
       const r = cleanSummary(summary);
       if (!r) return false;
-      const row = { game_id: r.game, outcome: r.outcome, score: r.score, difficulty: r.difficulty, stage: r.stage, duration_ms: r.durationMs, players: Number.isInteger(summary.players) ? summary.players : null };
+      const row = { game_id: r.game, outcome: r.outcome, score: r.score, difficulty: r.difficulty, stage: r.stage, duration_ms: r.durationMs, players: Number.isInteger(summary.players) && summary.players >= 1 && summary.players <= 32 ? summary.players : null }; // table : 1 à 32
       const { error } = await client.from("game_results").insert(row);
       if (error) throw Object.assign(new Error(error.message ?? "push"), { code: "progress.push" });
       return true;
