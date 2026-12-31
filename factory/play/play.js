@@ -15,6 +15,7 @@ import { nameOf } from "../renderer/text.js";
 import { pieceSet } from "../renderer/stones.js";
 import { contentRefs } from "../factory/factory.js";
 import { summarizeResult } from "../factory/result.js";
+import { createProgress } from "../core/progress.js";
 import { encodeQR, qrSvgPath } from "../net/qr.js";
 import { createHost, createClient, localTransport, supabaseTransport, makeRoomCode, normalizeCode, guestProfile, saveGuest, keepPending, takePending, accountTag, MAX_PLAYERS } from "../net/room.js";
 import { askConfirm, inProgress } from "../ui/confirm.js";
@@ -1211,12 +1212,18 @@ function showAccount(key, withButton = false) {
   $("account-signin").hidden = !withButton;
   $("account-note").hidden = false;
 }
+const progress = createProgress();
 function keepResult() {
   if (recorded || (room?.role === "host" && !room.api.seat)) return;
   recorded = true;
   const player = room ? room.api.seat : "p1";
   if (!player) return;
   const summary = summarizeResult(game, player, { humans: room ? 1 : humans.size });
+  if (!summary) return;
+  // Progression de l'appareil (core/progress.js), pour tous les jeux, connecté ou non.
+  summary.stage = currentStage() ?? null;
+  summary.durationMs = !room && startedAt ? Math.max(0, Math.round(gameNow() - startedAt)) : null;
+  progress.record(summary);
   if (!auth?.configured) return;
   if (!auth.user) { keepPending(summary); showAccount("auth.keepPoints", true); return; }
   auth.recordResult(summary).then(() => showAccount("auth.saved"), () => showAccount("auth.saveError"));
