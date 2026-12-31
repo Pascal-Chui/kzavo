@@ -43,6 +43,7 @@ Le site et chaque jeu gardent la trace de leurs erreurs, pour savoir **où** se 
 | `room.unsupported` | page de jeu | salle à plusieurs demandée mais indisponible (Supabase Realtime) | — |
 | `room.copy` | page de jeu, salle | la copie du code ou du lien a échoué (presse-papiers refusé) | message |
 | `room.error` | page de jeu, salle | la salle n'a pas pu être créée ou rejointe (exception pendant l'ouverture) | `host` ou `join`, message |
+| `room.noHost` | page de jeu, invité | aucun hôte ne répond au code après 12 s (mauvais code, salle fermée) ; le joueur est prévenu | type de connexion |
 | `room.channel` | page de jeu, salle (`net/room.js`) | le canal temps réel Supabase est refusé ou coupé | `CHANNEL_ERROR` ou `TIMED_OUT`, message |
 | `auth.saveError` | page de jeu, atelier | les points d'une partie ou un brouillon n'ont pas pu être enregistrés dans le compte | message (préfixe `brouillon :` dans l'atelier) |
 | `quiz.unreachable` | création de quiz (`quiz/quiz.js`) | la passerelle IA ne répond pas | code de la passerelle : `timeout`, `unavailable` |

@@ -1138,6 +1138,8 @@ export default {
     "room.waitingHost.one": "Stanza {code} aperta · {count} persona",
     "room.waitingHost.other": "Stanza {code} aperta · {count} persone",
     "room.sameAccount": "Questo account è già nella stanza (è quello dell'host o di un altro giocatore): lo stesso account non può giocare due volte. Puoi continuare senza account.",
+    "room.full": "La stanza è piena: non puoi entrare.",
+    "room.noHost": "Nessuna stanza risponde a questo codice. Controlla il codice o chiedi all'host di tenere aperta la stanza.",
     "room.continueGuest": "Continua senza account",
     "room.hostStarts": "È l'host ad avviare la partita.",
     "room.signedAs": "Giochi con il tuo account: {name}.",

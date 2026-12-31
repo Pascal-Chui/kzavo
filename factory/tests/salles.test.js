@@ -4,6 +4,9 @@ import assert from "node:assert/strict";
 import { registry } from "./helpers.js";
 import { createHost, createClient, memoryNetwork, accountTag } from "../net/room.js";
 import { webcrypto } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const create = (setup) => registry.create(setup.game, { players: setup.players, seed: setup.seed, now: setup.now, lang: setup.lang, difficulty: setup.difficulty ?? undefined, overrides: setup.overrides });
 const restore = (setup, entries) => { const g = create(setup); entries.forEach((e) => g.dispatch(e)); return g; };
@@ -156,4 +159,21 @@ test("salle : un joueur qui part est annoncé, l'hôte qui ferme prévient les j
   assert.equal(other.ended, false);
   host.close();
   assert.equal(other.ended, true, "l'hôte a fermé la salle");
+});
+
+test("salle pleine : le joueur de trop est refusé avec la raison « full », pas laissé à attendre", () => {
+  const net = memoryNetwork();
+  const host = createHost({ transport: net.connect(), code: "PLEIN", game: "morpion", createGame: create, max: 2, host: { id: "host-9", name: "Ana", plays: true } });
+  const first = createClient({ transport: net.connect(), code: "PLEIN", profile: { id: "g1", name: "Bo" }, restore });
+  const extra = createClient({ transport: net.connect(), code: "PLEIN", profile: { id: "g2", name: "Cy" }, restore });
+  assert.equal(first.refused, null);
+  assert.equal(extra.refused, "full");
+  host.close();
+});
+
+test("page de jeu : un invité sans réponse de l'hôte est prévenu, une salle pleine le dit", () => {
+  const play = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "play", "play.js"), "utf8");
+  assert.match(play, /report\("room\.noHost"/);
+  assert.match(play, /api\.refused === "full"/);
+  assert.match(play, /if \(!online\) throw new Error/, "salles en ligne attendues : pas de repli silencieux sur le transport local");
 });
