@@ -56,7 +56,7 @@ function renderAccess() {
   $("signin-box").hidden = !needsAccount;
   $("create").disabled = busy || !url || needsAccount;
 }
-$("signin").onclick = () => auth?.signInWithGoogle().catch(() => show("error", "quiz.unreachable"));
+$("signin").onclick = () => auth?.signInWithGoogle().catch((error) => { globalThis.KZAVO_ERRORS?.report("auth.signin", error?.message ?? ""); show("error", "quiz.unreachable"); });
 
 // ── Dictée (reconnaissance vocale du navigateur, gratuite) ──
 const Speech = globalThis.SpeechRecognition || globalThis.webkitSpeechRecognition;
@@ -110,7 +110,12 @@ $("create").onclick = async () => {
     renderSaved();
     $("result").scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (error) {
-    show("error", ERRORS[error.code] ?? "quiz.invalid");
+    // Le code de l'erreur est montré au joueur et journalisé (jamais le texte de sa demande).
+    const key = ERRORS[error.code] ?? "quiz.invalid";
+    const code = error.code ? `${key} · ${error.code}` : key;
+    globalThis.KZAVO_ERRORS?.report(key, error.code ?? "");
+    show("error", key);
+    $("error").textContent += ` ${tr.t("errors.code", { code })}`;
   } finally {
     busy = false;
     show("status", null);
