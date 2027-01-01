@@ -1162,6 +1162,8 @@ export default {
     "room.againWait": "Quieres la revancha: esperamos a los demás jugadores.",
     "room.left": "{name} salió de la sala.",
     "room.closedByHost": "El anfitrión cerró la sala.",
+    "room.hostLost": "El anfitrión ya no responde: es probable que la sala se haya cerrado.",
+    "room.badCode": "Este código de sala no existe. Un código tiene 5 caracteres, letras y números.",
     "room.wants.one": "{players} quiere la revancha",
     "room.wants.other": "{players} quieren la revancha",
     "lib.realtime": "Tiempo real: pulsos de reloj frecuentes y tiempo de reacción determinista de la IA.",

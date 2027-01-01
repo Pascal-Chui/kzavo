@@ -13,7 +13,7 @@ function sandbox({ booted = false, search = "?game=gemmes&room=ABCD", path = "/k
   const store = new Map(), posts = [], listeners = {};
   const ctx = {
     location: { search, pathname: path, origin: "https://pascal-chui.github.io" },
-    document: { documentElement: { lang: "fr" }, querySelector: () => ({ getAttribute: () => "./play.js?v=abc123" }) },
+    document: { documentElement: { lang: "fr" }, querySelector: () => ({ getAttribute: () => "./play.js?v=abc123" }), addEventListener: (type, fn) => { listeners[`document:${type}`] = fn; } },
     localStorage: { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: (k) => store.delete(k) },
     matchMedia: () => ({ matches: true }),
     fetch: async (url, init) => { posts.push({ url, init }); return { ok: true }; },
@@ -134,4 +134,16 @@ test("erreurs : script ou feuille de style manquant, et page dont le module n'a 
   const ok = sandbox({ booted: true });
   ok.listeners.load();
   assert.equal(ok.ctx.KZAVO_ERRORS.list().length, 0, "module démarré : rien");
+});
+
+test("erreurs : une erreur d'avant config.js (accueil, scripts différés) est envoyée quand la page a fini de se lire", () => {
+  const { ctx, posts, listeners } = sandbox({ config: null });
+  ctx.KZAVO_ERRORS.report("js.resource", "app.js");
+  assert.equal(posts.length, 0, "pas encore de configuration");
+  ctx.KZAVO_CONFIG = { supabaseUrl: "https://x.supabase.co", publishableKey: "sb_publishable_test" };
+  listeners["document:DOMContentLoaded"]();
+  assert.equal(posts.length, 1);
+  assert.equal(JSON.parse(posts[0].init.body).code, "js.resource");
+  listeners["document:DOMContentLoaded"]();
+  assert.equal(posts.length, 1, "envoyée une seule fois");
 });

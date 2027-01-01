@@ -11,6 +11,7 @@ Le site et chaque jeu gardent la trace de leurs erreurs, pour savoir **où** se 
   1. gardée sur l'appareil (50 dernières) : dans la console du navigateur, `KZAVO_ERRORS.list()` ;
   2. envoyée dans la table Supabase `public.error_logs` (écriture seule depuis le navigateur, aucune lecture publique).
 - Une même erreur n'est envoyée qu'une fois par page ouverte, et 10 envois au plus par page : une boucle d'erreurs ne remplit pas la table.
+- Une erreur survenue avant la lecture de `config.js` (sur l'accueil, il est chargé en différé) est mise de côté puis envoyée quand la page a fini de se lire ; sa version est alors lue à l'envoi.
 - L'erreur montrée au joueur porte son code, par exemple « (code : quiz.unreachable · timeout) ». Un joueur qui signale un problème peut donner ce code.
 
 ## Ce qui est enregistré
@@ -43,7 +44,8 @@ Le site et chaque jeu gardent la trace de leurs erreurs, pour savoir **où** se 
 | `room.unsupported` | page de jeu | salle à plusieurs demandée mais indisponible (Supabase Realtime) | — |
 | `room.copy` | page de jeu, salle | la copie du code ou du lien a échoué (presse-papiers refusé) | message |
 | `room.error` | page de jeu, salle | la salle n'a pas pu être créée ou rejointe (exception pendant l'ouverture) | `host` ou `join`, message |
-| `room.noHost` | page de jeu, invité | aucun hôte ne répond au code après 12 s (mauvais code, salle fermée) ; le joueur est prévenu | type de connexion |
+| `room.noHost` | page de jeu, invité | aucun hôte ne répond au code après 12 s (salle fermée ; un code mal formé est refusé tout de suite, sans trace) ; le joueur est prévenu | type de connexion |
+| `room.hostLost` | page de jeu, invité | pendant la partie, l'hôte ne s'est plus signalé depuis 15 s (onglet fermé, réseau coupé) ; le joueur est prévenu | type de connexion |
 | `room.channel` | page de jeu, salle (`net/room.js`) | le canal temps réel Supabase est refusé ou coupé | `CHANNEL_ERROR` ou `TIMED_OUT`, message |
 | `auth.saveError` | page de jeu, atelier | les points d'une partie ou un brouillon n'ont pas pu être enregistrés dans le compte | message (préfixe `brouillon :` dans l'atelier) |
 | `quiz.unreachable` | création de quiz (`quiz/quiz.js`) | la passerelle IA ne répond pas | code de la passerelle : `timeout`, `unavailable` |

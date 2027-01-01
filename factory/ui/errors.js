@@ -39,11 +39,19 @@
   function keep(entry, key = KEY, max = KEEP) {
     try { localStorage.setItem(key, JSON.stringify([...read(key), entry].slice(-max))); } catch { /* stockage indisponible */ }
   }
+  // Erreur survenue avant que config.js soit lu (l'accueil le charge en différé) : mise de côté,
+  // puis envoyée dès que la page a fini de se lire.
+  const waiting = [];
   function send(entry) {
     const config = globalThis.KZAVO_CONFIG;
-    if (!config?.supabaseUrl || !config?.publishableKey || sent >= SEND_MAX) return;
+    if (sent >= SEND_MAX) return;
+    if (!config?.supabaseUrl || !config?.publishableKey) {
+      if (document.readyState !== "complete" && waiting.length < SEND_MAX) waiting.push(entry);
+      return;
+    }
     sent++;
     const { at, ...row } = entry;
+    row.version ??= version() || null; // module principal pas encore lu au moment de l'erreur
     globalThis.fetch?.(`${config.supabaseUrl}/rest/v1/error_logs`, {
       method: "POST",
       keepalive: true,
@@ -100,6 +108,9 @@
     if (/^https?:/.test(url) && !url.startsWith(location.origin ?? "")) return;
     report("js.resource", clean(url));
   }, true);
+  const flush = () => { for (const entry of waiting.splice(0)) send(entry); };
+  document.addEventListener?.("DOMContentLoaded", flush);
+  globalThis.addEventListener?.("load", flush);
   // Page de la factory dont le module principal n'a pas démarré (un de ses modules manque) : sans
   // cette trace, la page resterait blanche sans rien dans le journal. Le module pose KZAVO_BOOTED.
   globalThis.addEventListener?.("load", () => {

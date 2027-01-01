@@ -1162,6 +1162,8 @@ export default {
     "room.againWait": "Vuoi la rivincita: aspettiamo gli altri giocatori.",
     "room.left": "{name} ha lasciato la stanza.",
     "room.closedByHost": "L'host ha chiuso la stanza.",
+    "room.hostLost": "L'host non risponde più: probabilmente la stanza è stata chiusa.",
+    "room.badCode": "Questo codice della stanza non esiste. Un codice ha 5 caratteri, lettere e cifre.",
     "room.wants.one": "{players} vuole la rivincita",
     "room.wants.other": "{players} vogliono la rivincita",
     "lib.realtime": "Tempo reale: impulsi di orologio frequenti e tempo di reazione deterministico dell'IA.",

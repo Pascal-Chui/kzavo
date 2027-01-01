@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { registry } from "./helpers.js";
-import { createHost, createClient, memoryNetwork, accountTag } from "../net/room.js";
+import { createHost, createClient, memoryNetwork, accountTag, isRoomCode, supabaseTransport } from "../net/room.js";
 import { webcrypto } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -176,4 +176,63 @@ test("page de jeu : un invité sans réponse de l'hôte est prévenu, une salle 
   assert.match(play, /report\("room\.noHost"/);
   assert.match(play, /api\.refused === "full"/);
   assert.match(play, /if \(!online\) throw new Error/, "salles en ligne attendues : pas de repli silencieux sur le transport local");
+});
+
+// Réseau qui perd certains messages (filtre sur le message envoyé).
+function lossy(net, drop) {
+  const t = net.connect();
+  return { ...t, send: (msg) => { if (!drop(msg)) t.send(msg); } };
+}
+
+test("salle : un invité qui a manqué le lancement se remet à jour (lobby « started » ou coup reçu)", async () => {
+  const net = memoryNetwork();
+  let dropped = 0;
+  const host = createHost({ transport: lossy(net, (m) => m.t === "start" && ++dropped), code: "PERTE", game: "morpion", createGame: create, max: 2, host: { id: "host-1", name: "Ana", plays: true } });
+  const guest = createClient({ transport: net.connect(), code: "PERTE", profile: { id: "g1", name: "Bo" }, restore });
+  host.start({ seed: 1, lang: "fr" });
+  assert.equal(dropped, 1, "le lancement est perdu");
+  assert.ok(guest.game, "le lobby « started » a déclenché une demande d'état complet");
+  assert.equal(guest.seat, "p2");
+  host.close();
+});
+
+test("salle : une demande d'état perdue est refaite après quelques secondes", () => {
+  const net = memoryNetwork();
+  let t = 0, lose = true;
+  const host = createHost({ transport: net.connect(), code: "SYNCX", game: "morpion", createGame: create, max: 2, host: { id: "host-1", name: "Ana", plays: true } });
+  const asks = [];
+  const guestT = net.connect();
+  const guest = createClient({ transport: { ...guestT, send: (m) => { if (m.t === "sync?") { asks.push(t); if (lose) return; } guestT.send(m); } }, code: "SYNCX", profile: { id: "g1", name: "Bo" }, restore, now: () => t });
+  host.start({ seed: 1, lang: "fr" });
+  assert.ok(guest.game);
+  // Trou dans la suite des coups : demande perdue, puis redemandée passé 3 s.
+  guestT.onMessage(() => {});
+  const apply = (from) => net.connect().send({ t: "batch", from, entries: [] });
+  apply(5);
+  apply(6);
+  assert.equal(asks.length, 1, "pas de nouvelle demande tout de suite");
+  t = 3500; lose = false;
+  apply(7);
+  assert.equal(asks.length, 2, "redemandée après 3 s");
+  host.close();
+});
+
+test("salle : code de salle vérifié (5 caractères lisibles), un seul client Supabase par page", () => {
+  assert.ok(isRoomCode("AB2CD"));
+  for (const bad of ["AB", "ab2cd", "AB0CD", "ABCDEF", "", null]) assert.ok(!isRoomCode(bad), String(bad));
+  let created = 0;
+  const channel = { on() { return channel; }, subscribe() {}, send() {} };
+  const sdk = { createClient: () => { created++; return { channel: () => channel, removeChannel() {} }; } };
+  const config = { realtimeRooms: true, supabaseUrl: "https://x.supabase.co", publishableKey: "k" };
+  supabaseTransport("AAAAA", { sdk, config });
+  supabaseTransport("BBBBB", { sdk, config });
+  assert.equal(created, 1);
+});
+
+test("page de jeu : onglet fermé = salle quittée, hôte silencieux signalé, signe de vie de l'hôte", () => {
+  const play = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "play", "play.js"), "utf8");
+  assert.match(play, /addEventListener\("pagehide"/);
+  assert.match(play, /report\("room\.hostLost"/);
+  assert.match(play, /\+\+beat % 12 === 0\) api\.announce\(\)/);
+  assert.match(play, /if \(!isRoomCode\(code\)\)/);
 });
