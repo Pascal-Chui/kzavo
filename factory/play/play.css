@@ -1176,6 +1176,12 @@ html, body { touch-action: manipulation; }
 @keyframes kz-die-roll { 0% { transform: rotate(-90deg) scale(.7); } 70% { transform: rotate(8deg) scale(1.04); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .kz-die.rolled { animation: none; } }
 
+/* Clavier de lettres (Pendu, Mot mystère, Anagrammes) : rangées centrées, la dernière aussi, et
+   touches d'au moins 44 × 44 px sur téléphone (DESIGN.md, section 7). */
+#game-area .kz-board .kz-keys.text:not(.digits) { display: flex; flex-wrap: wrap; justify-content: center; }
+#game-area .kz-board .kz-keys.text:not(.digits) .kz-key { flex: 0 0 52px; min-height: 48px; }
+@media (max-width: 720px) { #game-area .kz-board .kz-keys.text:not(.digits) .kz-key { flex-basis: 44px; min-height: 44px; } }
+
 /* Pavé de chiffres (Plus ou moins) : 2 rangées de 5 touches, jamais un 0 seul sur sa ligne. */
 #game-area .kz-board .kz-keys.digits { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 420px; margin-inline: auto; width: 100%; }
 
@@ -1237,3 +1243,8 @@ section.kz-block.kz-clues:not(:has(> ol)), .kz-block.kz-role, .kz-block.kz-typin
 .kz-board .kz-totem .kz-rpad, .kz-board .kz-totem .kz-rpads.count-1 .kz-rpad { min-height: 88px; }
 .kz-board .kz-totem .kz-rpad.go { background: #c81d36; border-color: #8f1426; color: #fff; }
 .kz-board .kz-totem .kz-rpads .button.dark { min-height: 88px; font-size: clamp(17px, 4.5vw, 22px); }
+
+/* Consigne des grilles (Sudoku…) : 17 px, centrée sous la grille (DESIGN.md : consignes 17 px). */
+.kz-board .kz-instruction { margin: 0; color: var(--muted); font-weight: 600; font-size: 17px; line-height: 1.45; text-align: center; }
+/* Carte d'erreur : le code en légende, sous le message. */
+.kz-board .kz-failed .kz-note { font-size: 14px; color: #8a8b94; }

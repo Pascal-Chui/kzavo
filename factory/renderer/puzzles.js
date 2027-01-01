@@ -135,7 +135,7 @@ export function renderPuzzles(type, id, data, h) {
           values.map((v) => button(deduction ? valueLabel(data, s, v, tr) : tr.number(v), setFor(s, v), { className: "kz-key", ariaLabel: tr.t("puzzle.set", { cell: cellName(tr, s, data.cols), value: valueLabel(data, s, v, tr) }) })),
           button(tr.t("puzzle.erase"), setFor(s, 0), { className: "kz-key erase" }));
         block.append(pad);
-      } else if (!data.over) block.append(line(tr.t("puzzle.choose"), "kz-note"));
+      } else if (!data.over) block.append(line(tr.t("puzzle.choose"), "kz-instruction"));
     }
     if (hint) block.append(el("div", { className: "kz-row" }, button(tr.t("puzzle.hint"), hint)));
     return block;
