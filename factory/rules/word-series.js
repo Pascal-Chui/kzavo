@@ -35,11 +35,13 @@
 import { isPaused } from "../components/pause.js";
 
 const LEVELS = ["easy", "medium", "hard"];
-export const SERIES_COLORS = ["blue", "red", "green", "yellow"];
+
+// Jusqu'à 8 équipes, chacune à la couleur de son joueur (--pc de play.css, data-owner).
+export const MAX_TEAMS = 8;
 
 // Noms des joueurs par défaut : équipe 1 en chiffres (Joueur 1, 2, 3…), équipe 2 en
 // lettres (A, B, C…), équipe 3 en chiffres romains (I, II, III…), équipe 4 en lettres
-// grecques (α, β, γ…).
+// grecques (α, β, γ…) ; les équipes 5 à 8 reprennent ces quatre styles.
 const GREEK = "αβγδεζηθικλμνξοπρστυφχψω";
 const ROMAN = [["M", 1000], ["CM", 900], ["D", 500], ["CD", 400], ["C", 100], ["XC", 90], ["L", 50], ["XL", 40], ["X", 10], ["IX", 9], ["V", 5], ["IV", 4], ["I", 1]];
 export function roman(n) {
@@ -70,8 +72,10 @@ function draw(ctx, level) {
   const s = ctx.slice;
   const rare = ctx.options.rare && level === "hard";
   const tries = [[level, rare], ...(rare ? [[level, false]] : []), ...LEVELS.filter((l) => l !== level).map((l) => [l, false])];
-  for (const [l, r] of tries) {
-    const free = pool(ctx, l, r).filter((w) => !s.used.includes(w.word));
+  // Mots des parties précédentes sur cet appareil (option avoid) : évités tant qu'il en reste d'autres.
+  const avoid = new Set(ctx.options.avoid ?? []);
+  for (const [l, r, a] of [...tries.map(([l, r]) => [l, r, true]), ...tries.map(([l, r]) => [l, r, false])]) {
+    const free = pool(ctx, l, r).filter((w) => !s.used.includes(w.word) && !(a && avoid.has(w.word)));
     if (free.length) {
       const pick = ctx.rng.pick(free);
       s.used.push(pick.word);
@@ -135,6 +139,11 @@ function beginWords(ctx, at) {
   s.deadline = at + ctx.options.seconds * 1000;
 }
 
+// Mot compté comme trouvé, après une éventuelle correction en fin de série.
+const counted = (w) => (w.result === "found") !== Boolean(w.fixed);
+// Résultat montré dans le bilan : un mot trouvé puis annulé est « annulé ».
+const shownResult = (w) => (counted(w) ? "found" : w.result === "found" ? "cancelled" : w.result);
+
 const paused = (ctx) => isPaused(ctx);
 const wordPhase = (ctx) => ctx.slice.phase === "word" && !paused(ctx);
 // Mots passés en attente (le mot à l'écran n'en fait pas partie).
@@ -142,11 +151,16 @@ const waiting = (s) => s.queue.slice(1).filter((i) => s.words[i].passed);
 
 export default {
   type: "rule.word-series",
-  defaults: { bank: null, themes: [], mix: ["easy", "easy", "medium", "medium", "hard"], rare: false, seconds: 50, countdown: 3, series: 5, points: { easy: 1, medium: 1, hard: 1 }, roster: [], perTeam: 2, score: "score", turns: "turns", pause: "pause" },
+  defaults: { bank: null, themes: [], mix: ["easy", "easy", "medium", "medium", "hard"], rare: false, seconds: 50, countdown: 3, avoid: [], series: 5, points: { easy: 1, medium: 1, hard: 1 }, roster: [], perTeam: 2, score: "score", turns: "turns", pause: "pause" },
   // Noms des « joueurs » (les équipes) par défaut, clés de traduction données à la page de jeu.
-  playerNames: [1, 2, 3, 4].map((n) => `series.team.${n}`),
+  playerNames: Array.from({ length: MAX_TEAMS }, (_, i) => `series.team.${i + 1}`),
   // Repère des joueurs sans nom (Joueur 1, Joueur A, Joueur II, Joueur β…).
   playerMark,
+  // Mémoire entre les parties (page de jeu) : les mots déjà sortis sur cet appareil sont
+  // gardés (les plus récents, jusqu'à `limit`) et rendus à la partie suivante dans `avoid`,
+  // pour qu'un mot ne revienne pas d'une partie à l'autre tant que la banque en a d'autres.
+  recent: { option: "avoid", limit: 1500, words: (slice) => slice.used },
+  pageOptions: ["avoid"],
   // Réglages proposés par la page de jeu (voir play/play.js et ui/settings-panel.js).
   settingsSpec: {
     themes: { kind: "themes", bank: "bank" },
@@ -166,6 +180,7 @@ export default {
     if (!o.bank?.themes || !Object.keys(o.bank.themes).length) errors.push("bank : au moins un thème"); // message développeur
     if (!Array.isArray(o.mix) || !o.mix.length || o.mix.some((l) => !LEVELS.includes(l))) errors.push("mix : liste de easy, medium, hard"); // message développeur
     if (!Number.isFinite(o.seconds) || o.seconds < 5 || o.seconds > 600) errors.push("seconds : entre 5 et 600"); // message développeur
+    if (!Array.isArray(o.avoid) || o.avoid.some((w) => typeof w !== "string")) errors.push("avoid : liste de mots"); // message développeur
     if (!Number.isInteger(o.countdown) || o.countdown < 0 || o.countdown > 10) errors.push("countdown : entre 0 et 10"); // message développeur
     if (!Number.isInteger(o.series) || o.series < 1 || o.series > 20) errors.push("series : entre 1 et 20"); // message développeur
     if (!Array.isArray(o.roster) || o.roster.some((team) => !Array.isArray(team) || team.some((p) => typeof p !== "string"))) errors.push("roster : liste de listes de noms"); // message développeur
@@ -209,6 +224,21 @@ export default {
         s.queue.unshift(payload.index);
       },
       enumerate: (ctx) => (wordPhase(ctx) ? waiting(ctx.slice).map((index) => ({ index })) : []),
+    },
+    // Fin de série : un mot du bilan touché change de camp (trouvé → annulé, ou l'inverse),
+    // pour retirer un point donné par erreur ou en rendre un ; les points suivent.
+    fix: {
+      validate: (ctx, { payload }) => (ctx.slice.phase === "end" && Number.isInteger(payload?.index) && ctx.slice.words[payload.index] ? null : "error.series.notNow"),
+      apply(ctx, { payload }) {
+        const o = ctx.options;
+        const w = ctx.slice.words[payload.index];
+        const was = counted(w);
+        w.fixed = !w.fixed;
+        const points = was ? -(w.points ?? 0) : (o.points[w.level] ?? 1);
+        w.points = was ? 0 : points;
+        if (ctx.has(o.score)) ctx.api(o.score).add(ctx.api(o.turns).current(), points);
+      },
+      enumerate: (ctx) => (ctx.slice.phase === "end" ? ctx.slice.words.map((_, index) => ({ index })) : []),
     },
     // Fin de série → scores (après chaque tour complet) → équipe suivante.
     next: {
@@ -271,8 +301,8 @@ export default {
       team,
       teamIndex,
       paused: isPausedNow,
-      color: SERIES_COLORS[teamIndex % SERIES_COLORS.length],
-      colors: Object.fromEntries(ctx.players.map((p, i) => [p, SERIES_COLORS[i % SERIES_COLORS.length]])),
+      // Couleur de l'équipe : celle de sa pastille de score (data-owner).
+      owner: teamIndex,
       series: Math.min(o.series, Math.floor(s.played / n) + 1),
       // Série qui vient de se finir (écran des scores).
       round: Math.floor(s.played / n),
@@ -293,7 +323,7 @@ export default {
       left: isPausedNow ? (s.phase === "count" ? o.seconds * 1000 : s.deadline !== null ? Math.max(0, s.deadline - frozen) : null) : null,
       seconds: o.seconds,
       // Bilan de la série, montré seulement sur la page de fin.
-      summary: s.phase === "end" ? s.words.map(({ word, level, result, points }) => ({ word, level, result, points: points ?? 0 })) : null,
+      summary: s.phase === "end" ? s.words.map((w, index) => ({ index, word: w.word, level: w.level, result: shownResult(w), points: w.points ?? 0 })) : null,
       gained: s.phase === "end" ? s.words.reduce((sum, w) => sum + (w.points ?? 0), 0) : null,
     };
   },

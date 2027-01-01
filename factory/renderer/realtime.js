@@ -259,9 +259,9 @@ export function renderRealtime(type, id, data, h) {
     const rankList = () => el("ol", { className: "kz-slide-ranking" }, ranking.map((r) => el("li", { className: r.rank === 1 ? "first" : "" }, tr.t("series.rank", { rank: tr.number(r.rank), team: team(r.id), count: r.score }))));
     if (data.phase === "ready") {
       const giver = data.giver.name || tr.t("series.defaultPlayer", { mark: data.giver.mark });
-      return [el("section", { className: `kz-block kz-slide ready ${data.color}` },
+      return [el("section", { className: "kz-block kz-slide ready", dataset: { owner: String(data.owner) } },
         el("p", { className: "kz-slide-head", textContent: tr.t("series.number", { series: tr.number(data.series), total: tr.number(data.totalSeries) }) }),
-        el("h2", { className: `kz-slide-team ${data.color}`, textContent: tr.t("series.teamReady", { team: team(data.team) }) }),
+        el("h2", { className: "kz-slide-team", textContent: tr.t("series.teamReady", { team: team(data.team) }) }),
         el("p", { className: "kz-slide-giver", textContent: tr.t("series.giver", { player: giver }) }),
         line(tr.t("series.rules"), ["kz-note", "kz-slide-rules"].join(" ")),
         button(tr.t("series.start"), of(legal, "start"), { className: "button dark kz-big kz-go" }),
@@ -269,12 +269,12 @@ export function renderRealtime(type, id, data, h) {
     }
     if (data.phase === "count" && !data.paused) {
       // « 3, 2, 1, Go » : un seul grand chiffre, annoncé au lecteur d'écran.
-      return [el("section", { className: `kz-block kz-slide count ${data.color}` },
+      return [el("section", { className: "kz-block kz-slide count", dataset: { owner: String(data.owner) } },
         el("p", { className: "kz-slide-head", textContent: `${team(data.team)} · ${tr.t("series.number", { series: tr.number(data.series), total: tr.number(data.totalSeries) })}` }),
         el("p", { className: "kz-slide-count", role: "status", textContent: data.countdown > 0 ? tr.number(data.countdown) : tr.t("series.go") }))];
     }
     if (["count", "word"].includes(data.phase) && data.paused) {
-      return [el("section", { className: `kz-block kz-slide word paused ${data.color}` },
+      return [el("section", { className: "kz-block kz-slide word paused", dataset: { owner: String(data.owner) } },
         el("p", { className: "kz-slide-head", textContent: `${team(data.team)} · ${tr.t("series.number", { series: tr.number(data.series), total: tr.number(data.totalSeries) })}` }),
         el("h2", { className: "kz-slide-word", textContent: tr.t("series.paused") }),
         el("p", { className: "kz-slide-clock" }, el("span", { className: "kz-countdown big", textContent: tr.number(Math.ceil((data.left ?? 0) / 1000)) })),
@@ -295,7 +295,7 @@ export function renderRealtime(type, id, data, h) {
       // Longueur du mot : la taille du mot s'y adapte pour tenir sur une ligne.
       const word = el("p", { className: "kz-slide-word", lang: tr.lang, textContent: data.word.word });
       word.style?.setProperty?.("--len", String(Math.max(5, [...data.word.word].length)));
-      return [el("section", { className: `kz-block kz-slide word ${data.color}` },
+      return [el("section", { className: "kz-block kz-slide word", dataset: { owner: String(data.owner) } },
         passed,
         el("div", { className: "kz-slide-main" },
           el("p", { className: "kz-slide-head", textContent: seriesHeader(data, tr, view) }),
@@ -310,8 +310,16 @@ export function renderRealtime(type, id, data, h) {
     if (data.phase === "end") {
       return [el("section", { className: "kz-block kz-slide end" },
         el("h2", { textContent: tr.t("series.end") }),
-        el("p", { className: `kz-slide-team ${data.color}`, textContent: team(data.team) }),
-        el("ul", { className: "kz-slide-summary" }, data.summary.map((w) => el("li", { className: w.result, textContent: seriesResult(w, tr) }))),
+        el("p", { className: "kz-slide-team", dataset: { owner: String(data.owner) }, textContent: team(data.team) }),
+        // Chaque mot se touche pour corriger le bilan : un mot trouvé s'annule (croix), un mot
+        // annulé, passé ou pas trouvé à temps se compte (coche).
+        el("ul", { className: "kz-slide-summary" }, data.summary.map((w) => {
+          const undo = w.result === "found";
+          const fix = button("", legal.find((a) => a.type.endsWith(".fix") && a.payload.index === w.index), { className: `kz-fix ${w.result}`, ariaLabel: tr.t(undo ? "series.fixCancel" : "series.fixCount", { word: w.word }) });
+          fix.append(el("span", { className: "kz-fix-text", textContent: seriesResult(w, tr) }), el("span", { className: `ico ${undo ? "ico-close" : "ico-check"}`, ariaHidden: "true" }));
+          return el("li", {}, fix);
+        })),
+        line(tr.t("series.fixHelp"), "kz-slide-keys"),
         el("p", { className: "kz-slide-gained", textContent: tr.t("series.gained", { count: data.gained }) }),
         button(tr.t("series.continue"), of(legal, "next"), { className: "button kz-big next" }),
         keys("series.keysNext"))];

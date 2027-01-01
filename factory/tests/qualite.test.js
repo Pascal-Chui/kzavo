@@ -19,8 +19,8 @@ test("qualité : le dépôt passe tous les contrôles", () => {
 });
 
 test("qualité : un fichier, un export et une clé inutilisés sont repérés", () => {
-  const files = deadFiles(variant({ "factory/ui/orphelin.js": "export const x = 1;\n" }, ["factory/ui/orphelin.js"]), allow);
-  assert.ok(files.some((p) => p.includes("factory/ui/orphelin.js")));
+  const files = deadFiles(variant({ "factory/ui/zz-orphelin.js": "export const x = 1;\n" }, ["factory/ui/zz-orphelin.js"]), allow);
+  assert.ok(files.some((p) => p.includes("factory/ui/zz-orphelin.js")));
   const dyn = deadFiles(variant({ "factory/play/dice/die-9.svg": "<svg/>" }, ["factory/play/dice/die-9.svg"]), allow);
   assert.ok(!dyn.some((p) => p.includes("die-9")), "un nom construit (`die-${n}.svg`) compte comme utilisé");
 

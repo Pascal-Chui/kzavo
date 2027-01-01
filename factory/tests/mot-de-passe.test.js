@@ -5,7 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { registry, createWithoutCountdown } from "./helpers.js";
 import { translatorFor, renderText } from "../renderer/text.js";
-import { playerMark, roman } from "../rules/word-series.js";
+import { playerMark, roman, MAX_TEAMS } from "../rules/word-series.js";
 import wordSeries from "../rules/word-series.js";
 import { pickAction } from "../ui/presenter.js";
 
@@ -299,4 +299,74 @@ test("décompte : la pause (question « Quitter ? ») l'arrête, la reprise le c
   game.tick(62500);
   assert.equal(series(game).phase, "word");
   assert.equal(series(game).deadline, 62500 + 50000);
+});
+
+test("bilan de série : un mot trouvé par erreur s'annule, un mot raté se compte, les points suivent", () => {
+  const game = create();
+  act(game, "series.start", 0);
+  act(game, "series.found", 1000);
+  act(game, "series.found", 2000);
+  game.tick(60000);
+  let data = series(game);
+  assert.equal(data.phase, "end");
+  assert.equal(game.state.c.score.scores.p1, 2);
+  const wrong = game.dispatch({ type: "series.fix", player: "p1", payload: { index: 9 }, at: 60000 });
+  assert.equal(wrong.ok, false, "mot inconnu");
+  assert.ok(game.dispatch({ type: "series.fix", player: "p1", payload: { index: 0 }, at: 61000 }).ok);
+  data = series(game);
+  assert.equal(data.summary[0].result, "cancelled");
+  assert.equal(data.gained, 1);
+  assert.equal(game.state.c.score.scores.p1, 1, "le point annulé est retiré");
+  assert.match(renderText(game, "p1", translatorFor("fr")), /annulé/);
+  // Rendre le point, puis compter un mot non trouvé.
+  assert.ok(game.dispatch({ type: "series.fix", player: "p1", payload: { index: 0 }, at: 62000 }).ok);
+  assert.ok(game.dispatch({ type: "series.fix", player: "p1", payload: { index: 4 }, at: 63000 }).ok);
+  data = series(game);
+  assert.equal(data.summary[0].result, "found");
+  assert.equal(data.summary[4].result, "found");
+  assert.equal(game.state.c.score.scores.p1, 3);
+  assert.equal(data.gained, 3);
+  // Après « Continuer », le bilan est figé.
+  act(game, "series.next", 64000);
+  assert.equal(game.dispatch({ type: "series.fix", player: "p2", payload: { index: 0 }, at: 65000 }).ok, false);
+});
+
+test("jusqu'à 8 équipes, chacune à sa couleur et avec son nom", () => {
+  assert.equal(MAX_TEAMS, 8);
+  assert.equal(registry.get("passe-mots").players.max, 8);
+  const teams = Array.from({ length: 8 }, (_, i) => ({ id: `p${i + 1}`, nameKey: `series.team.${i + 1}` }));
+  const game = createWithoutCountdown("passe-mots", { players: teams, seed: 2, now: 0, lang: "fr" });
+  assert.equal(game.players.length, 8);
+  for (const lang of LANGS) for (let i = 1; i <= 8; i++) assert.notEqual(translatorFor(lang).t(`series.team.${i}`), `series.team.${i}`, `${lang} ${i}`);
+  let at = 0;
+  for (let i = 0; i < 8; i++) {
+    assert.equal(series(game).owner, i, "couleur = place de l'équipe");
+    act(game, "series.start", at += 1000);
+    game.tick(at += 60000);
+    act(game, "series.next", at += 1000);
+  }
+  assert.equal(series(game).phase, "scores");
+  assert.match(renderText(game, game.current, translatorFor("fr")), /Équipe 8/);
+});
+
+test("d'une partie à l'autre : les mots déjà sortis (option avoid) ne reviennent pas tant qu'il en reste", () => {
+  const first = create({ seed: 7 });
+  act(first, "series.start", 0);
+  const seen = first.state.c.series.words.map((w) => w.word);
+  assert.ok(wordSeries.recent && wordSeries.pageOptions.includes("avoid"));
+  assert.deepEqual(wordSeries.recent.words(first.state.c.series), seen);
+  // Même graine, mêmes réglages : sans mémoire, les mêmes mots reviendraient.
+  const again = create({ seed: 7 });
+  act(again, "series.start", 0);
+  assert.deepEqual(again.state.c.series.words.map((w) => w.word), seen);
+  const next = create({ seed: 7, overrides: { series: { avoid: seen } } });
+  act(next, "series.start", 0);
+  const fresh = next.state.c.series.words.map((w) => w.word);
+  assert.equal(fresh.filter((w) => seen.includes(w)).length, 0, "aucun mot déjà vu");
+  // Banque presque épuisée : un mot déjà vu peut revenir plutôt que de bloquer la partie.
+  const bank = first.def.modules.find((m) => m.id === "series").options.bank;
+  const all = Object.values(bank.themes).flatMap((t) => [...t.easy, ...t.medium, ...t.hard]);
+  const full = create({ seed: 7, overrides: { series: { avoid: all } } });
+  act(full, "series.start", 0);
+  assert.equal(full.state.c.series.words.length, 5);
 });

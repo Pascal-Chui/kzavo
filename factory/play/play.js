@@ -419,6 +419,11 @@ function overrides() {
     if (setting.options.includes("custom") && $("custom").value.trim()) words.custom = $("custom").value;
     if (Object.keys(words).length) out[setting.id] = words;
   }
+  // Mots déjà sortis lors des parties précédentes (Passe-mots) : à éviter.
+  for (const m of recentModules()) {
+    const words = recentWords(m);
+    if (words.length) out[m.id] = { ...out[m.id], [m.impl.recent.option]: words };
+  }
   const teams = teamsField();
   for (const s of ruleSettings()) {
     const values = {};
@@ -430,6 +435,26 @@ function overrides() {
     if (Object.keys(values).length) out[s.id] = values;
   }
   return out;
+}
+
+// Mémoire des mots déjà sortis, par jeu et par langue (brique avec `recent`, comme Passe-mots).
+const recentModules = () => {
+  const config = info ? registry.get(info.id) : null;
+  return [...(config?.components ?? []), ...(config?.rules ?? [])].map((e) => ({ id: e.id, impl: builtinModules[e.type] })).filter((m) => m.impl?.recent);
+};
+const recentKey = (id, lang) => `kzavo:recent:${info.id}:${id}:${lang}`;
+function recentWords(m, lang = tr.lang) {
+  try { const v = JSON.parse(localStorage.getItem(recentKey(m.id, lang))); return Array.isArray(v) ? v.filter((w) => typeof w === "string") : []; } catch { return []; }
+}
+// Ajoute les mots de la partie en cours (les plus récents en dernier, liste plafonnée).
+function rememberWords(g, lang) {
+  for (const m of recentModules()) {
+    const now = m.impl.recent.words(g.state.c[m.id] ?? {}) ?? [];
+    if (!now.length) continue;
+    const seen = new Set(now);
+    const kept = [...recentWords(m, lang).filter((w) => !seen.has(w)), ...now].slice(-m.impl.recent.limit);
+    try { localStorage.setItem(recentKey(m.id, lang), JSON.stringify(kept)); } catch { /* stockage indisponible */ }
+  }
 }
 
 // Réglage « équipes » d'une règle (Passe-mots…), s'il existe : il donne le nombre de joueurs.
@@ -656,6 +681,11 @@ function start() {
   $("settings-pending").hidden = true;
   updateSummary();
   game.subscribe(() => render());
+  if (recentModules().length) {
+    // Écrit seulement quand de nouveaux mots sont sortis (pas à chaque top d'horloge).
+    const g = game; const lang = options.lang; let last = "";
+    g.subscribe(() => { const mark = recentModules().map((m) => m.impl.recent.words(g.state.c[m.id] ?? {})?.length ?? 0).join(); if (mark !== last) { last = mark; rememberWords(g, lang); } });
+  }
   startClock();
   globalThis.KZAVO_ERRORS?.info("game.start", [$("mode-field").hidden ? "solo" : $("mode").value, options.difficulty, options.stage && `niveau ${options.stage}`].filter(Boolean).join(" "));
   if (timed()) pauseGame("ready");
