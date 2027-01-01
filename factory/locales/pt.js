@@ -491,7 +491,7 @@ export default {
     "ai.invalid": "Resposta da IA recusada: não respeitava o formato esperado.",
     "ai.error": "Erro do serviço de IA.",
     "studio.title": "Oficina de criação de jogos",
-    "studio.intro": "Descreve um jogo: a Game Factory reconhece as regras, monta componentes já testados, verifica tudo simulando partidas e deixa-te experimentá-lo. A análise é feita no teu dispositivo, de graça.",
+    "studio.intro": "Descreve um jogo: a oficina reconhece as regras, monta componentes já testados, verifica tudo simulando partidas e deixa-te experimentá-lo. A análise é feita no teu dispositivo, de graça.",
     "studio.describe": "A tua ideia de jogo",
     "studio.describeHint": "Número de jogadores, tabuleiro ou percurso, dados, perguntas, como se ganha…",
     "studio.examples": "Exemplos",

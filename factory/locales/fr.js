@@ -491,7 +491,7 @@ export default {
     "ai.invalid": "Réponse de l'IA refusée : elle ne respectait pas le format attendu.",
     "ai.error": "Erreur du service d'IA.",
     "studio.title": "Atelier de création de jeux",
-    "studio.intro": "Décris un jeu : la Game Factory reconnaît ses règles, assemble des briques déjà testées, vérifie le tout en simulant des parties et te le fait essayer. L'analyse se fait sur ton appareil, gratuitement.",
+    "studio.intro": "Décris un jeu : l'atelier reconnaît ses règles, assemble des briques déjà testées, vérifie le tout en simulant des parties et te le fait essayer. L'analyse se fait sur ton appareil, gratuitement.",
     "studio.describe": "Ton idée de jeu",
     "studio.describeHint": "Nombre de joueurs, plateau ou parcours, dés, questions, comment on gagne…",
     "studio.examples": "Exemples",

@@ -530,7 +530,7 @@ export function renderBoards(type, id, data, h) {
     grid.addEventListener("pointermove", swipe);
     grid.addEventListener("pointerup", (e) => { swipe(e); start = null; });
     grid.addEventListener("pointercancel", () => { start = null; });
-    return [el("section", { className: "kz-block" }, line(matchLine(data, view, tr)), grid)];
+    return [el("section", { className: "kz-block" }, line(matchLine(data, view, tr), ["kz-line", "kz-count"].join(" ")), grid)];
   }
 
   if (type === "rule.blocks") {
@@ -559,7 +559,7 @@ export function renderBoards(type, id, data, h) {
       nodes.set(`s${slot}`, node);
     });
     twoStep(nodes, places.map((action) => ({ a: `s${action.payload.slot}`, b: `c${action.payload.row * n + action.payload.col}`, action })), onAct);
-    return [el("section", { className: "kz-block" }, line(blocksLine(data, view, tr)), grid, line(tr.t("blocks.help"), "kz-note"), tray)];
+    return [el("section", { className: "kz-block" }, line(blocksLine(data, view, tr), ["kz-line", "kz-count"].join(" ")), grid, line(tr.t("blocks.help"), "kz-note"), tray)];
   }
 
   if (type === "rule.tile-pairs") {

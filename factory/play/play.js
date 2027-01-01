@@ -49,7 +49,9 @@ function reserveText() {
   for (const [id, field] of [["game-title", "name"]]) {
     const node = $(id);
     node.style.minHeight = "";
-    if (!node.offsetWidth) continue;
+    // Sur ordinateur, le plateau est dans sa propre colonne : le titre peut changer de
+    // hauteur sans rien déplacer, donc on ne réserve rien (pas de vide sous le titre).
+    if (!node.offsetWidth || globalThis.matchMedia?.("(min-width: 960px)").matches) continue;
     const probe = node.cloneNode(false);
     probe.removeAttribute("id");
     Object.assign(probe.style, { position: "absolute", visibility: "hidden", left: "-9999px", top: "0", width: `${node.offsetWidth}px`, minHeight: "0" });
@@ -760,6 +762,9 @@ function placeInfo(nodes) {
   // de points du plateau, elle n'est pas affichée.
   for (const node of nodes) if (node?.matches?.("ul.kz-scores") && node.children.length === 1) node.remove();
   const info = nodes.filter((n) => n?.isConnected !== false && n?.matches?.("ul.kz-scores, p.kz-line") && !(n.matches("ul.kz-scores") && n.children.length === 1)).map(sideLine);
+  // Décomptes dessinés dans un bloc (Sudoku, Démineur, Gemmes…) : une copie va dans la colonne ;
+  // celui du plateau reste masqué (play.css), même quand le bloc se redessine sur place.
+  for (const count of nodes.flatMap((n) => (n?.querySelectorAll ? [...n.querySelectorAll(".kz-count")] : []))) info.push(sideLine(el("p", { className: "kz-line", textContent: count.textContent })));
   for (const node of nodes) if (node?.matches?.("p.kz-line") && info.length) node.remove();
   $("side-info").replaceChildren(...info);
   $("side-info").hidden = info.length === 0;

@@ -257,7 +257,7 @@ html.kz-scroll{scrollbar-width:none}html.kz-scroll::-webkit-scrollbar{display:no
    Thème sombre forcé (téléphones, extensions) : les icônes masquées (.ico peint en currentColor)
    et le bandeau doré étaient recolorés jusqu'à disparaître. Comme les pièces de play.css, ces
    éléments gardent leurs couleurs claires. Texte jamais sous 12 px (DESIGN.md, section 3). */
-.favorite,.mobile-menu,.game-meta .mini-icon,.button .ico,.text-link .ico,.bottom-promo,.bottom-promo .button{color-scheme:only light}
+.sprite,.favorite,.mobile-menu,.game-meta .mini-icon,.button .ico,.text-link .ico,.bottom-promo,.bottom-promo .button{color-scheme:only light}
 .eyebrow,.select-wrap label{font-size:12px}
 .dialog-body .button,.profile-content .button{margin:12px 12px 0 0}
 @media(max-width:960px){.category-card{text-align:left}}
