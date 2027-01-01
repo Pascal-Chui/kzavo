@@ -23,14 +23,17 @@ const memo = (key, init) => {
 
 // Décomptes affichés : un seul minuteur met à jour tous les éléments [data-until] (heure de
 // la partie, en ms), sans redessiner le plateau (la saisie et le focus restent en place).
+// L'heure de la partie vient de la page (play.js : gameNow(), qui retire les pauses et l'écran
+// « Prêt à jouer ? ») ; sans elle, l'heure du système.
 let ticking = false;
+const clock = () => globalThis.KZAVO_GAME_NOW?.() ?? Date.now();
 function countdown(until, tr, { className = "kz-countdown", low = 5 } = {}) {
-  const node = el("span", { className, dataset: { until: String(until), low: String(low) }, textContent: tr.number(Math.max(0, Math.ceil((until - Date.now()) / 1000))) });
+  const node = el("span", { className, dataset: { until: String(until), low: String(low) }, textContent: tr.number(Math.max(0, Math.ceil((until - clock()) / 1000))) });
   if (!ticking && typeof setInterval === "function" && typeof document !== "undefined" && document.querySelectorAll) {
     ticking = true;
     setInterval(() => {
       for (const n of document.querySelectorAll("[data-until]")) {
-        const left = Math.max(0, Math.ceil((Number(n.dataset.until) - Date.now()) / 1000));
+        const left = Math.max(0, Math.ceil((Number(n.dataset.until) - clock()) / 1000));
         if (n.textContent !== String(left)) n.textContent = String(left);
         n.classList.toggle("low", left <= Number(n.dataset.low || 5));
       }
@@ -192,7 +195,7 @@ export function renderRealtime(type, id, data, h) {
 
   if (type === "rule.slap") {
     const pile = el("div", { className: "kz-pile" }, data.pile.length ? data.pile.map((c, i) => cardSpan(c, tr, { className: i === data.pile.length - 1 ? "top" : "", ariaLabel: cardSpoken(c, tr) }, { size: "big" })) : cardSpan(null, tr, { ariaLabel: tr.t("cards.empty") }, { size: "big" }));
-    const counts = line(view.players.map((p) => tr.t("slap.count", { player: name(p.id), count: data.counts[p.id] }) + (data.current === p.id ? " ◀" : "")).join(" · "));
+    const counts = line(view.players.map((p) => tr.t("slap.count", { player: name(p.id), count: data.counts[p.id] }) + (data.current === p.id ? ` · ${tr.t("slap.active")}` : "")).join(" · "));
     const controls = el("div", { className: `kz-rpads count-${Math.max(1, people.length)}` }, people.map((p) => el("div", { className: "kz-seat" },
       el("span", { className: "kz-seat-name", textContent: name(p) }),
       tapButton(tr.t("slap.slap"), of(actionsOf(p), "slap"), onAct, { className: "kz-rpad go" }),

@@ -56,10 +56,17 @@ export function render(page) {
   return { file, html };
 }
 
+// Page d'accueil (racine du site) : seulement le ?v= des fichiers de factory/ qu'elle charge
+// (ui/errors.js, site/catalog.js, ui/role.js) ; le reste de la page n'est pas touché.
+export function renderHome() {
+  const file = join(root, "..", "index.html");
+  const html = readFileSync(file, "utf8").replace(/(<(?:link|script)\b[^>]*\b(?:href|src)=")(\.?\/?factory\/[^"?:]+\.(?:css|js))\?v=[^"]*(")/g, (m, head, src, tail) => (/type="module"/.test(m) ? m : `${head}${src}?v=${hash(join(root, "..", src))}${tail}`));
+  return { file, html };
+}
+
 const check = process.argv.includes("--check");
 let stale = 0;
-for (const page of PAGES) {
-  const { file, html } = render(page);
+for (const { file, html, page } of [...PAGES.map((page) => ({ page, ...render(page) })), { page: "../index.html", ...renderHome() }]) {
   if (readFileSync(file, "utf8") === html) continue;
   if (check) { stale++; console.error(`${page} : versions des modules à mettre à jour (npm run versions).`); }
   else { writeFileSync(file, html); console.log(`${page} : versions écrites.`); }

@@ -532,6 +532,7 @@ async function boot() {
 let pausedAt = null, pausedTotal = 0, pauseReason = null; // pauseReason : "ready" | "pause" | null
 let startedAt = 0; // début de la partie locale (temps de jeu, pauses retirées), pour les étoiles
 const gameNow = () => (pausedAt ?? Date.now()) - pausedTotal;
+globalThis.KZAVO_GAME_NOW = gameNow; // décomptes affichés par les renderers (renderer/realtime.js)
 const timed = () => Boolean(!room && game && !game.def.modules.some((m) => m.type === "pause")
   && (realtimeOf(game) || game.def.modules.some((m) => m.type === "timer")));
 function pauseGame(reason) {
@@ -549,6 +550,8 @@ function resumeGame() {
   lastKey = null;
   if (game?.status === "playing") game.tick(gameNow());
   render();
+  // Jeu de saisie (Course de frappe) : le champ reprend le focus, sinon les touches sont perdues.
+  document.querySelector(".kz-typing-input:not(:disabled)")?.focus({ preventScroll: true });
 }
 document.addEventListener("visibilitychange", () => { if (document.hidden && timed() && !pauseReason) pauseGame("pause"); });
 
@@ -602,7 +605,7 @@ function start() {
   updateSummary();
   game.subscribe(() => render());
   startClock();
-  globalThis.KZAVO_ERRORS?.info("game.start", [$("mode").value, options.difficulty, options.stage && `niveau ${options.stage}`].filter(Boolean).join(" "));
+  globalThis.KZAVO_ERRORS?.info("game.start", [$("mode-field").hidden ? "solo" : $("mode").value, options.difficulty, options.stage && `niveau ${options.stage}`].filter(Boolean).join(" "));
   if (timed()) pauseGame("ready");
   else render();
 }
@@ -1166,7 +1169,7 @@ async function joinRoomNow(code, { guestOnly = false, auto = false } = {}) {
     // Sans réponse après ROOM_WAIT_MS (mauvais code, hôte parti) : on le dit, en continuant d'appeler.
     const asked = Date.now();
     clock = setInterval(() => {
-      if (!api.lobby && !api.game) {
+      if (!api.lobby && !api.game && !api.refused) {
         api.hello();
         if (!room.silent && Date.now() - asked > ROOM_WAIT_MS) {
           room.silent = true;

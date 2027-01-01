@@ -12,7 +12,7 @@ const source = readFileSync(join(root, "ui/errors.js"), "utf8");
 function sandbox({ booted = false, search = "?game=gemmes&room=ABCD", path = "/kzavo/factory/play/index.html", config = { supabaseUrl: "https://x.supabase.co", publishableKey: "sb_publishable_test" } } = {}) {
   const store = new Map(), posts = [], listeners = {};
   const ctx = {
-    location: { search, pathname: path },
+    location: { search, pathname: path, origin: "https://pascal-chui.github.io" },
     document: { documentElement: { lang: "fr" }, querySelector: () => ({ getAttribute: () => "./play.js?v=abc123" }) },
     localStorage: { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: (k) => store.delete(k) },
     matchMedia: () => ({ matches: true }),
@@ -125,6 +125,7 @@ test("erreurs : script ou feuille de style manquant, et page dont le module n'a 
   listeners["error:capture"]({ target: { tagName: "SCRIPT", src: "https://pascal-chui.github.io/kzavo/factory/renderer/boards.js?v=1" } });
   listeners["error:capture"]({ target: { tagName: "IMG", src: "https://pascal-chui.github.io/kzavo/assets/cards/x.webp" } });
   listeners["error:capture"]({ target: ctx });
+  listeners["error:capture"]({ target: { tagName: "SCRIPT", src: "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" } });
   const list = ctx.KZAVO_ERRORS.list();
   assert.equal(JSON.stringify(list.map((e) => e.code)), JSON.stringify(["js.resource"]), "les images ont leur repli : pas de trace");
   assert.equal(list[0].detail, "factory/renderer/boards.js");
