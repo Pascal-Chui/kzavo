@@ -900,8 +900,16 @@ async function transportFor(code) {
   return online;
 }
 const ROOM_WAIT_MS = 12000;
-// Pendant la partie, l'hôte se signale toutes les 3 s ; sans nouvelles pendant HOST_LOST_MS, il est parti.
-const HOST_LOST_MS = 15000;
+// L'hôte se signale toutes les 2 s avant la partie, toutes les 3 s pendant ; les joueurs toutes les
+// 5 s. Sans nouvelles de l'hôte pendant HOST_LOST_MS (page visible), l'invité est prévenu ; si
+// l'hôte se manifeste de nouveau (réseau revenu), la partie reprend.
+const HOST_LOST_MS = 30000;
+let visibleSince = Date.now(); // un téléphone qui revient de veille laisse au réseau le temps de revenir
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) return;
+  visibleSince = Date.now();
+  if (room?.role === "host") room.api.announce();
+});
 
 // L'hôte joue dans les jeux à peu de joueurs ; dans un grand quiz, son écran présente.
 const hostPlays = () => info.players.max <= 10;
@@ -945,10 +953,12 @@ async function hostRoom() {
   // La fenêtre « Jouer en salle » reste ouverte et montre l'invitation (QR code, code, lien).
   if (!$("room-entry").open) openSheet("room-entry");
   // L'hôte rappelle régulièrement l'état de la salle (nouveaux arrivants).
-  let beat = 0;
+  let announced = 0;
   clock = setInterval(() => {
-    if (!api.started) { api.announce(); return; }
-    if (++beat % 12 === 0) api.announce(); // signe de vie pour les joueurs (toutes les 3 s)
+    // À l'heure, pas au nombre de tops : un onglet caché ralentit les tops.
+    if (Date.now() - announced >= (api.started ? 3000 : 2000)) { announced = Date.now(); api.announce(); }
+    if (!api.started) return;
+    api.sweep();
     api.tick();
     render();
   }, 250);
@@ -1110,7 +1120,7 @@ function renderRoom() {
   // Joueur.
   const api = room.api;
   if (api.ended || room.lost) {
-    clearInterval(clock);
+    if (api.ended) clearInterval(clock); // hôte silencieux : on continue d'écouter, il peut revenir
     const back = el("button", { type: "button", className: "button dark", textContent: tr.t("play.backToGame"), onclick: () => leave(gameUrl()) });
     const why = tr.t(api.ended ? "room.closedByHost" : "room.hostLost");
     if (game) { roomSide([why], [back]); box.replaceChildren(); box.hidden = true; return; }
@@ -1213,6 +1223,7 @@ async function joinRoomNow(code, { guestOnly = false, auto = false } = {}) {
     // Décompte du chrono à l'heure de l'hôte ; nouvelle annonce si l'hôte n'a pas répondu.
     // Sans réponse après ROOM_WAIT_MS (mauvais code, hôte parti) : on le dit, en continuant d'appeler.
     const asked = Date.now();
+    let pinged = 0;
     clock = setInterval(() => {
       if (!api.lobby && !api.game && !api.refused) {
         api.hello();
@@ -1222,10 +1233,16 @@ async function joinRoomNow(code, { guestOnly = false, auto = false } = {}) {
           renderRoom();
         }
       }
+      if (api.game && Date.now() - pinged >= 5000) { pinged = Date.now(); api.ping(); }
       // L'hôte ne se signale plus (onglet fermé, réseau coupé) : on le dit au lieu d'attendre.
-      if (api.game && !api.ended && !room.lost && Date.now() - api.heard > HOST_LOST_MS) {
+      // Jamais pendant que la page est cachée ni juste après son retour (le réseau se reconnecte).
+      const silent = Date.now() - api.heard > HOST_LOST_MS;
+      if (api.game && !api.ended && !room.lost && silent && !document.hidden && Date.now() - visibleSince > HOST_LOST_MS) {
         room.lost = true;
         globalThis.KZAVO_ERRORS?.report("room.hostLost", transport.kind);
+        renderRoom();
+      } else if (room.lost && !silent) {
+        room.lost = false;
         renderRoom();
       }
       if (game) render();
@@ -1279,7 +1296,7 @@ function celebrateWin() {
   // Carte de victoire : titre du message de fin, étoiles de la qualité de la victoire, Rejouer, Quitter.
   const winner = seat ?? winners.find((w) => humans.has(w)) ?? winners[0];
   const time = globalThis.KZAVO_FACTORY?.games?.find((g) => g.factory === gameId)?.time;
-  const stars = rateWin(game.view(viewer()), winner, { seconds: startedAt ? (gameNow() - startedAt) / 1000 : undefined, time });
+  const stars = rateWin(game.view(viewer()), winner, { seconds: startedAt ? (playedMs({ now: gameNow(), startedAt, hiddenTotal, hiddenAt }) ?? gameNow() - startedAt) / 1000 : undefined, time });
   // Jeu à niveaux : le niveau réussi est gardé, le suivant se débloque et se lance d'un appui.
   const stage = room ? null : game.def.stage;
   // En salle, le gagnant lit « Tu as gagné ! » (son propre nom serait moins clair).
@@ -1326,7 +1343,8 @@ function keepResult() {
   globalThis.KZAVO_ERRORS?.info("game.end", [summary.outcome, room ? "salle" : null].filter(Boolean).join(" "));
   if (!auth?.configured) return;
   if (!auth.user) { keepPending(summary); showAccount("auth.keepPoints", true); return; }
-  auth.recordResult(summary).then(() => showAccount("auth.saved"), (error) => saveFailed(error));
+  // Refus passager (réseau, limite de débit) : les points sont mis de côté pour plus tard.
+  auth.recordResult(summary).then(() => showAccount("auth.saved"), (error) => { if (!refusedForGood(error)) keepPending(summary); saveFailed(error); });
 }
 // Points mis de côté avant la connexion : enregistrés dès que le joueur est connecté.
 function recordPending() {
