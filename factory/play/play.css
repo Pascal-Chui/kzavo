@@ -398,11 +398,11 @@
 /* Passe-mots : diapositives, comme un diaporama projeté.
    Fort contraste, texte dimensionné d'après la hauteur disponible (--stage-h, voir ui/fit.js),
    rien d'inutile à l'écran. Le mot n'existe dans la page qu'après « Prêts ! ». */
-.kz-slide { --u: calc(var(--stage-h, 640px) / 100); text-align: center; display: grid; gap: max(8px, calc(var(--u) * 2)); justify-items: center; align-content: center; min-height: max(320px, calc(var(--stage-h, 70vh) - 4px)); padding: max(14px, calc(var(--u) * 3)); border: 0; color: #fff; background: #10121b; overflow: hidden; }
+.kz-slide { --u: calc(var(--stage-h, 640px) / 100); text-align: center; display: grid; gap: max(8px, calc(var(--u) * 2)); justify-items: center; align-content: center; min-height: max(320px, calc(var(--stage-h, 70vh) - 4px)); padding: max(14px, calc(var(--u) * 3)); border: 0; color: #fff; background: #10121b; overflow: hidden; color-scheme: only light; }
 .kz-slide h2 { font-size: clamp(28px, max(5vw, calc(var(--u) * 8)), 140px); font-weight: 950; letter-spacing: -.04em; line-height: 1.02; margin: 0; overflow-wrap: anywhere; }
 .kz-slide p { margin: 0 !important; }
 .kz-slide .kz-note { color: inherit; opacity: .8; max-width: 60ch; font-size: clamp(14px, calc(var(--u) * 2.3), 24px); }
-.kz-slide-head { font-weight: 800; font-size: clamp(15px, calc(var(--u) * 3), 32px); opacity: .9; }
+.kz-slide-head { font-weight: 800; font-size: clamp(18px, calc(var(--u) * 3.6), 40px); opacity: .95; }
 .kz-slide-keys { font-size: clamp(12px, calc(var(--u) * 1.8), 18px) !important; opacity: .6 !important; color: inherit !important; }
 .kz-slide-scores { font-size: clamp(13px, calc(var(--u) * 2.2), 22px) !important; }
 /* Couleurs d'équipe : fond de la diapo « mot », titre de la diapo « prête ? » */
@@ -414,27 +414,43 @@ p.kz-slide-team.blue { background: #1654cc; } p.kz-slide-team.red { background: 
 .kz-slide-giver { font-size: clamp(18px, calc(var(--u) * 4.5), 54px); font-weight: 850; color: #ffd84d; }
 .kz-slide.word { background: var(--team, #1654cc); }
 .kz-slide.word.paused { background: #2b2e3a; }
-.kz-slide-word { font-size: clamp(36px, min(13vw, calc(var(--u) * 20)), 260px); font-weight: 950; text-transform: uppercase; letter-spacing: .01em; line-height: 1; overflow-wrap: anywhere; hyphens: auto; max-width: 100%; }
+.kz-slide-word { font-size: clamp(32px, min(calc(var(--u) * 20), calc(135cqi / var(--len, 6))), 260px); font-weight: 950; text-transform: uppercase; letter-spacing: .01em; line-height: 1; overflow-wrap: anywhere; hyphens: auto; max-width: 100%; }
 .kz-slide .kz-countdown.big { font-size: clamp(40px, calc(var(--u) * 14), 200px); font-weight: 950; line-height: 1; font-variant-numeric: tabular-nums; }
 .kz-slide .kz-countdown.low { color: #ffd84d; }
 /* Téléphone : le mot reste la plus grande chose de l'écran, le chrono passe en dessous. */
-@media (max-width: 720px) { .kz-slide-word { font-size: clamp(32px, 15vw, 96px); } .kz-slide .kz-countdown.big { font-size: clamp(36px, 10vw, 60px); } }
+/* Écran du mot : mots passés à gauche, mot au centre (colonne de droite vide, pour le garder
+   au milieu). La taille du mot suit sa longueur (--len) et la largeur de sa colonne (cqi). */
+.kz-slide.word:not(.paused) { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 1fr); justify-items: stretch; align-items: center; }
+.kz-slide-main { grid-column: 2; grid-row: 1; display: grid; gap: max(8px, calc(var(--u) * 2)); justify-items: center; container-type: inline-size; min-width: 0; }
+.kz-slide-passed { grid-column: 1; grid-row: 1; display: grid; gap: 8px; align-content: center; text-align: left; min-width: 0; }
+.kz-slide-passed-title { font-weight: 800; font-size: clamp(16px, calc(var(--u) * 2.8), 28px); opacity: .9; }
+.kz-slide-passed-none { font-size: clamp(14px, calc(var(--u) * 2), 20px); opacity: .6; }
+.kz-slide-passed-list { display: grid; gap: 8px; }
+.kz-board .kz-slide button.kz-recall { min-height: max(44px, calc(var(--u) * 6.5)); width: 100%; font-size: clamp(16px, calc(var(--u) * 3), 30px); padding: .3em .6em; text-transform: uppercase; overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .kz-slide-word { font-size: clamp(30px, min(calc(var(--u) * 18), calc(135cqi / var(--len, 6))), 110px); }
+  .kz-slide .kz-countdown.big { font-size: clamp(36px, 10vw, 60px); }
+  .kz-slide.word:not(.paused) { grid-template-columns: minmax(0, 1fr); align-content: center; }
+  .kz-slide-main { grid-column: 1; }
+  .kz-slide-passed { grid-column: 1; grid-row: 2; text-align: center; justify-items: center; }
+  .kz-slide-passed-list { display: flex; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; }
+  .kz-board .kz-slide button.kz-recall { width: auto; flex: none; }
+}
 .kz-slide-actions { justify-content: center; gap: max(10px, calc(var(--u) * 2)); }
 .kz-board .kz-slide button { min-height: max(56px, calc(var(--u) * 9)); font-size: clamp(18px, calc(var(--u) * 3.4), 36px); padding: .3em 1.1em; border-radius: 14px; border: 2px solid #fff; background: transparent; color: #fff; font-weight: 900; }
 .kz-board .kz-slide button.ok, .kz-board .kz-slide button.kz-go, .kz-board .kz-slide button.next { background: #fff; color: #10121b; }
 .kz-board .kz-slide button:disabled { opacity: .35; }
 /* Icônes SVG (variables --i-* de styles.css) : aucun emoji ni symbole Unicode. */
 .kz-board .kz-slide button { display: inline-flex; align-items: center; justify-content: center; gap: .45em; }
-.kz-board .kz-slide .kz-pass::before, .kz-board .kz-slide .kz-pause::before, .kz-board .kz-slide .kz-resume::before,
-.kz-board .kz-slide .kz-found::after, .kz-board .kz-slide .kz-go::after, .kz-board .kz-slide button.next::after,
+.kz-board .kz-slide .kz-pause::before, .kz-board .kz-slide .kz-resume::before,
+.kz-board .kz-slide .kz-found::before,
 .kz-slide-summary li::before, .kz-tool::before {
   content: ""; display: inline-block; width: 1em; height: 1em; flex: none; background: currentColor;
   -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat;
 }
-.kz-board .kz-slide .kz-pass::before { --ico: var(--i-arrow-left); }
 .kz-board .kz-slide .kz-pause::before { --ico: var(--i-pause); width: .85em; height: .85em; }
 .kz-board .kz-slide .kz-resume::before { --ico: var(--i-play); width: .85em; height: .85em; }
-.kz-board .kz-slide .kz-found::after, .kz-board .kz-slide .kz-go::after, .kz-board .kz-slide button.next::after { --ico: var(--i-arrow-right); }
+.kz-board .kz-slide .kz-found::before { --ico: var(--i-check); }
 .kz-slide.end { background: #fff; color: #10121b; }
 .kz-board .kz-slide.end button.next { background: #10121b; color: #fff; border-color: #10121b; }
 .kz-slide-summary { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; width: min(100%, 640px); font-size: clamp(16px, calc(var(--u) * 3), 32px); }
