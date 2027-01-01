@@ -734,7 +734,10 @@ function sideLine(node) {
   return el("ul", { className: "kz-side-lines" }, parts.map((text) => el("li", { textContent: text })));
 }
 function placeInfo(nodes) {
-  const info = nodes.filter((n) => n?.matches?.("ul.kz-scores, p.kz-line")).map(sideLine);
+  // Un seul joueur (Gemmes, Sudoku…) : sa pastille « Joueur 0 » ne dit rien de plus que la ligne
+  // de points du plateau, elle n'est pas affichée.
+  for (const node of nodes) if (node?.matches?.("ul.kz-scores") && node.children.length === 1) node.remove();
+  const info = nodes.filter((n) => n?.isConnected !== false && n?.matches?.("ul.kz-scores, p.kz-line") && !(n.matches("ul.kz-scores") && n.children.length === 1)).map(sideLine);
   for (const node of nodes) if (node?.matches?.("p.kz-line") && info.length) node.remove();
   $("side-info").replaceChildren(...info);
   $("side-info").hidden = info.length === 0;

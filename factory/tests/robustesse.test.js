@@ -82,3 +82,9 @@ test("page de jeu : une erreur sans partie s'affiche en carte dans la scène, av
   assert.match(fn, /className: "button dark"/);
   assert.match(fn, /classList\.toggle\("sr-only", failed\)/, "texte gardé pour les lecteurs d'écran, sans doublon à l'écran");
 });
+
+test("page de jeu : un seul joueur, pas de pastille de score isolée (la ligne de points suffit)", () => {
+  const play = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "play", "play.js"), "utf8");
+  const fn = play.slice(play.indexOf("function placeInfo"), play.indexOf("function render()"));
+  assert.match(fn, /matches\?\.\("ul\.kz-scores"\) && node\.children\.length === 1\) node\.remove\(\)/);
+});
