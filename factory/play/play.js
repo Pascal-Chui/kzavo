@@ -313,9 +313,31 @@ async function saveSettings() {
 
 // Recommencer ou quitter une partie en cours : on demande confirmation.
 let leaving = false;
-function confirmLoss(kind) {
-  if (room || !inProgress(game)) return Promise.resolve(true);
-  return askConfirm($("confirm"), { text: tr.t(`play.confirm.${kind}`), ok: tr.t(`play.confirm.${kind}Yes`), cancel: tr.t("play.confirm.cancel") });
+async function confirmLoss(kind) {
+  if (room || !inProgress(game)) return true;
+  // Le temps ne compte pas pendant la question : on met la partie en pause, et si le joueur
+  // reste, elle reprend là où elle en était (Passe-mots, Course de frappe, chronos…).
+  const resume = holdTime();
+  const ok = await askConfirm($("confirm"), { text: tr.t(`play.confirm.${kind}`), ok: tr.t(`play.confirm.${kind}Yes`), cancel: tr.t("play.confirm.cancel") });
+  if (!ok) resume();
+  return ok;
+}
+// Met la partie en pause le temps d'une question ; renvoie de quoi la reprendre.
+function holdTime() {
+  if (game?.status !== "playing") return () => {};
+  // Jeu chronométré de la page (chrono, temps réel) : la pause de la page.
+  if (timed()) {
+    if (pauseReason) return () => {};
+    pauseGame("pause");
+    return () => { if (pauseReason === "pause") resumeGame(); };
+  }
+  // Jeu qui a sa propre pause (module « pause », comme Passe-mots) : ses actions pause et reprise.
+  const paused = (type) => game.legalActions(viewer()).find((a) => a.type.endsWith(`.${type}`) && game.def.modules.some((m) => m.type === "pause" && a.type === `${m.id ?? "pause"}.${type}`));
+  const pause = paused("pause");
+  if (!pause) return () => {};
+  act(pause);
+  render();
+  return () => { const again = paused("resume"); if (again) { act(again); render(); } };
 }
 const restart = () => confirmLoss("restart").then((ok) => { if (ok) start(); });
 function guardLink(link) {
