@@ -11,6 +11,7 @@ export default {
     "theme.party": "Festas e tradições",
     "theme.emotions": "Emoções e ações",
     "theme.clothes": "Roupa",
+    "theme.actions": "Ações",
     "error.series.paused": "A partida está em pausa: retomem primeiro.",
     "action.pause": "Pausa",
     "action.resume": "Retomar",
@@ -27,6 +28,7 @@ export default {
     "series.giver": "Dá as pistas: {player}",
     "series.defaultPlayer": "Jogador {mark}",
     "series.rules": "Façam adivinhar cada palavra com pistas de uma só palavra: sem a dizer, sem palavras da mesma família, sem tradução e sem a soletrar. Quem adivinha fica de costas para o ecrã!",
+    "mime.rules": "Façam mímica de cada carta sem falar e sem apontar para um objeto real: a vossa equipa adivinha em voz alta!",
     "series.end": "Fim da série!",
     "series.pause": "Pausa",
     "series.resume": "Retomar",
@@ -1919,6 +1921,17 @@ export default {
         "Os jogadores formam equipas. Em cada série, um jogador faz a sua equipa adivinhar 5 palavras com pistas de uma só palavra, sem nunca as dizer.",
         "O tempo da série pode ser ajustado (50 segundos por omissão). Uma palavra passada volta enquanto houver tempo.",
         "Cada palavra adivinhada dá pontos à equipa. Cada equipa joga as suas séries (5 por omissão).",
+        "No fim das séries, ganha a equipa com mais pontos."
+      ]
+    },
+    "mime": {
+      "name": "Mímica",
+      "description": "Em equipas: um jogador faz mímica da carta — uma ação, um animal, um objeto — sem falar, e a sua equipa adivinha dentro do tempo da série. Uma carta passada volta enquanto houver tempo.",
+      "goal": "fazer adivinhar mais cartas do que a equipa adversária no total das séries.",
+      "rules": [
+        "Os jogadores formam equipas. Em cada série, um jogador faz mímica das cartas, uma a uma, sem falar nem apontar para um objeto real, para a sua equipa adivinhar.",
+        "Cada série de 5 cartas tem um só tempo, ajustável (90 segundos por omissão). Uma carta passada volta depois das outras, enquanto houver tempo.",
+        "Cada carta adivinhada dá 1 ponto à equipa. Cada equipa joga as suas séries (3 por omissão).",
         "No fim das séries, ganha a equipa com mais pontos."
       ]
     }

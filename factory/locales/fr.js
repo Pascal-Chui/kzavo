@@ -11,6 +11,7 @@ export default {
     "theme.party": "Fêtes et traditions",
     "theme.emotions": "Émotions et actions",
     "theme.clothes": "Vêtements",
+    "theme.actions": "Actions",
     "error.series.paused": "La partie est en pause : reprenez d'abord.",
     "action.pause": "Pause",
     "action.resume": "Reprendre",
@@ -27,6 +28,7 @@ export default {
     "series.giver": "Fait deviner : {player}",
     "series.defaultPlayer": "Joueur {mark}",
     "series.rules": "Faites deviner chaque mot avec des indices d'un seul mot : sans le dire, sans mot de la même famille, sans traduction et sans l'épeler. Celui ou celle qui devine tourne le dos à l'écran !",
+    "mime.rules": "Mimez chaque carte sans parler et sans pointer un vrai objet : votre équipe devine à voix haute !",
     "series.end": "Fin de la série !",
     "series.pause": "Pause",
     "series.resume": "Reprendre",
@@ -1919,6 +1921,17 @@ export default {
         "Les joueurs forment des équipes. À chaque série, un joueur fait deviner 5 mots à son équipe avec des indices d'un seul mot, sans jamais dire le mot à trouver.",
         "Le temps de la série est réglable (50 secondes par défaut). Un mot passé revient tant qu'il reste du temps.",
         "Chaque mot trouvé rapporte des points à l'équipe. Les équipes jouent chacune leurs séries (5 par défaut).",
+        "À la fin des séries, l'équipe qui a le plus de points gagne."
+      ]
+    },
+    "mime": {
+      "name": "Mime",
+      "description": "Par équipes : un joueur mime la carte — une action, un animal, un objet — sans parler, son équipe devine dans le temps de la série. Une carte passée revient tant qu'il reste du temps.",
+      "goal": "faire deviner plus de cartes que l'équipe adverse sur l'ensemble des séries.",
+      "rules": [
+        "Les joueurs forment des équipes. À chaque série, un joueur mime les cartes une à une, sans parler ni pointer un vrai objet, pour les faire deviner à son équipe.",
+        "Chaque série de 5 cartes a un seul temps, réglable (90 secondes par défaut). Une carte passée revient après les autres, tant qu'il reste du temps.",
+        "Chaque carte trouvée rapporte 1 point à l'équipe. Les équipes jouent chacune leurs séries (3 par défaut).",
         "À la fin des séries, l'équipe qui a le plus de points gagne."
       ]
     }

@@ -419,6 +419,7 @@ p.kz-slide-team { font-weight: 900; font-size: clamp(18px, calc(var(--u) * 3.5),
 .kz-slide.count { background: var(--pc, #1654cc); }
 .kz-slide-count { font-size: clamp(96px, calc(var(--u) * 42), 440px); font-weight: 950; line-height: 1; font-variant-numeric: tabular-nums; text-transform: uppercase; }
 .kz-slide-word { font-size: clamp(32px, min(calc(var(--u) * 20), calc(135cqi / var(--len, 6))), 260px); font-weight: 950; text-transform: uppercase; letter-spacing: .01em; line-height: 1; overflow-wrap: anywhere; hyphens: auto; max-width: 100%; }
+.kz-mime-img { width: min(420px, 80%); height: auto; border-radius: 12px; display: block; margin: auto; color-scheme: only light; }
 .kz-slide .kz-countdown.big { font-size: clamp(40px, calc(var(--u) * 14), 200px); font-weight: 950; line-height: 1; font-variant-numeric: tabular-nums; }
 .kz-slide .kz-countdown.low { color: #ffd84d; }
 /* Téléphone : le mot reste la plus grande chose de l'écran, le chrono passe en dessous. */

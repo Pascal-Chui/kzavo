@@ -64,7 +64,9 @@ function pool(ctx, level, rare = false) {
   return ids.flatMap((t) => {
     const list = bank.themes[t][level] ?? [];
     const part = rare ? list.slice(Math.floor(list.length / 2)) : list;
-    return part.map((word) => ({ word, theme: t, level }));
+    // Une entrée peut être un objet { word, img } (cartes illustrées, Mime) : on la déplie ;
+    // une chaîne garde le comportement historique.
+    return part.map((entry) => (entry && typeof entry === "object" ? { word: entry.word, img: entry.img, theme: t, level } : { word: entry, theme: t, level }));
   });
 }
 
@@ -151,7 +153,7 @@ const waiting = (s) => s.queue.slice(1).filter((i) => s.words[i].passed);
 
 export default {
   type: "rule.word-series",
-  defaults: { bank: null, themes: [], mix: ["easy", "easy", "medium", "medium", "hard"], rare: false, seconds: 50, countdown: 3, avoid: [], series: 5, points: { easy: 1, medium: 1, hard: 1 }, roster: [], perTeam: 2, score: "score", turns: "turns", pause: "pause" },
+  defaults: { bank: null, themes: [], mix: ["easy", "easy", "medium", "medium", "hard"], rare: false, seconds: 50, countdown: 3, avoid: [], series: 5, points: { easy: 1, medium: 1, hard: 1 }, roster: [], perTeam: 2, score: "score", turns: "turns", pause: "pause", rulesKey: null },
   // Noms des « joueurs » (les équipes) par défaut, clés de traduction données à la page de jeu.
   playerNames: Array.from({ length: MAX_TEAMS }, (_, i) => `series.team.${i + 1}`),
   // Repère des joueurs sans nom (Joueur 1, Joueur A, Joueur II, Joueur β…).
@@ -186,6 +188,7 @@ export default {
     if (!Array.isArray(o.roster) || o.roster.some((team) => !Array.isArray(team) || team.some((p) => typeof p !== "string"))) errors.push("roster : liste de listes de noms"); // message développeur
     if (!Number.isInteger(o.perTeam) || o.perTeam < 1 || o.perTeam > 8) errors.push("perTeam : entre 1 et 8"); // message développeur
     if (o.bank?.themes && Array.isArray(o.themes) && o.themes.length && !o.themes.some((t) => o.bank.themes[t])) errors.push("themes : aucun thème connu"); // message développeur
+    if (o.rulesKey != null && typeof o.rulesKey !== "string") errors.push("rulesKey : chaîne ou null"); // message développeur
     return errors;
   },
   setup: () => ({ phase: "ready", words: [], queue: [], deadline: null, goAt: null, played: 0, used: [], over: false }),
@@ -313,7 +316,9 @@ export default {
       // son numéro (« Mot 2/5 »), au lieu d'un compteur de mots trouvés.
       index: s.phase === "word" && s.queue.length ? s.queue[0] : foundCount,
       count: o.mix.length,
-      word: current ? { word: current.word, level: current.level, theme: current.theme } : null,
+      word: current ? { word: current.word, level: current.level, theme: current.theme, ...(current.img ? { img: current.img } : {}) } : null,
+      // Clé du texte de règles de l'écran « prêt » (Mime a les siennes) ; null = « series.rules ».
+      rulesKey: o.rulesKey ?? null,
       // Mots passés, à toucher pour les remettre à l'écran (jamais pendant une pause).
       passed: current ? waiting(s).map((i) => ({ index: i, word: s.words[i].word })) : [],
       // Décompte avant le premier mot : 3, 2, 1, puis 0 pour « Go ».

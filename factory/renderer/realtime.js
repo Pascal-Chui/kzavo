@@ -263,7 +263,7 @@ export function renderRealtime(type, id, data, h) {
         el("p", { className: "kz-slide-head", textContent: tr.t("series.number", { series: tr.number(data.series), total: tr.number(data.totalSeries) }) }),
         el("h2", { className: "kz-slide-team", textContent: tr.t("series.teamReady", { team: team(data.team) }) }),
         el("p", { className: "kz-slide-giver", textContent: tr.t("series.giver", { player: giver }) }),
-        line(tr.t("series.rules"), ["kz-note", "kz-slide-rules"].join(" ")),
+        line(tr.t(data.rulesKey ?? "series.rules"), ["kz-note", "kz-slide-rules"].join(" ")),
         button(tr.t("series.start"), of(legal, "start"), { className: "button dark kz-big kz-go" }),
         keys("series.keysReady"), board)];
     }
@@ -299,6 +299,7 @@ export function renderRealtime(type, id, data, h) {
         passed,
         el("div", { className: "kz-slide-main" },
           el("p", { className: "kz-slide-head", textContent: seriesHeader(data, tr, view) }),
+          data.word.img ? el("img", { className: "kz-mime-img", src: `mime/${data.word.img}.webp`, alt: "" }) : null,
           word,
           el("p", { className: "kz-slide-clock" }, countdown(data.deadline, tr, { className: "kz-countdown big", low: 10 })),
           el("div", { className: "kz-row kz-slide-actions" },
