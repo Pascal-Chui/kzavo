@@ -17,7 +17,7 @@ import { contentRefs } from "../factory/factory.js";
 import { summarizeResult } from "../factory/result.js";
 import { createProgress } from "../core/progress.js";
 import { encodeQR, qrSvgPath } from "../net/qr.js";
-import { createHost, createClient, localTransport, supabaseTransport, makeRoomCode, normalizeCode, guestProfile, saveGuest, keepPending, takePending, accountTag, MAX_PLAYERS } from "../net/room.js";
+import { createHost, createClient, localTransport, supabaseTransport, makeRoomCode, normalizeCode, isRoomCode, guestProfile, saveGuest, keepPending, takePending, accountTag, MAX_PLAYERS } from "../net/room.js";
 import { askConfirm, inProgress } from "../ui/confirm.js";
 import { fitBoard, growBoard, stageHeight, watchResize } from "../ui/fit.js";
 import { renderField, summarize, teamsValue } from "../ui/settings-panel.js";
@@ -522,6 +522,13 @@ async function boot() {
   $("stage").onchange = () => { syncTier(); settingsChanged(); };
   $("mode").onchange = () => { syncPlayers(); settingsChanged(); };
   addEventListener("beforeunload", (e) => { if (!leaving && !room && inProgress(game)) e.preventDefault(); });
+  // Onglet fermé ou page quittée pendant une salle : les autres sont prévenus comme avec « Quitter ».
+  addEventListener("pagehide", () => {
+    if (!room) return;
+    try { if (room.role === "host") room.api.close?.(); else room.api.leave?.(); } catch { /* salle déjà fermée */ }
+  });
+  // Retour par le bouton Précédent (page gardée en mémoire) : la salle a été quittée, on recharge.
+  addEventListener("pageshow", (e) => { if (e.persisted && room) location.reload(); });
   listenPresenter(document, presenterTarget);
   start();
 }
@@ -872,6 +879,8 @@ async function transportFor(code) {
   return online;
 }
 const ROOM_WAIT_MS = 12000;
+// Pendant la partie, l'hôte se signale toutes les 3 s ; sans nouvelles pendant HOST_LOST_MS, il est parti.
+const HOST_LOST_MS = 15000;
 
 // L'hôte joue dans les jeux à peu de joueurs ; dans un grand quiz, son écran présente.
 const hostPlays = () => info.players.max <= 10;
@@ -915,8 +924,10 @@ async function hostRoom() {
   // La fenêtre « Jouer en salle » reste ouverte et montre l'invitation (QR code, code, lien).
   if (!$("room-entry").open) openSheet("room-entry");
   // L'hôte rappelle régulièrement l'état de la salle (nouveaux arrivants).
+  let beat = 0;
   clock = setInterval(() => {
     if (!api.started) { api.announce(); return; }
+    if (++beat % 12 === 0) api.announce(); // signe de vie pour les joueurs (toutes les 3 s)
     api.tick();
     render();
   }, 250);
@@ -1077,11 +1088,12 @@ function renderRoom() {
   }
   // Joueur.
   const api = room.api;
-  if (api.ended) {
+  if (api.ended || room.lost) {
     clearInterval(clock);
     const back = el("button", { type: "button", className: "button dark", textContent: tr.t("play.backToGame"), onclick: () => leave(gameUrl()) });
-    if (game) { roomSide([tr.t("room.closedByHost")], [back]); box.replaceChildren(); box.hidden = true; return; }
-    box.replaceChildren(el("p", { className: "kz-line", textContent: tr.t("room.closedByHost") }), el("div", { className: "kz-row kz-room-actions" }, back));
+    const why = tr.t(api.ended ? "room.closedByHost" : "room.hostLost");
+    if (game) { roomSide([why], [back]); box.replaceChildren(); box.hidden = true; return; }
+    box.replaceChildren(el("p", { className: "kz-line", textContent: why }), el("div", { className: "kz-row kz-room-actions" }, back));
     return;
   }
   if (api.refused) {
@@ -1139,6 +1151,18 @@ function joinRoom(code, options) {
 async function joinRoomNow(code, { guestOnly = false, auto = false } = {}) {
   try { room?.api.leave?.(); } catch { /* ancienne connexion déjà fermée */ }
   clearInterval(clock);
+  // Code tronqué ou mal tapé : on le dit tout de suite, sans attendre un hôte qui n'existe pas.
+  if (!isRoomCode(code)) {
+    hideSheets();
+    $("start").hidden = true;
+    $("room").hidden = false;
+    $("room").replaceChildren(
+      el("h2", { textContent: tr.t("room.joinTitle", { code }) }),
+      el("p", { className: "kz-line", textContent: tr.t("room.badCode") }),
+      el("div", { className: "kz-row kz-room-actions" }, el("button", { type: "button", className: "button dark", textContent: tr.t("play.backToGame"), onclick: () => leave(gameUrl()) })),
+    );
+    return;
+  }
   const me = await roomProfile();
   const transport = await transportFor(code);
   if (!transport) { showLoadError("room.unsupported"); return; }
@@ -1176,6 +1200,12 @@ async function joinRoomNow(code, { guestOnly = false, auto = false } = {}) {
           globalThis.KZAVO_ERRORS?.report("room.noHost", transport.kind);
           renderRoom();
         }
+      }
+      // L'hôte ne se signale plus (onglet fermé, réseau coupé) : on le dit au lieu d'attendre.
+      if (api.game && !api.ended && !room.lost && Date.now() - api.heard > HOST_LOST_MS) {
+        room.lost = true;
+        globalThis.KZAVO_ERRORS?.report("room.hostLost", transport.kind);
+        renderRoom();
       }
       if (game) render();
     }, 1000);

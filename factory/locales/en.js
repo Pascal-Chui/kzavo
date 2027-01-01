@@ -1162,6 +1162,8 @@ export default {
     "room.againWait": "You want a rematch: waiting for the other players.",
     "room.left": "{name} left the room.",
     "room.closedByHost": "The host closed the room.",
+    "room.hostLost": "The host is no longer responding: the room has probably closed.",
+    "room.badCode": "This room code does not exist. A code has 5 characters, letters and digits.",
     "room.wants.one": "{players} wants a rematch",
     "room.wants.other": "{players} want a rematch",
     "lib.realtime": "Real time: frequent clock ticks and deterministic AI reaction times.",

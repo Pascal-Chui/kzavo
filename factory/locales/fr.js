@@ -1162,6 +1162,8 @@ export default {
     "room.againWait": "Tu veux rejouer : on attend les autres joueurs.",
     "room.left": "{name} a quitté la salle.",
     "room.closedByHost": "L'hôte a fermé la salle.",
+    "room.hostLost": "L'hôte ne répond plus : la salle est sans doute fermée.",
+    "room.badCode": "Ce code de salle n'existe pas. Un code a 5 caractères, lettres et chiffres.",
     "room.wants.one": "{players} veut rejouer",
     "room.wants.other": "{players} veulent rejouer",
     "lib.realtime": "Temps réel : tops d'horloge rapprochés et temps de réaction déterministe de l'IA.",

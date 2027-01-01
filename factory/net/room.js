@@ -25,11 +25,14 @@
 export const MAX_PLAYERS = 100;
 const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const FLUSH_MS = 250;
+const RESYNC_MS = 3000;
 
 export function makeRoomCode(random = Math.random) {
   return Array.from({ length: 5 }, () => CODE_CHARS[Math.floor(random() * CODE_CHARS.length)]).join("");
 }
 export const normalizeCode = (text) => String(text || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
+// Un vrai code : 5 caractères de CODE_CHARS (un code tronqué ou mal tapé est refusé tout de suite).
+export const isRoomCode = (code) => new RegExp(`^[${CODE_CHARS}]{5}$`).test(String(code ?? ""));
 export const channelName = (code) => `kzavo-room-${normalizeCode(code)}`;
 
 // Hôte. `createGame(setup)` crée la partie (la page fournit la factory) ; setup est un
@@ -182,9 +185,10 @@ export function createHost({ transport, code, game: gameId, createGame, host = n
 // Joueur. `restore(setup, entries)` reconstruit la partie (la page fournit la factory).
 // `profile.account` : empreinte du compte connecté, ou absent pour jouer sans compte.
 export function createClient({ transport, code, profile, restore, now = () => Date.now(), onChange = () => {} }) {
-  let game = null, seat = null, lobbyState = null, applied = 0, offset = 0, closed = false, asked = false, refused = null, votes = [], hostClosed = false;
+  let game = null, seat = null, lobbyState = null, applied = 0, offset = 0, closed = false, asked = -Infinity, refused = null, votes = [], hostClosed = false, heard = now();
   const hello = () => { if (!refused) transport.send({ t: "hello", id: profile.id, name: profile.name, account: profile.account ?? null }); };
-  const resync = () => { if (!asked) { asked = true; transport.send({ t: "sync?", id: profile.id }); } };
+  // Demande de l'état complet ; redemandée après RESYNC_MS si la réponse s'est perdue.
+  const resync = () => { if (now() - asked > RESYNC_MS) { asked = now(); transport.send({ t: "sync?", id: profile.id }); } };
   const clock = (hostNow) => { if (typeof hostNow === "number") offset = hostNow - now(); };
 
   function load(setup, entries, seats) {
@@ -194,7 +198,7 @@ export function createClient({ transport, code, profile, restore, now = () => Da
     apply(0, entries);
   }
   function apply(from, entries) {
-    if (!game) return;
+    if (!game) { resync(); return; } // message « start » perdu : la partie a commencé sans nous
     if (from > applied) { resync(); return; }
     for (let i = applied - from; i < entries.length; i++) {
       const { hash, ...entry } = entries[i];
@@ -208,11 +212,12 @@ export function createClient({ transport, code, profile, restore, now = () => Da
     if (closed || !msg || typeof msg !== "object") return;
     if (msg.to && msg.to !== profile.id) return;
     clock(msg.now);
+    heard = now();
     if (msg.t === "refused") refused = String(msg.reason || "refused");
-    else if (msg.t === "lobby") lobbyState = msg;
+    else if (msg.t === "lobby") { lobbyState = msg; if (msg.started && !game) resync(); }
     else if (msg.t === "start") { votes = []; load(msg.setup, [], msg.seats); }
     else if (msg.t === "votes" && Array.isArray(msg.votes)) votes = msg.votes.filter((v) => typeof v === "string");
-    else if (msg.t === "sync") { asked = false; load(msg.setup, msg.entries, msg.seats); }
+    else if (msg.t === "sync") { asked = -Infinity; load(msg.setup, msg.entries, msg.seats); }
     else if (msg.t === "batch") apply(msg.from, msg.entries);
     else if (msg.t === "closed") { closed = true; hostClosed = true; }
     onChange(api);
@@ -229,6 +234,9 @@ export function createClient({ transport, code, profile, restore, now = () => Da
     again() { if (game?.status === "ended") transport.send({ t: "again?", id: profile.id }); },
     // Raison d'un refus de l'hôte (« same-account »), sinon null.
     get refused() { return refused; },
+    // Heure (de cet appareil) du dernier message reçu de l'hôte : l'hôte se signale toutes les
+    // quelques secondes, un long silence veut dire qu'il est parti (onglet fermé, réseau).
+    get heard() { return heard; },
     // Heure estimée de l'hôte (décomptes affichés).
     hostNow: () => now() + offset,
     hello,
@@ -263,9 +271,12 @@ export function localTransport(code) {
 // Plusieurs appareils : diffusion temps réel de Supabase (Broadcast, sans table ni
 // stockage). Désactivé tant que KZAVO_CONFIG.realtimeRooms n'est pas à true : la page
 // retombe alors sur le transport local.
+const roomClients = new WeakMap(); // bibliothèque Supabase → client des salles
 export function supabaseTransport(code, { sdk = globalThis.supabase, config = globalThis.KZAVO_CONFIG } = {}) {
   if (!config?.realtimeRooms || !config.supabaseUrl || !config.publishableKey || !sdk?.createClient) return null;
-  const client = sdk.createClient(config.supabaseUrl, config.publishableKey, { auth: { persistSession: false } });
+  // Un seul client par page : rejoindre une autre salle ne crée pas de nouvelle connexion.
+  if (!roomClients.has(sdk)) roomClients.set(sdk, sdk.createClient(config.supabaseUrl, config.publishableKey, { auth: { persistSession: false } }));
+  const client = roomClients.get(sdk);
   const handlers = [];
   const queue = [];
   let ready = false;
