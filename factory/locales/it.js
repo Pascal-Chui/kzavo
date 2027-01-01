@@ -1027,6 +1027,7 @@ export default {
     "error.war.empty": "Non hai più carte.",
     "slap.count.one": "{player}: {count} carta",
     "slap.count.other": "{player}: {count} carte",
+    "slap.active": "di turno",
     "slap.size.one": "{count} carta nel mazzo",
     "slap.size.other": "{count} carte nel mazzo",
     "slap.pile": "Mazzo: {cards} ({count})",

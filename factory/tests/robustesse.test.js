@@ -5,6 +5,10 @@ import { createTranslator } from "../i18n/translator.js";
 import { loadRegistry } from "../games/load-node.js";
 import { guestProfile, saveGuest, keepPending, takePending } from "../net/room.js";
 import { decodeQuiz, encodeQuiz } from "../ui/quiz-store.js";
+import { summarizeResult } from "../factory/result.js";
+import { readFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 
 test("langue : « ?lang=constructor », « __proto__ » ou « toString » retombent sur le français", () => {
   const { locales } = loadRegistry();
@@ -42,4 +46,20 @@ test("quiz partagé : un lien qui se déplie au-delà de la taille permise est r
   const link = await encodeQuiz(quiz);
   assert.equal(link[0], "z", "lien compressé");
   assert.deepEqual(await decodeQuiz(link), quiz);
+});
+
+test("résultat : seul contre le jeu, une partie perdue (sans gagnant) compte comme une défaite", () => {
+  const fake = (players, winners) => ({ status: "ended", result: { winners, draw: false }, players, def: { id: "demineur", difficulty: null }, view: () => ({ modules: {} }) });
+  assert.equal(summarizeResult(fake(["p1"], []), "p1").outcome, "loss");
+  assert.equal(summarizeResult(fake(["p1"], ["p1"]), "p1").outcome, "win");
+  assert.equal(summarizeResult(fake(["p1", "p2"], []), "p1").outcome, "end", "à plusieurs sans gagnant : fin");
+});
+
+test("décomptes : l'heure de la partie (pauses retirées) et le champ de saisie refocalisé à la reprise", () => {
+  const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+  const rt = readFileSync(join(root, "renderer/realtime.js"), "utf8");
+  assert.doesNotMatch(rt.slice(rt.indexOf("function countdown"), rt.indexOf("return node;", rt.indexOf("function countdown"))), /Date\.now\(\)/, "countdown() lit clock(), pas Date.now()");
+  const play = readFileSync(join(root, "play/play.js"), "utf8");
+  assert.match(play, /globalThis\.KZAVO_GAME_NOW = gameNow;/);
+  assert.match(play.slice(play.indexOf("function resumeGame()"), play.indexOf("function resumeGame()") + 600), /kz-typing-input/);
 });

@@ -1027,6 +1027,7 @@ export default {
     "error.war.empty": "You have no cards left.",
     "slap.count.one": "{player}: {count} card",
     "slap.count.other": "{player}: {count} cards",
+    "slap.active": "to play",
     "slap.size.one": "{count} card in the pile",
     "slap.size.other": "{count} cards in the pile",
     "slap.pile": "Pile: {cards} ({count})",

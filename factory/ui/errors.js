@@ -94,7 +94,11 @@
   globalThis.addEventListener?.("error", (event) => {
     const target = event?.target;
     if (!target || target === globalThis || !/^(SCRIPT|LINK)$/.test(target.tagName ?? "")) return;
-    report("js.resource", clean(target.src || target.href));
+    // Seulement les fichiers du site : une bibliothèque externe bloquée (réseau, bloqueur de
+    // publicité) a son propre message là où elle sert, et noierait les vraies pannes.
+    const url = target.src || target.href || "";
+    if (/^https?:/.test(url) && !url.startsWith(location.origin ?? "")) return;
+    report("js.resource", clean(url));
   }, true);
   // Page de la factory dont le module principal n'a pas démarré (un de ses modules manque) : sans
   // cette trace, la page resterait blanche sans rien dans le journal. Le module pose KZAVO_BOOTED.
