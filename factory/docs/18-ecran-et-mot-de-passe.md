@@ -95,7 +95,8 @@ Le déroulé suit un diaporama :
 4. après chaque tour complet, les scores ;
 5. l'équipe suivante… puis le classement final (gagnant ou égalité).
 
-- **Écran d'un mot** : mot en très grand, chrono en très grand (en jaune sous 10 s), et trois boutons côte à côte : ← Passer, ⏸ Pause, Trouvé →.
+- **Décompte** : après « Prêts ! », un grand « 3, 2, 1, Go ! » (une seconde chacun, sur la couleur de l'équipe) laisse le temps de se placer ; le premier mot apparaît et le chrono part seulement ensuite. Option `countdown` de la règle (3 par défaut, 0 pour s'en passer). Une pause pendant le décompte l'arrête, la reprise le continue.
+- **Écran d'un mot** : mot en très grand, chrono en très grand (en jaune sous 10 s), et trois boutons côte à côte : Passer, Pause, Trouvé ; les mots passés attendent à gauche.
 - **Taille du texte** : calculée d'après la hauteur disponible (`--stage-h`), pour rester lisible de loin sur un vidéoprojecteur. Sur la diapo, rien d'autre ne s'affiche.
 - **Clavier et télécommande** (`ui/presenter.js`, brique `@presenter`). Chaque règle déclare ses touches dans `presenterKeys`.
 
@@ -116,8 +117,9 @@ Le déroulé suit un diaporama :
 - Noms : noms d'équipes saisis, joueurs par défaut (1, A, I, α), rotation de celui qui fait deviner.
 - Scores entre les séries, classement final, gagnant ou égalité, rendu texte dans les 5 langues.
 - Le mot n'apparaît jamais dans la vue avant « Prêts ! ».
+- Décompte : 3, 2, 1, Go, puis le mot avec les 50 s pleines ; gelé par la pause. Les autres tests partent sans décompte (`createWithoutCountdown` dans `tests/helpers.js`).
 - Touches du diaporama et de la télécommande.
 
 ### Limites
 - Vérifié dans Chrome sans affichage, en 1920×1080 et 390×844. Pas vérifié sur un vrai vidéoprojecteur ni avec une vraie télécommande. Certaines télécommandes envoient d'autres touches (F5, Échap) : seules les touches du tableau ci-dessus sont reconnues.
-- Pendant la boîte de confirmation (« Quitter ? »), le chrono continue : faire Pause d'abord.
+- Pendant la boîte de confirmation (« Quitter ? »), la partie se met en pause et reprend si l'on reste.

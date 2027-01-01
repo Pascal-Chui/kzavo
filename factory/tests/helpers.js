@@ -1,7 +1,16 @@
 import { loadRegistry } from "../games/load-node.js";
 import { chooseAction } from "../components/ai.js";
+import { createGame } from "../factory/factory.js";
 
 export const registry = loadRegistry();
+
+// Passe-mots sans le décompte « 3, 2, 1, Go » : le mot apparaît dès « Prêts ! », ce qui garde
+// les horaires des tests simples (le décompte a son propre test).
+export function createWithoutCountdown(id, options = {}) {
+  const config = structuredClone(registry.get(id));
+  for (const entry of config.rules || []) if (entry.type === "rule.word-series") entry.options = { ...entry.options, countdown: 0 };
+  return createGame(config, { ...options, modules: registry.modules, content: registry.content });
+}
 
 // Joue une suite d'actions et échoue au premier refus.
 export function play(game, actions) {

@@ -148,7 +148,8 @@ export const realtimeTextRenderers = {
     const scores = view.modules.score?.data.scores ?? {};
     const ranking = () => seriesRanking(view, scores).map((r) => tr.t("series.rank", { rank: tr.number(r.rank), team: team(r.id), count: r.score }));
     if (data.phase === "ready") return [tr.t("series.number", { series: tr.number(data.series), total: tr.number(data.totalSeries) }), tr.t("series.teamReady", { team: team(data.team) }), tr.t("series.giver", { player: data.giver.name || tr.t("series.defaultPlayer", { mark: data.giver.mark }) })].join("\n");
-    if (data.phase === "word" && data.paused) return `${team(data.team)}\n${tr.t("series.paused")}`;
+    if (data.phase === "count" && !data.paused) return `${team(data.team)}\n${data.countdown > 0 ? tr.number(data.countdown) : tr.t("series.go")}`;
+    if (["count", "word"].includes(data.phase) && data.paused) return `${team(data.team)}\n${tr.t("series.paused")}`;
     if (data.phase === "word") return `${seriesHeader(data, tr, view)}\n${data.word.word}`;
     if (data.phase === "end") return [tr.t("series.end"), ...data.summary.map((w) => seriesResult(w, tr)), tr.t("series.gained", { count: data.gained })].join("\n");
     if (data.phase === "scores") return [tr.t("series.scores", { series: tr.number(data.round) }), ...ranking()].join("\n");

@@ -5,7 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { registry, play } from "./helpers.js";
+import { registry, play, createWithoutCountdown } from "./helpers.js";
 import { chooseAction } from "../components/ai.js";
 import { restore } from "../engine/engine.js";
 import { rngApi } from "../engine/rng.js";
@@ -304,7 +304,7 @@ test("symbole commun : un mauvais symbole bloque, le bon gagne la carte du centr
 
 // ── Passe-mots ──
 test("passe-mots : prêts → un chrono pour la série → les mots passés reviennent → fin de série → équipe suivante", () => {
-  const game = registry.create("passe-mots", { players: 2, seed: 12, now: 1000, lang: "fr", overrides: { series: { seconds: 20, series: 1, themes: ["classic"] } } });
+  const game = createWithoutCountdown("passe-mots", { players: 2, seed: 12, now: 1000, lang: "fr", overrides: { series: { seconds: 20, series: 1, themes: ["classic"] } } });
   const s = () => game.state.c.series;
   const data = () => game.view(game.current).modules.series.data;
   assert.equal(s().phase, "ready");

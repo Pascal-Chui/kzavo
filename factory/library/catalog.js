@@ -5300,6 +5300,11 @@ export const manifests = [
      "minimum": 5,
      "maximum": 600
     },
+    "countdown": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 10
+    },
     "series": {
      "type": "integer",
      "minimum": 1,

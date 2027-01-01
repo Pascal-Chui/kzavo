@@ -3,7 +3,7 @@
 // Voir docs/18-ecran-et-mot-de-passe.md.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { registry } from "./helpers.js";
+import { registry, createWithoutCountdown } from "./helpers.js";
 import { translatorFor, renderText } from "../renderer/text.js";
 import { playerMark, roman } from "../rules/word-series.js";
 import wordSeries from "../rules/word-series.js";
@@ -12,7 +12,8 @@ import { pickAction } from "../ui/presenter.js";
 const LANGS = ["fr", "en", "es", "pt", "it"];
 // Comme la page de jeu : chaque « joueur » est une équipe, nommée « Équipe 1 », « Équipe 2 »…
 const TEAMS = [{ id: "p1", nameKey: "series.team.1" }, { id: "p2", nameKey: "series.team.2" }];
-const create = (options = {}) => registry.create("passe-mots", { players: TEAMS, seed: 3, now: 0, lang: "fr", ...options });
+// Les tests partent sans le décompte « 3, 2, 1, Go » (testé à part) : le mot apparaît à « Prêts ! ».
+const create = (options = {}) => createWithoutCountdown("passe-mots", { players: TEAMS, seed: 3, now: 0, lang: "fr", ...options });
 const series = (game, player = game.current) => game.view(player).modules.series.data;
 const act = (game, type, at, player = game.current) => {
   const res = game.dispatch({ type, player, at });
@@ -134,7 +135,7 @@ test("équipes et joueurs : noms saisis, noms par défaut, rotation de celui qui
   assert.equal(fr.t("series.team.1"), "Équipe 1");
 
   // Équipes nommées et joueurs saisis (comme le fait la page de jeu).
-  const game = registry.create("passe-mots", {
+  const game = createWithoutCountdown("passe-mots", {
     players: [{ id: "p1", name: "Les Lions" }, { id: "p2", nameKey: "series.team.2" }],
     seed: 5, now: 0, lang: "fr",
     overrides: { series: { roster: [["Ana", "Bob"], ["", ""]], seconds: 30, series: 2 } },
@@ -254,4 +255,48 @@ test("mots passés : visibles à côté du mot, un toucher les remet à l'écran
   act(game, "pause.pause", 5000);
   assert.deepEqual(series(game).passed, []);
   assert.equal(game.dispatch({ type: "series.recall", player: "p1", at: 5000, payload: { index: 0 } }).ok, false);
+});
+
+test("décompte « 3, 2, 1, Go » après « Prêts ! » : le chrono ne part qu'ensuite", () => {
+  const game = registry.create("passe-mots", { players: TEAMS, seed: 3, now: 0, lang: "fr" });
+  assert.equal(wordSeries.defaults.countdown, 3);
+  act(game, "series.start", 0);
+  const fr = translatorFor("fr");
+  const seen = [];
+  for (const at of [0, 999, 1000, 2000, 3000, 3999]) {
+    game.tick(at);
+    const data = series(game);
+    assert.equal(data.phase, "count", `${at} ms`);
+    assert.equal(data.word, null, "pas de mot pendant le décompte");
+    assert.equal(data.deadline, null, "le chrono n'a pas commencé");
+    seen.push(data.countdown);
+  }
+  assert.deepEqual(seen, [3, 3, 2, 1, 0, 0], "3, 2, 1, puis Go");
+  assert.match(renderText(game, "p1", fr), /Go\u00a0!|Go !/);
+  // Ni trouvé ni passé pendant le décompte.
+  assert.equal(game.dispatch({ type: "series.found", player: "p1", at: 3500 }).ok, false);
+  game.tick(4000);
+  const data = series(game);
+  assert.equal(data.phase, "word");
+  assert.ok(data.word?.word);
+  assert.equal(data.deadline, 54000, "50 s pleines après « Go »");
+  for (const lang of LANGS) assert.ok(translatorFor(lang).t("series.go") !== "series.go", lang);
+});
+
+test("décompte : la pause (question « Quitter ? ») l'arrête, la reprise le continue", () => {
+  const game = registry.create("passe-mots", { players: TEAMS, seed: 3, now: 0, lang: "fr" });
+  act(game, "series.start", 0);
+  game.tick(1500);
+  act(game, "pause.pause", 1500);
+  let data = series(game);
+  assert.equal(data.paused, true);
+  assert.equal(data.left, 50000, "le chrono affiché est encore plein");
+  game.tick(60000);
+  assert.equal(series(game).phase, "count", "rien ne part pendant la pause");
+  act(game, "pause.resume", 60000);
+  data = series(game);
+  assert.equal(data.countdown, 2, "le décompte reprend où il en était");
+  game.tick(62500);
+  assert.equal(series(game).phase, "word");
+  assert.equal(series(game).deadline, 62500 + 50000);
 });

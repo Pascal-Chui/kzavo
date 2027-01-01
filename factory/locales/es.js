@@ -1097,6 +1097,7 @@ export default {
     "series.turnOf": "Turno del {team}",
     "series.number": "Serie {series} de {total}",
     "series.start": "¡Listos!",
+    "series.go": "¡Ya!",
     "series.found": "¡Acertado!",
     "series.pass": "Pasar",
     "series.passedTitle": "Palabras pasadas",
