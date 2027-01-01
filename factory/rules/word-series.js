@@ -11,6 +11,8 @@
 // pour trouver tous ses mots. « Passer » met le mot de côté ; quand tous les autres mots
 // ont été joués, les mots passés reviennent, tant qu'il reste du temps. La série se
 // termine quand tous les mots sont trouvés ou quand le temps est écoulé.
+// Les mots passés restent visibles à côté du mot : en toucher un (« recall ») le remet à
+// l'écran tout de suite ; le mot qu'il remplace revient juste après.
 //
 // Pause : avec le composant `pause`, le chrono s'arrête (politique « pause.allowed » :
 // seulement pendant un mot) et l'échéance est repoussée de la durée de la pause.
@@ -108,6 +110,7 @@ function resolvePass(ctx) {
   const team = ctx.api(ctx.options.turns).current();
   if (!s.queue.length) return;
   // Le mot est mis de côté : il reviendra après les autres, tant qu'il reste du temps.
+  s.words[s.queue[0]].passed = true;
   s.queue.push(s.queue.shift());
   ctx.emit("series.word", { team, result: "passed" });
 }
@@ -126,6 +129,8 @@ function resolveTimeout(ctx) {
 
 const paused = (ctx) => isPaused(ctx);
 const wordPhase = (ctx) => ctx.slice.phase === "word" && !paused(ctx);
+// Mots passés en attente (le mot à l'écran n'en fait pas partie).
+const waiting = (s) => s.queue.slice(1).filter((i) => s.words[i].passed);
 
 export default {
   type: "rule.word-series",
@@ -144,7 +149,7 @@ export default {
   // Pilotage au clavier et à la télécommande de présentation (voir ui/presenter.js).
   presenterKeys: Object.fromEntries([
     ...["ArrowRight", "PageDown", "Enter"].map((k) => [k, ["start", "found", "next", "resume"]]),
-    ...["ArrowLeft", "PageUp"].map((k) => [k, ["pass"]]),
+    ...["ArrowLeft", "PageUp", "Backspace"].map((k) => [k, ["pass"]]),
     [" ", ["start", "next", "pause", "resume"]],
     ...["p", "b", "."].map((k) => [k, ["pause", "resume"]]),
   ]),
@@ -182,6 +187,16 @@ export default {
       validate: (ctx) => (paused(ctx) ? "error.series.paused" : ctx.slice.phase === "word" ? null : "error.series.notNow"),
       apply: (ctx) => resolvePass(ctx),
       enumerate: (ctx) => (wordPhase(ctx) ? [{}] : []),
+    },
+    // Remettre à l'écran un mot passé : le mot affiché revient juste après lui.
+    recall: {
+      validate: (ctx, { payload }) => (paused(ctx) ? "error.series.paused" : ctx.slice.phase !== "word" || !waiting(ctx.slice).includes(payload?.index) ? "error.series.notNow" : null),
+      apply(ctx, { payload }) {
+        const s = ctx.slice;
+        s.queue.splice(s.queue.indexOf(payload.index), 1);
+        s.queue.unshift(payload.index);
+      },
+      enumerate: (ctx) => (wordPhase(ctx) ? waiting(ctx.slice).map((index) => ({ index })) : []),
     },
     // Fin de série → scores (après chaque tour complet) → équipe suivante.
     next: {
@@ -254,6 +269,8 @@ export default {
       index: s.phase === "word" && s.queue.length ? s.queue[0] : foundCount,
       count: o.mix.length,
       word: current ? { word: current.word, level: current.level, theme: current.theme } : null,
+      // Mots passés, à toucher pour les remettre à l'écran (jamais pendant une pause).
+      passed: current ? waiting(s).map((i) => ({ index: i, word: s.words[i].word })) : [],
       deadline: isPausedNow ? null : s.deadline,
       // Temps restant figé pendant la pause (ms).
       left: isPausedNow && s.deadline !== null ? Math.max(0, s.deadline - frozen) : null,

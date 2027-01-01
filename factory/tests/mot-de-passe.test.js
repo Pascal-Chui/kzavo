@@ -229,3 +229,29 @@ test("pilotage diaporama : flèches, Entrée, Espace, P et télécommande", () =
   assert.equal(pickAction(keys, legal(), "ArrowLeft"), null, "pas de « passer » pendant la pause");
   assert.equal(pickAction(keys, legal(), "x"), null);
 });
+
+test("mots passés : visibles à côté du mot, un toucher les remet à l'écran", () => {
+  const game = create();
+  act(game, "series.start", 0);
+  const first = series(game).word.word;
+  assert.deepEqual(series(game).passed, [], "aucun mot passé au départ");
+  act(game, "series.pass", 1000);
+  let data = series(game);
+  assert.deepEqual(data.passed.map((w) => w.word), [first], "le mot passé attend à côté");
+  const second = data.word.word;
+  assert.notEqual(second, first);
+  const recall = game.legalActions("p1").find((a) => a.type === "series.recall");
+  assert.deepEqual(recall.payload, { index: data.passed[0].index });
+  // Le mot passé revient à l'écran, le mot qu'il remplace revient juste après.
+  assert.ok(game.dispatch({ ...recall, at: 2000 }).ok);
+  data = series(game);
+  assert.equal(data.word.word, first);
+  assert.deepEqual(data.passed, [], "le mot affiché n'est plus dans la liste");
+  act(game, "series.found", 3000);
+  assert.equal(series(game).word.word, second);
+  // Pendant une pause, ni mot ni liste.
+  act(game, "series.pass", 4000);
+  act(game, "pause.pause", 5000);
+  assert.deepEqual(series(game).passed, []);
+  assert.equal(game.dispatch({ type: "series.recall", player: "p1", at: 5000, payload: { index: 0 } }).ok, false);
+});

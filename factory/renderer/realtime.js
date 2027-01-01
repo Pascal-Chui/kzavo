@@ -278,15 +278,28 @@ export function renderRealtime(type, id, data, h) {
         keys("series.keysPaused"))];
     }
     if (data.phase === "word") {
+      // Mots passés, à gauche sur grand écran, sous les boutons sur téléphone : en toucher un
+      // le remet à l'écran. La place est toujours réservée, pour que rien ne bouge.
+      const recalls = legal.filter((a) => a.type.endsWith(".recall"));
+      const passed = el("aside", { className: "kz-slide-passed", ariaLabel: tr.t("series.passedTitle") },
+        el("p", { className: "kz-slide-passed-title", textContent: tr.t("series.passedTitle") }),
+        data.passed.length
+          ? el("div", { className: "kz-slide-passed-list" }, data.passed.map((w) => button(w.word, recalls.find((a) => a.payload.index === w.index), { className: "kz-recall", lang: tr.lang, ariaLabel: tr.t("series.recall", { word: w.word }) })))
+          : el("p", { className: "kz-slide-passed-none", textContent: tr.t("series.passedNone") }));
+      // Longueur du mot : la taille du mot s'y adapte pour tenir sur une ligne.
+      const word = el("p", { className: "kz-slide-word", lang: tr.lang, textContent: data.word.word });
+      word.style?.setProperty?.("--len", String(Math.max(5, [...data.word.word].length)));
       return [el("section", { className: `kz-block kz-slide word ${data.color}` },
-        el("p", { className: "kz-slide-head", textContent: seriesHeader(data, tr, view) }),
-        el("p", { className: "kz-slide-word", lang: tr.lang, textContent: data.word.word }),
-        el("p", { className: "kz-slide-clock" }, countdown(data.deadline, tr, { className: "kz-countdown big", low: 10 })),
-        el("div", { className: "kz-row kz-slide-actions" },
-          button(tr.t("series.pass"), of(legal, "pass"), { className: "button kz-big kz-pass" }),
-          button(tr.t("series.pause"), pauseAction?.type.endsWith(".pause") ? pauseAction : null, { className: "button kz-big kz-pause" }),
-          button(tr.t("series.found"), of(legal, "found"), { className: "button kz-big ok kz-found" })),
-        keys("series.keysWord"))];
+        passed,
+        el("div", { className: "kz-slide-main" },
+          el("p", { className: "kz-slide-head", textContent: seriesHeader(data, tr, view) }),
+          word,
+          el("p", { className: "kz-slide-clock" }, countdown(data.deadline, tr, { className: "kz-countdown big", low: 10 })),
+          el("div", { className: "kz-row kz-slide-actions" },
+            button(tr.t("series.pass"), of(legal, "pass"), { className: "button kz-big kz-pass" }),
+            button(tr.t("series.pause"), pauseAction?.type.endsWith(".pause") ? pauseAction : null, { className: "button kz-big kz-pause" }),
+            button(tr.t("series.found"), of(legal, "found"), { className: "button kz-big ok kz-found" })),
+          keys("series.keysWord")))];
     }
     if (data.phase === "end") {
       return [el("section", { className: "kz-block kz-slide end" },
