@@ -132,6 +132,7 @@ const renderers = {
   "rule.clue-rounds": (data, view, viewer, tr) => [
     data.card ? `${tr.t("clues.theme", { theme: themeText(tr, data.card.theme) })} : ${data.card.text}` : view.current && tr.t(data.holder === "guesser" ? "clues.readyGuesser" : "clues.readyGiver", { player: nameOf(view, view.current, tr) }),
     tr.t("clues.count", { found: tr.number(data.found), skipped: tr.number(data.skipped) }),
+    data.card && data.left != null && tr.t("clues.turnLeft", { count: data.left }),
     tr.t("clues.remaining", { count: tr.number(data.remaining) }),
   ].filter(Boolean).join("\n"),
   "rule.secret-role": (data, view, viewer, tr) => {

@@ -278,6 +278,7 @@ export function renderBoard(game, { tr, viewer, humans, onAct, remote = null }) 
         block.append(el("p", { className: "kz-card-word", textContent: data.card.text }));
         block.append(el("div", { className: "kz-row kz-clue-buttons" }, button(tr.t("clues.skip"), by("skip")), button(tr.t("clues.found"), by("found"), { className: "kz-submit" })));
         block.append(line(tr.t("clues.count", { found: tr.number(data.found), skipped: tr.number(data.skipped) })));
+        if (data.left !== null && data.left !== undefined) block.append(line(tr.t("clues.turnLeft", { count: data.left }), "kz-note"));
       }
       block.append(line(tr.t("clues.remaining", { count: tr.number(data.remaining) }), "kz-note"));
       nodes.push(block);

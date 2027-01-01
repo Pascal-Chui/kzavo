@@ -277,7 +277,7 @@ export function renderRealtime(type, id, data, h) {
       return [el("section", { className: "kz-block kz-slide word paused", dataset: { owner: String(data.owner) } },
         el("p", { className: "kz-slide-head", textContent: `${team(data.team)} · ${tr.t("series.number", { series: tr.number(data.series), total: tr.number(data.totalSeries) })}` }),
         el("h2", { className: "kz-slide-word", textContent: tr.t("series.paused") }),
-        el("p", { className: "kz-slide-clock" }, el("span", { className: "kz-countdown big", textContent: tr.number(Math.ceil((data.left ?? 0) / 1000)) })),
+        data.untimed ? null : el("p", { className: "kz-slide-clock" }, el("span", { className: "kz-countdown big", textContent: tr.number(Math.ceil((data.left ?? 0) / 1000)) })),
         line(tr.t("series.pausedNote"), "kz-note"),
         el("div", { className: "kz-row kz-slide-actions" },
           button(tr.t("series.resume"), pauseAction?.type.endsWith(".resume") ? pauseAction : null, { className: "button kz-big ok kz-resume" })),
@@ -295,13 +295,15 @@ export function renderRealtime(type, id, data, h) {
       // Longueur du mot : la taille du mot s'y adapte pour tenir sur une ligne.
       const word = el("p", { className: "kz-slide-word", lang: tr.lang, textContent: data.word.word });
       word.style?.setProperty?.("--len", String(Math.max(5, [...data.word.word].length)));
+      // Sans chrono, un mot passé ne revient pas : pas de liste des mots passés.
       return [el("section", { className: "kz-block kz-slide word", dataset: { owner: String(data.owner) } },
-        passed,
+        data.untimed ? null : passed,
         el("div", { className: "kz-slide-main" },
           el("p", { className: "kz-slide-head", textContent: seriesHeader(data, tr, view) }),
           data.word.img ? el("img", { className: "kz-mime-img", src: `mime/${data.word.img}.webp`, alt: "", width: 640, height: 640, decoding: "async" }) : null,
           word,
-          el("p", { className: "kz-slide-clock" }, countdown(data.deadline, tr, { className: "kz-countdown big", low: 10 })),
+          // Sans chrono (réglage de la page), pas de décompte.
+          data.deadline === null ? null : el("p", { className: "kz-slide-clock" }, countdown(data.deadline, tr, { className: "kz-countdown big", low: 10 })),
           el("div", { className: "kz-row kz-slide-actions" },
             button(tr.t("series.pass"), of(legal, "pass"), { className: "button kz-big kz-pass" }),
             button(tr.t("series.pause"), pauseAction?.type.endsWith(".pause") ? pauseAction : null, { className: "button kz-big kz-pause" }),

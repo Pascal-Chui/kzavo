@@ -9,11 +9,13 @@
 // Chaque tour commence par un écran d'attente (passer l'appareil) : le chrono ne part
 // qu'au toucher de « C'est parti », et la carte n'apparaît qu'à ce moment.
 //
-// Options : words, score (ids), skipPenalty (points perdus en passant), holder
-//           ("giver" : celui qui tient l'appareil fait deviner ; "guesser" : il devine).
+// Options : words, score, timer (ids), skipPenalty (points perdus en passant), holder
+//           ("giver" : celui qui tient l'appareil fait deviner ; "guesser" : il devine),
+//           perTurn (cartes par tour quand la partie se joue sans chrono, réglage « Chrono »).
 export default {
   type: "rule.clue-rounds",
-  defaults: { words: "words", score: "score", skipPenalty: 0, holder: "giver" },
+  defaults: { words: "words", score: "score", timer: "timer", skipPenalty: 0, holder: "giver", perTurn: 5 },
+  validateOptions: (o) => (Number.isInteger(o.perTurn) && o.perTurn >= 1 && o.perTurn <= 50 ? [] : ["perTurn : entre 1 et 50"]), // message développeur
   setup: () => ({ phase: "ready", card: null, found: 0, skipped: 0, lastTurn: null, finished: false }),
   on: {
     "turn.start"(ctx) {
@@ -42,7 +44,7 @@ export default {
       apply(ctx, { player }) {
         ctx.slice.found++;
         ctx.api(ctx.options.score).add(player, 1);
-        draw(ctx);
+        next(ctx);
       },
       enumerate: (ctx) => (ctx.slice.phase === "playing" && ctx.slice.card ? [{}] : []),
     },
@@ -51,7 +53,7 @@ export default {
       apply(ctx, { player }) {
         ctx.slice.skipped++;
         if (ctx.options.skipPenalty) ctx.api(ctx.options.score).add(player, -ctx.options.skipPenalty);
-        draw(ctx);
+        next(ctx);
       },
       enumerate: (ctx) => (ctx.slice.phase === "playing" && ctx.slice.card ? [{}] : []),
     },
@@ -65,9 +67,23 @@ export default {
     found: ctx.slice.found,
     skipped: ctx.slice.skipped,
     remaining: ctx.api(ctx.options.words).remaining(),
+    // Sans chrono : cartes restantes dans ce tour.
+    left: untimed(ctx) ? Math.max(0, ctx.options.perTurn - ctx.slice.found - ctx.slice.skipped) : null,
     lastTurn: ctx.slice.lastTurn,
   }),
 };
+
+// Partie sans chrono (réglage de la page) : le tour s'arrête après `perTurn` cartes.
+const untimed = (ctx) => ctx.has(ctx.options.timer) && ctx.api(ctx.options.timer).off();
+function next(ctx) {
+  const s = ctx.slice;
+  if (untimed(ctx) && s.found + s.skipped >= ctx.options.perTurn) {
+    s.card = null;
+    ctx.endTurn();
+    return;
+  }
+  draw(ctx);
+}
 
 function draw(ctx) {
   const s = ctx.slice;

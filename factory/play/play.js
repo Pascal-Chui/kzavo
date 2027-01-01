@@ -196,15 +196,26 @@ function syncThemes() {
 // changement de langue (sauf les thèmes absents de la banque).
 const extraValues = {};
 const ruleSettings = () => (info?.settings ?? []).filter((s) => builtinModules[s.type]?.settingsSpec);
+// Briques qui savent se jouer sans chrono (option déclarée par `untimed` : chrono des quiz,
+// séries de Passe-mots et de Mime…). Les jeux de vitesse en temps réel n'en ont pas.
+const untimedModules = () => {
+  const config = info ? registry.get(info.id) : null;
+  return [...(config?.components ?? []), ...(config?.rules ?? [])].map((e) => ({ id: e.id, option: builtinModules[e.type]?.untimed?.option })).filter((m) => m.option);
+};
+const clockOff = () => extraValues.clock === "off" && untimedModules().length > 0;
 function extraFields() {
   const config = registry.get(info.id);
   const fields = [];
+  // Réglage « Chrono » (activé ou désactivé), commun à tous les jeux chronométrés.
+  if (untimedModules().length) {
+    fields.push({ key: "clock", kind: "choice", label: tr.t("play.clock"), base: "on", choices: [{ value: "on", label: tr.t("play.clockOn") }, { value: "off", label: tr.t("play.clockOff") }] });
+  }
   for (const setting of ruleSettings()) {
     const impl = builtinModules[setting.type];
     const entry = [...config.components, ...(config.rules || [])].find((e) => e.id === setting.id);
     for (const option of setting.options) {
       const s = impl.settingsSpec[option];
-      if (!s) continue;
+      if (!s || (s.clock && clockOff())) continue; // durée du chrono : inutile sans chrono
       const key = `${setting.id}.${option}`;
       const label = tr.t(`settings.${setting.type}.${option}`);
       const base = entry.options?.[option] ?? impl.defaults[option];
@@ -228,6 +239,7 @@ function extraFields() {
   return fields;
 }
 function buildExtraSettings() {
+  shownClock = extraValues.clock ?? "on";
   const box = $("extra-settings");
   const fields = extraFields();
   box.hidden = fields.length === 0;
@@ -297,7 +309,10 @@ function restoreSettings({ fields, extra }) {
 }
 
 // Un réglage a changé dans la fiche : seul le résumé suit, rien n'est appliqué avant « Sauvegarder ».
+let shownClock = null;
 function settingsChanged() {
+  // Chrono activé ou désactivé : la durée du chrono apparaît ou disparaît de la fiche.
+  if ((extraValues.clock ?? "on") !== shownClock) { shownClock = extraValues.clock ?? "on"; buildExtraSettings(); }
   updateSummary();
 }
 
@@ -424,15 +439,19 @@ function overrides() {
     const words = recentWords(m);
     if (words.length) out[m.id] = { ...out[m.id], [m.impl.recent.option]: words };
   }
+  // Chrono désactivé dans les réglages.
+  if (clockOff()) for (const m of untimedModules()) out[m.id] = { ...out[m.id], [m.option]: true };
   const teams = teamsField();
   for (const s of ruleSettings()) {
     const values = {};
     for (const option of s.options) {
       if (teams && teams.setting === s && teams.option === option) { values[option] = teamsValue(teams, extraValues).players; continue; }
+      if (builtinModules[s.type]?.settingsSpec?.[option]?.clock && clockOff()) continue;
       const v = extraValues[`${s.id}.${option}`];
       if (v !== undefined && !(Array.isArray(v) && !v.length)) values[option] = v;
     }
-    if (Object.keys(values).length) out[s.id] = values;
+    // Fusion : les mots à éviter et le chrono désactivé, posés plus haut, restent.
+    if (Object.keys(values).length) out[s.id] = { ...out[s.id], ...values };
   }
   return out;
 }
@@ -606,7 +625,7 @@ let hiddenAt = null, hiddenTotal = 0; // onglet caché (heure de la partie) : re
 const gameNow = () => (pausedAt ?? Date.now()) - pausedTotal;
 globalThis.KZAVO_GAME_NOW = gameNow; // décomptes affichés par les renderers (renderer/realtime.js)
 const timed = () => Boolean(!room && game && !game.def.modules.some((m) => m.type === "pause")
-  && (realtimeOf(game) || game.def.modules.some((m) => m.type === "timer")));
+  && (realtimeOf(game) || game.def.modules.some((m) => m.type === "timer" && !m.options.off)));
 function pauseGame(reason) {
   if (!game || game.status !== "playing") return;
   if (pausedAt === null) pausedAt = Date.now();
