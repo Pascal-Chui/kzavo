@@ -116,7 +116,7 @@ Ajouter une langue : copier `locales/fr.js`, traduire les valeurs en gardant cl�
 | `dice` | `count`, `sides`, `maxRolls`, `allowKeep` | `roll { keep? }` | `dice.rolled` |
 | `score` | `initial`, `teams` (id du composant équipes) | — | `score.changed` |
 | `teams` | `teams: [{ id }]` (nom affiché : clé `team.<id>`), `assign` (`alternate`, `explicit`) | — | — |
-| `timer` | `ms`, `startOn`, `stopOn`, `onExpire` (`event`, `endTurn`) | — | `timer.expired` |
+| `timer` | `ms`, `startOn`, `stopOn`, `onExpire` (`event`, `endTurn`), `off` (partie sans chrono) | — | `timer.expired` |
 | `questions` | `bank` (`{ id, theme, choices, answer }`), `count`, `shuffle`, `shuffleChoices`, `mode` (`all`, `turns`), `points`, `speedBonus`, `score`, `timer` | `answer { choice, q? }` | `questions.answered`, `questions.next`, `questions.exhausted` |
 | `victory` | `conditions: [...]` | — | — |
 | `words` | `bank` (`"$content:words-{lang}"`), `source` (`themes`, `five`), `themes`, `custom`, `letters`, `minLength`, `maxLength`, `count` | — | — |
@@ -152,7 +152,7 @@ Une entrée de `components` peut lister `"settings": ["themes", "custom"]` : seu
 | `rule.mystery-word` | `words`, `entry`, `maxTries` | — | `entry.keys`, `ai.choose` |
 | `rule.anagram` | `words`, `entry`, `score`, `timer`, `points`, `speedBonus` | `pass` | `entry.keys`, `entry.check`, `ai.choose` |
 | `rule.word-search` | `words`, `score`, `rows`, `cols`, `count`, `directions` | `tap { row, col }` | `ai.choose` |
-| `rule.clue-rounds` | `words`, `score`, `skipPenalty`, `holder` (`giver`, `guesser`) | `start`, `found`, `skip` | — |
+| `rule.clue-rounds` | `words`, `score`, `timer`, `skipPenalty`, `holder` (`giver`, `guesser`), `perTurn` (cartes par tour sans chrono, 5) | `start`, `found`, `skip` | — |
 | `rule.secret-role` | `words` | `seen`, `vote { target? }` | — |
 | `rule.higher-lower` | `entry`, `min`, `max`, `maxTries` | — | `entry.check`, `ai.choose` |
 | `rule.code-breaker` | `entry`, `colors`, `length`, `repeats`, `maxTries` | — | `entry.keys`, `ai.choose` |
@@ -188,3 +188,13 @@ Configuration « essai » invalide :
 3. Le référencer dans `rules` du JSON.
 
 Le moteur n'est jamais modifié. Le test « ajouter un jeu avec une nouvelle règle » le vérifie avec Nim.
+
+## Réglage « Chrono » (jeux sans temps)
+
+Tout jeu chronométré propose dans sa fiche Réglages un choix **Chrono : Activé / Désactivé**. Une brique déclare qu'elle sait se jouer sans temps avec `untimed: { option }` (et cette option dans `pageOptions`) ; la page de jeu (`untimedModules()` dans `play/play.js`) met alors l'option à `true` quand le chrono est désactivé :
+
+- `timer` (`off`) : le chrono ne part jamais, rien n'expire, pas de bonus de rapidité ; l'écran « Prêt à jouer ? » n'apparaît pas.
+- `rule.word-series` (`untimed`, Passe-mots et Mime) : pas de décompte « 3, 2, 1 » ni de chrono ; un mot passé est perdu (il ne revient pas) et la série finit quand chaque mot est trouvé ou passé. La durée du chrono disparaît des réglages (`clock: true` dans `settingsSpec`).
+- `rule.clue-rounds` (Fais deviner, Qui suis-je ?) suit le chrono du jeu : sans chrono, un tour s'arrête après `perTurn` cartes.
+
+Les jeux de vitesse en temps réel (Course de frappe, Réflexes, Serpent…) n'ont pas ce réglage : le temps y est le jeu. `tests/sans-chrono.test.js` vérifie que chaque jeu concerné va jusqu'au bout sans chrono.

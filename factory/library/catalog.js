@@ -1833,6 +1833,11 @@ export const manifests = [
      "option": "score",
      "type": "score",
      "required": true
+    },
+    {
+     "option": "timer",
+     "type": "timer",
+     "required": false
     }
    ]
   },
@@ -1864,6 +1869,14 @@ export const manifests = [
     },
     "holder": {
      "type": "string"
+    },
+    "timer": {
+     "type": "string"
+    },
+    "perTurn": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 50
     }
    }
   },
@@ -5353,6 +5366,9 @@ export const manifests = [
       "string",
       "null"
      ]
+    },
+    "untimed": {
+     "type": "boolean"
     }
    }
   },
@@ -5564,6 +5580,7 @@ export const manifests = [
    "api": [
     "duration",
     "fractionLeft",
+    "off",
     "remaining",
     "running"
    ]
@@ -5588,6 +5605,9 @@ export const manifests = [
       "event",
       "endTurn"
      ]
+    },
+    "off": {
+     "type": "boolean"
     }
    }
   },

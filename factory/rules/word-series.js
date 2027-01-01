@@ -115,6 +115,13 @@ function resolvePass(ctx) {
   const s = ctx.slice;
   const team = ctx.api(ctx.options.turns).current();
   if (!s.queue.length) return;
+  // Sans chrono, un mot passé est perdu (sinon la série ne finirait jamais).
+  if (ctx.options.untimed) {
+    s.words[s.queue.shift()].result = "passed";
+    ctx.emit("series.word", { team, result: "passed" });
+    if (!s.queue.length) s.phase = "end";
+    return;
+  }
   // Le mot est mis de côté : il reviendra après les autres, tant qu'il reste du temps.
   s.words[s.queue[0]].passed = true;
   s.queue.push(s.queue.shift());
@@ -138,7 +145,7 @@ function beginWords(ctx, at) {
   const s = ctx.slice;
   s.phase = "word";
   s.goAt = null;
-  s.deadline = at + ctx.options.seconds * 1000;
+  s.deadline = ctx.options.untimed ? null : at + ctx.options.seconds * 1000;
 }
 
 // Mot compté comme trouvé, après une éventuelle correction en fin de série.
@@ -153,7 +160,7 @@ const waiting = (s) => s.queue.slice(1).filter((i) => s.words[i].passed);
 
 export default {
   type: "rule.word-series",
-  defaults: { bank: null, themes: [], mix: ["easy", "easy", "medium", "medium", "hard"], rare: false, seconds: 50, countdown: 3, avoid: [], series: 5, points: { easy: 1, medium: 1, hard: 1 }, roster: [], perTeam: 2, score: "score", turns: "turns", pause: "pause", rulesKey: null },
+  defaults: { bank: null, themes: [], mix: ["easy", "easy", "medium", "medium", "hard"], rare: false, seconds: 50, countdown: 3, avoid: [], series: 5, points: { easy: 1, medium: 1, hard: 1 }, roster: [], perTeam: 2, score: "score", turns: "turns", pause: "pause", rulesKey: null, untimed: false },
   // Noms des « joueurs » (les équipes) par défaut, clés de traduction données à la page de jeu.
   playerNames: Array.from({ length: MAX_TEAMS }, (_, i) => `series.team.${i + 1}`),
   // Repère des joueurs sans nom (Joueur 1, Joueur A, Joueur II, Joueur β…).
@@ -162,11 +169,14 @@ export default {
   // gardés (les plus récents, jusqu'à `limit`) et rendus à la partie suivante dans `avoid`,
   // pour qu'un mot ne revienne pas d'une partie à l'autre tant que la banque en a d'autres.
   recent: { option: "avoid", limit: 1500, words: (slice) => slice.used },
-  pageOptions: ["avoid"],
+  // Réglage « Chrono : désactivé » de la page de jeu (untimed) : pas de décompte ni de temps,
+  // la série finit quand chaque mot est trouvé ou passé.
+  pageOptions: ["avoid", "untimed"],
+  untimed: { option: "untimed" },
   // Réglages proposés par la page de jeu (voir play/play.js et ui/settings-panel.js).
   settingsSpec: {
     themes: { kind: "themes", bank: "bank" },
-    seconds: { kind: "number", min: 10, max: 300, step: 5 },
+    seconds: { kind: "number", min: 10, max: 300, step: 5, clock: true },
     series: { kind: "number", min: 1, max: 20, step: 1 },
     roster: { kind: "teams", playerKey: "series.defaultPlayer", perTeam: 2, maxPerTeam: 8 },
   },
@@ -189,6 +199,7 @@ export default {
     if (!Number.isInteger(o.perTeam) || o.perTeam < 1 || o.perTeam > 8) errors.push("perTeam : entre 1 et 8"); // message développeur
     if (o.bank?.themes && Array.isArray(o.themes) && o.themes.length && !o.themes.some((t) => o.bank.themes[t])) errors.push("themes : aucun thème connu"); // message développeur
     if (o.rulesKey != null && typeof o.rulesKey !== "string") errors.push("rulesKey : chaîne ou null"); // message développeur
+    if (typeof o.untimed !== "boolean") errors.push("untimed : vrai ou faux"); // message développeur
     return errors;
   },
   setup: () => ({ phase: "ready", words: [], queue: [], deadline: null, goAt: null, played: 0, used: [], over: false }),
@@ -201,7 +212,7 @@ export default {
         const s = ctx.slice;
         s.words = ctx.options.mix.map((level) => draw(ctx, level));
         s.queue = s.words.map((_, i) => i);
-        if (!ctx.options.countdown) { beginWords(ctx, ctx.now); return; }
+        if (!ctx.options.countdown || ctx.options.untimed) { beginWords(ctx, ctx.now); return; }
         s.phase = "count";
         s.deadline = null;
         s.goAt = ctx.now + (ctx.options.countdown + 1) * 1000;
@@ -327,6 +338,7 @@ export default {
       // Temps restant figé pendant la pause (ms) ; pendant le décompte, le chrono n'a pas commencé.
       left: isPausedNow ? (s.phase === "count" ? o.seconds * 1000 : s.deadline !== null ? Math.max(0, s.deadline - frozen) : null) : null,
       seconds: o.seconds,
+      untimed: o.untimed,
       // Bilan de la série, montré seulement sur la page de fin.
       summary: s.phase === "end" ? s.words.map((w, index) => ({ index, word: w.word, level: w.level, result: shownResult(w), points: w.points ?? 0 })) : null,
       gained: s.phase === "end" ? s.words.reduce((sum, w) => sum + (w.points ?? 0), 0) : null,
