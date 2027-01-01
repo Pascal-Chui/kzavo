@@ -682,7 +682,7 @@ body.kz-play { background: #f3f3f6; }
 .kz-party .kz-win-close { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid #8e1023; border-radius: 50%; background: #c81d36; color: #fff; cursor: pointer; box-shadow: 0 3px 8px rgb(200 29 54 / .35); color-scheme: only light; }
 .kz-party .kz-win-close .ico { width: 20px; height: 20px; }
 .kz-party .kz-win-close:hover { background: #a9142b; }
-.kz-party .kz-win-close:focus-visible { outline: 3px solid #2e7bd6; outline-offset: 1px; }
+.kz-party .kz-win-close:focus-visible { outline: 3px solid #147ab6; outline-offset: 1px; }
 /* Carte de fin sans fête (perdu, égalité) : voile sombre léger, carte blanche bordée. */
 .kz-party.quiet .kz-party-back { background: rgb(16 18 27 / .45); }
 .kz-party.quiet .kz-win-card { background: #fff; border: 1px solid #d6d6de; padding-top: 28px; }

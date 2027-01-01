@@ -21,11 +21,20 @@ const cellGrid = (cols, ...classes) => {
   return grid;
 };
 // Bloc redessiné sur place quand un choix local change (case, outil, premier nombre).
+// Le bloc neuf garde la taille choisie par fit.js pour l'ancien (largeur des grilles, zoom),
+// puis la page réajuste le plateau : un clavier qui apparaît le fait réduire, jamais déborder.
+const FIT_TARGETS = ".kz-grid, .kz-dots";
 function live(build) {
   let node = null;
   const redraw = () => {
     const fresh = build(redraw);
-    if (node) node.replaceWith(fresh);
+    if (node) {
+      const widths = [...node.querySelectorAll?.(FIT_TARGETS) ?? []].map((g) => g.style.maxWidth);
+      [...fresh.querySelectorAll?.(FIT_TARGETS) ?? []].forEach((g, i) => { if (widths[i]) g.style.maxWidth = widths[i]; });
+      if (node.style?.zoom) fresh.style.zoom = node.style.zoom;
+      node.replaceWith(fresh);
+      globalThis.dispatchEvent?.(new Event("resize"));
+    }
     node = fresh;
   };
   redraw();
