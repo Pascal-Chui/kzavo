@@ -441,6 +441,20 @@ function showLoadError(key, detail = "") {
   lastError = key;
   $("load-error").textContent = key === "play.building" ? tr.t(key) : `${tr.t(key)} ${tr.t("errors.code", { code: key })}`;
   $("load-error").hidden = false;
+  // Rien à jouer (jeu inconnu, quiz introuvable, salle impossible) : la scène montre une carte
+  // comme celle de « Prêt à jouer ? », avec le retour au catalogue ; la colonne garde le texte
+  // pour les lecteurs d'écran seulement, sans le répéter à l'écran.
+  const failed = !game && key !== "play.building";
+  $("load-error").classList.toggle("sr-only", failed);
+  if (!failed) return;
+  $("start").hidden = true; // rien à recommencer
+  $("game-area").hidden = false;
+  $("board").replaceChildren(el("section", { className: "kz-block kz-gate kz-failed" },
+    el("h2", { className: "kz-gate-title", textContent: tr.t("play.errorTitle") }),
+    el("p", { className: "kz-gate-text", textContent: tr.t(key) }),
+    el("p", { className: "kz-note", textContent: tr.t("errors.code", { code: key }) }),
+    el("a", { className: "button dark", href: $("back-link").getAttribute("href"), textContent: tr.t("play.back") })));
+  fit();
 }
 
 async function boot() {

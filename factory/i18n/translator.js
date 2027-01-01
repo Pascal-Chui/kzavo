@@ -17,7 +17,10 @@ export function createTranslator(locales, lang = FALLBACK) {
   const base = locales[FALLBACK];
   const numberFormat = new Intl.NumberFormat(code);
   const rules = { [code]: new Intl.PluralRules(code), [FALLBACK]: new Intl.PluralRules(FALLBACK) };
-  const format = (value, params) => String(value).replace(/\{([a-zA-Z0-9_]+)\}/g, (match, name) => (Object.hasOwn(params, name) ? String(params[name]) : match));
+  // Typographie française : espace insécable devant « ? ! : ; » et dans les guillemets, pour que
+  // le signe ne parte jamais seul à la ligne (« Égalité / ? »).
+  const typo = code === "fr" ? (text) => text.replace(/ ([?!:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0") : (text) => text;
+  const format = (value, params) => typo(String(value)).replace(/\{([a-zA-Z0-9_]+)\}/g, (match, name) => (Object.hasOwn(params, name) ? String(params[name]) : match));
   // Forme plurielle d'une clé dans un catalogue : catégorie exacte, sinon « other ».
   const pluralIn = (strings, rulesCode, key, count) => strings?.[`${key}.${rules[rulesCode].select(count)}`] ?? strings?.[`${key}.other`];
   const plural = (key, count, params = {}) => {
@@ -29,6 +32,9 @@ export function createTranslator(locales, lang = FALLBACK) {
     if (direct === undefined && typeof params.count === "number" && Number.isFinite(params.count)) return plural(key, params.count, params);
     return format(direct ?? key, params);
   };
+  // Fiche d'un jeu (nom, description, règles) : même typographie, sur chaque texte.
+  const typoDeep = (value) => (typeof value === "string" ? typo(value) : Array.isArray(value) ? value.map(typoDeep)
+    : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, typoDeep(v)])) : value);
   const number = (value) => numberFormat.format(value);
   const list = (items) => new Intl.ListFormat(code, { type: "conjunction" }).format(items);
   return {
@@ -39,7 +45,7 @@ export function createTranslator(locales, lang = FALLBACK) {
     number,
     list,
     has: (key) => Object.hasOwn(cat.strings || {}, key),
-    game: (id) => cat.games?.[id] ?? base.games?.[id] ?? { name: id, description: "" },
+    game: (id) => typoDeep(cat.games?.[id] ?? base.games?.[id] ?? { name: id, description: "" }),
     question: (id) => cat.questions?.[id] ?? base.questions?.[id] ?? { q: id, choices: [] },
     // Erreur renvoyée par le moteur : { code, key, params }.
     error: (error) => t(error.key, error.params),

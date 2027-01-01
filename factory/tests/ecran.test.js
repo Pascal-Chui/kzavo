@@ -82,8 +82,8 @@ test("panneau de réglages : bornes, équipes par défaut et résumé", () => {
   assert.equal(named.names[0], "Les Lions");
   assert.deepEqual(named.players[0], ["Ana", "", ""]);
   const themes = { key: "s.themes", kind: "themes", label: "Thèmes", themes: [{ value: "a", label: "A" }, { value: "b", label: "B" }, { value: "c", label: "C" }] };
-  assert.deepEqual(summarize([seconds, themes, teams], { "s.seconds": 70, "s.themes": ["a", "b"] }, fr), ["Chrono : 70", "Thèmes : 2 thèmes", "2 équipes"]);
-  assert.deepEqual(summarize([themes], { "s.themes": [] }, fr), ["Thèmes : Tous les thèmes"]);
+  assert.deepEqual(summarize([seconds, themes, teams], { "s.seconds": 70, "s.themes": ["a", "b"] }, fr), ["Chrono\u00a0: 70", "Thèmes\u00a0: 2 thèmes", "2 équipes"]);
+  assert.deepEqual(summarize([themes], { "s.themes": [] }, fr), ["Thèmes\u00a0: Tous les thèmes"]);
 });
 
 test("panneau de réglages : « tout cocher » et « tout décocher » des thèmes", () => {
@@ -305,6 +305,6 @@ test("parcours : icônes dessinées, pions ronds à la couleur du joueur, réser
   const { inventoryLine } = await import("../renderer/text.js");
   const view = { players: [{ id: "p1" }, { id: "p2" }] };
   const line = inventoryLine({ items: ["star"], bags: { p1: { star: 2 }, p2: { star: 0 } } }, view, translatorFor("fr"));
-  assert.match(line, /^Étoiles en réserve : /);
+  assert.match(line, /^Étoiles en réserve\u00a0: /);
   assert.doesNotMatch(line, /★/);
 });

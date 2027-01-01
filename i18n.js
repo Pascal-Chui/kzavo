@@ -19,11 +19,13 @@ const I18n = (() => {
   if(options.updateUrl!==false){try{const url=new URL(location.href);url.searchParams.set("lang",locale);history.replaceState(null,"",url.pathname+url.search+url.hash);}catch{}}
   return true;
  }
+ /* Typographie française : espace insécable devant ? ! : ; et dans les guillemets (le signe ne part jamais seul à la ligne). */
+ function typo(text){return locale==="fr"?text.replace(/ ([?!:;»])/g,"\u00a0$1").replace(/« /g,"«\u00a0"):text;}
  function t(key,params={}) {
   const value=catalog()?.strings?.[key]??catalogs[fallback]?.strings?.[key]??key;
-  return String(value).replace(/\{([a-zA-Z0-9_]+)\}/g,(match,name)=>Object.hasOwn(params,name)?String(params[name]):match);
+  return typo(String(value)).replace(/\{([a-zA-Z0-9_]+)\}/g,(match,name)=>Object.hasOwn(params,name)?String(params[name]):match);
  }
- function game(id) {return catalog()?.games?.[id]??catalogs[fallback]?.games?.[id]??{name:id,description:""};}
+ function game(id) {const g=catalog()?.games?.[id]??catalogs[fallback]?.games?.[id]??{name:id,description:""};return {...g,name:typo(String(g.name??id)),description:typo(String(g.description??""))};}
  function nameAliases(id){return Object.values(catalogs).map(c=>c.games?.[id]?.name).filter(Boolean);}
  function searchTerms(id,categoryIds){return Object.values(catalogs).flatMap(c=>[c.games?.[id]?.name,c.games?.[id]?.description,...categoryIds.map(key=>c.strings?.["category."+key])]).filter(Boolean).join(" ");}
  function getQuizzes(){return catalog()?.quizzes??catalogs[fallback]?.quizzes??{};}
