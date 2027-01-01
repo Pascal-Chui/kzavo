@@ -107,9 +107,11 @@ export function celebrate({ root = document.body, random = Math.random, reduced 
   if (next) actions.classList.add("triple");
   // Sans `onReplay` (partie en salle), seul Quitter est proposé.
   const replay = onReplay ? action(labels.replay ?? "", "button", onReplay) : null;
-  replay?.classList.add(next ? "light-btn" : "primary");
+  // Boutons du site seulement (DESIGN.md) : une seule action rouge, Rejouer en sombre sous
+  // « Niveau suivant », Quitter en sombre à côté de Rejouer.
+  replay?.classList.add(next ? "dark" : "primary");
   const quit = action(labels.quit ?? "", "button", onQuit);
-  quit.classList.add(replay ? "light-btn" : "primary");
+  quit.classList.add(replay ? "dark" : "primary");
   if (!replay) actions.classList.add("single");
   // Croix rouge : ferme la carte et reste sur le plateau.
   const shut = document.createElement("button");
