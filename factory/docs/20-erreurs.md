@@ -11,6 +11,7 @@ Le site et chaque jeu gardent la trace de leurs erreurs, pour savoir **où** se 
   1. gardée sur l'appareil (50 dernières) : dans la console du navigateur, `KZAVO_ERRORS.list()` ;
   2. envoyée dans la table Supabase `public.error_logs` (écriture seule depuis le navigateur, aucune lecture publique).
 - Une même erreur n'est envoyée qu'une fois par page ouverte, et 10 envois au plus par page : une boucle d'erreurs ne remplit pas la table.
+- Une erreur survenue avant la lecture de `config.js` (sur l'accueil, il est chargé en différé) est mise de côté puis envoyée quand la page a fini de se lire ; sa version est alors lue à l'envoi.
 - L'erreur montrée au joueur porte son code, par exemple « (code : quiz.unreachable · timeout) ». Un joueur qui signale un problème peut donner ce code.
 
 ## Ce qui est enregistré
