@@ -88,3 +88,18 @@ test("page de jeu : un seul joueur, pas de pastille de score isolée (la ligne d
   const fn = play.slice(play.indexOf("function placeInfo"), play.indexOf("function render()"));
   assert.match(fn, /matches\?\.\("ul\.kz-scores"\) && node\.children\.length === 1\) node\.remove\(\)/);
 });
+
+test("Passe-mots : le mot à deviner n'est pas réduit par la taille des textes des blocs", () => {
+  const css = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "play", "play.css"), "utf8");
+  assert.match(css, /\.kz-block:not\(\.kz-slide\) p \{ font-size: 16px; \}/);
+  assert.doesNotMatch(css, /^\.kz-block p \{ font-size: 16px; \}/m);
+});
+
+test("page de jeu : le temps s'arrête pendant la question « Quitter ? » ou « Recommencer ? », et reprend si on reste", () => {
+  const play = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "play", "play.js"), "utf8");
+  const fn = play.slice(play.indexOf("async function confirmLoss"), play.indexOf("const restart ="));
+  assert.match(fn, /const resume = holdTime\(\);/);
+  assert.match(fn, /if \(!ok\) resume\(\);/);
+  assert.match(fn, /pauseGame\("pause"\)/, "jeux chronométrés de la page");
+  assert.match(fn, /paused\("pause"\)/, "jeux qui ont leur propre pause (Passe-mots)");
+});

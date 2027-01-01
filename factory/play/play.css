@@ -417,6 +417,8 @@ p.kz-slide-team.blue { background: #1654cc; } p.kz-slide-team.red { background: 
 .kz-slide-word { font-size: clamp(36px, min(13vw, calc(var(--u) * 20)), 260px); font-weight: 950; text-transform: uppercase; letter-spacing: .01em; line-height: 1; overflow-wrap: anywhere; hyphens: auto; max-width: 100%; }
 .kz-slide .kz-countdown.big { font-size: clamp(40px, calc(var(--u) * 14), 200px); font-weight: 950; line-height: 1; font-variant-numeric: tabular-nums; }
 .kz-slide .kz-countdown.low { color: #ffd84d; }
+/* Téléphone : le mot reste la plus grande chose de l'écran, le chrono passe en dessous. */
+@media (max-width: 720px) { .kz-slide-word { font-size: clamp(32px, 15vw, 96px); } .kz-slide .kz-countdown.big { font-size: clamp(36px, 10vw, 60px); } }
 .kz-slide-actions { justify-content: center; gap: max(10px, calc(var(--u) * 2)); }
 .kz-board .kz-slide button { min-height: max(56px, calc(var(--u) * 9)); font-size: clamp(18px, calc(var(--u) * 3.4), 36px); padding: .3em 1.1em; border-radius: 14px; border: 2px solid #fff; background: transparent; color: #fff; font-weight: 900; }
 .kz-board .kz-slide button.ok, .kz-board .kz-slide button.kz-go, .kz-board .kz-slide button.next { background: #fff; color: #10121b; }
@@ -586,7 +588,7 @@ html:has(body.kz-is-immersive), body.kz-is-immersive { overflow: hidden; }
 /* Textes plus grands : Comment jouer, textes secondaires, réglages. */
 .kz-howto .kz-desc { font-size: 17px; line-height: 1.55; }
 .kz-line, .kz-note { font-size: 16px; line-height: 1.45; }
-.kz-block p { font-size: 16px; }
+.kz-block:not(.kz-slide) p { font-size: 16px; } /* écrans projetés (Passe-mots) : leurs propres tailles */
 .kz-question { font-size: 19px; }
 .kz-fields label { font-size: 14px; }
 .kz-summary { font-size: 14px; }
