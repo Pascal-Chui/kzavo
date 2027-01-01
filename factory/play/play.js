@@ -448,6 +448,7 @@ function showLoadError(key, detail = "") {
   $("load-error").classList.toggle("sr-only", failed);
   if (!failed) return;
   $("start").hidden = true; // rien à recommencer
+  $("quit").hidden = true; // la carte et l'en-tête ramènent déjà au catalogue
   $("game-area").hidden = false;
   $("board").replaceChildren(el("section", { className: "kz-block kz-gate kz-failed" },
     el("h2", { className: "kz-gate-title", textContent: tr.t("play.errorTitle") }),
