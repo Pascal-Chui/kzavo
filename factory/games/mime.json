@@ -1,0 +1,152 @@
+{
+  "format": "kzavo-game/1",
+  "id": "mime",
+  "version": 1,
+  "category": [
+    "groupe",
+    "societe"
+  ],
+  "players": {
+    "min": 2,
+    "max": 8
+  },
+  "modes": [
+    "local"
+  ],
+  "components": [
+    {
+      "id": "turns",
+      "type": "turns"
+    },
+    {
+      "id": "score",
+      "type": "score"
+    },
+    {
+      "id": "pause",
+      "type": "pause"
+    },
+    {
+      "id": "victory",
+      "type": "victory",
+      "options": {
+        "conditions": [
+          {
+            "kind": "finished",
+            "module": "series"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "series",
+      "type": "rule.word-series",
+      "options": {
+        "bank": "$content:mime-{lang}",
+        "seconds": 90,
+        "series": 3,
+        "rulesKey": "mime.rules",
+        "mix": [
+          "easy",
+          "easy",
+          "easy",
+          "easy",
+          "easy"
+        ]
+      },
+      "settings": [
+        "roster",
+        "seconds",
+        "series",
+        "themes"
+      ]
+    }
+  ],
+  "difficulty": {
+    "default": "normal",
+    "levels": {
+      "facile": {
+        "rules": {
+          "series": {
+            "options": {
+              "seconds": 120,
+              "mix": [
+                "easy",
+                "easy",
+                "easy",
+                "easy",
+                "easy"
+              ]
+            }
+          }
+        }
+      },
+      "normal": {
+        "rules": {
+          "series": {
+            "options": {
+              "seconds": 90,
+              "mix": [
+                "easy",
+                "easy",
+                "easy",
+                "easy",
+                "easy"
+              ]
+            }
+          }
+        }
+      },
+      "moyen": {
+        "rules": {
+          "series": {
+            "options": {
+              "seconds": 90,
+              "mix": [
+                "easy",
+                "easy",
+                "easy",
+                "easy",
+                "easy"
+              ]
+            }
+          }
+        }
+      },
+      "difficile": {
+        "rules": {
+          "series": {
+            "options": {
+              "seconds": 60,
+              "mix": [
+                "easy",
+                "easy",
+                "easy",
+                "easy",
+                "easy"
+              ]
+            }
+          }
+        }
+      },
+      "expert": {
+        "rules": {
+          "series": {
+            "options": {
+              "seconds": 60,
+              "mix": [
+                "easy",
+                "easy",
+                "easy",
+                "easy",
+                "easy"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

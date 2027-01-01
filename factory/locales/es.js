@@ -11,6 +11,7 @@ export default {
     "theme.party": "Fiestas y tradiciones",
     "theme.emotions": "Emociones y acciones",
     "theme.clothes": "Ropa",
+    "theme.actions": "Acciones",
     "error.series.paused": "La partida está en pausa: reanúdala primero.",
     "action.pause": "Pausa",
     "action.resume": "Reanudar",
@@ -27,6 +28,7 @@ export default {
     "series.giver": "Da las pistas: {player}",
     "series.defaultPlayer": "Jugador {mark}",
     "series.rules": "Haced adivinar cada palabra con pistas de una sola palabra: sin decirla, sin palabras de la misma familia, sin traducirla y sin deletrearla. ¡Quien adivina se pone de espaldas a la pantalla!",
+    "mime.rules": "Imitad cada carta con mímica, sin hablar y sin señalar un objeto real: ¡vuestro equipo adivina en voz alta!",
     "series.end": "¡Fin de la serie!",
     "series.pause": "Pausa",
     "series.resume": "Reanudar",
@@ -1919,6 +1921,17 @@ export default {
         "Los jugadores forman equipos. En cada serie, un jugador hace adivinar 5 palabras a su equipo con pistas de una sola palabra, sin decirlas nunca.",
         "El tiempo de la serie se puede ajustar (50 segundos por defecto). Una palabra pasada vuelve mientras quede tiempo.",
         "Cada palabra adivinada da puntos al equipo. Cada equipo juega sus series (5 por defecto).",
+        "Al terminar las series, gana el equipo con más puntos."
+      ]
+    },
+    "mime": {
+      "name": "Mimo",
+      "description": "Por equipos: un jugador representa la carta con mímica — una acción, un animal, un objeto — sin hablar, y su equipo adivina con el tiempo de la serie. Una carta pasada vuelve mientras quede tiempo.",
+      "goal": "hacer adivinar más cartas que el equipo rival en el conjunto de las series.",
+      "rules": [
+        "Los jugadores forman equipos. En cada serie, un jugador representa las cartas una a una con mímica, sin hablar ni señalar un objeto real, para que su equipo las adivine.",
+        "Cada serie de 5 cartas tiene un solo tiempo, ajustable (90 segundos por defecto). Una carta pasada vuelve después de las demás, mientras quede tiempo.",
+        "Cada carta adivinada da 1 punto al equipo. Cada equipo juega sus series (3 por defecto).",
         "Al terminar las series, gana el equipo con más puntos."
       ]
     }

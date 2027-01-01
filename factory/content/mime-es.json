@@ -1,0 +1,422 @@
+{
+  "themes": {
+    "actions": {
+      "easy": [
+        {
+          "word": "conducir",
+          "img": "001-conduire"
+        },
+        {
+          "word": "cepillarse los dientes",
+          "img": "002-se-brosser-les-dents"
+        },
+        {
+          "word": "jugar al tenis",
+          "img": "003-jouer-au-tennis"
+        },
+        {
+          "word": "nadar",
+          "img": "004-nager"
+        },
+        {
+          "word": "dormir",
+          "img": "005-dormir"
+        },
+        {
+          "word": "llorar",
+          "img": "006-pleurer"
+        },
+        {
+          "word": "reír",
+          "img": "007-rire"
+        },
+        {
+          "word": "bailar",
+          "img": "008-danser"
+        },
+        {
+          "word": "correr",
+          "img": "009-courir"
+        },
+        {
+          "word": "saltar",
+          "img": "010-sauter"
+        },
+        {
+          "word": "comer espaguetis",
+          "img": "011-manger-des-spaghettis"
+        },
+        {
+          "word": "tomar un café",
+          "img": "012-boire-un-cafe"
+        },
+        {
+          "word": "hablar por teléfono",
+          "img": "013-telephoner"
+        },
+        {
+          "word": "leer un libro",
+          "img": "014-lire-un-livre"
+        },
+        {
+          "word": "escribir",
+          "img": "015-ecrire"
+        },
+        {
+          "word": "tocar la guitarra",
+          "img": "016-jouer-de-la-guitare"
+        },
+        {
+          "word": "tocar el piano",
+          "img": "017-jouer-du-piano"
+        },
+        {
+          "word": "cantar",
+          "img": "018-chanter"
+        },
+        {
+          "word": "cocinar",
+          "img": "019-cuisiner"
+        },
+        {
+          "word": "pescar",
+          "img": "020-pecher"
+        },
+        {
+          "word": "andar en bicicleta",
+          "img": "021-faire-du-velo"
+        },
+        {
+          "word": "esquiar",
+          "img": "022-skier"
+        },
+        {
+          "word": "boxear",
+          "img": "023-boxer"
+        },
+        {
+          "word": "hacer malabares",
+          "img": "024-jongler"
+        },
+        {
+          "word": "escalar",
+          "img": "025-escalader"
+        },
+        {
+          "word": "nadar bajo el agua",
+          "img": "026-nager-sous-l-eau"
+        },
+        {
+          "word": "peinarse",
+          "img": "027-se-coiffer"
+        },
+        {
+          "word": "maquillarse",
+          "img": "028-se-maquiller"
+        },
+        {
+          "word": "planchar",
+          "img": "029-repasser"
+        },
+        {
+          "word": "pasar la aspiradora",
+          "img": "030-passer-l-aspirateur"
+        },
+        {
+          "word": "cuidar el jardín",
+          "img": "031-jardiner"
+        },
+        {
+          "word": "pintar una pared",
+          "img": "032-peindre-un-mur"
+        },
+        {
+          "word": "serrar madera",
+          "img": "033-scier-du-bois"
+        },
+        {
+          "word": "aplaudir",
+          "img": "034-applaudir"
+        },
+        {
+          "word": "hacerse una selfie",
+          "img": "035-faire-un-selfie"
+        },
+        {
+          "word": "jugar al fútbol",
+          "img": "036-jouer-au-foot"
+        },
+        {
+          "word": "jugar al baloncesto",
+          "img": "037-jouer-au-basket"
+        },
+        {
+          "word": "tirar con arco",
+          "img": "038-tirer-a-l-arc"
+        },
+        {
+          "word": "montar a caballo",
+          "img": "039-faire-du-cheval"
+        },
+        {
+          "word": "remar",
+          "img": "040-ramer"
+        },
+        {
+          "word": "surfear",
+          "img": "041-surfer"
+        },
+        {
+          "word": "patinar",
+          "img": "042-patiner"
+        },
+        {
+          "word": "hacer pesas",
+          "img": "043-faire-de-la-muscu"
+        },
+        {
+          "word": "toser",
+          "img": "044-tousser"
+        },
+        {
+          "word": "estornudar",
+          "img": "045-eternuer"
+        },
+        {
+          "word": "tener frío",
+          "img": "046-avoir-froid"
+        },
+        {
+          "word": "tener miedo",
+          "img": "047-avoir-peur"
+        },
+        {
+          "word": "enamorarse",
+          "img": "048-tomber-amoureux"
+        },
+        {
+          "word": "luchar con espadas",
+          "img": "049-se-battre-a-l-epee"
+        },
+        {
+          "word": "hacer magia",
+          "img": "050-faire-de-la-magie"
+        }
+      ],
+      "medium": [],
+      "hard": []
+    },
+    "animals": {
+      "easy": [
+        {
+          "word": "elefante",
+          "img": "051-elephant"
+        },
+        {
+          "word": "mono",
+          "img": "052-singe"
+        },
+        {
+          "word": "gato",
+          "img": "053-chat"
+        },
+        {
+          "word": "perro",
+          "img": "054-chien"
+        },
+        {
+          "word": "canguro",
+          "img": "055-kangourou"
+        },
+        {
+          "word": "pingüino",
+          "img": "056-pingouin"
+        },
+        {
+          "word": "serpiente",
+          "img": "057-serpent"
+        },
+        {
+          "word": "rana",
+          "img": "058-grenouille"
+        },
+        {
+          "word": "mariposa",
+          "img": "059-papillon"
+        },
+        {
+          "word": "caballo",
+          "img": "060-cheval"
+        },
+        {
+          "word": "gallina",
+          "img": "061-poule"
+        },
+        {
+          "word": "león",
+          "img": "062-lion"
+        },
+        {
+          "word": "oso",
+          "img": "063-ours"
+        },
+        {
+          "word": "lobo",
+          "img": "064-loup"
+        },
+        {
+          "word": "conejo",
+          "img": "065-lapin"
+        },
+        {
+          "word": "pato",
+          "img": "066-canard"
+        },
+        {
+          "word": "pez",
+          "img": "067-poisson"
+        },
+        {
+          "word": "pájaro",
+          "img": "068-oiseau"
+        },
+        {
+          "word": "araña",
+          "img": "069-araignee"
+        },
+        {
+          "word": "caracol",
+          "img": "070-escargot"
+        },
+        {
+          "word": "tortuga",
+          "img": "071-tortue"
+        },
+        {
+          "word": "cocodrilo",
+          "img": "072-crocodile"
+        },
+        {
+          "word": "jirafa",
+          "img": "073-girafe"
+        },
+        {
+          "word": "cebra",
+          "img": "074-zebre"
+        },
+        {
+          "word": "búho",
+          "img": "075-hibou"
+        }
+      ],
+      "medium": [],
+      "hard": []
+    },
+    "objects": {
+      "easy": [
+        {
+          "word": "paraguas",
+          "img": "076-parapluie"
+        },
+        {
+          "word": "teléfono",
+          "img": "077-telephone"
+        },
+        {
+          "word": "gafas",
+          "img": "078-lunettes"
+        },
+        {
+          "word": "martillo",
+          "img": "079-marteau"
+        },
+        {
+          "word": "aspiradora",
+          "img": "080-aspirateur"
+        },
+        {
+          "word": "secador de pelo",
+          "img": "081-seche-cheveux"
+        },
+        {
+          "word": "despertador",
+          "img": "082-reveil"
+        },
+        {
+          "word": "vela",
+          "img": "083-bougie"
+        },
+        {
+          "word": "llave",
+          "img": "084-cle"
+        },
+        {
+          "word": "balón",
+          "img": "085-ballon"
+        },
+        {
+          "word": "bicicleta",
+          "img": "086-velo"
+        },
+        {
+          "word": "avión",
+          "img": "087-avion"
+        },
+        {
+          "word": "barco",
+          "img": "088-bateau"
+        },
+        {
+          "word": "tren",
+          "img": "089-train"
+        },
+        {
+          "word": "guitarra",
+          "img": "090-guitare"
+        },
+        {
+          "word": "piano",
+          "img": "091-piano"
+        },
+        {
+          "word": "cámara",
+          "img": "092-appareil-photo"
+        },
+        {
+          "word": "televisión",
+          "img": "093-television"
+        },
+        {
+          "word": "ordenador",
+          "img": "094-ordinateur"
+        },
+        {
+          "word": "reloj",
+          "img": "095-montre"
+        },
+        {
+          "word": "silla",
+          "img": "096-chaise"
+        },
+        {
+          "word": "mesa",
+          "img": "097-table"
+        },
+        {
+          "word": "cama",
+          "img": "098-lit"
+        },
+        {
+          "word": "palomitas",
+          "img": "099-pop-corn"
+        },
+        {
+          "word": "helado",
+          "img": "100-glace"
+        }
+      ],
+      "medium": [],
+      "hard": []
+    }
+  }
+}

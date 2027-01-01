@@ -5347,6 +5347,12 @@ export const manifests = [
     },
     "pause": {
      "type": "string"
+    },
+    "rulesKey": {
+     "type": [
+      "string",
+      "null"
+     ]
     }
    }
   },

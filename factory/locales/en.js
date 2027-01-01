@@ -11,6 +11,7 @@ export default {
     "theme.party": "Festivals and traditions",
     "theme.emotions": "Feelings and actions",
     "theme.clothes": "Clothes",
+    "theme.actions": "Actions",
     "error.series.paused": "The game is paused: resume first.",
     "action.pause": "Pause",
     "action.resume": "Resume",
@@ -27,6 +28,7 @@ export default {
     "series.giver": "Giving clues: {player}",
     "series.defaultPlayer": "Player {mark}",
     "series.rules": "Get each word guessed with one-word clues: without saying it, without words from the same family, without translating and without spelling it. Whoever is guessing turns their back to the screen!",
+    "mime.rules": "Mime each card without speaking and without pointing at a real object: your team guesses out loud!",
     "series.end": "End of the series!",
     "series.pause": "Pause",
     "series.resume": "Resume",
@@ -1919,6 +1921,17 @@ export default {
         "Players form teams. In each series, one player gets their team to guess 5 words with one-word clues, without ever saying the word.",
         "The series time can be set (50 seconds by default). A skipped word comes back while time remains.",
         "Each word guessed scores points for the team. Each team plays its series (5 by default).",
+        "When the series are over, the team with the most points wins."
+      ]
+    },
+    "mime": {
+      "name": "Mime",
+      "description": "In teams: one player mimes the card — an action, an animal, an object — without speaking, and their team guesses against the series clock. A skipped card comes back while time remains.",
+      "goal": "get more cards guessed than the other team over all the series.",
+      "rules": [
+        "Players form teams. In each series, one player mimes the cards one at a time, without speaking or pointing at a real object, to get their team to guess them.",
+        "Each series of 5 cards has a single clock, which can be set (90 seconds by default). A skipped card comes back after the others, while time remains.",
+        "Each card guessed scores 1 point for the team. Each team plays its series (3 by default).",
         "When the series are over, the team with the most points wins."
       ]
     }

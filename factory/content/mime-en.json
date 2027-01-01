@@ -1,0 +1,422 @@
+{
+  "themes": {
+    "actions": {
+      "easy": [
+        {
+          "word": "Driving a car",
+          "img": "001-conduire"
+        },
+        {
+          "word": "Brushing your teeth",
+          "img": "002-se-brosser-les-dents"
+        },
+        {
+          "word": "Playing tennis",
+          "img": "003-jouer-au-tennis"
+        },
+        {
+          "word": "Swimming",
+          "img": "004-nager"
+        },
+        {
+          "word": "Sleeping",
+          "img": "005-dormir"
+        },
+        {
+          "word": "Crying",
+          "img": "006-pleurer"
+        },
+        {
+          "word": "Laughing",
+          "img": "007-rire"
+        },
+        {
+          "word": "Dancing",
+          "img": "008-danser"
+        },
+        {
+          "word": "Running",
+          "img": "009-courir"
+        },
+        {
+          "word": "Jumping",
+          "img": "010-sauter"
+        },
+        {
+          "word": "Eating spaghetti",
+          "img": "011-manger-des-spaghettis"
+        },
+        {
+          "word": "Drinking a coffee",
+          "img": "012-boire-un-cafe"
+        },
+        {
+          "word": "Making a phone call",
+          "img": "013-telephoner"
+        },
+        {
+          "word": "Reading a book",
+          "img": "014-lire-un-livre"
+        },
+        {
+          "word": "Writing",
+          "img": "015-ecrire"
+        },
+        {
+          "word": "Playing the guitar",
+          "img": "016-jouer-de-la-guitare"
+        },
+        {
+          "word": "Playing the piano",
+          "img": "017-jouer-du-piano"
+        },
+        {
+          "word": "Singing",
+          "img": "018-chanter"
+        },
+        {
+          "word": "Cooking",
+          "img": "019-cuisiner"
+        },
+        {
+          "word": "Fishing",
+          "img": "020-pecher"
+        },
+        {
+          "word": "Riding a bike",
+          "img": "021-faire-du-velo"
+        },
+        {
+          "word": "Skiing",
+          "img": "022-skier"
+        },
+        {
+          "word": "Boxing",
+          "img": "023-boxer"
+        },
+        {
+          "word": "Juggling",
+          "img": "024-jongler"
+        },
+        {
+          "word": "Climbing",
+          "img": "025-escalader"
+        },
+        {
+          "word": "Swimming underwater",
+          "img": "026-nager-sous-l-eau"
+        },
+        {
+          "word": "Brushing your hair",
+          "img": "027-se-coiffer"
+        },
+        {
+          "word": "Putting on makeup",
+          "img": "028-se-maquiller"
+        },
+        {
+          "word": "Ironing",
+          "img": "029-repasser"
+        },
+        {
+          "word": "Vacuuming",
+          "img": "030-passer-l-aspirateur"
+        },
+        {
+          "word": "Gardening",
+          "img": "031-jardiner"
+        },
+        {
+          "word": "Painting a wall",
+          "img": "032-peindre-un-mur"
+        },
+        {
+          "word": "Sawing wood",
+          "img": "033-scier-du-bois"
+        },
+        {
+          "word": "Clapping",
+          "img": "034-applaudir"
+        },
+        {
+          "word": "Taking a selfie",
+          "img": "035-faire-un-selfie"
+        },
+        {
+          "word": "Playing soccer",
+          "img": "036-jouer-au-foot"
+        },
+        {
+          "word": "Playing basketball",
+          "img": "037-jouer-au-basket"
+        },
+        {
+          "word": "Shooting a bow and arrow",
+          "img": "038-tirer-a-l-arc"
+        },
+        {
+          "word": "Riding a horse",
+          "img": "039-faire-du-cheval"
+        },
+        {
+          "word": "Rowing",
+          "img": "040-ramer"
+        },
+        {
+          "word": "Surfing",
+          "img": "041-surfer"
+        },
+        {
+          "word": "Ice skating",
+          "img": "042-patiner"
+        },
+        {
+          "word": "Lifting weights",
+          "img": "043-faire-de-la-muscu"
+        },
+        {
+          "word": "Coughing",
+          "img": "044-tousser"
+        },
+        {
+          "word": "Sneezing",
+          "img": "045-eternuer"
+        },
+        {
+          "word": "Feeling cold",
+          "img": "046-avoir-froid"
+        },
+        {
+          "word": "Being scared",
+          "img": "047-avoir-peur"
+        },
+        {
+          "word": "Falling in love",
+          "img": "048-tomber-amoureux"
+        },
+        {
+          "word": "Sword fighting",
+          "img": "049-se-battre-a-l-epee"
+        },
+        {
+          "word": "Doing a magic trick",
+          "img": "050-faire-de-la-magie"
+        }
+      ],
+      "medium": [],
+      "hard": []
+    },
+    "animals": {
+      "easy": [
+        {
+          "word": "elephant",
+          "img": "051-elephant"
+        },
+        {
+          "word": "monkey",
+          "img": "052-singe"
+        },
+        {
+          "word": "cat",
+          "img": "053-chat"
+        },
+        {
+          "word": "dog",
+          "img": "054-chien"
+        },
+        {
+          "word": "kangaroo",
+          "img": "055-kangourou"
+        },
+        {
+          "word": "penguin",
+          "img": "056-pingouin"
+        },
+        {
+          "word": "snake",
+          "img": "057-serpent"
+        },
+        {
+          "word": "frog",
+          "img": "058-grenouille"
+        },
+        {
+          "word": "butterfly",
+          "img": "059-papillon"
+        },
+        {
+          "word": "horse",
+          "img": "060-cheval"
+        },
+        {
+          "word": "hen",
+          "img": "061-poule"
+        },
+        {
+          "word": "lion",
+          "img": "062-lion"
+        },
+        {
+          "word": "bear",
+          "img": "063-ours"
+        },
+        {
+          "word": "wolf",
+          "img": "064-loup"
+        },
+        {
+          "word": "rabbit",
+          "img": "065-lapin"
+        },
+        {
+          "word": "duck",
+          "img": "066-canard"
+        },
+        {
+          "word": "fish",
+          "img": "067-poisson"
+        },
+        {
+          "word": "bird",
+          "img": "068-oiseau"
+        },
+        {
+          "word": "spider",
+          "img": "069-araignee"
+        },
+        {
+          "word": "snail",
+          "img": "070-escargot"
+        },
+        {
+          "word": "turtle",
+          "img": "071-tortue"
+        },
+        {
+          "word": "crocodile",
+          "img": "072-crocodile"
+        },
+        {
+          "word": "giraffe",
+          "img": "073-girafe"
+        },
+        {
+          "word": "zebra",
+          "img": "074-zebre"
+        },
+        {
+          "word": "owl",
+          "img": "075-hibou"
+        }
+      ],
+      "medium": [],
+      "hard": []
+    },
+    "objects": {
+      "easy": [
+        {
+          "word": "umbrella",
+          "img": "076-parapluie"
+        },
+        {
+          "word": "telephone",
+          "img": "077-telephone"
+        },
+        {
+          "word": "glasses",
+          "img": "078-lunettes"
+        },
+        {
+          "word": "hammer",
+          "img": "079-marteau"
+        },
+        {
+          "word": "vacuum cleaner",
+          "img": "080-aspirateur"
+        },
+        {
+          "word": "hairdryer",
+          "img": "081-seche-cheveux"
+        },
+        {
+          "word": "alarm clock",
+          "img": "082-reveil"
+        },
+        {
+          "word": "candle",
+          "img": "083-bougie"
+        },
+        {
+          "word": "key",
+          "img": "084-cle"
+        },
+        {
+          "word": "ball",
+          "img": "085-ballon"
+        },
+        {
+          "word": "bicycle",
+          "img": "086-velo"
+        },
+        {
+          "word": "airplane",
+          "img": "087-avion"
+        },
+        {
+          "word": "boat",
+          "img": "088-bateau"
+        },
+        {
+          "word": "train",
+          "img": "089-train"
+        },
+        {
+          "word": "guitar",
+          "img": "090-guitare"
+        },
+        {
+          "word": "piano",
+          "img": "091-piano"
+        },
+        {
+          "word": "camera",
+          "img": "092-appareil-photo"
+        },
+        {
+          "word": "television",
+          "img": "093-television"
+        },
+        {
+          "word": "computer",
+          "img": "094-ordinateur"
+        },
+        {
+          "word": "watch",
+          "img": "095-montre"
+        },
+        {
+          "word": "chair",
+          "img": "096-chaise"
+        },
+        {
+          "word": "table",
+          "img": "097-table"
+        },
+        {
+          "word": "bed",
+          "img": "098-lit"
+        },
+        {
+          "word": "popcorn",
+          "img": "099-pop-corn"
+        },
+        {
+          "word": "ice cream",
+          "img": "100-glace"
+        }
+      ],
+      "medium": [],
+      "hard": []
+    }
+  }
+}

@@ -11,6 +11,7 @@ export default {
     "theme.party": "Feste e tradizioni",
     "theme.emotions": "Emozioni e azioni",
     "theme.clothes": "Abbigliamento",
+    "theme.actions": "Azioni",
     "error.series.paused": "La partita è in pausa: riprendete prima.",
     "action.pause": "Pausa",
     "action.resume": "Riprendi",
@@ -27,6 +28,7 @@ export default {
     "series.giver": "Dà gli indizi: {player}",
     "series.defaultPlayer": "Giocatore {mark}",
     "series.rules": "Fate indovinare ogni parola con indizi di una sola parola: senza dirla, senza parole della stessa famiglia, senza tradurla e senza fare lo spelling. Chi indovina dà le spalle allo schermo!",
+    "mime.rules": "Mimate ogni carta senza parlare e senza indicare un oggetto vero: la vostra squadra indovina a voce alta!",
     "series.end": "Fine della serie!",
     "series.pause": "Pausa",
     "series.resume": "Riprendi",
@@ -1919,6 +1921,17 @@ export default {
         "I giocatori formano squadre. A ogni serie, un giocatore fa indovinare 5 parole alla sua squadra con indizi di una sola parola, senza mai dirle.",
         "Il tempo della serie si può regolare (50 secondi di base). Una parola passata torna finché c'è tempo.",
         "Ogni parola indovinata dà punti alla squadra. Ogni squadra gioca le sue serie (5 di base).",
+        "Alla fine delle serie, vince la squadra con più punti."
+      ]
+    },
+    "mime": {
+      "name": "Mimo",
+      "description": "A squadre: un giocatore mima la carta — un'azione, un animale, un oggetto — senza parlare, e la sua squadra indovina entro il tempo della serie. Una carta passata torna finché c'è tempo.",
+      "goal": "far indovinare più carte della squadra avversaria nell'insieme delle serie.",
+      "rules": [
+        "I giocatori formano squadre. A ogni serie, un giocatore mima le carte una alla volta, senza parlare e senza indicare un oggetto vero, per farle indovinare alla sua squadra.",
+        "Ogni serie di 5 carte ha un solo tempo, regolabile (90 secondi di base). Una carta passata torna dopo le altre, finché c'è tempo.",
+        "Ogni carta indovinata dà 1 punto alla squadra. Ogni squadra gioca le sue serie (3 di base).",
         "Alla fine delle serie, vince la squadra con più punti."
       ]
     }
