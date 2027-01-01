@@ -63,3 +63,22 @@ test("décomptes : l'heure de la partie (pauses retirées) et le champ de saisie
   assert.match(play, /globalThis\.KZAVO_GAME_NOW = gameNow;/);
   assert.match(play.slice(play.indexOf("function resumeGame()"), play.indexOf("function resumeGame()") + 600), /kz-typing-input/);
 });
+
+test("typographie française : espace insécable devant ? ! : ; (textes et fiches de jeu), autres langues intactes", () => {
+  const locales = { fr: { strings: { a: "Prêt ? Go !", b: "Score : {n}", c: "« Mes quiz »" }, games: { x: { name: "X", description: "Égalité ? Bataille !" } } }, en: { strings: { a: "Ready ? Go !" }, games: {} } };
+  const fr = createTranslator(locales, "fr");
+  assert.equal(fr.t("a"), "Prêt\u00a0? Go\u00a0!");
+  assert.equal(fr.t("b", { n: "Ana : 2" }), "Score\u00a0: Ana : 2", "le texte des joueurs n'est pas touché");
+  assert.equal(fr.t("c"), "«\u00a0Mes quiz\u00a0»");
+  assert.equal(fr.game("x").description, "Égalité\u00a0? Bataille\u00a0!");
+  assert.equal(createTranslator(locales, "en").t("a"), "Ready ? Go !");
+});
+
+test("page de jeu : une erreur sans partie s'affiche en carte dans la scène, avec le retour au catalogue", () => {
+  const play = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "play", "play.js"), "utf8");
+  const fn = play.slice(play.indexOf("function showLoadError"), play.indexOf("async function boot"));
+  assert.match(fn, /kz-gate kz-failed/);
+  assert.match(fn, /play\.errorTitle/);
+  assert.match(fn, /className: "button dark"/);
+  assert.match(fn, /classList\.toggle\("sr-only", failed\)/, "texte gardé pour les lecteurs d'écran, sans doublon à l'écran");
+});

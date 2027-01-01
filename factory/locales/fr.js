@@ -272,6 +272,7 @@ export default {
     "ui.aiMove": "→ {player} : {action}",
     "play.home": "KZAVO, accueil",
     "play.back": "Retour au catalogue",
+    "play.errorTitle": "Un problème est survenu",
     "play.settings": "Réglages de la partie",
     "site.building": "En construction",
     "site.buildingText": "Ce jeu est encore en construction : il fonctionne, mais son apparence n'est pas finie. Il sera bientôt ouvert à tous.",

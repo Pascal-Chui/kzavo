@@ -89,7 +89,7 @@ test("pendu : en solo, trop d'erreurs font perdre", () => {
   const bad = game.state.c.words.alphabet.filter((l) => l !== "Z");
   for (let i = 0; game.status === "playing"; i++) play(game, [key("p1", bad[i % bad.length])]);
   assert.deepEqual(game.result, { winners: [], draw: false, reason: "finished" });
-  assert.equal(translatorFor("fr").t("result.lost"), "Perdu !");
+  assert.equal(translatorFor("fr").t("result.lost"), "Perdu\u00a0!");
 });
 
 // ── Mot mystère ────────────────────────────────────────────────────────────

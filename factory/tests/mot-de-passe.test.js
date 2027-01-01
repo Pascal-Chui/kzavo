@@ -140,23 +140,23 @@ test("équipes et joueurs : noms saisis, noms par défaut, rotation de celui qui
     overrides: { series: { roster: [["Ana", "Bob"], ["", ""]], seconds: 30, series: 2 } },
   });
   const text = (g) => renderText(g, g.current, fr);
-  assert.match(text(game), /Les Lions, prête \?/);
-  assert.match(text(game), /Fait deviner : Ana/);
+  assert.match(text(game), /Les Lions, prête\u00a0\?/);
+  assert.match(text(game), /Fait deviner\u00a0: Ana/);
   const playSeries = (at) => {
     act(game, "series.start", at);
     game.tick(at + 31000);
     act(game, "series.next", at + 32000);
   };
   playSeries(0);
-  assert.match(text(game), /Équipe 2, prête \?/);
-  assert.match(text(game), /Fait deviner : Joueur A/, "joueur par défaut de l'équipe 2");
+  assert.match(text(game), /Équipe 2, prête\u00a0\?/);
+  assert.match(text(game), /Fait deviner\u00a0: Joueur A/, "joueur par défaut de l'équipe 2");
   playSeries(100000);
   // Fin du tour : écran des scores, puis l'équipe 1 avec son deuxième joueur.
   assert.equal(series(game).phase, "scores");
   act(game, "series.next", 140000);
-  assert.match(text(game), /Fait deviner : Bob/);
+  assert.match(text(game), /Fait deviner\u00a0: Bob/);
   playSeries(200000);
-  assert.match(text(game), /Fait deviner : Joueur B/);
+  assert.match(text(game), /Fait deviner\u00a0: Joueur B/);
 });
 
 test("scores entre les séries, classement final et fin de partie (gagnant ou égalité)", () => {

@@ -272,6 +272,7 @@ export default {
     "ui.aiMove": "→ {player}: {action}",
     "play.home": "KZAVO, home",
     "play.back": "Back to the catalogue",
+    "play.errorTitle": "Something went wrong",
     "play.settings": "Game settings",
     "site.building": "Under construction",
     "site.buildingText": "This game is still under construction: it works, but its look is not finished. It will soon be open to everyone.",
