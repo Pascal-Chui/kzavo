@@ -61,6 +61,9 @@ const overflowsX = (board) => [...board.children].some((c) => c.scrollWidth > c.
 export function growBoard(board, height, { max = 1.75, min = 0.7, zoom = null, fill = 0.88 } = {}) {
   const kids = [...board.children];
   // Les grilles ont leur propre ajustement ; un plateau déjà réduit (plein écran) reste réduit.
+  // Les cartes « Prêt à jouer ? », pause et erreur remplissent la scène par leur style :
+  // on ne les agrandit pas (leur bouton garderait la taille des boutons du site).
+  if (board.querySelector(".kz-gate")) { kids.forEach((c) => { c.style.zoom = ""; }); return 1; }
   if (board.querySelector(FIT_TARGETS) || kids.some((c) => Number(c.style.zoom) > 0 && Number(c.style.zoom) < 1)) return 1;
   const gap = parseFloat(getComputedStyle(board).rowGap) || 0;
   const fixed = gap * Math.max(0, kids.length - 1);

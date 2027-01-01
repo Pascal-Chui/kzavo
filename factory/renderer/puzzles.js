@@ -57,7 +57,8 @@ export function renderPuzzles(type, id, data, h) {
     return [live((redraw) => {
     const block = el("section", { className: `kz-block kz-puzzle kind-${data.kind}` });
     const info = puzzleLine(data, tr);
-    if (info) block.append(line(info));
+    // Décompte (erreurs, indices) : recopié dans la colonne par la page (placeInfo).
+    if (info) block.append(line(info, ["kz-line", "kz-count"].join(" ")));
     const setFor = (cell, value) => sets.find((a) => a.payload.cell === cell && a.payload.value === value);
 
     if (data.kind === "nonogram") {

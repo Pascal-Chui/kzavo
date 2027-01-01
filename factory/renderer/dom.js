@@ -338,7 +338,7 @@ export function renderBoard(game, { tr, viewer, humans, onAct, remote = null }) 
       animateCells(`${id}:${data.rows}x${data.cols}`, mineNodes, data.cells.map((c) => (c.open ? `o${c.count}` : c.mine ? "m" : c.flag ? "f" : "")));
       nodes.push(el("section", { className: "kz-block" },
         el("div", { className: "kz-row kz-spread" },
-          line(tr.t("mines.left", { mines: tr.number(data.mines), flags: tr.number(data.flags) })),
+          line(tr.t("mines.left", { mines: tr.number(data.mines), flags: tr.number(data.flags) }), ["kz-line", "kz-count"].join(" ")),
           button(tr.t(data.mode === "flag" ? "mines.modeFlag" : "mines.modeReveal"), by("mode"), { className: `kz-toggle${data.mode === "flag" ? " on" : ""}`, ariaPressed: String(data.mode === "flag") })),
         grid));
     } else if (type === "track") {

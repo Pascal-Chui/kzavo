@@ -491,7 +491,7 @@ export default {
     "ai.invalid": "Respuesta de la IA rechazada: no respetaba el formato esperado.",
     "ai.error": "Error del servicio de IA.",
     "studio.title": "Taller de creación de juegos",
-    "studio.intro": "Describe un juego: la Game Factory reconoce sus reglas, monta componentes ya probados, lo comprueba todo simulando partidas y te deja probarlo. El análisis se hace en tu dispositivo, gratis.",
+    "studio.intro": "Describe un juego: el taller reconoce sus reglas, monta componentes ya probados, lo comprueba todo simulando partidas y te deja probarlo. El análisis se hace en tu dispositivo, gratis.",
     "studio.describe": "Tu idea de juego",
     "studio.describeHint": "Número de jugadores, tablero o recorrido, dados, preguntas, cómo se gana…",
     "studio.examples": "Ejemplos",

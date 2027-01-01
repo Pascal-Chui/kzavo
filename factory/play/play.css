@@ -629,9 +629,11 @@ html:has(body.kz-is-immersive), body.kz-is-immersive { overflow: hidden; }
 .kz-pausebtn::before { --ico: var(--i-pause); }
 .kz-pausebtn.paused::before { --ico: var(--i-play); }
 /* Écran « Prêt ? » et écran de pause. */
-.kz-gate { display: grid; justify-items: center; gap: 14px; padding: clamp(24px, 5vw, 56px) 24px; text-align: center; }
-.kz-gate-title { margin: 0; font-family: var(--font-display); font-size: clamp(28px, 3.4vw, 42px); font-weight: 800; letter-spacing: -.03em; }
-.kz-gate-text { max-width: 620px; margin: 0; font-size: 18px; line-height: 1.55; color: var(--muted); }
+.kz-gate { display: grid; justify-items: center; align-content: center; gap: 16px; min-height: max(280px, calc(var(--stage-h, 0px) - 4px)); padding: clamp(24px, 5vw, 56px) 24px; text-align: center; }
+.kz-gate-title { margin: 0; font-family: var(--font-display); font-size: clamp(28px, 3.4vw, 52px); font-weight: 800; letter-spacing: -.03em; }
+/* Décompte recopié dans la colonne par placeInfo() (play.js) : masqué dans le plateau. */
+.kz-board .kz-count { display: none; }
+.kz-block.kz-gate .kz-gate-text { max-width: 620px; margin: 0; font-size: 18px; line-height: 1.55; color: var(--muted); }
 .kz-board .kz-gate .kz-gate-go { min-height: 52px; padding: 12px 32px; font-size: 17px; border-radius: 12px; border: 1px solid #fd6a77; background: linear-gradient(180deg, #cb213a, #a9142b); color: #fff; }
 /* Une seule police pour le jeu : Space Grotesk sur tout le plateau, la barre d'état et les réglages. */
 .kz-board, .kz-statusbar, .kz-settings, .kz-room-entry { font-family: var(--font-display); }

@@ -491,7 +491,7 @@ export default {
     "ai.invalid": "AI answer rejected: it didn't match the expected format.",
     "ai.error": "AI service error.",
     "studio.title": "Game creation studio",
-    "studio.intro": "Describe a game: the Game Factory recognises its rules, assembles tested components, checks everything by simulating games and lets you try it. The analysis runs on your device, for free.",
+    "studio.intro": "Describe a game: the workshop recognises its rules, assembles tested components, checks everything by simulating games and lets you try it. The analysis runs on your device, for free.",
     "studio.describe": "Your game idea",
     "studio.describeHint": "Number of players, board or track, dice, questions, how to win…",
     "studio.examples": "Examples",

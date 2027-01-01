@@ -43,6 +43,8 @@ const li = (text, className) => el("li", { textContent: text, ...(className ? { 
 function applyStatic() {
   document.documentElement.lang = tr.lang;
   document.documentElement.dir = tr.dir;
+  // Choix de la langue compact (« FR »), comme sur la page de jeu et le quiz.
+  $("language-code").textContent = tr.lang.toUpperCase();
   document.querySelectorAll("[data-i18n]").forEach((n) => { n.textContent = tr.t(n.dataset.i18n); });
   document.querySelectorAll("[data-i18n-aria-label]").forEach((n) => n.setAttribute("aria-label", tr.t(n.dataset.i18nAriaLabel)));
   const query = `?lang=${encodeURIComponent(tr.lang)}`;
