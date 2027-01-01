@@ -27,7 +27,7 @@
 // - rare    : true = les mots difficiles sont tirés dans la seconde moitié des listes
 //             (les mots les plus rares ou abstraits, rangés en fin de liste) ;
 // - seconds : temps TOTAL de la série, en secondes ; series : séries PAR ÉQUIPE ;
-// - points  : points par difficulté de mot ;
+// - points  : points par difficulté de mot (1 partout : un mot trouvé vaut 1 point) ;
 // - roster  : joueurs de chaque équipe, [[noms…], …] (noms vides = noms par défaut) ;
 //             celui qui fait deviner change à chaque série de l'équipe ;
 // - perTeam : joueurs par équipe quand roster ne le dit pas ;
@@ -134,7 +134,7 @@ const waiting = (s) => s.queue.slice(1).filter((i) => s.words[i].passed);
 
 export default {
   type: "rule.word-series",
-  defaults: { bank: null, themes: [], mix: ["easy", "easy", "medium", "medium", "hard"], rare: false, seconds: 50, series: 5, points: { easy: 1, medium: 2, hard: 3 }, roster: [], perTeam: 2, score: "score", turns: "turns", pause: "pause" },
+  defaults: { bank: null, themes: [], mix: ["easy", "easy", "medium", "medium", "hard"], rare: false, seconds: 50, series: 5, points: { easy: 1, medium: 1, hard: 1 }, roster: [], perTeam: 2, score: "score", turns: "turns", pause: "pause" },
   // Noms des « joueurs » (les équipes) par défaut, clés de traduction données à la page de jeu.
   playerNames: [1, 2, 3, 4].map((n) => `series.team.${n}`),
   // Repère des joueurs sans nom (Joueur 1, Joueur A, Joueur II, Joueur β…).

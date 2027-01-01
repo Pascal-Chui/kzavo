@@ -1,4 +1,4 @@
-// Banques de mots de « Mot de passe » (passe-mots) : 17 thèmes communs aux
+// Banques de mots de « Mot de passe » (passe-mots) : 23 thèmes communs aux
 // cinq langues, au moins 40 mots par niveau, sans doublon dans un thème, et
 // jamais de mot composé (Mot de passe se joue avec un seul mot).
 import { test } from "node:test";
@@ -7,11 +7,11 @@ import { readFileSync } from "node:fs";
 import { locales } from "../locales/index.js";
 
 const LANGS = ["fr", "en", "es", "pt", "it"];
-const THEMES = ["home", "food", "jobs", "animals", "sport", "transport", "places", "world", "nature", "body", "school", "cinema", "music", "party", "sciences", "emotions", "clothes"];
+const THEMES = ["home", "food", "jobs", "animals", "sport", "transport", "places", "world", "nature", "body", "school", "cinema", "music", "party", "sciences", "emotions", "clothes", "toys", "family", "holidays", "fantasy", "tech", "objects"];
 const LEVELS = ["easy", "medium", "hard"];
 const bank = (lang) => JSON.parse(readFileSync(new URL(`../content/passe-mots-${lang}.json`, import.meta.url), "utf8"));
 
-test("passe-mots : 17 thèmes communs, 40 mots par niveau au moins, dans les 5 langues", () => {
+test("passe-mots : 23 thèmes communs, 40 mots par niveau au moins, dans les 5 langues", () => {
   for (const lang of LANGS) {
     const { themes } = bank(lang);
     const ids = Object.keys(themes).filter((id) => id !== "classic");

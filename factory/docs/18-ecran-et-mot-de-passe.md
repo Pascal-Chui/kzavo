@@ -71,7 +71,7 @@ Ordinateur (≥ 960 px)                         Téléphone
   - équipe 2 : Joueur A, B, C… ;
   - équipe 3 : Joueur I, II, III… ;
   - équipe 4 : Joueur α, β, γ….
-- **Niveaux** : seul le mélange des 5 mots change. Les points restent liés au mot (facile 1, moyen 2, difficile 3) et le chrono ne dépend plus de la difficulté.
+- **Niveaux** : seul le mélange des 5 mots change. Chaque mot trouvé vaut 1 point, quel que soit son niveau et le chrono ne dépend plus de la difficulté.
 
 | Niveau | Mélange | Points max |
 |---|---|---|
