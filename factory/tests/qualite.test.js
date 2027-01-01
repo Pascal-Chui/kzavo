@@ -115,3 +115,10 @@ test("qualité : la lecture des catalogues voit toutes les clés (garde-fou sur 
   new Function("globalThis", sources.text.get("locales/fr.js"))(ctx);
   assert.equal(catalogKeys(sources.text.get("locales/fr.js")).length, Object.keys(ctx.KZAVO_LOCALES.fr.strings).length);
 });
+
+test("qualité : une clé écrite deux fois dans un catalogue est signalée", async () => {
+  const { duplicateKeys } = await import("../scripts/quality.mjs");
+  assert.deepEqual(duplicateKeys(sources), []);
+  const fr = sources.text.get("factory/locales/fr.js").replace('    "slap.active":', '    "slap.turn": "x",\n    "slap.active":');
+  assert.ok(duplicateKeys(variant({ "factory/locales/fr.js": fr })).some((p) => p.includes("en double : « slap.turn »")));
+});

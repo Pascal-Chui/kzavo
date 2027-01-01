@@ -202,6 +202,19 @@ export function siteKeys({ text }) {
   return problems;
 }
 
+// Une clé écrite deux fois dans un catalogue : la seconde efface la première sans bruit.
+export function duplicateKeys({ text }) {
+  const problems = [];
+  for (const lang of ["fr", "en", "es", "pt", "it"]) for (const file of [`factory/locales/${lang}.js`, `locales/${lang}.js`]) {
+    const seen = new Set();
+    for (const k of catalogKeys(text.get(file) ?? "")) {
+      if (seen.has(k)) problems.push(`clé de traduction en double : « ${k} » (${file}). La seconde remplace la première ; renomme l'une des deux.`);
+      seen.add(k);
+    }
+  }
+  return problems;
+}
+
 // ── 2. Charte : couleurs et boutons ────────────────────────────────────────────────────────────
 // Tout le code du site est lu, sauf tests, catalogues de textes, outils et documentation.
 const STYLED = (f) => /\.(css|html|m?js)$/.test(f) && !isTest(f) && !isLocale(f) && !f.startsWith("factory/scripts/") && !f.startsWith("supabase/") && !f.startsWith("factory/server/")
@@ -313,6 +326,7 @@ export function runAll(root = repo, sources = loadSources(root)) {
     ["code mort : exports", deadExports(sources, allow)],
     ["code mort : clés de traduction", deadKeys(sources, allow)],
     ["clés du site dans les cinq langues", siteKeys(sources)],
+    ["clés de traduction en double", duplicateKeys(sources)],
     ["charte : couleurs et boutons", designRules(sources, baseline)],
     ["jeux : catalogue, fin de partie, noms", gameRules(sources, allow)],
     ["codes d'erreur documentés et utilisés", errorRules(sources, allow)],
