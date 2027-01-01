@@ -179,7 +179,11 @@ export function describeRealtimeAction(view, action, tr) {
       const i = card ? card.index.indexOf(p.symbol) : -1;
       return i >= 0 ? symbolName(card.symbols[i], tr) : tr.t("spot.tap");
     }
-    case "rule.word-series": return verb === "recall" ? tr.t("series.recall", { word: data.passed?.find((w) => w.index === p.index)?.word ?? "" }) : tr.t(`series.${verb}`);
+    case "rule.word-series": {
+      if (verb === "recall") return tr.t("series.recall", { word: data.passed?.find((w) => w.index === p.index)?.word ?? "" });
+      if (verb === "fix") { const w = data.summary?.find((x) => x.index === p.index); return tr.t(w?.result === "found" ? "series.fixCancel" : "series.fixCount", { word: w?.word ?? "" }); }
+      return tr.t(`series.${verb}`);
+    }
     default: return null;
   }
 }

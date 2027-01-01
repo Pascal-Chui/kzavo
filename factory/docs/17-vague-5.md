@@ -16,7 +16,7 @@ Aucun jeu n'appelle une IA générative. Les adversaires jouent avec des règles
 | speed | Cartes éclair | 2 | **realtime**, générateur `decks` | `rules/speed.js` |
 | symbole-commun | Symbole commun | 2 à 8 | **realtime**, générateur `decks` (plan projectif) | `rules/spot.js` |
 | quiz-direct | Quiz en direct | 1 à 100 | questions, timer, score, **salle** | aucun (JSON seul) |
-| passe-mots | Passe-mots | 2 à 4 équipes | score, contenus par langue, **plein écran** | `rules/word-series.js` |
+| passe-mots | Passe-mots | 2 à 8 équipes | score, contenus par langue, **plein écran** | `rules/word-series.js` |
 
 Les noms évitent les marques : Simon, Dobble/Spot it!, Jungle Speed, Kahoot, Snake et le jeu télévisé « Mot de passe ».
 

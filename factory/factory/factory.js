@@ -153,6 +153,12 @@ export function resolveConfig(config, { difficulty, stage, content = {}, modules
   }
   const moduleErrors = [];
   const allowed = Object.fromEntries(settingsOf(cfg).map((s) => [s.id, s.options]));
+  // Options que seule la page de jeu donne (pas de champ dans les réglages), comme la mémoire
+  // des mots déjà sortis de Passe-mots : déclarées par la brique dans `pageOptions`.
+  for (const entry of [...cfg.components, ...(cfg.rules || [])]) {
+    const extra = modules[entry.type]?.pageOptions;
+    if (extra?.length) allowed[entry.id] = [...(allowed[entry.id] ?? []), ...extra];
+  }
   for (const [id, values] of Object.entries(overrides || {})) {
     const bad = Object.keys(values || {}).filter((k) => !allowed[id]?.includes(k));
     if (bad.length) throw new ConfigError(config.id, [`réglage non autorisé : ${id}.${bad.join(", ")}`]);

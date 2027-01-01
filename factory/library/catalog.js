@@ -5251,6 +5251,7 @@ export const manifests = [
   },
   "outputs": {
    "actions": [
+    "fix",
     "found",
     "next",
     "pass",
@@ -5299,6 +5300,12 @@ export const manifests = [
      "type": "number",
      "minimum": 5,
      "maximum": 600
+    },
+    "avoid": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
     },
     "countdown": {
      "type": "integer",
@@ -5374,7 +5381,7 @@ export const manifests = [
    ],
    "players": {
     "min": 2,
-    "max": 4
+    "max": 8
    }
   },
   "license": {

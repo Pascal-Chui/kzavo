@@ -302,8 +302,10 @@
 .kz-team[open] { padding-bottom: 10px; }
 .kz-team label, .kz-team-players { display: grid; gap: 6px; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
 .kz-team input { min-height: 42px; width: 100%; }
-.kz-team-dot { width: 14px; height: 14px; border-radius: 50%; background: #1654cc; flex: none; }
-.team-1 .kz-team-dot { background: #c81d36; } .team-2 .kz-team-dot { background: #1f8a4c; } .team-3 .kz-team-dot { background: #a86a00; }
+/* Même couleur que la pastille de score de l'équipe (--pc, data-owner). */
+.kz-team-dot { width: 14px; height: 14px; border-radius: 50%; background: #c81d36; flex: none; }
+.team-1 .kz-team-dot { background: #1654cc; } .team-2 .kz-team-dot { background: #1f8a4c; } .team-3 .kz-team-dot { background: #a86a00; }
+.team-4 .kz-team-dot { background: #7c47c9; } .team-5 .kz-team-dot { background: #d4621a; } .team-6 .kz-team-dot { background: #138a96; } .team-7 .kz-team-dot { background: #c43f86; }
 .kz-check { display: inline-flex !important; grid-template-columns: none; align-items: center; gap: 6px; min-height: 36px; color: var(--ink) !important; }
 .kz-check input { min-height: 0; width: 20px; height: 20px; flex: none; padding: 0; }
 /* Salles (un téléphone par joueur) */
@@ -405,17 +407,16 @@
 .kz-slide-head { font-weight: 800; font-size: clamp(18px, calc(var(--u) * 3.6), 40px); opacity: .95; }
 .kz-slide-keys { font-size: clamp(12px, calc(var(--u) * 1.8), 18px) !important; opacity: .6 !important; color: inherit !important; }
 .kz-slide-scores { font-size: clamp(13px, calc(var(--u) * 2.2), 22px) !important; }
-/* Couleurs d'équipe : fond de la diapo « mot », titre de la diapo « prête ? » */
-.kz-slide.blue { --team: #1654cc; } .kz-slide.red { --team: #c81d36; } .kz-slide.green { --team: #1f8a4c; } .kz-slide.yellow { --team: #a86a00; }
+/* Couleurs d'équipe : celle de sa pastille de score (--pc selon data-owner, jusqu'à 8 équipes),
+   en fond de la diapo « mot » et du décompte, en bandeau du titre « prête ? ». */
 .kz-slide-team { color: #fff; margin: 0 !important; }
-h2.kz-slide-team { padding: .12em .45em; border-radius: .25em; background: var(--team, #1654cc); }
-p.kz-slide-team { font-weight: 900; font-size: clamp(18px, calc(var(--u) * 3.5), 40px); padding: .1em .6em; border-radius: 10px; }
-p.kz-slide-team.blue { background: #1654cc; } p.kz-slide-team.red { background: #c81d36; } p.kz-slide-team.green { background: #1f8a4c; } p.kz-slide-team.yellow { background: #a86a00; }
+h2.kz-slide-team { padding: .12em .45em; border-radius: .25em; background: var(--pc, #1654cc); }
+p.kz-slide-team { font-weight: 900; font-size: clamp(18px, calc(var(--u) * 3.5), 40px); padding: .1em .6em; border-radius: 10px; background: var(--pc, #1654cc); }
 .kz-slide-giver { font-size: clamp(18px, calc(var(--u) * 4.5), 54px); font-weight: 850; color: #ffd84d; }
-.kz-slide.word { background: var(--team, #1654cc); }
+.kz-slide.word { background: var(--pc, #1654cc); }
 .kz-slide.word.paused { background: #2b2e3a; }
 /* Décompte « 3, 2, 1, Go » avant le premier mot, sur la couleur de l'équipe. */
-.kz-slide.count { background: var(--team, #1654cc); }
+.kz-slide.count { background: var(--pc, #1654cc); }
 .kz-slide-count { font-size: clamp(96px, calc(var(--u) * 42), 440px); font-weight: 950; line-height: 1; font-variant-numeric: tabular-nums; text-transform: uppercase; }
 .kz-slide-word { font-size: clamp(32px, min(calc(var(--u) * 20), calc(135cqi / var(--len, 6))), 260px); font-weight: 950; text-transform: uppercase; letter-spacing: .01em; line-height: 1; overflow-wrap: anywhere; hyphens: auto; max-width: 100%; }
 .kz-slide .kz-countdown.big { font-size: clamp(40px, calc(var(--u) * 14), 200px); font-weight: 950; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -448,7 +449,7 @@ p.kz-slide-team.blue { background: #1654cc; } p.kz-slide-team.red { background: 
 .kz-board .kz-slide button { display: inline-flex; align-items: center; justify-content: center; gap: .45em; }
 .kz-board .kz-slide .kz-pause::before, .kz-board .kz-slide .kz-resume::before,
 .kz-board .kz-slide .kz-found::before,
-.kz-slide-summary li::before, .kz-tool::before {
+.kz-tool::before {
   content: ""; display: inline-block; width: 1em; height: 1em; flex: none; background: currentColor;
   -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat;
 }
@@ -458,11 +459,16 @@ p.kz-slide-team.blue { background: #1654cc; } p.kz-slide-team.red { background: 
 .kz-slide.end { background: #fff; color: #10121b; }
 .kz-board .kz-slide.end button.next { background: #10121b; color: #fff; border-color: #10121b; }
 .kz-slide-summary { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; width: min(100%, 640px); font-size: clamp(16px, calc(var(--u) * 3), 32px); }
-.kz-slide-summary li { padding: .3em .7em; border-radius: 10px; background: #f1eee9; font-weight: 800; text-align: left; }
-.kz-slide-summary li { display: flex; align-items: center; gap: .5em; }
-.kz-slide-summary li.found::before { --ico: var(--i-check); color: #1f8a4c; }
-.kz-slide-summary li.passed::before { --ico: var(--i-arrow-right); color: #a86a00; }
-.kz-slide-summary li.timeout::before { --ico: var(--i-timer); color: #c81d36; }
+/* Bilan : chaque ligne est un bouton qui corrige le mot (croix : annuler, coche : compter). */
+.kz-board .kz-slide button.kz-fix { width: 100%; min-height: 44px; justify-content: flex-start; padding: .3em .7em; border: 0; border-radius: 10px; background: #f1eee9; color: #10121b; font-size: inherit; font-weight: 800; text-align: left; }
+.kz-slide-summary .kz-fix::before { content: ""; display: inline-block; width: 1em; height: 1em; flex: none; background: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+.kz-slide-summary .kz-fix.found::before { --ico: var(--i-check); color: #1f8a4c; }
+.kz-slide-summary .kz-fix.passed::before { --ico: var(--i-arrow-right); color: #a86a00; }
+.kz-slide-summary .kz-fix.timeout::before, .kz-slide-summary .kz-fix.cancelled::before { --ico: var(--i-timer); color: #c81d36; }
+.kz-slide-summary .kz-fix.cancelled::before { --ico: var(--i-close); }
+.kz-slide-summary .kz-fix.cancelled .kz-fix-text { text-decoration: line-through; }
+.kz-slide-summary .kz-fix .kz-fix-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.kz-slide-summary .kz-fix .ico { flex: none; width: 1em; height: 1em; opacity: .7; }
 .kz-slide-gained { font-size: clamp(18px, calc(var(--u) * 4), 44px); font-weight: 900; color: #1f8a4c; }
 .kz-slide-ranking { list-style: none; padding: 0; margin: 0; display: grid; gap: .3em; width: min(100%, 720px); font-size: clamp(18px, calc(var(--u) * 4.2), 48px); font-weight: 850; }
 .kz-slide-ranking li { padding: .25em .7em; border-radius: 12px; background: #ffffff1a; text-align: left; }
@@ -1159,6 +1165,10 @@ html, body { touch-action: manipulation; }
   #side-info { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
   #side-info .kz-scores { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
   #side-info .kz-scores .kz-score { min-height: 36px; padding: 4px 6px 4px 10px; font-size: 14px; }
+  /* 5 équipes ou plus (Passe-mots) : pastilles plus serrées, pour ne pas pousser le plateau hors de l'écran. */
+  #side-info .kz-scores:has(> :nth-child(5)) { gap: 4px; }
+  #side-info .kz-scores:has(> :nth-child(5)) .kz-score { min-height: 30px; gap: 6px; padding: 2px 4px 2px 8px; font-size: 13px; }
+  #side-info .kz-scores:has(> :nth-child(5)) .kz-score-points { min-width: 24px; padding: 1px 5px; font-size: 13px; }
   #side-info .kz-line, #side-info .kz-side-lines { margin: 0; font-size: 13px; color: var(--muted); }
   #side-info .kz-side-lines { display: flex; flex-wrap: wrap; gap: 0 12px; padding: 0; list-style: none; font-family: var(--font-display); font-weight: 650; }
   #game-area .kz-board { gap: 10px; }

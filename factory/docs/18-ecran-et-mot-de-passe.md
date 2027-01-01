@@ -60,7 +60,7 @@ Ordinateur (≥ 960 px)                         Téléphone
 | Réglage | Par défaut | Bornes |
 |---|---|---|
 | Difficulté | Normal | Facile, Normal, Moyen, Difficile, Expert |
-| Équipes et joueurs | 2 équipes, 2 joueurs par équipe | 2 à 4 équipes, 1 à 8 joueurs par équipe |
+| Équipes et joueurs | 2 équipes, 2 joueurs par équipe | 2 à 8 équipes, 1 à 8 joueurs par équipe |
 | Durée du chrono (secondes) | **50** | 10 à 300 |
 | Séries par équipe | **5** | 1 à 20 |
 | Thèmes des mots | tous | sélection multiple, « Tout cocher » et « Tout décocher » |
@@ -96,6 +96,10 @@ Le déroulé suit un diaporama :
 5. l'équipe suivante… puis le classement final (gagnant ou égalité).
 
 - **Décompte** : après « Prêts ! », un grand « 3, 2, 1, Go ! » (une seconde chacun, sur la couleur de l'équipe) laisse le temps de se placer ; le premier mot apparaît et le chrono part seulement ensuite. Option `countdown` de la règle (3 par défaut, 0 pour s'en passer). Une pause pendant le décompte l'arrête, la reprise le continue.
+- **Couleurs des équipes** : chaque équipe garde la couleur de sa pastille de score (`--pc` selon `data-owner`, 8 couleurs dans `play.css`), sur le titre « prête ? », le décompte et l'écran du mot.
+- **Bilan de série corrigeable** : chaque mot du bilan est un bouton. Un mot trouvé se touche pour l'annuler (croix, le point est retiré) ; un mot annulé, passé ou pas trouvé à temps se touche pour le compter (coche, le point est donné). Action `fix` de la règle, possible seulement sur l'écran de fin de série.
+- **Choix des mots** (banques `content/passe-mots-<langue>.json`, réécrites en janvier 2027 après une partie test) : mots de tous les jours qu'un jeune de 18 ans, ou quelqu'un qui apprend la langue, connaît ; surtout des noms concrets (objets, lieux, animaux, plats, métiers, fêtes), qu'on fait trouver en une dizaine de secondes avec un indice. Pas de mot rare (« bourrasque ») ni de mot abstrait difficile à faire deviner (« veille »), pas de mot composé, un mot n'apparaît qu'une fois dans la banque (hors thème `classic`, la liste du propriétaire, gardée telle quelle). Le niveau difficile reste courant, juste un peu moins fréquent.
+- **Pas de mot en double d'une partie à l'autre** : dans une partie, un mot ne sort qu'une fois ; la page de jeu garde aussi sur l'appareil (localStorage `kzavo:recent:passe-mots:series:<langue>`, 1 500 mots au plus) les mots déjà sortis et les passe à la partie suivante (option `avoid`, déclarée dans `pageOptions` de la règle). Ils ne reviennent que quand la banque n'a plus d'autres mots.
 - **Écran d'un mot** : mot en très grand, chrono en très grand (en jaune sous 10 s), et trois boutons côte à côte : Passer, Pause, Trouvé ; les mots passés attendent à gauche.
 - **Taille du texte** : calculée d'après la hauteur disponible (`--stage-h`), pour rester lisible de loin sur un vidéoprojecteur. Sur la diapo, rien d'autre ne s'affiche.
 - **Clavier et télécommande** (`ui/presenter.js`, brique `@presenter`). Chaque règle déclare ses touches dans `presenterKeys`.
