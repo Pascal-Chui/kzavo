@@ -61,13 +61,22 @@ function serve() {
 
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
-async function openBrowser(path) {
+// Le démarrage de Chrome est parfois lent sur les machines de GitHub : trois essais.
+async function openBrowser(path, tries = 3) {
+  for (let i = 1; ; i++) {
+    try { return await launchBrowser(path); } catch (error) {
+      if (i >= tries) throw error;
+      console.error(`… ${error.message} (essai ${i} sur ${tries}), nouvel essai`);
+    }
+  }
+}
+async function launchBrowser(path) {
   const profile = mkdtempSync(join(tmpdir(), "kzavo-smoke-"));
   const proc = spawn(path, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check", "--disable-gpu", "--no-sandbox", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
   // Le navigateur écrit l'adresse DevTools sur sa sortie d'erreur.
   const wsUrl = await new Promise((done, fail) => {
     let text = "";
-    const timer = setTimeout(() => fail(new Error("le navigateur n'a pas démarré")), 20000);
+    const timer = setTimeout(() => { proc.kill(); fail(new Error("le navigateur n'a pas démarré")); }, 45000);
     proc.stderr.on("data", (chunk) => {
       text += chunk;
       const m = text.match(/DevTools listening on (ws:\/\/\S+)/);
@@ -119,6 +128,8 @@ const PROBE = `JSON.stringify({
   errors: (globalThis.KZAVO_PROBE_ERRORS ?? globalThis.KZAVO_ERRORS?.list?.() ?? []).map((e) => e.code + (e.detail ? " " + String(e.detail).slice(0, 120) : "")),
   building: !document.getElementById("load-error")?.hidden,
   board: Boolean(document.querySelector(".kz-board *")),
+  shown: document.getElementById("load-error")?.hidden === false ? document.getElementById("load-error").innerText : "",
+  text: document.body.innerText.trim().length,
   scrollX: document.documentElement.scrollWidth > innerWidth + 1,
 })`;
 
@@ -152,19 +163,40 @@ try {
   // erreur prévue, comme « jeu inconnu », est permise ; une exception ou js.* ne l'est pas).
   if (!only) {
     await browser.send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+    // Attendu : le plateau (« board »), ou le message d'erreur avec ce code ; au moins, une page non vide.
     const tricky = [
-      "factory/play/?game=morpion&lang=constructor", "factory/play/?game=morpion&lang=__proto__", "factory/play/?game=__proto__",
-      "factory/play/?game=inconnu", "factory/play/?game=quiz-perso#quiz=zAAAA", "factory/quiz/?lang=constructor", "factory/studio/?lang=toString",
+      ["factory/play/?game=morpion&lang=constructor", "board"], ["factory/play/?game=morpion&lang=__proto__", "board"], ["factory/play/?game=__proto__", "play.unknown"],
+      ["factory/play/?game=inconnu", "play.unknown"], ["factory/play/?game=quiz-perso#quiz=zAAAA", "quiz.missing"], ["factory/quiz/?lang=constructor"], ["factory/studio/?lang=toString"],
     ];
-    const run = async (path, label) => {
+    const run = async (path, label, expect) => {
       browser.events.length = 0;
       await browser.send("Page.navigate", { url: `${base}/${path}` });
       await wait(SETTLE_MS);
       const probe = JSON.parse(await browser.evaluate(PROBE));
       const problems = [...browser.events, ...probe.errors.filter((e) => e.startsWith("js.")).map((e) => `journal : ${e}`)];
+      if (probe.text < 40) problems.push("page vide");
+      if (expect === "board" && !probe.board) problems.push("plateau absent");
+      if (expect && expect !== "board" && !probe.shown.includes(expect)) problems.push(`message « ${expect} » absent (affiché : « ${probe.shown.slice(0, 80)} »)`);
       if (problems.length) failures.push({ game: `${label} ${path}`, width: 1440, problems });
     };
-    for (const path of tricky) await run(path, "adresse");
+    for (const [path, expect] of tricky) await run(path, "adresse", expect);
+    // Une partie jouée jusqu'au bout : la fin est enregistrée (progression et journal des événements).
+    {
+      browser.events.length = 0;
+      await browser.send("Page.navigate", { url: `${base}/factory/play/?game=morpion&lang=fr` });
+      await wait(SETTLE_MS);
+      await browser.evaluate("localStorage.removeItem('kzavo:progress'); true");
+      for (let i = 0; i < 9; i++) {
+        const left = await browser.evaluate("(() => { const free = [...document.querySelectorAll('.kz-board button:not(:disabled)')]; free[0]?.click(); return free.length; })()");
+        if (!left) break;
+        await wait(900); // réponse de l'ordinateur
+      }
+      const end = JSON.parse(await browser.evaluate("JSON.stringify({ played: JSON.parse(localStorage.getItem('kzavo:progress') ?? 'null')?.games?.morpion?.played ?? 0, events: (globalThis.KZAVO_ERRORS?.events?.() ?? []).map((e) => e.code) })"));
+      const problems = [...browser.events];
+      if (end.played !== 1) problems.push(`progression : ${end.played} partie enregistrée au lieu de 1`);
+      if (!end.events.includes("game.end")) problems.push("événement game.end absent du journal");
+      if (problems.length) failures.push({ game: "partie complète morpion", width: 1440, problems });
+    }
     const blocked = await browser.send("Page.addScriptToEvaluateOnNewDocument", { source: BLOCKED_STORAGE });
     for (const path of ["factory/play/?game=morpion", "factory/play/?game=gemmes", "factory/play/?game=morpion&room=ABCDE", "factory/quiz/", "factory/studio/", "index.html"]) await run(path, "stockage bloqué");
     await browser.send("Page.removeScriptToEvaluateOnNewDocument", { identifier: blocked.identifier });

@@ -11,7 +11,7 @@ Chaque partie terminée enregistre, **sur l'appareil**, la progression du joueur
 | `bestScore` | meilleur score, si le jeu compte des points (pas en partie à plusieurs sur l'appareil, où le score de la place 1 n'est pas celui du joueur) |
 | `lastDifficulty` | dernière difficulté choisie (`facile` … `avance`) |
 | `lastStage` | dernier niveau joué (jeux à niveaux) |
-| `timeMs` | temps de jeu cumulé, pauses retirées (parties locales) |
+| `timeMs` | temps de jeu cumulé, pauses et onglet caché retirés (parties locales, `playedMs()`) |
 | `lastPlayed` | date de la dernière partie |
 
 Rien d'autre : ni compte, ni texte tapé, ni code de salle.
@@ -45,4 +45,6 @@ Le résumé envoyé au compte par `auth.recordResult()` porte maintenant aussi l
 
 - La progression locale est propre à l'appareil et au navigateur ; elle disparaît si le joueur efface les données du site.
 - Les parties en salle ne comptent pas de temps de jeu (pas d'horloge locale fiable pour tous).
+- Deux onglets ouverts : `record()` relit le stockage avant d'écrire, pour ne pas effacer la partie enregistrée par l'autre onglet.
+- Compte : un résultat refusé pour une raison passagère (réseau, serveur) est remis de côté jusqu'à la prochaine connexion ; un résultat que la base refusera toujours (`refusedForGood()` : résumé invalide, erreur Postgres des classes 22, 23 ou 42) est abandonné après une trace `auth.saveError`.
 - Rien ne l'affiche encore au joueur : c'est voulu, ce lot ne change rien de visible.
