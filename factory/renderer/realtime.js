@@ -267,7 +267,13 @@ export function renderRealtime(type, id, data, h) {
         button(tr.t("series.start"), of(legal, "start"), { className: "button dark kz-big kz-go" }),
         keys("series.keysReady"), board)];
     }
-    if (data.phase === "word" && data.paused) {
+    if (data.phase === "count" && !data.paused) {
+      // « 3, 2, 1, Go » : un seul grand chiffre, annoncé au lecteur d'écran.
+      return [el("section", { className: `kz-block kz-slide count ${data.color}` },
+        el("p", { className: "kz-slide-head", textContent: `${team(data.team)} · ${tr.t("series.number", { series: tr.number(data.series), total: tr.number(data.totalSeries) })}` }),
+        el("p", { className: "kz-slide-count", role: "status", textContent: data.countdown > 0 ? tr.number(data.countdown) : tr.t("series.go") }))];
+    }
+    if (["count", "word"].includes(data.phase) && data.paused) {
       return [el("section", { className: `kz-block kz-slide word paused ${data.color}` },
         el("p", { className: "kz-slide-head", textContent: `${team(data.team)} · ${tr.t("series.number", { series: tr.number(data.series), total: tr.number(data.totalSeries) })}` }),
         el("h2", { className: "kz-slide-word", textContent: tr.t("series.paused") }),
