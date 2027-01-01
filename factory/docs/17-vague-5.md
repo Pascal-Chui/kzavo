@@ -122,12 +122,12 @@ Le bouton plein écran apparaît sur tous les jeux quand le navigateur le permet
 
 ## Contenus, écrits pour chaque langue
 
-- **Passe-mots** (`content/passe-mots-<langue>.json`) : 17 thèmes communs aux cinq langues, chacun avec au moins 40 mots faciles, 40 moyens et 40 difficiles, soit plus de 2 000 mots par langue. **Uniquement des mots simples** : jamais de mot composé (pas d'espace, de trait d'union ni d'apostrophe), un test le vérifie :
-  - maison, nourriture, métiers, animaux, sport, transports, lieux, pays et villes, nature, corps humain, école, cinéma et séries, musique, fêtes et traditions, sciences, émotions et actions, vêtements ;
+- **Passe-mots** (`content/passe-mots-<langue>.json`) : 23 thèmes communs aux cinq langues, chacun avec 40 mots faciles, 40 moyens et 40 difficiles, soit 2 760 mots par langue, **tous des mots courants** (ni savants, ni scolaires, ni rares). **Uniquement des mots simples** : jamais de mot composé (pas d'espace, de trait d'union ni d'apostrophe), un test le vérifie :
+  - maison, nourriture, métiers, animaux, sport, transports, lieux, pays et villes, nature, corps humain, école, cinéma et séries, musique, fêtes et traditions, sciences, émotions et actions, vêtements, jouets et jeux, famille et gens, vacances et plage, contes et magie, écrans et technologie, objets du quotidien ;
   - les mots sont écrits dans chaque langue, pas traduits : plats, fêtes, villes, musiques et sports propres à chaque pays (Espagne et Amérique latine, Portugal et Brésil, Italie, pays anglophones, France) ;
-  - le niveau difficile rassemble des mots plus rares ou plus abstraits ;
+  - facile : mots qu'un enfant de 7 ou 8 ans connaît ; moyen : mots de tous les jours ; difficile : mots courants que tout adulte connaît, seulement plus durs à faire deviner (jamais un mot technique ou savant) ;
   - pas de marques, pas de titres d'œuvres protégés, pas de personnes réelles vivantes ;
-  - `tests/mots-banques.test.js` vérifie les 17 thèmes, les 40 mots par niveau, l'absence de mot composé et de doublon dans un thème, les noms de thèmes traduits et le fait que les langues ne sont pas des copies.
+  - `tests/mots-banques.test.js` vérifie les 23 thèmes, les 40 mots par niveau, l'absence de mot composé et de doublon dans un thème, les noms de thèmes traduits et le fait que les langues ne sont pas des copies.
 - **Série classique (fr)** : ta liste de 1 000 mots en français (400 faciles, 400 moyens, 200 difficiles). C'est le thème « Série classique ».
 - **Course de frappe** : réutilise la banque de mots par thème de chaque langue, créée à la vague 2.
 - **Symboles** : 57 symboles, chacun avec un nom traduit pour le lecteur d'écran.

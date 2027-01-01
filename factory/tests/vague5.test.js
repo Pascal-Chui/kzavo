@@ -327,7 +327,7 @@ test("passe-mots : prêts → un chrono pour la série → les mots passés revi
   game.tick(1100 + 20000);
   assert.equal(s().phase, "end", "temps écoulé : fin de série");
   assert.equal(s().words[1].result, "timeout");
-  assert.equal(game.state.c.score.scores.p1, 1 + 2 + 2 + 3);
+  assert.equal(game.state.c.score.scores.p1, 4, "1 point par mot trouvé, quel que soit son niveau");
   play(game, [{ type: "series.next", player: "p1", payload: {}, at: 21200 }]);
   assert.equal(game.current, "p2");
   play(game, [{ type: "series.start", player: "p2", payload: {}, at: 21300 }]);
