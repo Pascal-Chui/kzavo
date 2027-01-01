@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createProgress, memoryAdapter, localAdapter, cleanSummary, emptyStats, PROGRESS_FORMAT, PROGRESS_KEY } from "../core/progress.js";
+import { createProgress, memoryAdapter, localAdapter, cleanSummary, emptyStats, PROGRESS_FORMAT, PROGRESS_KEY, playedMs, refusedForGood } from "../core/progress.js";
 import { supabaseProgress } from "../core/progress-supabase.js";
 import { loadRegistry } from "../games/load-node.js";
 import { summarizeResult } from "../factory/result.js";
@@ -101,7 +101,7 @@ test("progression : la page enregistre le niveau joué et une durée bornée à 
   const play = readFileSync(join(root, "play/play.js"), "utf8");
   const keep = play.slice(play.indexOf("function keepResult()"), play.indexOf("function recordPending()"));
   assert.match(keep, /summary\.stage = game\.def\?\.stage/, "niveau de la partie, pas celui du réglage");
-  assert.match(keep, /duration <= DAY_MS/);
+  assert.match(keep, /playedMs\(\{ now: gameNow\(\), startedAt, hiddenTotal, hiddenAt \}\)/, "durée sans l'onglet caché, bornée par playedMs");
 });
 
 test("progression : une vraie partie terminée, résumée par summarizeResult, s'enregistre", () => {
@@ -118,7 +118,7 @@ test("progression : une vraie partie terminée, résumée par summarizeResult, s
 
 test("progression : la page de jeu enregistre à la fin de chaque partie, à un seul endroit", () => {
   const play = readFileSync(join(root, "play/play.js"), "utf8");
-  assert.match(play, /import \{ createProgress \} from "\.\.\/core\/progress\.js"/);
+  assert.match(play, /import \{ createProgress[^}]*\} from "\.\.\/core\/progress\.js"/);
   assert.equal((play.match(/progress\.record\(/g) || []).length, 1, "un seul appel, dans keepResult()");
   const keep = play.slice(play.indexOf("function keepResult()"), play.indexOf("function recordPending()"));
   assert.ok(keep.indexOf("progress.record(") < keep.indexOf("if (!auth?.configured) return;"), "enregistré même sans compte");
@@ -154,4 +154,36 @@ test("progression Supabase : la migration est écrite, sans rien supprimer, et r
   assert.doesNotMatch(sql, /\bdrop\s+(table|column)\b|\bdelete\s+from\b|\btruncate\b/i);
   const cols = ["played", "wins", "losses", "draws", "best_score", "time_ms", "last_difficulty", "last_stage", "last_played"];
   for (const c of cols) assert.match(sql, new RegExp(`as ${c}\\b`), c);
+});
+
+test("progression : deux onglets ouverts ne s'effacent pas l'un l'autre", () => {
+  const store = new Map();
+  const storage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) };
+  const a = createProgress({ adapter: localAdapter(storage) });
+  const b = createProgress({ adapter: localAdapter(storage) });
+  a.get("morpion"); // onglet A a déjà lu les données
+  b.record({ game: "gemmes", outcome: "win", score: 120 });
+  a.record({ game: "morpion", outcome: "loss" });
+  const saved = JSON.parse(store.get(PROGRESS_KEY)).games;
+  assert.equal(saved.gemmes.wins, 1, "la partie de l'onglet B est gardée");
+  assert.equal(saved.morpion.losses, 1);
+});
+
+test("progression : temps de jeu sans l'onglet caché, rien au-delà de 24 h", () => {
+  assert.equal(playedMs({ now: 10000, startedAt: 1000 }), 9000);
+  assert.equal(playedMs({ now: 10000, startedAt: 1000, hiddenTotal: 4000 }), 5000);
+  assert.equal(playedMs({ now: 10000, startedAt: 1000, hiddenTotal: 1000, hiddenAt: 8000 }), 6000, "encore caché à la fin");
+  assert.equal(playedMs({ now: 1000 + 25 * 3600e3, startedAt: 1000 }), null);
+  assert.equal(playedMs({ now: 1000 + 25 * 3600e3, startedAt: 1000, hiddenTotal: 20 * 3600e3 }), 5 * 3600e3, "une nuit onglet caché ne compte pas");
+  assert.equal(playedMs({ now: 10, startedAt: 0 }), null, "partie non commencée");
+});
+
+test("compte : seuls les refus passagers sont remis de côté", () => {
+  assert.ok(refusedForGood({ code: "invalid" }));
+  assert.ok(refusedForGood({ code: "23514" }), "contrainte de la table");
+  assert.ok(refusedForGood({ code: "42501" }), "droits");
+  assert.ok(!refusedForGood(new TypeError("Failed to fetch")), "réseau");
+  assert.ok(!refusedForGood({ code: "PGRST301" }), "jeton expiré : réessayer");
+  assert.ok(!refusedForGood({ code: "57014" }), "délai dépassé");
+  assert.ok(!refusedForGood(null));
 });

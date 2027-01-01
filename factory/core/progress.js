@@ -70,6 +70,20 @@ export function addResult(stats, result, at) {
   return s;
 }
 
+// Temps de jeu d'une partie : de son début à maintenant, moins le temps passé onglet caché
+// (une partie laissée ouverte toute la nuit ne compte pas la nuit). null au-delà de 24 h.
+export function playedMs({ now, startedAt, hiddenTotal = 0, hiddenAt = null }) {
+  if (!startedAt) return null;
+  const hidden = hiddenTotal + (hiddenAt === null ? 0 : Math.max(0, now - hiddenAt));
+  const ms = Math.max(0, Math.round(now - startedAt - hidden));
+  return ms <= MAX_MS ? ms : null;
+}
+
+// Enregistrement dans le compte refusé pour de bon : résumé invalide (auth.js) ou erreur SQL de
+// données, de contrainte ou de droits (classes 22, 23 et 42 de Postgres). Le reste (réseau,
+// serveur, délai) peut réussir plus tard.
+export const refusedForGood = (error) => error?.code === "invalid" || /^(22|23|42)[0-9A-Z]{3}$/.test(String(error?.code ?? ""));
+
 export function createProgress({ adapter = localAdapter(), now = () => new Date() } = {}) {
   let data = null;
   const load = () => (data ??= cleanData(safe(() => adapter.load())));
@@ -82,6 +96,9 @@ export function createProgress({ adapter = localAdapter(), now = () => new Date(
     record(summary) {
       const result = cleanSummary(summary);
       if (!result) return null;
+      // Relu à chaque partie : un autre onglet a pu enregistrer entre-temps (sinon on l'effacerait).
+      const fresh = safe(() => adapter.load());
+      if (fresh) data = cleanData(fresh);
       const games = load().games;
       games[result.game] = addResult(games[result.game] ?? emptyStats(), result, now().toISOString());
       safe(() => adapter.save(data));

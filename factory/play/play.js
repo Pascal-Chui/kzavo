@@ -15,7 +15,7 @@ import { nameOf } from "../renderer/text.js";
 import { pieceSet } from "../renderer/stones.js";
 import { contentRefs } from "../factory/factory.js";
 import { summarizeResult } from "../factory/result.js";
-import { createProgress } from "../core/progress.js";
+import { createProgress, playedMs, refusedForGood } from "../core/progress.js";
 import { encodeQR, qrSvgPath } from "../net/qr.js";
 import { createHost, createClient, localTransport, supabaseTransport, makeRoomCode, normalizeCode, isRoomCode, guestProfile, saveGuest, keepPending, takePending, accountTag, MAX_PLAYERS } from "../net/room.js";
 import { askConfirm, inProgress } from "../ui/confirm.js";
@@ -538,6 +538,7 @@ async function boot() {
 // de lire la règle ; le bouton Pause arrête le chrono et masque le plateau.
 let pausedAt = null, pausedTotal = 0, pauseReason = null; // pauseReason : "ready" | "pause" | null
 let startedAt = 0; // début de la partie locale (temps de jeu, pauses retirées), pour les étoiles
+let hiddenAt = null, hiddenTotal = 0; // onglet caché (heure de la partie) : retiré du temps de jeu
 const gameNow = () => (pausedAt ?? Date.now()) - pausedTotal;
 globalThis.KZAVO_GAME_NOW = gameNow; // décomptes affichés par les renderers (renderer/realtime.js)
 const timed = () => Boolean(!room && game && !game.def.modules.some((m) => m.type === "pause")
@@ -560,7 +561,11 @@ function resumeGame() {
   // Jeu de saisie (Course de frappe) : le champ reprend le focus, sinon les touches sont perdues.
   document.querySelector(".kz-typing-input:not(:disabled)")?.focus({ preventScroll: true });
 }
-document.addEventListener("visibilitychange", () => { if (document.hidden && timed() && !pauseReason) pauseGame("pause"); });
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && timed() && !pauseReason) pauseGame("pause");
+  if (document.hidden) hiddenAt ??= gameNow();
+  else if (hiddenAt !== null) { hiddenTotal += Math.max(0, gameNow() - hiddenAt); hiddenAt = null; }
+});
 
 // Jeux en temps réel : la page envoie des tops d'horloge rapprochés et fait jouer l'IA à chaque top.
 const realtimeOf = (g) => g?.def.modules.find((m) => m.type === "realtime") ?? null;
@@ -597,6 +602,7 @@ function start() {
   const count = Number($("players").value);
   pausedAt = null; pausedTotal = 0; pauseReason = null;
   startedAt = gameNow();
+  hiddenAt = document.hidden ? startedAt : null; hiddenTotal = 0;
   const options = { players: playersFor(count), difficulty: $("difficulty").value || undefined, stage: currentStage(), seed: Date.now() % 1e6, now: gameNow(), lang: tr.lang };
   try {
     game = registry.create(info.id, { ...options, overrides: overrides() });
@@ -1289,7 +1295,6 @@ function showAccount(key, withButton = false) {
   $("account-note").hidden = false;
 }
 const progress = createProgress();
-const DAY_MS = 86400000;
 function keepResult() {
   if (recorded || (room?.role === "host" && !room.api.seat)) return;
   recorded = true;
@@ -1300,8 +1305,7 @@ function keepResult() {
   // Progression de l'appareil (core/progress.js), pour tous les jeux, connecté ou non.
   // Niveau joué (pas celui choisi depuis dans les réglages) ; durée bornée à 24 h comme la table.
   summary.stage = game.def?.stage ?? null;
-  const duration = !room && startedAt ? Math.max(0, Math.round(gameNow() - startedAt)) : null;
-  summary.durationMs = duration !== null && duration <= DAY_MS ? duration : null;
+  summary.durationMs = room ? null : playedMs({ now: gameNow(), startedAt, hiddenTotal, hiddenAt });
   // À plusieurs sur l'appareil, le score de la place 1 n'est pas celui du joueur : pas de record.
   progress.record(!room && humans.size > 1 ? { ...summary, score: null } : summary);
   globalThis.KZAVO_ERRORS?.info("game.end", [summary.outcome, room ? "salle" : null].filter(Boolean).join(" "));
@@ -1316,10 +1320,12 @@ function recordPending() {
     if (!user) return;
     const list = takePending();
     if (!list.length) return;
-    // Un résultat refusé (réseau, quota) est remis de côté pour la prochaine connexion.
+    // Un résultat refusé pour une raison passagère (réseau, serveur) est remis de côté pour la
+    // prochaine connexion ; un résultat que la base refusera toujours (invalide, contrainte) est
+    // abandonné après une trace, sinon il reviendrait à chaque connexion.
     Promise.allSettled(list.map((s) => auth.recordResult(s))).then((results) => {
       const failed = results.filter((r) => r.status === "rejected");
-      results.forEach((r, i) => { if (r.status === "rejected") keepPending(list[i]); });
+      results.forEach((r, i) => { if (r.status === "rejected" && !refusedForGood(r.reason)) keepPending(list[i]); });
       if (failed.length) saveFailed(failed[0].reason); else showAccount("auth.saved");
     });
   });

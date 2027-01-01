@@ -66,7 +66,7 @@ npm run smoke -- --game=gemmes --width=390   # un seul jeu, une seule largeur
 - affiche un message à la place d'un jeu ouvert à tous, ou ne dessine pas son plateau ;
 - défile en largeur.
 
-Il ouvre aussi des adresses piégées (`?lang=constructor`, `?game=__proto__`, jeu inconnu, quiz partagé cassé) et les pages principales avec un navigateur qui bloque le stockage : aucune ne doit lever d'exception ni d'erreur `js.*`. Un jeu « en construction » montre son message : seule l'absence d'erreur compte pour lui. Navigateur : la variable `CHROME`, sinon les emplacements habituels de Chrome, Chromium et Edge. Il ne fait pas partie de `npm run verify`, car il demande un navigateur ; la CI le lance juste après.
+Il ouvre aussi des adresses piégées (`?lang=constructor`, `?game=__proto__`, jeu inconnu, quiz partagé cassé) et les pages principales avec un navigateur qui bloque le stockage : aucune ne doit lever d'exception ni d'erreur `js.*`, ni rester vide, et chacune doit montrer ce qui est attendu (le plateau, ou le message avec son code : `play.unknown`, `quiz.missing`). Il joue enfin une partie de morpion jusqu'au bout et vérifie qu'elle est enregistrée (`kzavo:progress`, événement `game.end`). Chrome a trois essais pour démarrer. Un jeu « en construction » montre son message : seule l'absence d'erreur compte pour lui. Navigateur : la variable `CHROME`, sinon les emplacements habituels de Chrome, Chromium et Edge. Il ne fait pas partie de `npm run verify`, car il demande un navigateur ; la CI le lance juste après.
 
 ## Crochet pre-push (facultatif)
 
@@ -89,7 +89,7 @@ Un envoi urgent passe outre avec `git push --no-verify`. Le crochet ne remplace 
 
 ## Ce que la chaîne ne vérifie pas
 
-- Une partie jouée dans le navigateur jusqu'au bout : `npm test` joue chaque jeu jusqu'à la fin dans Node, `npm run smoke` vérifie seulement l'ouverture des pages.
+- Une partie jouée dans le navigateur jusqu'au bout : `npm test` joue chaque jeu jusqu'à la fin dans Node, `npm run smoke` vérifie l'ouverture des pages et une seule partie complète (morpion).
 - L'apparence : une page verte peut être laide. Regarder la page en 1440 et 390 px, en thème clair et sombre (DESIGN.md, section 8), et passer l'audit `tests/disposition.html` pour un jeu modifié.
 - La qualité des traductions (seule leur présence est vérifiée).
 - Le site en ligne, Supabase et la passerelle IA (aucun appel réseau dans les tests).
