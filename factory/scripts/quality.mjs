@@ -206,10 +206,16 @@ export function siteKeys({ text }) {
 export function duplicateKeys({ text }) {
   const problems = [];
   for (const lang of ["fr", "en", "es", "pt", "it"]) for (const file of [`factory/locales/${lang}.js`, `locales/${lang}.js`]) {
-    const seen = new Set();
-    for (const k of catalogKeys(text.get(file) ?? "")) {
-      if (seen.has(k)) problems.push(`clé de traduction en double : « ${k} » (${file}). La seconde remplace la première ; renomme l'une des deux.`);
-      seen.add(k);
+    const source = text.get(file) ?? "";
+    // Chaque section du catalogue (strings, games, questions, quizzes) : clés à 4 espaces.
+    const sections = [...source.matchAll(/^  "([a-z]+)": \{\n([\s\S]*?)^  \},?$/gm)];
+    if (!sections.some(([, name, body]) => name === "strings" && /^ {4}"/m.test(body))) problems.push(`catalogue illisible pour la chaîne qualité : ${file} (section « strings » introuvable ou vide ; garde la mise en forme à 2 et 4 espaces).`);
+    for (const [, name, body] of sections) {
+      const seen = new Set();
+      for (const [, k] of body.matchAll(/^ {4}"([^"]+)":/gm)) {
+        if (seen.has(k)) problems.push(`clé de traduction en double : « ${k} » (${file}, section ${name}). La seconde remplace la première ; renomme l'une des deux.`);
+        seen.add(k);
+      }
     }
   }
   return problems;

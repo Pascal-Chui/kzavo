@@ -122,3 +122,12 @@ test("qualité : une clé écrite deux fois dans un catalogue est signalée", as
   const fr = sources.text.get("factory/locales/fr.js").replace('    "slap.active":', '    "slap.turn": "x",\n    "slap.active":');
   assert.ok(duplicateKeys(variant({ "factory/locales/fr.js": fr })).some((p) => p.includes("en double : « slap.turn »")));
 });
+
+test("qualité : doublon dans la section des jeux, catalogue reformaté signalé", async () => {
+  const { duplicateKeys } = await import("../scripts/quality.mjs");
+  const fr = sources.text.get("factory/locales/fr.js");
+  const games = fr.replace('  "games": {\n', '  "games": {\n    "morpion": { "name": "X" },\n');
+  assert.ok(duplicateKeys(variant({ "factory/locales/fr.js": games })).some((p) => p.includes("« morpion »") && p.includes("section games")));
+  const flat = fr.replace(/^ {4}"/gm, '"');
+  assert.ok(duplicateKeys(variant({ "factory/locales/fr.js": flat })).some((p) => p.includes("catalogue illisible")));
+});

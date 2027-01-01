@@ -26,6 +26,7 @@ export const MAX_PLAYERS = 100;
 const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const FLUSH_MS = 250;
 const RESYNC_MS = 3000;
+const GUEST_LOST_MS = 30000; // joueur muet depuis 30 s : parti
 
 export function makeRoomCode(random = Math.random) {
   return Array.from({ length: 5 }, () => CODE_CHARS[Math.floor(random() * CODE_CHARS.length)]).join("");
@@ -42,6 +43,10 @@ export function createHost({ transport, code, game: gameId, createGame, host = n
   const guests = new Map(); // id → { id, name, seat, host, account }
   if (host?.plays) guests.set(host.id, { id: host.id, name: String(host.name || "").slice(0, 24), seat: null, host: true, account: host.account ?? null });
   let game = null, setup = null, sent = [], pending = [], flushTimer = null, closed = false;
+  // Partie en cours (1, 2… à chaque revanche) : un joueur resté sur l'ancienne se remet à jour.
+  let round = 0;
+  // Dernier message de chaque joueur (heure de l'hôte) : un joueur muet trop longtemps est parti.
+  const seen = new Map();
   // Revanche : joueurs qui veulent rejouer ; quand tous les joueurs assis l'ont demandé, la partie repart.
   let votes = new Set();
   const seats = () => Object.fromEntries([...guests.values()].filter((g) => g.seat).map((g) => [g.id, g.seat]));
@@ -49,12 +54,14 @@ export function createHost({ transport, code, game: gameId, createGame, host = n
   const players = () => [...guests.values()].map(({ id, name, seat, host: isHost, account, gone }) => ({ id, name, seat: seat ?? null, host: Boolean(isHost), member: Boolean(account), gone: Boolean(gone) }));
   // Un compte déjà présent (l'hôte ou un autre joueur) ne peut pas entrer une seconde fois.
   const taken = (account, id) => Boolean(account) && (account === host?.account || [...guests.values()].some((g) => g.id !== id && g.account === account));
-  const lobby = () => transport.send({ t: "lobby", code, game: gameId, players: players(), max, started: Boolean(game) });
+  // L'annonce sert aussi de signe de vie : elle dit quelle partie est en cours et combien de coups
+  // ont été envoyés, pour qu'un joueur qui a perdu un message le remarque et se remette à jour.
+  const lobby = () => transport.send({ t: "lobby", code, game: gameId, players: players(), max, started: Boolean(game), round, entries: sent.length - pending.length, now: now() });
 
   function flush() {
     flushTimer = null;
     if (!pending.length) return;
-    transport.send({ t: "batch", from: sent.length - pending.length, entries: pending, now: now() });
+    transport.send({ t: "batch", round, from: sent.length - pending.length, entries: pending, now: now() });
     pending = [];
   }
   function queue(entry) {
@@ -71,7 +78,8 @@ export function createHost({ transport, code, game: gameId, createGame, host = n
     game = createGame(setup);
     sent = [];
     pending = [];
-    transport.send({ t: "start", setup, seats: seats(), now: now() });
+    round++;
+    transport.send({ t: "start", round, setup, seats: seats(), now: now() });
     onChange(api);
   }
   function vote(id) {
@@ -87,6 +95,13 @@ export function createHost({ transport, code, game: gameId, createGame, host = n
 
   transport.onMessage((msg) => {
     if (closed || !msg || typeof msg !== "object") return;
+    if (typeof msg.id === "string" && guests.has(msg.id)) {
+      seen.set(msg.id, now());
+      const back = guests.get(msg.id);
+      // Un joueur cru parti qui se manifeste de nouveau (réseau revenu) reprend sa place.
+      if (back.gone && msg.t !== "bye") { back.gone = false; lobby(); onChange(api); }
+    }
+    if (msg.t === "ping") return;
     if (msg.t === "again?" && typeof msg.id === "string") { vote(msg.id); return; }
     // Un joueur quitte la salle : avant la partie il libère sa place ; pendant, il est marqué parti.
     if (msg.t === "bye" && typeof msg.id === "string") {
@@ -109,10 +124,10 @@ export function createHost({ transport, code, game: gameId, createGame, host = n
       else if (!game && guests.size < max) guests.set(msg.id, { id: msg.id, name, seat: null, host: false, account });
       else if (!game) { transport.send({ t: "refused", to: msg.id, reason: "full" }); return; }
       lobby();
-      if (game) transport.send({ t: "sync", to: msg.id, setup, entries: sent, seats: seats(), now: now() });
+      if (game) transport.send({ t: "sync", to: msg.id, round, setup, entries: sent, seats: seats(), now: now() });
       onChange(api);
     } else if (msg.t === "sync?" && game) {
-      transport.send({ t: "sync", to: msg.id, setup, entries: sent, seats: seats(), now: now() });
+      transport.send({ t: "sync", to: msg.id, round, setup, entries: sent, seats: seats(), now: now() });
     } else if (msg.t === "act" && game && game.status === "playing") {
       const seat = guests.get(msg.id)?.seat;
       const action = msg.action;
@@ -140,7 +155,8 @@ export function createHost({ transport, code, game: gameId, createGame, host = n
       setup = { game: gameId, seed: options.seed, now: now(), players: list, lang: options.lang, difficulty: options.difficulty ?? null, overrides: options.overrides ?? {} };
       game = createGame(setup);
       sent = [];
-      transport.send({ t: "start", setup, seats: seats(), now: now() });
+      round++;
+      transport.send({ t: "start", round, setup, seats: seats(), now: now() });
       lobby();
       onChange(api);
       return game;
@@ -172,6 +188,18 @@ export function createHost({ transport, code, game: gameId, createGame, host = n
       else rematch();
     },
     announce: lobby,
+    // Joueurs assis muets depuis `silence` ms (réseau perdu, onglet tué sans « bye ») : marqués
+    // partis, comme après « Quitter », pour que la revanche ne les attende pas pour toujours.
+    sweep(silence = GUEST_LOST_MS) {
+      if (!game) return;
+      let changed = false;
+      for (const g of guests.values()) {
+        if (g.host || !g.seat || g.gone) continue;
+        if (!seen.has(g.id)) seen.set(g.id, now());
+        if (now() - seen.get(g.id) > silence) { g.gone = true; votes.delete(g.id); changed = true; }
+      }
+      if (changed) { lobby(); onChange(api); }
+    },
     close() {
       if (flushTimer) { clearTimeout(flushTimer); flush(); }
       closed = true;
@@ -185,7 +213,7 @@ export function createHost({ transport, code, game: gameId, createGame, host = n
 // Joueur. `restore(setup, entries)` reconstruit la partie (la page fournit la factory).
 // `profile.account` : empreinte du compte connecté, ou absent pour jouer sans compte.
 export function createClient({ transport, code, profile, restore, now = () => Date.now(), onChange = () => {} }) {
-  let game = null, seat = null, lobbyState = null, applied = 0, offset = 0, closed = false, asked = -Infinity, refused = null, votes = [], hostClosed = false, heard = now();
+  let game = null, seat = null, lobbyState = null, applied = 0, offset = 0, closed = false, asked = -Infinity, refused = null, votes = [], hostClosed = false, heard = now(), round = null;
   const hello = () => { if (!refused) transport.send({ t: "hello", id: profile.id, name: profile.name, account: profile.account ?? null }); };
   // Demande de l'état complet ; redemandée après RESYNC_MS si la réponse s'est perdue.
   const resync = () => { if (now() - asked > RESYNC_MS) { asked = now(); transport.send({ t: "sync?", id: profile.id }); } };
@@ -214,11 +242,15 @@ export function createClient({ transport, code, profile, restore, now = () => Da
     clock(msg.now);
     heard = now();
     if (msg.t === "refused") refused = String(msg.reason || "refused");
-    else if (msg.t === "lobby") { lobbyState = msg; if (msg.started && !game) resync(); }
-    else if (msg.t === "start") { votes = []; load(msg.setup, [], msg.seats); }
+    else if (msg.t === "lobby") {
+      lobbyState = msg;
+      // Lancement, revanche ou coup manqué : l'annonce de l'hôte le révèle.
+      if (msg.started && (!game || (msg.round !== undefined && msg.round !== round) || (typeof msg.entries === "number" && msg.entries > applied))) resync();
+    }
+    else if (msg.t === "start") { votes = []; round = msg.round ?? null; load(msg.setup, [], msg.seats); }
     else if (msg.t === "votes" && Array.isArray(msg.votes)) votes = msg.votes.filter((v) => typeof v === "string");
-    else if (msg.t === "sync") { asked = -Infinity; load(msg.setup, msg.entries, msg.seats); }
-    else if (msg.t === "batch") apply(msg.from, msg.entries);
+    else if (msg.t === "sync") { asked = -Infinity; round = msg.round ?? null; load(msg.setup, msg.entries, msg.seats); }
+    else if (msg.t === "batch") { if (msg.round !== undefined && msg.round !== round) resync(); else apply(msg.from, msg.entries); }
     else if (msg.t === "closed") { closed = true; hostClosed = true; }
     onChange(api);
   });
@@ -240,6 +272,8 @@ export function createClient({ transport, code, profile, restore, now = () => Da
     // Heure estimée de l'hôte (décomptes affichés).
     hostNow: () => now() + offset,
     hello,
+    // Signe de vie pour l'hôte (toutes les quelques secondes pendant la partie).
+    ping() { if (!closed && !refused) transport.send({ t: "ping", id: profile.id }); },
     act(action) {
       if (!seat || !game) return false;
       transport.send({ t: "act", id: profile.id, action: { type: action.type, player: seat, payload: action.payload ?? {} } });

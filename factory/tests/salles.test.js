@@ -233,6 +233,65 @@ test("page de jeu : onglet fermé = salle quittée, hôte silencieux signalé, s
   const play = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "play", "play.js"), "utf8");
   assert.match(play, /addEventListener\("pagehide"/);
   assert.match(play, /report\("room\.hostLost"/);
-  assert.match(play, /\+\+beat % 12 === 0\) api\.announce\(\)/);
   assert.match(play, /if \(!isRoomCode\(code\)\)/);
+});
+
+test("salle : un coup perdu est rattrapé par l'annonce de l'hôte (partie au tour par tour jamais figée)", async () => {
+  const net = memoryNetwork();
+  let drop = 0;
+  const host = createHost({ transport: lossy(net, (m) => m.t === "batch" && drop++ === 0), code: "COUPS", game: "morpion", createGame: create, max: 2, host: { id: "host-1", name: "Ana", plays: true } });
+  const guest = createClient({ transport: net.connect(), code: "COUPS", profile: { id: "g1", name: "Bo" }, restore });
+  host.start({ seed: 2, lang: "fr" });
+  host.act(host.game.legalActions("p1")[0]);
+  await flush();
+  assert.equal(guest.game.log.length, 0, "le coup de l'hôte est perdu");
+  host.announce(); // signe de vie : 1 coup envoyé
+  assert.equal(guest.game.hash(), host.game.hash(), "l'invité s'est remis à jour");
+  assert.equal(guest.game.current, "p2", "c'est bien à lui de jouer");
+  host.close();
+});
+
+test("salle : un invité qui a manqué la revanche quitte l'ancienne partie", async () => {
+  const net = memoryNetwork();
+  let lose = false;
+  const host = createHost({ transport: lossy(net, (m) => lose && m.t === "start"), code: "REVAN", game: "morpion", createGame: create, max: 2, host: { id: "host-1", name: "Ana", plays: true } });
+  const guest = createClient({ transport: net.connect(), code: "REVAN", profile: { id: "g1", name: "Bo" }, restore });
+  host.start({ seed: 5, lang: "fr" });
+  while (host.game.status === "playing") {
+    const p = host.game.current;
+    if (p === "p1") host.act(host.game.legalActions("p1")[0]); else { guest.act(guest.game.legalActions("p2")[0]); }
+    await flush();
+  }
+  lose = true;
+  guest.again();
+  host.again();
+  assert.equal(host.game.status, "playing", "revanche lancée");
+  host.act(host.game.legalActions("p1")[0]);
+  await flush();
+  assert.equal(guest.game.status, "playing", "l'invité a rejoint la nouvelle partie");
+  assert.equal(guest.game.hash(), host.game.hash());
+  host.close();
+});
+
+test("salle : un joueur muet est marqué parti, puis reprend sa place s'il se manifeste", () => {
+  const net = memoryNetwork();
+  let t = 0;
+  const host = createHost({ transport: net.connect(), code: "MUETS", game: "morpion", createGame: create, max: 2, host: { id: "host-1", name: "Ana", plays: true }, now: () => t });
+  const guest = createClient({ transport: net.connect(), code: "MUETS", profile: { id: "g1", name: "Bo" }, restore, now: () => t });
+  host.start({ seed: 1, lang: "fr" });
+  t = 10000; guest.ping(); host.sweep();
+  assert.equal(host.players().find((p) => p.id === "g1").gone, false);
+  t = 45000; host.sweep();
+  assert.equal(host.players().find((p) => p.id === "g1").gone, true, "30 s sans nouvelles");
+  guest.ping();
+  assert.equal(host.players().find((p) => p.id === "g1").gone, false, "de retour");
+  host.close();
+});
+
+test("page de jeu : hôte silencieux jamais déclaré parti page cachée, et la partie reprend s'il revient", () => {
+  const play = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "play", "play.js"), "utf8");
+  assert.match(play, /!document\.hidden && Date\.now\(\) - visibleSince > HOST_LOST_MS/);
+  assert.match(play, /else if \(room\.lost && !silent\) \{\s*room\.lost = false;/);
+  assert.match(play, /if \(api\.ended\) clearInterval\(clock\);/, "on continue d'écouter un hôte silencieux");
+  assert.match(play, /Date\.now\(\) - announced >= \(api\.started \? 3000 : 2000\)/, "annonce à l'heure, pas au nombre de tops");
 });
