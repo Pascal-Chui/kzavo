@@ -299,7 +299,7 @@ export function renderRealtime(type, id, data, h) {
         passed,
         el("div", { className: "kz-slide-main" },
           el("p", { className: "kz-slide-head", textContent: seriesHeader(data, tr, view) }),
-          data.word.img ? el("img", { className: "kz-mime-img", src: `mime/${data.word.img}.webp`, alt: "" }) : null,
+          data.word.img ? el("img", { className: "kz-mime-img", src: `mime/${data.word.img}.webp`, alt: "", width: 640, height: 640, decoding: "async" }) : null,
           word,
           el("p", { className: "kz-slide-clock" }, countdown(data.deadline, tr, { className: "kz-countdown big", low: 10 })),
           el("div", { className: "kz-row kz-slide-actions" },
