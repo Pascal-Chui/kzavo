@@ -62,6 +62,7 @@
     {"game": "passe-mots", "ready": true, "categories": ["mots", "groupe", "societe"], "time": [10, 30], "icon": "messages"},
     {"game": "mime", "ready": true, "categories": ["groupe", "societe"], "time": [10, 20], "icon": "group"},
     {"game": "bible-qui-suis-je", "ready": true, "categories": ["culture", "groupe"], "time": [8, 15], "icon": "history"},
-    {"game": "bible-versets", "ready": true, "categories": ["culture", "groupe"], "time": [5, 10], "icon": "history"}
+    {"game": "bible-versets", "ready": true, "categories": ["culture", "groupe"], "time": [5, 10], "icon": "history"},
+    {"game": "quiz-biblique", "ready": true, "categories": ["culture", "groupe"], "time": [5, 15], "icon": "multiplayer"}
   ]
 }
