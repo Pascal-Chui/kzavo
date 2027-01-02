@@ -1364,7 +1364,7 @@ export const manifests = [
   "id": "kzavo.questions",
   "type": "questions",
   "kind": "component",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "status": "stable",
   "summary": "lib.questions",
   "docs": "docs/05-format-configuration.md",
@@ -1459,6 +1459,13 @@ export const manifests = [
     "clueScoring": {
      "type": "boolean",
      "description": "points dégressifs selon les indices révélés"
+    },
+    "avoid": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "default": []
     }
    }
   },

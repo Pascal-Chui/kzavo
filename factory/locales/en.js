@@ -296,6 +296,9 @@ export default {
     "theme.place": "Places",
     "theme.object": "Objects",
     "theme.verse": "Verses",
+    "theme.kings": "Kings",
+    "theme.ot": "Old Testament",
+    "theme.nt": "New Testament",
     "theme.animals": "Animals",
     "theme.food": "Food",
     "theme.home": "Home",
@@ -1907,6 +1910,17 @@ export default {
         "When all 30 cards are played, the most cards wins."
       ]
     },
+    "quiz-biblique": {
+      "name": "Live Bible Quiz",
+      "description": "Over 200 Bible questions: kings, verses, Old and New Testament. One screen asks the questions and everyone answers on their phone. Faster answers score more.",
+      "goal": "score the most points by answering right and fast on your phone.",
+      "rules": [
+        "A big screen shows the room: each player joins on their phone by QR code, link or code.",
+        "The 15 questions, drawn from over 200, appear on the big screen; everyone answers on their phone within 20 seconds.",
+        "A right answer scores 500 points, plus up to 500 more depending on your speed.",
+        "After the last question, the most points wins."
+      ]
+    },
     "quiz-direct": {
       "name": "Live Quiz",
       "description": "One screen asks the questions and everyone answers on their phone: join the room by QR code, link or code. Speed earns a bonus.",
@@ -1942,6 +1956,846 @@ export default {
     }
   },
   "questions": {
+    "qb-roi-01": {
+      "q": "Who was the first king of Israel?",
+      "choices": ["Saul", "David", "Samuel", "Solomon"]
+    },
+    "qb-roi-02": {
+      "q": "Which prophet anointed young David as king?",
+      "choices": ["Samuel", "Nathan", "Elijah", "Gad"]
+    },
+    "qb-roi-03": {
+      "q": "Which son of David succeeded him on the throne?",
+      "choices": ["Solomon", "Absalom", "Amnon", "Adonijah"]
+    },
+    "qb-roi-04": {
+      "q": "At Gibeon, what did Solomon ask God for?",
+      "choices": ["Wisdom", "Riches", "A long life", "Victory"]
+    },
+    "qb-roi-05": {
+      "q": "Which king built the first temple in Jerusalem?",
+      "choices": ["Solomon", "David", "Hezekiah", "Josiah"]
+    },
+    "qb-roi-06": {
+      "q": "Which queen came to test Solomon with hard questions?",
+      "choices": ["The queen of Sheba", "Queen Jezebel", "Queen Vashti", "Queen Athaliah"]
+    },
+    "qb-roi-07": {
+      "q": "Which Philistine giant did David face?",
+      "choices": ["Goliath", "Og", "Sisera", "Anak"]
+    },
+    "qb-roi-08": {
+      "q": "With what weapon did David defeat the giant?",
+      "choices": ["A sling", "A sword", "A spear", "A bow"]
+    },
+    "qb-roi-09": {
+      "q": "Which prophet rebuked David after his sin with Bathsheba?",
+      "choices": ["Nathan", "Samuel", "Gad", "Elijah"]
+    },
+    "qb-roi-10": {
+      "q": "What was the name of Bathsheba's husband?",
+      "choices": ["Uriah", "Joab", "Abner", "Nabal"]
+    },
+    "qb-roi-11": {
+      "q": "Which rebel son of David got his head caught in an oak tree?",
+      "choices": ["Absalom", "Amnon", "Adonijah", "Solomon"]
+    },
+    "qb-roi-12": {
+      "q": "Which king of Israel was married to Jezebel?",
+      "choices": ["Ahab", "Jehu", "Omri", "Jeroboam"]
+    },
+    "qb-roi-13": {
+      "q": "On which mountain did Elijah face the prophets of Baal?",
+      "choices": ["Mount Carmel", "Mount Sinai", "Mount Horeb", "Mount Tabor"]
+    },
+    "qb-roi-14": {
+      "q": "Who ordered Jezebel to be thrown down from a window?",
+      "choices": ["Jehu", "Joram", "Ahaziah", "Hazael"]
+    },
+    "qb-roi-15": {
+      "q": "Who was the first king of the northern kingdom after the split?",
+      "choices": ["Jeroboam", "Rehoboam", "Omri", "Ahab"]
+    },
+    "qb-roi-16": {
+      "q": "Under which son of Solomon did ten tribes break away?",
+      "choices": ["Rehoboam", "Jeroboam", "Abijah", "Asa"]
+    },
+    "qb-roi-17": {
+      "q": "In which cities did Jeroboam set up two golden calves?",
+      "choices": ["Bethel and Dan", "Shiloh and Gibeon", "Hebron and Beersheba", "Samaria and Jericho"]
+    },
+    "qb-roi-18": {
+      "q": "Which king of Judah, sick unto death, was given fifteen more years?",
+      "choices": ["Hezekiah", "Josiah", "Uzziah", "Asa"]
+    },
+    "qb-roi-19": {
+      "q": "As a sign of healing for a king, how many steps did the shadow go back?",
+      "choices": ["10", "7", "5", "12"]
+    },
+    "qb-roi-20": {
+      "q": "Under which king was the Book of the Law found in the temple?",
+      "choices": ["Josiah", "Hezekiah", "Joash", "Manasseh"]
+    },
+    "qb-roi-21": {
+      "q": "Which king was struck with leprosy for burning incense in the temple?",
+      "choices": ["Uzziah", "Hezekiah", "Ahaz", "Jotham"]
+    },
+    "qb-roi-22": {
+      "q": "Which king of Judah reigned the longest, 55 years?",
+      "choices": ["Manasseh", "Uzziah", "Asa", "Josiah"]
+    },
+    "qb-roi-23": {
+      "q": "Which king of Babylon took Jerusalem and carried Judah into exile?",
+      "choices": ["Nebuchadnezzar", "Cyrus", "Darius", "Sennacherib"]
+    },
+    "qb-roi-24": {
+      "q": "In the dream of the great statue, what was the head made of?",
+      "choices": ["Gold", "Silver", "Bronze", "Iron"]
+    },
+    "qb-roi-25": {
+      "q": "Where were Shadrach, Meshach and Abednego thrown?",
+      "choices": ["Into a fiery furnace", "Into a lions' den", "Into a cistern", "Into a prison"]
+    },
+    "qb-roi-26": {
+      "q": "Which king saw a hand writing on the wall during a feast?",
+      "choices": ["Belshazzar", "Nebuchadnezzar", "Darius", "Cyrus"]
+    },
+    "qb-roi-27": {
+      "q": "Under which king was Daniel thrown into the lions' den?",
+      "choices": ["Darius", "Cyrus", "Belshazzar", "Nebuchadnezzar"]
+    },
+    "qb-roi-28": {
+      "q": "Which Persian king let the Jews return to rebuild the temple?",
+      "choices": ["Cyrus", "Darius", "Xerxes", "Artaxerxes"]
+    },
+    "qb-roi-29": {
+      "q": "Which king made Esther his queen?",
+      "choices": ["Xerxes (Ahasuerus)", "Darius", "Cyrus", "Artaxerxes"]
+    },
+    "qb-roi-30": {
+      "q": "Which queen was removed before Esther was chosen?",
+      "choices": ["Vashti", "Jezebel", "Athaliah", "Michal"]
+    },
+    "qb-roi-31": {
+      "q": "In the book of Esther, who plotted to destroy the Jews?",
+      "choices": ["Haman", "Agag", "Sanballat", "Tobiah"]
+    },
+    "qb-roi-32": {
+      "q": "Which cousin raised Esther as his own daughter?",
+      "choices": ["Mordecai", "Nehemiah", "Ezra", "Daniel"]
+    },
+    "qb-roi-33": {
+      "q": "In Bethlehem, Herod had boys of what age killed?",
+      "choices": ["Two years and under", "One year and under", "Three years and under", "Five years and under"]
+    },
+    "qb-roi-34": {
+      "q": "Which ruler did the wise men meet in Jerusalem?",
+      "choices": ["Herod", "Pilate", "Caesar Augustus", "Caiaphas"]
+    },
+    "qb-roi-35": {
+      "q": "Who dreamed of seven fat cows and seven thin cows?",
+      "choices": ["Pharaoh", "Potiphar", "Nebuchadnezzar", "Abimelech"]
+    },
+    "qb-roi-36": {
+      "q": "How many plagues did God send on Egypt in Moses' time?",
+      "choices": ["10", "7", "12", "9"]
+    },
+    "qb-roi-37": {
+      "q": "In which town did Saul consult a medium?",
+      "choices": ["Endor", "Jericho", "Gibeah", "Ramah"]
+    },
+    "qb-roi-38": {
+      "q": "Which son of Saul was David's faithful friend?",
+      "choices": ["Jonathan", "Ish-bosheth", "Mephibosheth", "Abner"]
+    },
+    "qb-roi-39": {
+      "q": "Which tribe was King Saul from?",
+      "choices": ["Benjamin", "Judah", "Ephraim", "Levi"]
+    },
+    "qb-roi-40": {
+      "q": "Which town did the young shepherd David come from?",
+      "choices": ["Bethlehem", "Nazareth", "Hebron", "Jericho"]
+    },
+    "qb-roi-41": {
+      "q": "What was the name of David's father?",
+      "choices": ["Jesse", "Obed", "Boaz", "Elkanah"]
+    },
+    "qb-roi-42": {
+      "q": "What instrument did David play to soothe Saul?",
+      "choices": ["The harp", "The flute", "The trumpet", "The tambourine"]
+    },
+    "qb-roi-43": {
+      "q": "How many wives (princesses) did King Solomon have?",
+      "choices": ["700", "300", "1000", "500"]
+    },
+    "qb-roi-44": {
+      "q": "Two women claim one baby: what does Solomon propose?",
+      "choices": ["Cut the baby in two", "Cast lots", "Wait one year", "Ask a prophet"]
+    },
+    "qb-roi-45": {
+      "q": "Which prophet was taken up to heaven in a whirlwind?",
+      "choices": ["Elijah", "Elisha", "Enoch", "Isaiah"]
+    },
+    "qb-roi-46": {
+      "q": "Which Syrian army commander was healed of leprosy through Elisha?",
+      "choices": ["Naaman", "Hazael", "Ben-Hadad", "Rezin"]
+    },
+    "qb-roi-47": {
+      "q": "By which brook was Elijah fed by ravens?",
+      "choices": ["Cherith", "Kidron", "Jabbok", "Arnon"]
+    },
+    "qb-roi-48": {
+      "q": "Which king of Assyria besieged Jerusalem in Hezekiah's time?",
+      "choices": ["Sennacherib", "Shalmaneser", "Tiglath-Pileser", "Nebuchadnezzar"]
+    },
+    "qb-roi-49": {
+      "q": "Which queen destroyed Judah's royal family and reigned six years?",
+      "choices": ["Athaliah", "Jezebel", "Vashti", "Michal"]
+    },
+    "qb-roi-50": {
+      "q": "Which young prince was hidden in the temple six years before becoming king?",
+      "choices": ["Joash", "Josiah", "Jotham", "Jehoiachin"]
+    },
+    "qb-roi-51": {
+      "q": "Who refused to sell his vineyard to King Ahab?",
+      "choices": ["Naboth", "Nabal", "Uriah", "Obadiah"]
+    },
+    "qb-roi-52": {
+      "q": "What did Elijah tell King Ahab there would be none of?",
+      "choices": ["Dew or rain", "Wheat or barley", "Wine or oil", "Snow or hail"]
+    },
+    "qb-roi-53": {
+      "q": "How many years did King David reign in all?",
+      "choices": ["40 years", "30 years", "33 years", "50 years"]
+    },
+    "qb-roi-54": {
+      "q": "In which city was David first anointed king over Judah?",
+      "choices": ["Hebron", "Jerusalem", "Bethlehem", "Shiloh"]
+    },
+    "qb-roi-55": {
+      "q": "From which people did David capture the stronghold of Zion?",
+      "choices": ["The Jebusites", "The Philistines", "The Amalekites", "The Moabites"]
+    },
+    "qb-ver-01": {
+      "q": "Complete the verse: “In the beginning God created the heaven and the …”",
+      "choices": ["earth", "sea", "light", "stars"]
+    },
+    "qb-ver-02": {
+      "q": "Complete the verse: “For God so loved the …, that he gave his only begotten Son”",
+      "choices": ["world", "people", "church", "sinner"]
+    },
+    "qb-ver-03": {
+      "q": "Complete the verse: “The LORD is my …; I shall not want.”",
+      "choices": ["shepherd", "king", "rock", "shield"]
+    },
+    "qb-ver-04": {
+      "q": "Complete the verse: “I am the way, the …, and the life.”",
+      "choices": ["truth", "light", "door", "peace"]
+    },
+    "qb-ver-05": {
+      "q": "Complete the verse: “I can do all things through Christ which … me.”",
+      "choices": ["strengtheneth", "guideth", "keepeth", "saveth"]
+    },
+    "qb-ver-06": {
+      "q": "Complete the verse: “And we know that all things work together for … to them that love God”",
+      "choices": ["good", "glory", "grace", "joy"]
+    },
+    "qb-ver-07": {
+      "q": "Which book says: “Trust in the LORD with all thine heart; and lean not unto thine own understanding”?",
+      "choices": ["Proverbs", "Psalms", "Ecclesiastes", "Job"]
+    },
+    "qb-ver-08": {
+      "q": "Which book says: “For I know the plans I have for you, declares the LORD, plans to prosper you and not to harm you…”?",
+      "choices": ["Jeremiah", "Isaiah", "Ezekiel", "Daniel"]
+    },
+    "qb-ver-09": {
+      "q": "Complete the verse: “But seek ye first the … of God, and his righteousness”",
+      "choices": ["kingdom", "face", "mercy", "love"]
+    },
+    "qb-ver-10": {
+      "q": "Complete the verse: “…faith, hope and love. But the greatest of these is …”",
+      "choices": ["love", "faith", "hope", "wisdom"]
+    },
+    "qb-ver-11": {
+      "q": "Complete the verse: “Give us this day our daily …”",
+      "choices": ["bread", "grace", "strength", "blessing"]
+    },
+    "qb-ver-12": {
+      "q": "Complete the verse: “Blessed are the peacemakers: for they shall be called the …”",
+      "choices": ["children of God", "friends of God", "kings of the earth", "heirs of heaven"]
+    },
+    "qb-ver-13": {
+      "q": "Complete the verse: “Blessed are the meek: for they shall inherit …”",
+      "choices": ["the earth", "heaven", "the kingdom", "eternal life"]
+    },
+    "qb-ver-14": {
+      "q": "Which book says: “Do not be afraid; do not be discouraged, for the LORD your God will be with you wherever you go”?",
+      "choices": ["Joshua", "Judges", "Exodus", "1 Samuel"]
+    },
+    "qb-ver-15": {
+      "q": "Complete the verse: “They that wait upon the LORD shall renew their strength; they shall mount up with wings as …”",
+      "choices": ["eagles", "doves", "angels", "sparrows"]
+    },
+    "qb-ver-16": {
+      "q": "Which book says: “Now faith is the substance of things hoped for, the evidence of things not seen”?",
+      "choices": ["Hebrews", "Romans", "James", "Galatians"]
+    },
+    "qb-ver-17": {
+      "q": "Which book says: “…to do justly, and to love mercy, and to walk humbly with thy God”?",
+      "choices": ["Micah", "Amos", "Hosea", "Joel"]
+    },
+    "qb-ver-18": {
+      "q": "Who said: “Whither thou goest, I will go… thy people shall be my people, and thy God my God”?",
+      "choices": ["Ruth", "Orpah", "Naomi", "Esther"]
+    },
+    "qb-ver-19": {
+      "q": "Who said: “The LORD gave, and the LORD hath taken away; blessed be the name of the LORD”?",
+      "choices": ["Job", "David", "Solomon", "Abraham"]
+    },
+    "qb-ver-20": {
+      "q": "Who said: “Am I my brother's keeper?”",
+      "choices": ["Cain", "Abel", "Esau", "Joseph"]
+    },
+    "qb-ver-21": {
+      "q": "Who said: “As for me and my house, we will serve the LORD”?",
+      "choices": ["Joshua", "Moses", "Caleb", "Gideon"]
+    },
+    "qb-ver-22": {
+      "q": "Which boy answered God in the night: “Speak; for thy servant heareth”?",
+      "choices": ["Samuel", "David", "Joseph", "Saul"]
+    },
+    "qb-ver-23": {
+      "q": "Who said: “Here am I; send me”?",
+      "choices": ["Isaiah", "Jeremiah", "Jonah", "Elijah"]
+    },
+    "qb-ver-24": {
+      "q": "Who said: “Thou art the Christ, the Son of the living God”?",
+      "choices": ["Peter", "John", "Thomas", "Andrew"]
+    },
+    "qb-ver-25": {
+      "q": "Who said: “My Lord and my God”?",
+      "choices": ["Thomas", "Peter", "John", "Philip"]
+    },
+    "qb-ver-26": {
+      "q": "Who said: “Behold the handmaid of the Lord; be it unto me according to thy word”?",
+      "choices": ["Mary", "Elizabeth", "Martha", "Sarah"]
+    },
+    "qb-ver-27": {
+      "q": "Who said: “What is truth?”",
+      "choices": ["Pilate", "Herod", "Caiaphas", "Festus"]
+    },
+    "qb-ver-28": {
+      "q": "Who said: “Father, forgive them; for they know not what they do”?",
+      "choices": ["Jesus", "Stephen", "Paul", "Peter"]
+    },
+    "qb-ver-29": {
+      "q": "Who said: “I have fought a good fight, I have finished my course, I have kept the faith”?",
+      "choices": ["Paul", "Peter", "Timothy", "James"]
+    },
+    "qb-ver-30": {
+      "q": "Who said: “He must increase, but I must decrease”?",
+      "choices": ["John the Baptist", "Paul", "Peter", "Elijah"]
+    },
+    "qb-ver-31": {
+      "q": "Who said: “My son, God will provide himself a lamb for a burnt offering”?",
+      "choices": ["Abraham", "Isaac", "Jacob", "Noah"]
+    },
+    "qb-ver-32": {
+      "q": "Who said: “I will go in unto the king… and if I perish, I perish”?",
+      "choices": ["Esther", "Ruth", "Deborah", "Abigail"]
+    },
+    "qb-ver-33": {
+      "q": "Psalm 51: who prayed “Create in me a clean heart, O God; and renew a right spirit within me”?",
+      "choices": ["David", "Solomon", "Moses", "Asaph"]
+    },
+    "qb-ver-34": {
+      "q": "Who said: “How long halt ye between two opinions?”",
+      "choices": ["Elijah", "Elisha", "Samuel", "Nathan"]
+    },
+    "qb-ver-35": {
+      "q": "Who said to David: “Thou art the man”?",
+      "choices": ["Nathan", "Samuel", "Gad", "Elijah"]
+    },
+    "qb-ver-36": {
+      "q": "Complete the verse: “Thy word is a … unto my feet, and a light unto my path.”",
+      "choices": ["lamp", "guide", "rock", "shield"]
+    },
+    "qb-ver-37": {
+      "q": "Complete the verse: “I will lift up mine eyes unto the …, from whence cometh my help.”",
+      "choices": ["hills", "heavens", "stars", "clouds"]
+    },
+    "qb-ver-38": {
+      "q": "Complete the verse: “The … of the LORD is the beginning of wisdom”",
+      "choices": ["fear", "word", "law", "love"]
+    },
+    "qb-ver-39": {
+      "q": "Complete the verse: “Ask, and it shall be given you; seek, and ye shall find; …, and it shall be opened unto you.”",
+      "choices": ["knock", "pray", "call", "cry"]
+    },
+    "qb-ver-40": {
+      "q": "Complete the verse: “Come unto me, all ye that labour and are heavy laden, and I will give you …”",
+      "choices": ["rest", "peace", "strength", "life"]
+    },
+    "qb-ver-41": {
+      "q": "Complete the verse: “Therefore go and make … of all nations, baptizing them in the name of the Father…”",
+      "choices": ["disciples", "believers", "servants", "children"]
+    },
+    "qb-ver-42": {
+      "q": "Complete the verse: “For the wages of sin is …; but the gift of God is eternal life”",
+      "choices": ["death", "shame", "sorrow", "judgment"]
+    },
+    "qb-ver-43": {
+      "q": "Complete the verse: “But the … of the Spirit is love, joy, peace, longsuffering…”",
+      "choices": ["fruit", "gift", "power", "fire"]
+    },
+    "qb-ver-44": {
+      "q": "Complete the verse: “The LORD bless thee, and … thee”",
+      "choices": ["keep", "guide", "heal", "comfort"]
+    },
+    "qb-ver-45": {
+      "q": "Complete the verse: “And ye shall know the truth, and the truth shall …”",
+      "choices": ["make you free", "save you", "guide you", "judge you"]
+    },
+    "qb-ver-46": {
+      "q": "Which book says: “Behold the Lamb of God, which taketh away the sin of the world”?",
+      "choices": ["John", "Matthew", "Luke", "Mark"]
+    },
+    "qb-ver-47": {
+      "q": "Which book says: “Be still, and know that I am God: I will be exalted among the heathen”?",
+      "choices": ["Psalms", "Proverbs", "Isaiah", "Job"]
+    },
+    "qb-ver-48": {
+      "q": "Which book says: “Believe on the Lord Jesus Christ, and thou shalt be saved, and thy house”?",
+      "choices": ["Acts", "Romans", "Ephesians", "Luke"]
+    },
+    "qb-ver-49": {
+      "q": "Which book says: “For all have sinned, and come short of the glory of God”?",
+      "choices": ["Romans", "Galatians", "Hebrews", "James"]
+    },
+    "qb-ver-50": {
+      "q": "Which book says: “For by grace are ye saved through faith; and that not of yourselves: it is the gift of God”?",
+      "choices": ["Ephesians", "Romans", "Galatians", "Colossians"]
+    },
+    "qb-ver-51": {
+      "q": "Which book says: “To every thing there is a season, and a time to every purpose under the heaven”?",
+      "choices": ["Ecclesiastes", "Proverbs", "Psalms", "Job"]
+    },
+    "qb-ver-52": {
+      "q": "Which book says: “He will wipe every tear from their eyes. There will be no more death…”?",
+      "choices": ["Revelation", "Daniel", "Hebrews", "Jude"]
+    },
+    "qb-ver-53": {
+      "q": "Which book says: “His compassions fail not. They are new every morning: great is thy faithfulness”?",
+      "choices": ["Lamentations", "Psalms", "Ezekiel", "Isaiah"]
+    },
+    "qb-ver-54": {
+      "q": "Which book says: “In the beginning was the Word, and the Word was with God, and the Word was God”?",
+      "choices": ["John", "Genesis", "Matthew", "Hebrews"]
+    },
+    "qb-ver-55": {
+      "q": "Which book says: “Casting all your care upon him; for he careth for you”?",
+      "choices": ["1 Peter", "James", "Philippians", "1 John"]
+    },
+    "qb-at-01": {
+      "q": "On which day did God create man?",
+      "choices": ["The sixth day", "The third day", "The seventh day", "The first day"]
+    },
+    "qb-at-02": {
+      "q": "What name did Adam give his wife?",
+      "choices": ["Eve", "Sarah", "Rachel", "Leah"]
+    },
+    "qb-at-03": {
+      "q": "Which son of Adam killed his brother?",
+      "choices": ["Cain", "Abel", "Seth", "Enoch"]
+    },
+    "qb-at-04": {
+      "q": "What was Abel's occupation?",
+      "choices": ["Shepherd", "Farmer", "Hunter", "Fisherman"]
+    },
+    "qb-at-05": {
+      "q": "For how many days and nights did it rain during the Flood?",
+      "choices": ["40", "7", "100", "150"]
+    },
+    "qb-at-06": {
+      "q": "Which bird did Noah send out of the ark first?",
+      "choices": ["A raven", "A dove", "An eagle", "A sparrow"]
+    },
+    "qb-at-07": {
+      "q": "What sign of the covenant did God give after the Flood?",
+      "choices": ["A rainbow", "A star", "A pillar of fire", "A burning bush"]
+    },
+    "qb-at-08": {
+      "q": "At Babel, what did God confuse?",
+      "choices": ["Their language", "Their tools", "Their flocks", "Their names"]
+    },
+    "qb-at-09": {
+      "q": "From which city of the Chaldeans did Abram's family set out?",
+      "choices": ["Ur", "Nineveh", "Jericho", "Sodom"]
+    },
+    "qb-at-10": {
+      "q": "How old was Abraham when Isaac was born?",
+      "choices": ["100 years", "75 years", "90 years", "120 years"]
+    },
+    "qb-at-11": {
+      "q": "Which son did Abram have with Hagar?",
+      "choices": ["Ishmael", "Isaac", "Esau", "Lot"]
+    },
+    "qb-at-12": {
+      "q": "What did God provide Abraham to sacrifice instead of Isaac?",
+      "choices": ["A ram", "A calf", "A dove", "A goat"]
+    },
+    "qb-at-13": {
+      "q": "What did Lot's wife become?",
+      "choices": ["A pillar of salt", "A pillar of stone", "A heap of ashes", "A pillar of sand"]
+    },
+    "qb-at-14": {
+      "q": "Who became Isaac's wife?",
+      "choices": ["Rebekah", "Rachel", "Leah", "Hagar"]
+    },
+    "qb-at-15": {
+      "q": "What did Esau sell his birthright for?",
+      "choices": ["Lentil stew", "Roast lamb", "Figs and honey", "Ten pieces of silver"]
+    },
+    "qb-at-16": {
+      "q": "What new name did God give Jacob?",
+      "choices": ["Israel", "Judah", "Benjamin", "Reuben"]
+    },
+    "qb-at-17": {
+      "q": "Jacob wanted to marry Rachel, but whom did Laban give him first?",
+      "choices": ["Leah", "Bilhah", "Zilpah", "Dinah"]
+    },
+    "qb-at-18": {
+      "q": "What gift did Jacob give his son Joseph?",
+      "choices": ["A coat of many colours", "A gold ring", "A sword", "A shepherd's staff"]
+    },
+    "qb-at-19": {
+      "q": "For how many pieces of silver did his brothers sell Joseph?",
+      "choices": ["20", "30", "10", "50"]
+    },
+    "qb-at-20": {
+      "q": "In Pharaoh's dream, what did the seven thin cows announce?",
+      "choices": ["Seven years of famine", "Seven years of war", "Seven plagues", "Seven kings"]
+    },
+    "qb-at-21": {
+      "q": "Who found baby Moses in a basket on the Nile?",
+      "choices": ["Pharaoh's daughter", "Pharaoh's wife", "Pharaoh's servant", "A midwife"]
+    },
+    "qb-at-22": {
+      "q": "Near which mountain did God appear to Moses in the burning bush?",
+      "choices": ["Horeb", "Ararat", "Carmel", "Nebo"]
+    },
+    "qb-at-23": {
+      "q": "What was the first plague of Egypt?",
+      "choices": ["Water turned to blood", "Frogs", "Locusts", "Darkness"]
+    },
+    "qb-at-24": {
+      "q": "What was the tenth and last plague of Egypt?",
+      "choices": ["Death of the firstborn", "Hail", "Darkness", "Boils"]
+    },
+    "qb-at-25": {
+      "q": "Which sea did God part before Israel?",
+      "choices": ["The Red Sea", "The Dead Sea", "The Sea of Galilee", "The Mediterranean"]
+    },
+    "qb-at-26": {
+      "q": "What food fell from heaven each morning in the wilderness?",
+      "choices": ["Manna", "Honey", "Figs", "Barley bread"]
+    },
+    "qb-at-27": {
+      "q": "What idol did the Israelites make at the foot of Sinai?",
+      "choices": ["A golden calf", "A silver eagle", "A bronze lion", "A stone serpent"]
+    },
+    "qb-at-28": {
+      "q": "On what were the Ten Commandments written?",
+      "choices": ["Tablets of stone", "A papyrus scroll", "Clay tablets", "Wooden boards"]
+    },
+    "qb-at-29": {
+      "q": "Which brother of Moses was to speak to the people for him?",
+      "choices": ["Aaron", "Joshua", "Caleb", "Jethro"]
+    },
+    "qb-at-30": {
+      "q": "Which animal spoke to Balaam?",
+      "choices": ["His donkey", "His camel", "An ox", "A serpent"]
+    },
+    "qb-at-31": {
+      "q": "Who succeeded Moses as leader of Israel?",
+      "choices": ["Joshua", "Caleb", "Aaron", "Eleazar"]
+    },
+    "qb-at-32": {
+      "q": "On the seventh day, how many times did Israel march around Jericho?",
+      "choices": ["7 times", "Once", "3 times", "12 times"]
+    },
+    "qb-at-33": {
+      "q": "What did Rahab tie in her window to be spared?",
+      "choices": ["A scarlet cord", "A white sheet", "A lit lamp", "An olive branch"]
+    },
+    "qb-at-34": {
+      "q": "With how many men did Gideon defeat the Midianites?",
+      "choices": ["300", "700", "3,000", "12,000"]
+    },
+    "qb-at-35": {
+      "q": "Which prophetess judged Israel under a palm tree?",
+      "choices": ["Deborah", "Jael", "Hannah", "Naomi"]
+    },
+    "qb-at-36": {
+      "q": "Where was the secret of Samson's strength?",
+      "choices": ["In his hair", "In his sword", "In his belt", "In his ring"]
+    },
+    "qb-at-37": {
+      "q": "With what did Samson strike down a thousand Philistines?",
+      "choices": ["A donkey's jawbone", "A sword", "A club", "A spear"]
+    },
+    "qb-at-38": {
+      "q": "To whom did Ruth say, \"Where you go I will go\"?",
+      "choices": ["Naomi", "Orpah", "Boaz", "Hannah"]
+    },
+    "qb-at-39": {
+      "q": "What was the name of the son Hannah asked God for?",
+      "choices": ["Samuel", "Samson", "Eli", "Joel"]
+    },
+    "qb-at-40": {
+      "q": "How many smooth stones did David choose to face Goliath?",
+      "choices": ["5", "3", "7", "1"]
+    },
+    "qb-at-41": {
+      "q": "Which Philistine city was Goliath from?",
+      "choices": ["Gath", "Gaza", "Ashdod", "Hebron"]
+    },
+    "qb-at-42": {
+      "q": "What sign did God give Noah as a promise after the flood?",
+      "choices": ["A rainbow", "A dove", "A star", "A pillar of fire"]
+    },
+    "qb-at-43": {
+      "q": "How many days was Jonah inside the great fish?",
+      "choices": ["3 days", "1 day", "7 days", "40 days"]
+    },
+    "qb-at-44": {
+      "q": "To which city did God send Jonah to preach?",
+      "choices": ["Nineveh", "Babylon", "Tarshish", "Jerusalem"]
+    },
+    "qb-at-45": {
+      "q": "Which prophet foretold: \"A virgin shall conceive... Immanuel\"?",
+      "choices": ["Isaiah", "Jeremiah", "Ezekiel", "Amos"]
+    },
+    "qb-at-46": {
+      "q": "Which prophet saw a valley full of dry bones?",
+      "choices": ["Ezekiel", "Isaiah", "Jeremiah", "Hosea"]
+    },
+    "qb-at-47": {
+      "q": "Which prophet was thrown into a muddy cistern?",
+      "choices": ["Jeremiah", "Isaiah", "Ezekiel", "Amos"]
+    },
+    "qb-at-48": {
+      "q": "What is the first book of the Bible?",
+      "choices": ["Genesis", "Exodus", "Leviticus", "Numbers"]
+    },
+    "qb-at-49": {
+      "q": "What is the last book of the Old Testament?",
+      "choices": ["Malachi", "Zechariah", "Daniel", "Job"]
+    },
+    "qb-at-50": {
+      "q": "Who lived the longest according to the Bible?",
+      "choices": ["Methuselah", "Noah", "Adam", "Abraham"]
+    },
+    "qb-nt-01": {
+      "q": "In which town was Jesus born?",
+      "choices": ["Bethlehem", "Nazareth", "Jerusalem", "Capernaum"]
+    },
+    "qb-nt-02": {
+      "q": "Which angel told Mary she would be the mother of Jesus?",
+      "choices": ["Gabriel", "Michael", "Raphael", "Uriel"]
+    },
+    "qb-nt-03": {
+      "q": "Who baptized Jesus?",
+      "choices": ["John the Baptist", "Peter", "Andrew", "Elijah"]
+    },
+    "qb-nt-04": {
+      "q": "In which river was Jesus baptized?",
+      "choices": ["The Jordan", "The Nile", "The Euphrates", "The Tigris"]
+    },
+    "qb-nt-05": {
+      "q": "What did John the Baptist eat in the wilderness?",
+      "choices": ["Locusts and wild honey", "Bread and fish", "Manna and quail", "Figs and olives"]
+    },
+    "qb-nt-06": {
+      "q": "What was Peter's job before he followed Jesus?",
+      "choices": ["Fisherman", "Carpenter", "Tax collector", "Shepherd"]
+    },
+    "qb-nt-07": {
+      "q": "Which apostle was a tax collector?",
+      "choices": ["Matthew", "Thomas", "John", "Andrew"]
+    },
+    "qb-nt-08": {
+      "q": "Which disciple betrayed Jesus?",
+      "choices": ["Judas Iscariot", "Peter", "Thomas", "Bartholomew"]
+    },
+    "qb-nt-09": {
+      "q": "For how many pieces of silver did Judas betray Jesus?",
+      "choices": ["30", "20", "40", "50"]
+    },
+    "qb-nt-10": {
+      "q": "What was Jesus' first miracle, at the wedding in Cana?",
+      "choices": ["Turning water into wine", "Multiplying the loaves", "Healing a blind man", "Walking on water"]
+    },
+    "qb-nt-11": {
+      "q": "How many loaves did Jesus use to feed the 5,000?",
+      "choices": ["Five", "Seven", "Three", "Twelve"]
+    },
+    "qb-nt-12": {
+      "q": "Which disciple walked on the water toward Jesus?",
+      "choices": ["Peter", "John", "James", "Andrew"]
+    },
+    "qb-nt-13": {
+      "q": "In the parable, who stops to help the wounded man on the road to Jericho?",
+      "choices": ["A Samaritan", "A priest", "A Levite", "A Pharisee"]
+    },
+    "qb-nt-14": {
+      "q": "In the parable of the prodigal son, what job does the son take when he is broke?",
+      "choices": ["Feeding pigs", "Herding sheep", "Fishing", "Picking grapes"]
+    },
+    "qb-nt-15": {
+      "q": "In the parable of the sower, what does the seed represent?",
+      "choices": ["The word of God", "Faith", "Money", "Time"]
+    },
+    "qb-nt-16": {
+      "q": "In which village did Lazarus, Martha and Mary live?",
+      "choices": ["Bethany", "Bethlehem", "Nazareth", "Jericho"]
+    },
+    "qb-nt-17": {
+      "q": "How many days had Lazarus been in the tomb when Jesus arrived?",
+      "choices": ["Four", "Three", "Two", "Seven"]
+    },
+    "qb-nt-18": {
+      "q": "What kind of tree did Zacchaeus climb to see Jesus?",
+      "choices": ["A sycamore", "An olive tree", "A palm tree", "A cedar"]
+    },
+    "qb-nt-19": {
+      "q": "When did Nicodemus first come to see Jesus?",
+      "choices": ["At night", "At dawn", "At noon", "On the Sabbath"]
+    },
+    "qb-nt-20": {
+      "q": "Which Roman governor handed Jesus over to be crucified?",
+      "choices": ["Pontius Pilate", "Felix", "Festus", "Quirinius"]
+    },
+    "qb-nt-21": {
+      "q": "Which prisoner did the crowd ask Pilate to release?",
+      "choices": ["Barabbas", "Barnabas", "Bartimaeus", "Bartholomew"]
+    },
+    "qb-nt-22": {
+      "q": "Who was forced to carry Jesus' cross?",
+      "choices": ["Simon of Cyrene", "Joseph of Arimathea", "Nicodemus", "Simon Peter"]
+    },
+    "qb-nt-23": {
+      "q": "What is the name of the place where Jesus was crucified?",
+      "choices": ["Golgotha", "Gethsemane", "Bethany", "Emmaus"]
+    },
+    "qb-nt-24": {
+      "q": "Where did Jesus pray just before his arrest?",
+      "choices": ["Gethsemane", "Golgotha", "Emmaus", "Mount Carmel"]
+    },
+    "qb-nt-25": {
+      "q": "Who asked Pilate for Jesus' body in order to bury it?",
+      "choices": ["Joseph of Arimathea", "Simon of Cyrene", "Lazarus", "Barnabas"]
+    },
+    "qb-nt-26": {
+      "q": "How many times did Peter deny Jesus?",
+      "choices": ["Three times", "Twice", "Seven times", "Once"]
+    },
+    "qb-nt-27": {
+      "q": "According to John's Gospel, who first saw the risen Jesus near the tomb?",
+      "choices": ["Mary Magdalene", "Peter", "John", "Thomas"]
+    },
+    "qb-nt-28": {
+      "q": "Which disciple would not believe in the resurrection without seeing Jesus' wounds?",
+      "choices": ["Thomas", "Philip", "Andrew", "Matthew"]
+    },
+    "qb-nt-29": {
+      "q": "Toward which village were the two disciples walking when they met the risen Jesus?",
+      "choices": ["Emmaus", "Bethany", "Jericho", "Nain"]
+    },
+    "qb-nt-30": {
+      "q": "For how many days did the risen Jesus appear before his ascension?",
+      "choices": ["40 days", "7 days", "12 days", "50 days"]
+    },
+    "qb-nt-31": {
+      "q": "At Pentecost, in what form did the Holy Spirit appear?",
+      "choices": ["Tongues of fire", "A dove", "A cloud", "A rainbow"]
+    },
+    "qb-nt-32": {
+      "q": "About how many people were baptized on the day of Pentecost?",
+      "choices": ["3,000", "5,000", "120", "12,000"]
+    },
+    "qb-nt-33": {
+      "q": "Who was chosen to replace Judas among the twelve apostles?",
+      "choices": ["Matthias", "Barnabas", "Silas", "Stephen"]
+    },
+    "qb-nt-34": {
+      "q": "Who was the first Christian martyr, stoned in Jerusalem?",
+      "choices": ["Stephen", "James", "Peter", "Philip"]
+    },
+    "qb-nt-35": {
+      "q": "Philip baptized a royal official from which country?",
+      "choices": ["Ethiopia", "Egypt", "Rome", "Greece"]
+    },
+    "qb-nt-36": {
+      "q": "On which road did Saul meet Jesus and get converted?",
+      "choices": ["The road to Damascus", "The road to Emmaus", "The road to Jericho", "The road to Gaza"]
+    },
+    "qb-nt-37": {
+      "q": "Which disciple in Damascus laid hands on Saul so he could see again?",
+      "choices": ["Ananias", "Barnabas", "Peter", "Silas"]
+    },
+    "qb-nt-38": {
+      "q": "In which city were the disciples first called Christians?",
+      "choices": ["Antioch", "Jerusalem", "Rome", "Corinth"]
+    },
+    "qb-nt-39": {
+      "q": "What did Lydia, converted in Philippi, sell?",
+      "choices": ["Purple cloth", "Spices", "Pottery", "Olive oil"]
+    },
+    "qb-nt-40": {
+      "q": "In which city were Paul and Silas freed from prison by an earthquake?",
+      "choices": ["Philippi", "Corinth", "Athens", "Ephesus"]
+    },
+    "qb-nt-41": {
+      "q": "What trade did Paul share with Aquila and Priscilla?",
+      "choices": ["Tentmaker", "Fisherman", "Potter", "Shepherd"]
+    },
+    "qb-nt-42": {
+      "q": "In which city was the apostle Paul born?",
+      "choices": ["Tarsus", "Antioch", "Damascus", "Corinth"]
+    },
+    "qb-nt-43": {
+      "q": "Which Levite from Cyprus did the apostles call \"son of encouragement\"?",
+      "choices": ["Barnabas", "Silas", "Stephen", "Timothy"]
+    },
+    "qb-nt-44": {
+      "q": "On which island was Paul shipwrecked on his way to Rome?",
+      "choices": ["Malta", "Cyprus", "Crete", "Patmos"]
+    },
+    "qb-nt-45": {
+      "q": "On which island was John when he received the Revelation?",
+      "choices": ["Patmos", "Malta", "Rhodes", "Cyprus"]
+    },
+    "qb-nt-46": {
+      "q": "Which young companion of Paul received two letters bearing his name?",
+      "choices": ["Timothy", "Titus", "Philemon", "Silas"]
+    },
+    "qb-nt-47": {
+      "q": "How many books are in the New Testament?",
+      "choices": ["27", "39", "66", "22"]
+    },
+    "qb-nt-48": {
+      "q": "What is the first book of the New Testament?",
+      "choices": ["Matthew", "Mark", "John", "Acts"]
+    },
+    "qb-nt-49": {
+      "q": "Which sister of Martha sat at Jesus' feet to listen to him?",
+      "choices": ["Mary", "Salome", "Joanna", "Elizabeth"]
+    },
+    "qb-nt-50": {
+      "q": "Which prayer did Jesus teach in the Sermon on the Mount?",
+      "choices": ["The Lord's Prayer", "The Magnificat", "The Shema", "Psalm 23"]
+    },
     "bib-moise": {
       "q": "Which person am I?",
       "clues": ["My name recalls a word meaning “drawn out of the water”.", "I lived for many years as a shepherd in the land of Midian.", "My father-in-law was called Jethro.", "My brother Aaron often spoke for me.", "I struck a rock to make water flow from it.", "I saw a bush that burned without burning up.", "I announced plagues to Pharaoh.", "As a baby, I was found in a basket on the Nile.", "I led the Hebrew people out of Egypt.", "I received the Ten Commandments on Mount Sinai."],

@@ -296,6 +296,9 @@ export default {
     "theme.place": "Lieux",
     "theme.object": "Objets",
     "theme.verse": "Versets",
+    "theme.kings": "Rois",
+    "theme.ot": "Ancien Testament",
+    "theme.nt": "Nouveau Testament",
     "theme.animals": "Animaux",
     "theme.food": "Nourriture",
     "theme.home": "Maison",
@@ -1907,6 +1910,17 @@ export default {
         "Quand les 30 cartes sont jouées, le plus de cartes gagne."
       ]
     },
+    "quiz-biblique": {
+      "name": "Quiz biblique en direct",
+      "description": "Plus de 200 questions sur la Bible : rois, versets, Ancien et Nouveau Testament. Un écran pose les questions, chacun répond sur son téléphone. Répondre vite rapporte plus.",
+      "goal": "marquer le plus de points en répondant juste et vite sur ton téléphone.",
+      "rules": [
+        "Un grand écran affiche la salle : chaque joueur la rejoint sur son téléphone par QR code, lien ou code.",
+        "Les 15 questions, tirées parmi plus de 200, s'affichent sur le grand écran ; chacun répond sur son téléphone, en 20 secondes.",
+        "Une bonne réponse rapporte 500 points, plus jusqu'à 500 points selon ta rapidité.",
+        "Après la dernière question, le plus de points gagne."
+      ]
+    },
     "quiz-direct": {
       "name": "Quiz en direct",
       "description": "Un écran pose les questions, chacun répond sur son téléphone : rejoins la salle par QR code, lien ou code. La rapidité rapporte un bonus.",
@@ -1942,6 +1956,846 @@ export default {
     }
   },
   "questions": {
+    "qb-roi-01": {
+      "q": "Qui fut le premier roi d'Israël ?",
+      "choices": ["Saül", "David", "Samuel", "Salomon"]
+    },
+    "qb-roi-02": {
+      "q": "Quel prophète oignit le jeune David comme roi ?",
+      "choices": ["Samuel", "Nathan", "Élie", "Gad"]
+    },
+    "qb-roi-03": {
+      "q": "Quel fils de David lui succéda sur le trône ?",
+      "choices": ["Salomon", "Absalom", "Amnon", "Adonija"]
+    },
+    "qb-roi-04": {
+      "q": "À Gabaon, que demanda Salomon à Dieu ?",
+      "choices": ["La sagesse", "La richesse", "Une longue vie", "La victoire"]
+    },
+    "qb-roi-05": {
+      "q": "Quel roi bâtit le premier temple de Jérusalem ?",
+      "choices": ["Salomon", "David", "Ézéchias", "Josias"]
+    },
+    "qb-roi-06": {
+      "q": "Quelle reine vint éprouver Salomon par des énigmes ?",
+      "choices": ["La reine de Saba", "La reine Jézabel", "La reine Vasthi", "La reine Athalie"]
+    },
+    "qb-roi-07": {
+      "q": "Quel géant philistin David affronta-t-il ?",
+      "choices": ["Goliath", "Og", "Sisera", "Anak"]
+    },
+    "qb-roi-08": {
+      "q": "Avec quelle arme David vainquit-il le géant ?",
+      "choices": ["Une fronde", "Une épée", "Une lance", "Un arc"]
+    },
+    "qb-roi-09": {
+      "q": "Quel prophète reprit David après son péché avec Bath-Schéba ?",
+      "choices": ["Nathan", "Samuel", "Gad", "Élie"]
+    },
+    "qb-roi-10": {
+      "q": "Comment s'appelait le mari de Bath-Schéba ?",
+      "choices": ["Urie", "Joab", "Abner", "Nabal"]
+    },
+    "qb-roi-11": {
+      "q": "Quel fils rebelle de David resta suspendu par la tête à un chêne ?",
+      "choices": ["Absalom", "Amnon", "Adonija", "Salomon"]
+    },
+    "qb-roi-12": {
+      "q": "Quel roi d'Israël avait pour femme Jézabel ?",
+      "choices": ["Achab", "Jéhu", "Omri", "Jéroboam"]
+    },
+    "qb-roi-13": {
+      "q": "Sur quelle montagne Élie affronta-t-il les prophètes de Baal ?",
+      "choices": ["Le Carmel", "Le Sinaï", "L'Horeb", "Le Thabor"]
+    },
+    "qb-roi-14": {
+      "q": "Qui ordonna de jeter Jézabel par la fenêtre ?",
+      "choices": ["Jéhu", "Joram", "Achazia", "Hazaël"]
+    },
+    "qb-roi-15": {
+      "q": "Qui fut le premier roi du royaume du Nord (Israël) après le schisme ?",
+      "choices": ["Jéroboam", "Roboam", "Omri", "Achab"]
+    },
+    "qb-roi-16": {
+      "q": "Sous quel fils de Salomon dix tribus se séparèrent-elles ?",
+      "choices": ["Roboam", "Jéroboam", "Abijam", "Asa"]
+    },
+    "qb-roi-17": {
+      "q": "Dans quelles villes Jéroboam plaça-t-il deux veaux d'or ?",
+      "choices": ["Béthel et Dan", "Silo et Gabaon", "Hébron et Beer-Schéba", "Samarie et Jéricho"]
+    },
+    "qb-roi-18": {
+      "q": "Quel roi de Juda, malade à mourir, reçut quinze ans de vie en plus ?",
+      "choices": ["Ézéchias", "Josias", "Ozias", "Asa"]
+    },
+    "qb-roi-19": {
+      "q": "Comme signe de guérison pour un roi, de combien de degrés l'ombre recula-t-elle ?",
+      "choices": ["10", "7", "5", "12"]
+    },
+    "qb-roi-20": {
+      "q": "Sous quel roi le livre de la loi fut-il retrouvé dans le temple ?",
+      "choices": ["Josias", "Ézéchias", "Joas", "Manassé"]
+    },
+    "qb-roi-21": {
+      "q": "Quel roi fut frappé de lèpre pour avoir brûlé de l'encens dans le temple ?",
+      "choices": ["Ozias", "Ézéchias", "Achaz", "Jotham"]
+    },
+    "qb-roi-22": {
+      "q": "Quel roi de Juda régna le plus longtemps, 55 ans ?",
+      "choices": ["Manassé", "Ozias", "Asa", "Josias"]
+    },
+    "qb-roi-23": {
+      "q": "Quel roi de Babylone prit Jérusalem et emmena Juda en exil ?",
+      "choices": ["Nebucadnetsar", "Cyrus", "Darius", "Sanchérib"]
+    },
+    "qb-roi-24": {
+      "q": "Dans le songe de la statue, de quoi était faite la tête ?",
+      "choices": ["D'or", "D'argent", "D'airain", "De fer"]
+    },
+    "qb-roi-25": {
+      "q": "Où furent jetés Schadrac, Méschac et Abed-Nego ?",
+      "choices": ["Dans une fournaise", "Dans la fosse aux lions", "Dans une citerne", "Dans une prison"]
+    },
+    "qb-roi-26": {
+      "q": "Quel roi vit une main écrire sur la muraille pendant un festin ?",
+      "choices": ["Belschatsar", "Nebucadnetsar", "Darius", "Cyrus"]
+    },
+    "qb-roi-27": {
+      "q": "Sous quel roi Daniel fut-il jeté dans la fosse aux lions ?",
+      "choices": ["Darius", "Cyrus", "Belschatsar", "Nebucadnetsar"]
+    },
+    "qb-roi-28": {
+      "q": "Quel roi perse permit aux Juifs de rentrer rebâtir le temple ?",
+      "choices": ["Cyrus", "Darius", "Assuérus", "Artaxerxès"]
+    },
+    "qb-roi-29": {
+      "q": "De quel roi Esther devint-elle la reine ?",
+      "choices": ["Assuérus", "Darius", "Cyrus", "Artaxerxès"]
+    },
+    "qb-roi-30": {
+      "q": "Quelle reine fut répudiée avant qu'Esther ne soit choisie ?",
+      "choices": ["Vasthi", "Jézabel", "Athalie", "Mical"]
+    },
+    "qb-roi-31": {
+      "q": "Dans le livre d'Esther, qui complota d'exterminer les Juifs ?",
+      "choices": ["Haman", "Agag", "Sanballat", "Tobija"]
+    },
+    "qb-roi-32": {
+      "q": "Quel cousin éleva Esther comme sa fille ?",
+      "choices": ["Mardochée", "Néhémie", "Esdras", "Daniel"]
+    },
+    "qb-roi-33": {
+      "q": "À Bethléhem, Hérode fit tuer les enfants de quel âge ?",
+      "choices": ["Deux ans et moins", "Un an et moins", "Trois ans et moins", "Cinq ans et moins"]
+    },
+    "qb-roi-34": {
+      "q": "Quel roi les mages rencontrèrent-ils à Jérusalem ?",
+      "choices": ["Hérode", "Pilate", "César Auguste", "Caïphe"]
+    },
+    "qb-roi-35": {
+      "q": "Qui rêva de sept vaches grasses et sept vaches maigres ?",
+      "choices": ["Pharaon", "Potiphar", "Nebucadnetsar", "Abimélec"]
+    },
+    "qb-roi-36": {
+      "q": "Combien de plaies Dieu envoya-t-il sur l'Égypte du temps de Moïse ?",
+      "choices": ["10", "7", "12", "9"]
+    },
+    "qb-roi-37": {
+      "q": "Dans quelle ville Saül consulta-t-il une femme qui évoquait les morts ?",
+      "choices": ["Endor", "Jéricho", "Guibea", "Rama"]
+    },
+    "qb-roi-38": {
+      "q": "Quel fils de Saül était l'ami fidèle de David ?",
+      "choices": ["Jonathan", "Isch-Boscheth", "Mephibosheth", "Abner"]
+    },
+    "qb-roi-39": {
+      "q": "De quelle tribu était le roi Saül ?",
+      "choices": ["Benjamin", "Juda", "Éphraïm", "Lévi"]
+    },
+    "qb-roi-40": {
+      "q": "De quelle ville venait le jeune berger David ?",
+      "choices": ["Bethléhem", "Nazareth", "Hébron", "Jéricho"]
+    },
+    "qb-roi-41": {
+      "q": "Comment s'appelait le père de David ?",
+      "choices": ["Isaï", "Obed", "Boaz", "Elkana"]
+    },
+    "qb-roi-42": {
+      "q": "De quel instrument David jouait-il pour apaiser Saül ?",
+      "choices": ["La harpe", "La flûte", "La trompette", "Le tambourin"]
+    },
+    "qb-roi-43": {
+      "q": "Combien de femmes (princesses) eut le roi Salomon ?",
+      "choices": ["700", "300", "1000", "500"]
+    },
+    "qb-roi-44": {
+      "q": "Deux femmes se disputent un enfant : que propose Salomon ?",
+      "choices": ["Couper l'enfant en deux", "Tirer au sort", "Attendre une année", "Interroger un prophète"]
+    },
+    "qb-roi-45": {
+      "q": "Quel prophète fut enlevé au ciel dans un tourbillon ?",
+      "choices": ["Élie", "Élisée", "Hénoc", "Ésaïe"]
+    },
+    "qb-roi-46": {
+      "q": "Quel chef de l'armée syrienne fut guéri de la lèpre grâce à Élisée ?",
+      "choices": ["Naaman", "Hazaël", "Ben-Hadad", "Retsin"]
+    },
+    "qb-roi-47": {
+      "q": "Près de quel torrent Élie fut-il nourri par des corbeaux ?",
+      "choices": ["Kerith", "Cédron", "Jabbok", "Arnon"]
+    },
+    "qb-roi-48": {
+      "q": "Quel roi d'Assyrie assiégea Jérusalem au temps d'Ézéchias ?",
+      "choices": ["Sanchérib", "Salmanasar", "Tiglath-Piléser", "Nebucadnetsar"]
+    },
+    "qb-roi-49": {
+      "q": "Quelle reine fit périr la famille royale de Juda et régna six ans ?",
+      "choices": ["Athalie", "Jézabel", "Vasthi", "Mical"]
+    },
+    "qb-roi-50": {
+      "q": "Quel jeune prince resta caché six ans dans le temple avant d'être roi ?",
+      "choices": ["Joas", "Josias", "Jotham", "Jojakin"]
+    },
+    "qb-roi-51": {
+      "q": "Quel homme refusa de vendre sa vigne au roi Achab ?",
+      "choices": ["Naboth", "Nabal", "Urie", "Abdias"]
+    },
+    "qb-roi-52": {
+      "q": "Qu'est-ce qu'Élie annonça au roi Achab qu'il n'y aurait plus ?",
+      "choices": ["Ni pluie ni rosée", "Ni blé ni orge", "Ni vin ni huile", "Ni neige ni grêle"]
+    },
+    "qb-roi-53": {
+      "q": "Combien d'années le roi David régna-t-il en tout ?",
+      "choices": ["40 ans", "30 ans", "33 ans", "50 ans"]
+    },
+    "qb-roi-54": {
+      "q": "Dans quelle ville David fut-il d'abord oint roi sur Juda ?",
+      "choices": ["Hébron", "Jérusalem", "Bethléhem", "Silo"]
+    },
+    "qb-roi-55": {
+      "q": "À quel peuple David prit-il la forteresse de Sion (Jérusalem) ?",
+      "choices": ["Les Jébusiens", "Les Philistins", "Les Amalécites", "Les Moabites"]
+    },
+    "qb-ver-01": {
+      "q": "Complétez : « Au commencement, Dieu créa les cieux et la … »",
+      "choices": ["terre", "mer", "lumière", "vie"]
+    },
+    "qb-ver-02": {
+      "q": "Complétez : « Car Dieu a tant aimé le … qu'il a donné son Fils unique »",
+      "choices": ["monde", "peuple", "ciel", "pécheur"]
+    },
+    "qb-ver-03": {
+      "q": "Complétez : « L'Éternel est mon … : je ne manquerai de rien. »",
+      "choices": ["berger", "roi", "rocher", "bouclier"]
+    },
+    "qb-ver-04": {
+      "q": "Complétez : « Je suis le chemin, la …, et la vie. »",
+      "choices": ["vérité", "lumière", "porte", "paix"]
+    },
+    "qb-ver-05": {
+      "q": "Complétez : « Je puis tout par celui qui me … »",
+      "choices": ["fortifie", "guide", "soutient", "sauve"]
+    },
+    "qb-ver-06": {
+      "q": "Complétez : « Nous savons, du reste, que toutes choses concourent … de ceux qui aiment Dieu »",
+      "choices": ["au bien", "à la gloire", "au salut", "à la joie"]
+    },
+    "qb-ver-07": {
+      "q": "Dans quel livre est-il écrit : « Confie-toi en l'Éternel de tout ton cœur, et ne t'appuie pas sur ta sagesse » ?",
+      "choices": ["Proverbes", "Psaumes", "Ecclésiaste", "Job"]
+    },
+    "qb-ver-08": {
+      "q": "Dans quel livre est-il écrit : « Je connais les projets que j'ai formés sur vous, dit l'Éternel, projets de paix et non de malheur… » ?",
+      "choices": ["Jérémie", "Ésaïe", "Ézéchiel", "Daniel"]
+    },
+    "qb-ver-09": {
+      "q": "Complétez : « Cherchez premièrement le … et la justice de Dieu »",
+      "choices": ["royaume", "visage", "pardon", "salut"]
+    },
+    "qb-ver-10": {
+      "q": "Complétez : « …la foi, l'espérance, la charité ; mais la plus grande de ces choses, c'est la … »",
+      "choices": ["charité", "foi", "espérance", "sagesse"]
+    },
+    "qb-ver-11": {
+      "q": "Complétez : « Donne-nous aujourd'hui notre … quotidien »",
+      "choices": ["pain", "repas", "salut", "secours"]
+    },
+    "qb-ver-12": {
+      "q": "Complétez : « Heureux ceux qui procurent la paix, car ils seront appelés … »",
+      "choices": ["fils de Dieu", "amis de Dieu", "rois de la terre", "héritiers du ciel"]
+    },
+    "qb-ver-13": {
+      "q": "Complétez : « Heureux les débonnaires, car ils hériteront … »",
+      "choices": ["la terre", "le ciel", "le royaume", "la vie"]
+    },
+    "qb-ver-14": {
+      "q": "Dans quel livre est-il écrit : « Ne t'effraie point… car l'Éternel, ton Dieu, est avec toi dans tout ce que tu entreprendras » ?",
+      "choices": ["Josué", "Juges", "Exode", "1 Samuel"]
+    },
+    "qb-ver-15": {
+      "q": "Complétez : « Ceux qui se confient en l'Éternel renouvellent leur force. Ils prennent le vol comme les … »",
+      "choices": ["aigles", "colombes", "anges", "oiseaux"]
+    },
+    "qb-ver-16": {
+      "q": "Dans quel livre est-il écrit : « Or la foi est une ferme assurance des choses qu'on espère, une démonstration de celles qu'on ne voit pas » ?",
+      "choices": ["Hébreux", "Romains", "Jacques", "Galates"]
+    },
+    "qb-ver-17": {
+      "q": "Dans quel livre est-il écrit : « …que tu pratiques la justice, que tu aimes la miséricorde, et que tu marches humblement avec ton Dieu » ?",
+      "choices": ["Michée", "Amos", "Osée", "Joël"]
+    },
+    "qb-ver-18": {
+      "q": "Qui a dit : « Où tu iras j'irai… ton peuple sera mon peuple, et ton Dieu sera mon Dieu » ?",
+      "choices": ["Ruth", "Orpa", "Naomi", "Esther"]
+    },
+    "qb-ver-19": {
+      "q": "Qui a dit : « L'Éternel a donné, et l'Éternel a ôté ; que le nom de l'Éternel soit béni ! »",
+      "choices": ["Job", "David", "Salomon", "Abraham"]
+    },
+    "qb-ver-20": {
+      "q": "Qui a dit : « Suis-je le gardien de mon frère ? »",
+      "choices": ["Caïn", "Abel", "Ésaü", "Joseph"]
+    },
+    "qb-ver-21": {
+      "q": "Qui a dit : « Moi et ma maison, nous servirons l'Éternel » ?",
+      "choices": ["Josué", "Moïse", "Caleb", "Gédéon"]
+    },
+    "qb-ver-22": {
+      "q": "Quel enfant a répondu à Dieu dans la nuit : « Parle, car ton serviteur écoute » ?",
+      "choices": ["Samuel", "David", "Joseph", "Saül"]
+    },
+    "qb-ver-23": {
+      "q": "Qui a dit : « Me voici, envoie-moi » ?",
+      "choices": ["Ésaïe", "Jérémie", "Jonas", "Élie"]
+    },
+    "qb-ver-24": {
+      "q": "Qui a dit : « Tu es le Christ, le Fils du Dieu vivant » ?",
+      "choices": ["Pierre", "Jean", "Thomas", "André"]
+    },
+    "qb-ver-25": {
+      "q": "Qui a dit : « Mon Seigneur et mon Dieu ! »",
+      "choices": ["Thomas", "Pierre", "Jean", "Philippe"]
+    },
+    "qb-ver-26": {
+      "q": "Qui a dit : « Je suis la servante du Seigneur ; qu'il me soit fait selon ta parole ! »",
+      "choices": ["Marie", "Élisabeth", "Marthe", "Sara"]
+    },
+    "qb-ver-27": {
+      "q": "Qui a dit : « Qu'est-ce que la vérité ? »",
+      "choices": ["Pilate", "Hérode", "Caïphe", "Festus"]
+    },
+    "qb-ver-28": {
+      "q": "Qui a dit : « Père, pardonne-leur, car ils ne savent ce qu'ils font » ?",
+      "choices": ["Jésus", "Étienne", "Paul", "Pierre"]
+    },
+    "qb-ver-29": {
+      "q": "Qui a dit : « J'ai combattu le bon combat, j'ai achevé la course, j'ai gardé la foi » ?",
+      "choices": ["Paul", "Pierre", "Timothée", "Jacques"]
+    },
+    "qb-ver-30": {
+      "q": "Qui a dit : « Il faut qu'il croisse, et que je diminue » ?",
+      "choices": ["Jean-Baptiste", "Paul", "Pierre", "Élie"]
+    },
+    "qb-ver-31": {
+      "q": "Qui a dit : « Mon fils, Dieu se pourvoira lui-même de l'agneau pour l'holocauste » ?",
+      "choices": ["Abraham", "Isaac", "Jacob", "Noé"]
+    },
+    "qb-ver-32": {
+      "q": "Qui a dit : « J'entrerai chez le roi malgré la loi, et si je dois périr, je périrai » ?",
+      "choices": ["Esther", "Ruth", "Débora", "Abigaïl"]
+    },
+    "qb-ver-33": {
+      "q": "Psaume 51 : qui a prié « O Dieu ! crée en moi un cœur pur, renouvelle en moi un esprit bien disposé » ?",
+      "choices": ["David", "Salomon", "Moïse", "Asaph"]
+    },
+    "qb-ver-34": {
+      "q": "Qui a dit : « Jusqu'à quand clocherez-vous des deux côtés ? »",
+      "choices": ["Élie", "Élisée", "Samuel", "Nathan"]
+    },
+    "qb-ver-35": {
+      "q": "Qui a dit à David : « Tu es cet homme-là ! »",
+      "choices": ["Nathan", "Samuel", "Gad", "Élie"]
+    },
+    "qb-ver-36": {
+      "q": "Complétez : « Ta parole est une … à mes pieds, et une lumière sur mon sentier. »",
+      "choices": ["lampe", "force", "source", "rocher"]
+    },
+    "qb-ver-37": {
+      "q": "Complétez : « Je lève mes yeux vers les … D'où me viendra le secours ? »",
+      "choices": ["montagnes", "cieux", "étoiles", "nuées"]
+    },
+    "qb-ver-38": {
+      "q": "Complétez : « Le commencement de la sagesse, c'est la … de l'Éternel »",
+      "choices": ["crainte", "parole", "loi", "grâce"]
+    },
+    "qb-ver-39": {
+      "q": "Complétez : « Demandez, et l'on vous donnera ; cherchez, et vous trouverez ; …, et l'on vous ouvrira. »",
+      "choices": ["frappez", "priez", "criez", "appelez"]
+    },
+    "qb-ver-40": {
+      "q": "Complétez : « Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du … »",
+      "choices": ["repos", "pain", "courage", "secours"]
+    },
+    "qb-ver-41": {
+      "q": "Complétez : « Allez, faites de toutes les nations des …, les baptisant au nom du Père, du Fils et du Saint-Esprit »",
+      "choices": ["disciples", "croyants", "serviteurs", "enfants"]
+    },
+    "qb-ver-42": {
+      "q": "Complétez : « Car le salaire du péché, c'est la … ; mais le don gratuit de Dieu, c'est la vie éternelle »",
+      "choices": ["mort", "honte", "peine", "colère"]
+    },
+    "qb-ver-43": {
+      "q": "Complétez : « Mais le … de l'Esprit, c'est l'amour, la joie, la paix, la patience… »",
+      "choices": ["fruit", "don", "souffle", "feu"]
+    },
+    "qb-ver-44": {
+      "q": "Complétez : « Que l'Éternel te bénisse, et qu'il te … ! »",
+      "choices": ["garde", "guide", "guérisse", "console"]
+    },
+    "qb-ver-45": {
+      "q": "Complétez : « Vous connaîtrez la vérité, et la vérité vous … »",
+      "choices": ["affranchira", "sauvera", "guidera", "jugera"]
+    },
+    "qb-ver-46": {
+      "q": "Dans quel livre est-il écrit : « Voici l'Agneau de Dieu, qui ôte le péché du monde » ?",
+      "choices": ["Jean", "Matthieu", "Luc", "Marc"]
+    },
+    "qb-ver-47": {
+      "q": "Dans quel livre est-il écrit : « Arrêtez, et sachez que je suis Dieu : je domine sur les nations » ?",
+      "choices": ["Psaumes", "Proverbes", "Ésaïe", "Job"]
+    },
+    "qb-ver-48": {
+      "q": "Dans quel livre est-il écrit : « Crois au Seigneur Jésus, et tu seras sauvé, toi et ta famille » ?",
+      "choices": ["Actes", "Romains", "Éphésiens", "Luc"]
+    },
+    "qb-ver-49": {
+      "q": "Dans quel livre est-il écrit : « Car tous ont péché et sont privés de la gloire de Dieu » ?",
+      "choices": ["Romains", "Galates", "Hébreux", "Jacques"]
+    },
+    "qb-ver-50": {
+      "q": "Dans quel livre est-il écrit : « Car c'est par la grâce que vous êtes sauvés, par le moyen de la foi. Et cela ne vient pas de vous… » ?",
+      "choices": ["Éphésiens", "Romains", "Galates", "Colossiens"]
+    },
+    "qb-ver-51": {
+      "q": "Dans quel livre est-il écrit : « Il y a un temps pour tout, un temps pour toute chose sous les cieux » ?",
+      "choices": ["Ecclésiaste", "Proverbes", "Psaumes", "Job"]
+    },
+    "qb-ver-52": {
+      "q": "Dans quel livre est-il écrit : « Il essuiera toute larme de leurs yeux, et la mort ne sera plus… » ?",
+      "choices": ["Apocalypse", "Daniel", "Hébreux", "Jude"]
+    },
+    "qb-ver-53": {
+      "q": "Dans quel livre est-il écrit : « Les bontés de l'Éternel ne sont pas épuisées… Elles se renouvellent chaque matin » ?",
+      "choices": ["Lamentations", "Psaumes", "Ézéchiel", "Ésaïe"]
+    },
+    "qb-ver-54": {
+      "q": "Dans quel livre est-il écrit : « Au commencement était la Parole, et la Parole était avec Dieu, et la Parole était Dieu » ?",
+      "choices": ["Jean", "Genèse", "Matthieu", "Hébreux"]
+    },
+    "qb-ver-55": {
+      "q": "Dans quel livre est-il écrit : « Déchargez-vous sur lui de tous vos soucis, car lui-même prend soin de vous » ?",
+      "choices": ["1 Pierre", "Jacques", "Philippiens", "1 Jean"]
+    },
+    "qb-at-01": {
+      "q": "Quel jour Dieu a-t-il créé l'homme ?",
+      "choices": ["Le sixième jour", "Le troisième jour", "Le septième jour", "Le premier jour"]
+    },
+    "qb-at-02": {
+      "q": "Comment Adam a-t-il appelé sa femme ?",
+      "choices": ["Ève", "Sara", "Rachel", "Léa"]
+    },
+    "qb-at-03": {
+      "q": "Quel fils d'Adam a tué son frère ?",
+      "choices": ["Caïn", "Abel", "Seth", "Hénoc"]
+    },
+    "qb-at-04": {
+      "q": "Quel était le métier d'Abel ?",
+      "choices": ["Berger", "Laboureur", "Chasseur", "Pêcheur"]
+    },
+    "qb-at-05": {
+      "q": "Pendant combien de jours et de nuits la pluie est-elle tombée lors du déluge ?",
+      "choices": ["40", "7", "100", "150"]
+    },
+    "qb-at-06": {
+      "q": "Quel oiseau Noé a-t-il lâché en premier hors de l'arche ?",
+      "choices": ["Un corbeau", "Une colombe", "Un aigle", "Un moineau"]
+    },
+    "qb-at-07": {
+      "q": "Quel signe Dieu a-t-il donné comme alliance après le déluge ?",
+      "choices": ["L'arc-en-ciel", "Une étoile", "Une colonne de feu", "Un buisson ardent"]
+    },
+    "qb-at-08": {
+      "q": "À Babel, qu'est-ce que Dieu a confondu ?",
+      "choices": ["Leur langage", "Leurs outils", "Leurs troupeaux", "Leurs noms"]
+    },
+    "qb-at-09": {
+      "q": "De quelle ville des Chaldéens la famille d'Abram est-elle partie ?",
+      "choices": ["Ur", "Ninive", "Jéricho", "Sodome"]
+    },
+    "qb-at-10": {
+      "q": "Quel âge avait Abraham à la naissance d'Isaac ?",
+      "choices": ["100 ans", "75 ans", "90 ans", "120 ans"]
+    },
+    "qb-at-11": {
+      "q": "Quel fils Abram a-t-il eu avec Agar ?",
+      "choices": ["Ismaël", "Isaac", "Ésaü", "Lot"]
+    },
+    "qb-at-12": {
+      "q": "Qu'est-ce que Dieu a fourni à Abraham pour le sacrifice à la place d'Isaac ?",
+      "choices": ["Un bélier", "Un veau", "Une colombe", "Un bouc"]
+    },
+    "qb-at-13": {
+      "q": "En quoi la femme de Lot a-t-elle été changée ?",
+      "choices": ["Une statue de sel", "Une statue de pierre", "Un tas de cendres", "Une colonne de sable"]
+    },
+    "qb-at-14": {
+      "q": "Qui est devenue la femme d'Isaac ?",
+      "choices": ["Rebecca", "Rachel", "Léa", "Agar"]
+    },
+    "qb-at-15": {
+      "q": "Contre quoi Ésaü a-t-il vendu son droit d'aînesse ?",
+      "choices": ["Un plat de lentilles", "Un agneau rôti", "Des figues et du miel", "Dix pièces d'argent"]
+    },
+    "qb-at-16": {
+      "q": "Quel nouveau nom Dieu a-t-il donné à Jacob ?",
+      "choices": ["Israël", "Juda", "Benjamin", "Ruben"]
+    },
+    "qb-at-17": {
+      "q": "Jacob voulait épouser Rachel, mais qui Laban lui a-t-il donné d'abord ?",
+      "choices": ["Léa", "Bilha", "Zilpa", "Dina"]
+    },
+    "qb-at-18": {
+      "q": "Quel cadeau Jacob a-t-il fait à son fils Joseph ?",
+      "choices": ["Une tunique de couleurs", "Un anneau d'or", "Une épée", "Un bâton de berger"]
+    },
+    "qb-at-19": {
+      "q": "Pour combien de pièces d'argent Joseph a-t-il été vendu par ses frères ?",
+      "choices": ["20", "30", "10", "50"]
+    },
+    "qb-at-20": {
+      "q": "Dans le rêve de Pharaon, qu'annonçaient les sept vaches maigres ?",
+      "choices": ["Sept années de famine", "Sept années de guerre", "Sept plaies", "Sept rois"]
+    },
+    "qb-at-21": {
+      "q": "Qui a trouvé le bébé Moïse dans une corbeille sur le Nil ?",
+      "choices": ["La fille de Pharaon", "La femme de Pharaon", "Une servante de Pharaon", "Une sage-femme"]
+    },
+    "qb-at-22": {
+      "q": "Près de quelle montagne Dieu est-il apparu à Moïse dans le buisson ardent ?",
+      "choices": ["Horeb", "Ararat", "Carmel", "Nebo"]
+    },
+    "qb-at-23": {
+      "q": "Quelle a été la première plaie d'Égypte ?",
+      "choices": ["L'eau changée en sang", "Les grenouilles", "Les sauterelles", "Les ténèbres"]
+    },
+    "qb-at-24": {
+      "q": "Quelle a été la dixième et dernière plaie d'Égypte ?",
+      "choices": ["La mort des premiers-nés", "La grêle", "Les ténèbres", "Les ulcères"]
+    },
+    "qb-at-25": {
+      "q": "Quelle mer Dieu a-t-il ouverte devant Israël ?",
+      "choices": ["La mer Rouge", "La mer Morte", "La mer de Galilée", "La Méditerranée"]
+    },
+    "qb-at-26": {
+      "q": "Quelle nourriture tombait du ciel chaque matin dans le désert ?",
+      "choices": ["La manne", "Le miel", "Les figues", "Le pain d'orge"]
+    },
+    "qb-at-27": {
+      "q": "Quelle idole les Israélites ont-ils fabriquée au pied du Sinaï ?",
+      "choices": ["Un veau d'or", "Un aigle d'argent", "Un lion de bronze", "Un serpent de pierre"]
+    },
+    "qb-at-28": {
+      "q": "Sur quoi les dix commandements ont-ils été écrits ?",
+      "choices": ["Des tables de pierre", "Un rouleau de papyrus", "Des tablettes d'argile", "Des planches de bois"]
+    },
+    "qb-at-29": {
+      "q": "Quel frère de Moïse devait parler au peuple à sa place ?",
+      "choices": ["Aaron", "Josué", "Caleb", "Jéthro"]
+    },
+    "qb-at-30": {
+      "q": "Quel animal a parlé au prophète Balaam ?",
+      "choices": ["Son ânesse", "Son chameau", "Un bœuf", "Un serpent"]
+    },
+    "qb-at-31": {
+      "q": "Qui a succédé à Moïse pour conduire Israël ?",
+      "choices": ["Josué", "Caleb", "Aaron", "Éléazar"]
+    },
+    "qb-at-32": {
+      "q": "Le septième jour, combien de fois Israël a-t-il fait le tour de Jéricho ?",
+      "choices": ["7 fois", "1 fois", "3 fois", "12 fois"]
+    },
+    "qb-at-33": {
+      "q": "Qu'est-ce que Rahab devait attacher à sa fenêtre pour être épargnée ?",
+      "choices": ["Un cordon écarlate", "Un drap blanc", "Une lampe allumée", "Une branche d'olivier"]
+    },
+    "qb-at-34": {
+      "q": "Avec combien d'hommes Gédéon a-t-il vaincu les Madianites ?",
+      "choices": ["300", "700", "3 000", "12 000"]
+    },
+    "qb-at-35": {
+      "q": "Quelle prophétesse jugeait Israël sous un palmier ?",
+      "choices": ["Débora", "Jaël", "Anne", "Noémi"]
+    },
+    "qb-at-36": {
+      "q": "Où se trouvait le secret de la force de Samson ?",
+      "choices": ["Dans ses cheveux", "Dans son épée", "Dans sa ceinture", "Dans son anneau"]
+    },
+    "qb-at-37": {
+      "q": "Avec quoi Samson a-t-il frappé mille Philistins ?",
+      "choices": ["Une mâchoire d'âne", "Une épée", "Une massue", "Une lance"]
+    },
+    "qb-at-38": {
+      "q": "À qui Ruth a-t-elle dit : « Où tu iras j'irai » ?",
+      "choices": ["Noémi", "Orpa", "Booz", "Anne"]
+    },
+    "qb-at-39": {
+      "q": "Comment s'appelait le fils qu'Anne a demandé à Dieu ?",
+      "choices": ["Samuel", "Samson", "Éli", "Joël"]
+    },
+    "qb-at-40": {
+      "q": "Combien de pierres lisses David a-t-il choisies pour affronter Goliath ?",
+      "choices": ["5", "3", "7", "1"]
+    },
+    "qb-at-41": {
+      "q": "De quelle ville philistine venait Goliath ?",
+      "choices": ["Gath", "Gaza", "Asdod", "Hébron"]
+    },
+    "qb-at-42": {
+      "q": "Quel signe Dieu a-t-il donné à Noé comme promesse après le déluge ?",
+      "choices": ["L'arc-en-ciel", "Une colombe", "Une étoile", "Une nuée de feu"]
+    },
+    "qb-at-43": {
+      "q": "Combien de jours Jonas est-il resté dans le ventre du grand poisson ?",
+      "choices": ["3 jours", "1 jour", "7 jours", "40 jours"]
+    },
+    "qb-at-44": {
+      "q": "Dans quelle ville Dieu a-t-il envoyé Jonas prêcher ?",
+      "choices": ["Ninive", "Babylone", "Tarsis", "Jérusalem"]
+    },
+    "qb-at-45": {
+      "q": "Quel prophète a annoncé : « La jeune fille deviendra enceinte… Emmanuel » ?",
+      "choices": ["Ésaïe", "Jérémie", "Ézéchiel", "Amos"]
+    },
+    "qb-at-46": {
+      "q": "Quel prophète a vu une vallée remplie d'ossements desséchés ?",
+      "choices": ["Ézéchiel", "Ésaïe", "Jérémie", "Osée"]
+    },
+    "qb-at-47": {
+      "q": "Quel prophète a été jeté dans une citerne boueuse ?",
+      "choices": ["Jérémie", "Ésaïe", "Ézéchiel", "Amos"]
+    },
+    "qb-at-48": {
+      "q": "Quel est le premier livre de la Bible ?",
+      "choices": ["Genèse", "Exode", "Lévitique", "Nombres"]
+    },
+    "qb-at-49": {
+      "q": "Quel est le dernier livre de l'Ancien Testament ?",
+      "choices": ["Malachie", "Zacharie", "Daniel", "Job"]
+    },
+    "qb-at-50": {
+      "q": "Quel personnage a vécu le plus longtemps selon la Bible ?",
+      "choices": ["Mathusalem", "Noé", "Adam", "Abraham"]
+    },
+    "qb-nt-01": {
+      "q": "Dans quelle ville Jésus est-il né ?",
+      "choices": ["Bethléhem", "Nazareth", "Jérusalem", "Capernaüm"]
+    },
+    "qb-nt-02": {
+      "q": "Quel ange annonça à Marie qu'elle serait la mère de Jésus ?",
+      "choices": ["Gabriel", "Michel", "Raphaël", "Uriel"]
+    },
+    "qb-nt-03": {
+      "q": "Qui a baptisé Jésus ?",
+      "choices": ["Jean-Baptiste", "Pierre", "André", "Élie"]
+    },
+    "qb-nt-04": {
+      "q": "Dans quel fleuve Jésus a-t-il été baptisé ?",
+      "choices": ["Le Jourdain", "Le Nil", "L'Euphrate", "Le Tigre"]
+    },
+    "qb-nt-05": {
+      "q": "De quoi se nourrissait Jean-Baptiste dans le désert ?",
+      "choices": ["Sauterelles et miel sauvage", "Pain et poissons", "Manne et cailles", "Figues et olives"]
+    },
+    "qb-nt-06": {
+      "q": "Quel était le métier de Pierre avant de suivre Jésus ?",
+      "choices": ["Pêcheur", "Charpentier", "Publicain", "Berger"]
+    },
+    "qb-nt-07": {
+      "q": "Quel apôtre était collecteur d'impôts (publicain) ?",
+      "choices": ["Matthieu", "Thomas", "Jean", "André"]
+    },
+    "qb-nt-08": {
+      "q": "Quel disciple a livré Jésus ?",
+      "choices": ["Judas Iscariot", "Pierre", "Thomas", "Barthélemy"]
+    },
+    "qb-nt-09": {
+      "q": "Pour combien de pièces d'argent Judas a-t-il livré Jésus ?",
+      "choices": ["30", "20", "40", "50"]
+    },
+    "qb-nt-10": {
+      "q": "Quel fut le premier miracle de Jésus, aux noces de Cana ?",
+      "choices": ["L'eau changée en vin", "La multiplication des pains", "La guérison d'un aveugle", "La marche sur l'eau"]
+    },
+    "qb-nt-11": {
+      "q": "Combien de pains Jésus a-t-il multipliés pour nourrir 5 000 hommes ?",
+      "choices": ["Cinq", "Sept", "Trois", "Douze"]
+    },
+    "qb-nt-12": {
+      "q": "Quel disciple a marché sur l'eau vers Jésus ?",
+      "choices": ["Pierre", "Jean", "Jacques", "André"]
+    },
+    "qb-nt-13": {
+      "q": "Dans la parabole, qui s'arrête pour soigner l'homme blessé sur la route de Jéricho ?",
+      "choices": ["Un Samaritain", "Un sacrificateur", "Un Lévite", "Un pharisien"]
+    },
+    "qb-nt-14": {
+      "q": "Dans la parabole du fils prodigue, quel travail le fils fait-il une fois ruiné ?",
+      "choices": ["Garder les pourceaux", "Garder les brebis", "Pêcher", "Vendanger"]
+    },
+    "qb-nt-15": {
+      "q": "Dans la parabole du semeur, que représente la semence ?",
+      "choices": ["La parole de Dieu", "La foi", "L'argent", "Le temps"]
+    },
+    "qb-nt-16": {
+      "q": "Dans quel village habitaient Lazare, Marthe et Marie ?",
+      "choices": ["Béthanie", "Bethléhem", "Nazareth", "Jéricho"]
+    },
+    "qb-nt-17": {
+      "q": "Depuis combien de jours Lazare était-il au tombeau quand Jésus arriva ?",
+      "choices": ["Quatre", "Trois", "Deux", "Sept"]
+    },
+    "qb-nt-18": {
+      "q": "Sur quel arbre Zachée est-il monté pour voir Jésus ?",
+      "choices": ["Un sycomore", "Un olivier", "Un palmier", "Un cèdre"]
+    },
+    "qb-nt-19": {
+      "q": "À quel moment Nicodème est-il venu trouver Jésus ?",
+      "choices": ["La nuit", "À l'aube", "À midi", "Le jour du sabbat"]
+    },
+    "qb-nt-20": {
+      "q": "Quel gouverneur romain livra Jésus pour être crucifié ?",
+      "choices": ["Ponce Pilate", "Félix", "Festus", "Quirinius"]
+    },
+    "qb-nt-21": {
+      "q": "Quel prisonnier la foule demanda-t-elle à Pilate de relâcher ?",
+      "choices": ["Barabbas", "Barnabas", "Bartimée", "Barthélemy"]
+    },
+    "qb-nt-22": {
+      "q": "Qui fut forcé de porter la croix de Jésus ?",
+      "choices": ["Simon de Cyrène", "Joseph d'Arimathée", "Nicodème", "Simon Pierre"]
+    },
+    "qb-nt-23": {
+      "q": "Comment s'appelle le lieu où Jésus fut crucifié ?",
+      "choices": ["Golgotha", "Gethsémané", "Béthanie", "Emmaüs"]
+    },
+    "qb-nt-24": {
+      "q": "Où Jésus a-t-il prié juste avant son arrestation ?",
+      "choices": ["À Gethsémané", "Au Golgotha", "À Emmaüs", "Au mont Carmel"]
+    },
+    "qb-nt-25": {
+      "q": "Qui demanda à Pilate le corps de Jésus pour l'ensevelir ?",
+      "choices": ["Joseph d'Arimathée", "Simon de Cyrène", "Lazare", "Barnabas"]
+    },
+    "qb-nt-26": {
+      "q": "Combien de fois Pierre a-t-il renié Jésus ?",
+      "choices": ["Trois fois", "Deux fois", "Sept fois", "Une fois"]
+    },
+    "qb-nt-27": {
+      "q": "Selon l'Évangile de Jean, qui vit le premier Jésus ressuscité près du tombeau ?",
+      "choices": ["Marie de Magdala", "Pierre", "Jean", "Thomas"]
+    },
+    "qb-nt-28": {
+      "q": "Quel disciple refusa de croire à la résurrection sans voir les plaies de Jésus ?",
+      "choices": ["Thomas", "Philippe", "André", "Matthieu"]
+    },
+    "qb-nt-29": {
+      "q": "Vers quel village marchaient les deux disciples qui rencontrèrent Jésus ressuscité ?",
+      "choices": ["Emmaüs", "Béthanie", "Jéricho", "Naïn"]
+    },
+    "qb-nt-30": {
+      "q": "Pendant combien de jours Jésus ressuscité est-il apparu avant son ascension ?",
+      "choices": ["40 jours", "7 jours", "12 jours", "50 jours"]
+    },
+    "qb-nt-31": {
+      "q": "À la Pentecôte, sous quelle forme le Saint-Esprit est-il apparu ?",
+      "choices": ["Des langues de feu", "Une colombe", "Une nuée", "Un arc-en-ciel"]
+    },
+    "qb-nt-32": {
+      "q": "Environ combien de personnes furent baptisées le jour de la Pentecôte ?",
+      "choices": ["3 000", "5 000", "120", "12 000"]
+    },
+    "qb-nt-33": {
+      "q": "Qui fut choisi pour remplacer Judas parmi les douze apôtres ?",
+      "choices": ["Matthias", "Barnabas", "Silas", "Étienne"]
+    },
+    "qb-nt-34": {
+      "q": "Qui fut le premier martyr chrétien, lapidé à Jérusalem ?",
+      "choices": ["Étienne", "Jacques", "Pierre", "Philippe"]
+    },
+    "qb-nt-35": {
+      "q": "Philippe a baptisé un haut fonctionnaire venu de quel pays ?",
+      "choices": ["L'Éthiopie", "L'Égypte", "Rome", "La Grèce"]
+    },
+    "qb-nt-36": {
+      "q": "Sur quelle route Saul a-t-il rencontré Jésus et s'est-il converti ?",
+      "choices": ["La route de Damas", "La route d'Emmaüs", "La route de Jéricho", "La route de Gaza"]
+    },
+    "qb-nt-37": {
+      "q": "Quel disciple de Damas imposa les mains à Saul pour qu'il recouvre la vue ?",
+      "choices": ["Ananias", "Barnabas", "Pierre", "Silas"]
+    },
+    "qb-nt-38": {
+      "q": "Dans quelle ville les disciples furent-ils appelés chrétiens pour la première fois ?",
+      "choices": ["Antioche", "Jérusalem", "Rome", "Corinthe"]
+    },
+    "qb-nt-39": {
+      "q": "Que vendait Lydie, convertie à Philippes ?",
+      "choices": ["De la pourpre", "Des épices", "Des poteries", "De l'huile d'olive"]
+    },
+    "qb-nt-40": {
+      "q": "Dans quelle ville Paul et Silas furent-ils libérés de prison par un tremblement de terre ?",
+      "choices": ["Philippes", "Corinthe", "Athènes", "Éphèse"]
+    },
+    "qb-nt-41": {
+      "q": "Quel métier Paul exerçait-il avec Aquilas et Priscille ?",
+      "choices": ["Faiseur de tentes", "Pêcheur", "Potier", "Berger"]
+    },
+    "qb-nt-42": {
+      "q": "Dans quelle ville l'apôtre Paul est-il né ?",
+      "choices": ["Tarse", "Antioche", "Damas", "Corinthe"]
+    },
+    "qb-nt-43": {
+      "q": "Quel Lévite de Chypre les apôtres surnommèrent-ils « fils d'exhortation » ?",
+      "choices": ["Barnabas", "Silas", "Étienne", "Timothée"]
+    },
+    "qb-nt-44": {
+      "q": "Sur quelle île Paul a-t-il fait naufrage en allant à Rome ?",
+      "choices": ["Malte", "Chypre", "Crète", "Patmos"]
+    },
+    "qb-nt-45": {
+      "q": "Sur quelle île se trouvait Jean quand il reçut l'Apocalypse ?",
+      "choices": ["Patmos", "Malte", "Rhodes", "Chypre"]
+    },
+    "qb-nt-46": {
+      "q": "Quel jeune compagnon de Paul a reçu deux lettres portant son nom ?",
+      "choices": ["Timothée", "Tite", "Philémon", "Silas"]
+    },
+    "qb-nt-47": {
+      "q": "Combien de livres compte le Nouveau Testament ?",
+      "choices": ["27", "39", "66", "22"]
+    },
+    "qb-nt-48": {
+      "q": "Quel est le premier livre du Nouveau Testament ?",
+      "choices": ["Matthieu", "Marc", "Jean", "Actes"]
+    },
+    "qb-nt-49": {
+      "q": "Quelle sœur de Marthe s'assit aux pieds de Jésus pour l'écouter ?",
+      "choices": ["Marie", "Salomé", "Jeanne", "Élisabeth"]
+    },
+    "qb-nt-50": {
+      "q": "Quelle prière Jésus enseigna-t-il dans le Sermon sur la montagne ?",
+      "choices": ["Le Notre Père", "Le Magnificat", "Le Shema", "Le Psaume 23"]
+    },
     "bib-moise": {
       "q": "Quel personnage suis-je ?",
       "clues": ["Mon nom rappelle un mot qui veut dire « tiré hors de l'eau ».", "J'ai vécu longtemps comme berger au pays de Madian.", "Mon beau-père s'appelait Jéthro.", "Mon frère Aaron parlait souvent à ma place.", "J'ai frappé un rocher pour en faire sortir de l'eau.", "J'ai vu un buisson qui brûlait sans se consumer.", "J'ai annoncé des plaies au pharaon.", "Bébé, on m'a trouvé dans une corbeille sur le Nil.", "J'ai conduit le peuple hébreu hors d'Égypte.", "J'ai reçu les dix commandements sur le mont Sinaï."],

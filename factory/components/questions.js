@@ -22,11 +22,17 @@
 //                    plus s'affiche toutes les clueMs millisecondes (chrono requis).
 // - clueScoring    : question à indices : les points baissent à chaque indice révélé
 //                    (tous les points au 1er indice, 1/n au dernier).
+// - avoid          : ids des questions des parties précédentes sur cet appareil, rendus par la
+//                    page (`recent`) : avec shuffle, elles passent après les autres, les plus
+//                    anciennes d'abord, pour ne pas reposer les mêmes tant qu'il en reste.
 import { questionGenerators } from "../generators/index.js";
 
 export default {
   type: "questions",
-  defaults: { bank: [], count: null, shuffle: true, shuffleChoices: true, mode: "all", points: 1, speedBonus: 0, score: "score", timer: null, generator: null, labels: null, clueMs: 8000, clueScoring: false },
+  defaults: { bank: [], count: null, shuffle: true, shuffleChoices: true, mode: "all", points: 1, speedBonus: 0, score: "score", timer: null, generator: null, labels: null, clueMs: 8000, clueScoring: false, avoid: [] },
+  // Mémoire des questions déjà posées (mêmes règles que les mots de Passe-mots, voir play.js).
+  recent: { option: "avoid", limit: 1500, words: (slice) => (slice.deck ?? []).slice(0, (slice.index ?? 0) + 1).map((q) => q.id) },
+  pageOptions: ["avoid"],
   validateOptions(o) {
     if (o.generator) {
       if (!questionGenerators[o.generator.kind]) return [`générateur inconnu : ${o.generator.kind}`]; // message développeur
@@ -36,6 +42,7 @@ export default {
     const bad = o.bank.find((q) => typeof q.id !== "string" || !Number.isInteger(q.choices) || q.choices < 2 || !Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.choices);
     if (bad) return [`question mal formée : ${bad.id ?? JSON.stringify(bad)}`]; // message développeur
     if (o.labels && (!Array.isArray(o.labels) || o.bank.some((q) => q.choices !== o.labels.length))) return ["labels : une clé par proposition"]; // message développeur
+    if (!Array.isArray(o.avoid) || o.avoid.some((id) => typeof id !== "string")) return ["avoid : liste d'ids de questions"]; // message développeur
     return ["all", "turns"].includes(o.mode) ? [] : ["mode doit valoir all ou turns"];
   },
   setup(ctx) {
@@ -49,6 +56,10 @@ export default {
       return { deck, index: 0, answers: {}, history: [], done: false };
     }
     let bank = o.shuffle ? ctx.rng.shuffle(o.bank) : [...o.bank];
+    if (o.shuffle && o.avoid.length) {
+      const seen = new Map(o.avoid.map((id, i) => [id, i]));
+      bank = [...bank.filter((q) => !seen.has(q.id)), ...bank.filter((q) => seen.has(q.id)).sort((a, b) => seen.get(a.id) - seen.get(b.id))];
+    }
     if (o.count) bank = bank.slice(0, o.count);
     // choices : indices d'origine des propositions, dans l'ordre affiché.
     const deck = bank.map((item) => {
